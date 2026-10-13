@@ -295,6 +295,7 @@ if(CUBEULATOR_BUILD_APP)
         unit/misscan_review_test.cpp
         unit/platform_facts_test.cpp
         unit/scan_reading_test.cpp
+        unit/showpiece_view_test.cpp
         unit/solve_controller_test.cpp
         unit/solve_history_test.cpp)
 
