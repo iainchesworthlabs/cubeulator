@@ -1407,12 +1407,13 @@ Lab9 lab_of_colours(const std::array<Color, 9>& side) {
 }
 
 // Holds a side that is not moving while the light on it changes: a hand
-// tilting it away darkens one column and then the next, as `fade` per frame.
-void hold_while_shading_changes(SideScan& scan, Hand& hand, const Lab9& side, int reads,
-                                float fade) {
-    for (int i = 0; i < reads; ++i) {
+// tilting it away darkens the columns a little more with every frame.
+void hold_while_shading_changes(SideScan& scan, Hand& hand, const Lab9& side) {
+    constexpr int kReads = 24;
+    constexpr float kFadePerRead = 0.02F;
+    for (int i = 0; i < kReads; ++i) {
         Lab9 lab = hand.look(side);
-        const float lost = fade * static_cast<float>(i);
+        const float lost = kFadePerRead * static_cast<float>(i);
         for (std::size_t cell = 0; cell < 9; ++cell) {
             const float shade = 1.0F - (lost * static_cast<float>(cell % 3) / 2.0F);
             lab.at(cell) = cv::Vec3f(lab.at(cell)(0) * shade, lab.at(cell)(1) * shade,
@@ -1504,8 +1505,7 @@ TEST_CASE("a side held still while the light on it changes stays the one side", 
         SideScan scan;
         Hand hand{.rng = cube::test::deterministic_rng(seed), .glare_and_thumbs = false};
         for (const Face face : kAllFaces) {
-            hold_while_shading_changes(scan, hand, lab_of_colours(outside_view(cube, face)), 24,
-                                       0.02F);
+            hold_while_shading_changes(scan, hand, lab_of_colours(outside_view(cube, face)));
             CHECK(scan.diagnose().groups <= 6);
         }
         REQUIRE(scan.sides().size() == 6);
