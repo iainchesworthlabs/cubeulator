@@ -16,7 +16,7 @@
 | `zizmor.yml` | Lints the workflow YAML itself | No (visible only) | No |
 | `scorecard.yml` | OpenSSF Scorecard supply-chain health score. Publishes only from a run on `main` (push, weekly, or a branch-protection change), so the README badge reads "invalid repo path" until the first release has merged ([Cutting a release](releasing.md#preparing-the-release), step 10) | No (badge/score) | No |
 | `docs.yml` | The company site's pages of Cubeulator, <https://iainchesworthlabs.com/cubeulator/> ([The Cubeulator pages](#the-cubeulator-pages)). A pull request builds the pages with `--strict` and puts a preview at `_preview/cubeulator/pr-<n>/`, removed when the pull request closes. A push to the branch `site` builds the pages, takes the web app (built with `.github/actions/web-build`, the same action `ci.yml`'s Web leg uses, only when something it is built from changed) and publishes both: the app under `/cubeulator/app/` | N/A (pull requests and pushes to `site`) | No |
-| `publish-site.yml` | By hand, on `develop`: moves the branch `site` to the tip of `develop`, which starts the publication of `docs.yml` ([Publishing the site](#publishing-the-site)) | N/A (manual runs) | No |
+| `publish-site.yml` | A push to `develop` that changes a page or another site file (or by hand): lists what would change, waits for the owner's approval of the environment `site-release`, then pushes one commit of site files only to the branch `site`, which starts the publication of `docs.yml` ([Publishing the site between releases](#publishing-the-site-between-releases)). It is the shared workflow of the same name in `icl-common-infra` | N/A (pushes to `develop` that change site files, and manual runs) | No |
 | `dependabot-auto-merge.yml` | Enables auto-merge on Dependabot's minor/patch PRs for GitHub Actions and pip | No (acts on Dependabot PRs only) | No |
 | `cache-hygiene.yml` | Prunes the Actions cache quota: closed PRs' and deleted branches' entries, superseded vcpkg and Qt generations ([below](#the-vcpkg-binary-cache)) | No (acts on the cache only) | No |
 
@@ -247,7 +247,7 @@ fails the company's checker (`check-palette.mjs`, Node 20 or later: shape, and W
 - a key fingerprint on `guide/verify/` that is not the one of `docs/SECURITY.md`.
 
 Both run in the **Site** job of `ci.yml`, which `CI Status` waits for. Their unit tests are `tools/tests/test_check_site.py`, which the
-Site job runs with Node and jinja2 required (`CUBEULATOR_SITE_TESTS_STRICT=1`). To look at the site: `pip install -r docs/requirements.txt`,
+Site job runs with Node and jinja2 required (`CUBEULATOR_SITE_TESTS_STRICT=1`). To look at the site: `pip install --require-hashes -r docs/requirements.txt`,
 then `mkdocs serve`. The web app is not part of that; `docs.yml` adds it.
 
 **Pictures.** The pictures of the guide (`docs/guide/img/`) are screenshots of the app, made by its own screenshot tour with a drawn camera
@@ -268,26 +268,16 @@ them with the shared `docs-deploy-aws.yml` of `icl-common-infra`:
 | Pull request closed | The preview is deleted. |
 | Push to the branch `site` | The pages and the web app are built, and synced to `cubeulator/` of the bucket with `--delete`, the app under `cubeulator/app/`, and the path is invalidated, through the production role (`cubeulator/*` only). It refuses any other ref. |
 
-A merge to `develop` does **not** publish, and neither does a release. The branch `site` holds the commit of `develop` that the site was
-last built from, and only `publish-site.yml` moves it. To publish what `develop` holds, with no release and no CI:
+A merge to `develop` does not publish by itself. The branch `site` holds the commit that the site was last built from, and two things
+move it, both with the release bot's App token (a push made with `GITHUB_TOKEN` does not start workflows):
 
-```bash
-gh workflow run publish-site.yml --ref develop
-```
+- **A release** moves `site` to the tag, once the release exists: the job `site` of `release.yml`, which is the shared `site-move.yml` of
+  `icl-common-infra` ([The site](releasing.md#the-site)). A beta and a candidate move it too, so the site describes the latest release
+  and the web app on it is that release's.
+- **A pages-only change** goes live between releases with `publish-site.yml` ([below](#publishing-the-site-between-releases)).
 
-The workflow fast-forwards `site` to the tip of `develop` with the release bot's App token (a push made with `GITHUB_TOKEN` does not start
-workflows), and refuses to run on any other branch or to move `site` backwards. The push starts `docs.yml` and nothing else. What `develop`
-holds has been through the merge queue already, and a change to pages alone builds nothing there.
-
-**A change to the pages goes up without a full CI.** A pull request that touches only pages, the guide, the theme, the site's checks or its
-two workflows is a documentation change to `changed-code`: the build, test and analysis jobs report success without building, and `Site` (a
-minute) is the check that matters. Merged, it publishes by hand with `gh workflow run publish-site.yml --ref develop` and no CI runs for
-the push to `site`. The web app is the slow part of `docs.yml` (vcpkg builds OpenCV for WebAssembly), so it is built only when a file it is
-built from changed: the `web` job keys the built app in the Actions cache by the hash of `src/`, `cmake/`, `third_party/`,
-`vcpkg-overlay-ports/`, `packaging/web/`, `docs/design/identity/`, `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json` and the build action,
-and on a hit uses it as it is (the job summary says which). A publish after a change to the app's code builds it, so the app on the site is
-the app of the commit published, not the last release's. A cache entry unused for seven days is evicted, and the next publish then builds the
-app again, which is slow and correct. To publish the same commit again, re-run the Docs run of the last push to `site`.
+Every push to `site` starts `docs.yml` and nothing else. The job `guard` checks the push first: it may change site files and nothing
+else, unless it moves `site` to a release. The pages and the web app are built only when it passes.
 
 The `site-publish-only` ruleset (`.github/rulesets/`) lets the release bot, and nothing else, create or move `site`, with no deletion and no
 force push, because the company site's deploy role trusts a push to that branch. `branch-names` lets the name `site` exist.
@@ -310,7 +300,7 @@ The setup is the owner's, once:
    credentials; the trust policy is the protection (`icl-site`, README, "Values for the app repos").
 4. Apply the rulesets in `.github/rulesets/` (`branch-names`, updated to allow `site`, and `site-publish-only`, new) with `admin/apply.sh`
    of `icl-common-infra` (`--only rulesets`, with `RELEASE_BOT_APP_ID` set). `branch-names` has to come first.
-5. Run `gh workflow run publish-site.yml --ref develop`. If the production deploy fails, the job *Explain a failed deploy* says what to
+5. Create the environment `site-release` ([below](#publishing-the-site-between-releases)). Run `gh workflow run publish-site.yml --ref develop`, or move `site` with a release. If the production deploy fails, the job *Explain a failed deploy* says what to
    check.
 6. Point the repository's homepage (and `homepage` in `.github/repo-settings.json`) at `https://iainchesworthlabs.com/cubeulator/`, and turn
    Pages off (`gh api -X DELETE repos/iainchesworthlabs/cubeulator/pages`). Both were done on 2026-11-22, after the first publish. Pages
@@ -318,6 +308,62 @@ The setup is the owner's, once:
    it with `--only` and a list that leaves `pages` out (for the rulesets alone, `--only rulesets`).
 7. After the first publish, the company site lists Cubeulator from its own `icl-app.json` at its next deploy (a push to `main` of `icl-site`
    that touches `site/`, `tools/` or `data/`, or **Re-run all jobs** of its latest `site-deploy` run).
+
+#### Publishing the site between releases
+
+A release moves `site`, so a fix to a page would wait for the next release. `publish-site.yml` puts a change that touches only site files
+live without a release and without the application CI. The whole flow is the shared one of `icl-common-infra`
+(`docs/using.md`, "Publishing the site between releases"), the same in every repository that has a site.
+
+**The site paths.** `tools/docs/site_paths.json` is the one list of what the pages are made of: the top level of `docs/` (the pages, the
+guide's `docs/guide/`, `docs/assets/`, `icl-app.json`, `theme.css`, `requirements.txt` and the key), `mkdocs.yml`, `tools/docs/`, and the
+site's checks and their tests. `*` stays within one folder name and `**` crosses folders. The `paths:` of the push trigger in
+`publish-site.yml` is the same list, and `tools/tests/test_publish_site.py` fails when the two differ. The list leaves out `docs/design/`
+(the app icon is made from it, and its strings and tokens feed the app), the source, the build files, the workflows and the changelog.
+
+**What the workflow does.** A push to `develop` that changes a site path starts it, and so does a run by hand from `develop`.
+
+1. `plan` compares the site paths of the pushed commit with the site paths of `site` and writes the files that would change into the job
+   summary (A added, M changed, D deleted). When nothing differs it says so and the run ends.
+2. `release` runs in the environment `site-release` and, when the environment has a required reviewer, waits there until the owner approves
+   it. Then it makes one commit with `scripts/publish_site.py build`: the tree of `site` with each file under a site path replaced by its
+   version in the pushed commit (a site file that the pushed commit no longer has is deleted), and `site` as its only parent. Nothing else
+   is touched. It pushes the commit to `site`, never forced, so the push is a fast-forward or it fails.
+3. The push starts `docs.yml`, which builds and deploys.
+
+Runs go one at a time, in the order of the pushes, and a run that is waiting is not cancelled by a later one. Each run publishes the site
+files of the commit that started it, so approve the newest run when there is more than one. A run whose commit is already in the history of
+`site` (a release was cut after it) publishes nothing. To publish the same commit again, re-run the Docs run of the push to `site`.
+
+**A change to the pages goes up without a full CI.** A pull request that touches only pages, the guide, the theme, the site's checks or its
+two workflows is a documentation change to `changed-code`: the build, test and analysis jobs report success without building, and `Site` (a
+minute) is the check that matters. Merged, it starts `publish-site.yml`, and no CI runs for the push to `site`.
+
+**What is never published this way.** The source, the build files, the workflows, the changelog and `docs/design/` reach `site` only with a
+release. The web app on the site is therefore the app of the last release: `docs.yml` builds it from the tree of `site`. The web app is the
+slow part of `docs.yml` (vcpkg builds OpenCV for WebAssembly), so the `web` job keys the built app in the Actions cache by the hash of
+`src/`, `cmake/`, `third_party/`, `vcpkg-overlay-ports/`, `packaging/web/`, `docs/design/identity/`, `CMakeLists.txt`, `CMakePresets.json`,
+`vcpkg.json` and the build action, and on a hit uses it as it is (the job summary says which). A publish of pages alone finds the app of the
+release in the cache and finishes in a minute or two. A cache entry unused for seven days is evicted, and the next publish then builds the
+app again, which is slow and correct. A page that depends on a change to the app goes out with the release that has the change.
+
+**A workflow reaches `site` with a release too.** A push to `site` runs `docs.yml` as it is on `site`, so a change to `docs.yml` or to the
+action `.github/actions/web-build` takes effect at the next release, not at the next publish.
+
+**The environment `site-release`.** The workflows name it and the owner creates it, because a pull request does not change repository
+settings. Without a required reviewer the environment does not wait, and the workflow publishes at once. This makes it, with the owner as
+the reviewer:
+
+```powershell
+$id = gh api user --jq .id
+$body = ConvertTo-Json -Compress -Depth 5 -InputObject @{ reviewers = @(@{ type = "User"; id = [int]$id }); deployment_branch_policy = $null }
+$file = Join-Path $env:TEMP "site-release.json"
+[System.IO.File]::WriteAllText($file, $body, (New-Object System.Text.UTF8Encoding($false)))
+gh api --method PUT repos/iainchesworthlabs/cubeulator/environments/site-release --input $file
+Remove-Item $file
+```
+
+Approve a waiting run in Actions (*Publish the site*, *Review deployments*) or in the GitHub mobile app.
 
 ## Nightly
 
@@ -564,7 +610,7 @@ actions of `icl-common-infra` read the same file.
 | Playwright | 1.61.1 (`tests/web/package.json`, exact) | Maybe: the browser tests' only dependency. Pinned exactly because the Chromium it drives is the build that release names; a bump is a deliberate change to that file and the lockfile, checked by the `web-test` leg. Dependabot does not watch it (an npm entry would put test-runner bumps in the auto-merge lane). |
 | Android | NDK r28c (28.2.13676358), JDK 21, platform 36, build-tools 36.0.0 | r30 exists. r28c is newer than the r27c Qt 6.12 names and builds its libraries with: Qt recommends matching it but does not rule a newer NDK out, so this is outside Qt's tested configuration on purpose (r27c is the fallback). r28c's libc++ has `std::expected::transform`/`and_then`, `std::format`/`std::print`, `ranges::contains`/`fold_left` and `mdspan`, which r26b lacks; it still lacks float `from_chars`, `views::enumerate` and `flat_map`. |
 | CMake | 4.4.2, exact (`lukka/get-cmake`'s catalog; the project's policies go to 4.4) | Yes: Kitware has 4.4.4, which the pinned action cannot install until it is bumped (see [What CI pins](#what-ci-pins)). |
-| mkdocs / mkdocs-material | 1.6.x / 9.7.x, exact (`docs/requirements.txt`) | mkdocs 2.0 is still only a development release and mkdocs-material has no series newer than 9, so the pins stay on those lines. |
+| mkdocs / mkdocs-material | 1.6.x / 9.8.x, exact (`docs/requirements.txt`, from `docs/requirements.in`) | mkdocs 2.0 is still only a development release and mkdocs-material has no series newer than 9, so the pins stay on those lines. |
 | vcpkg libraries | OpenCV 4.x, fmt, Catch2 (the `tests` feature), Tracy (the `profiling` feature, on by default on the desktop, built from the overlay port in `vcpkg-overlay-ports/tracy`) | Upstream is ahead (OpenCV 5.0) but vcpkg's registry has no newer major, so it cannot move without a port of our own. A newer baseline only brings minors. |
 | iOS deployment target | 18.0 (`CMakePresets.json`) | No - 18 is Qt 6.12's minimum iOS (it was 16.3 for Qt 6.8), built with Xcode 16's iOS 18 SDK. iOS CI is build-only and does not build Qt, so this is the project's own floor, not something Qt exercises there. |
 
@@ -580,7 +626,8 @@ change is a reviewed diff (the exceptions are listed under the table):
 | NSIS (`choco install nsis`) | `--version`, exact | By hand |
 | `gcovr` | `ci/requirements-coverage.txt`, exact **with hashes** (`pip install --require-hashes`), dependencies included | Dependabot (`pip`, `/ci`), weekly |
 | zizmor | `ci/requirements-zizmor.txt`, exact | Dependabot (`pip`, `/ci`), weekly |
-| mkdocs and its theme | `docs/requirements.txt`, exact (their own dependencies still float) | By hand |
+| mkdocs and its theme | `docs/requirements.txt`, exact **with hashes**, dependencies included (`pip install --require-hashes`); made from `docs/requirements.in` with `uv pip compile --generate-hashes --universal` | Dependabot (`pip`, `/docs`), weekly |
+| `aqtinstall` (`ci/install-qt.sh`) | `ci/requirements-aqtinstall.txt`, exact **with hashes**, dependencies included | Dependabot (`pip`, `/ci`), weekly |
 | Qt (`install-qt-action`) | `6.12.0`, the LTS line (see Toolchain versions above) | By hand, deliberately: moving Qt moves the app's platform, and its minimum macOS and Windows with it |
 | vcpkg and the ports | `builtin-baseline` in `vcpkg.json`, a commit of the labs' fork | Dependabot's `vcpkg` ecosystem, monthly, reviewed by hand; the `vcpkg-baseline-in-fork` check fails until the fork holds the commit |
 | Runner images | The label (`ubuntu-26.04`, `macos-26`, `windows-2025-vs2026`; `macos-15` for iOS; `ubuntu-24.04` for the short control jobs and the scanners) | By hand |

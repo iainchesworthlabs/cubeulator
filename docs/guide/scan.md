@@ -1,140 +1,148 @@
 # Scanning a cube
 
-Choose **Scan a cube** on the start screen. The camera opens, and Cubeulator
-reads the cube one side at a time. You do not tell it which side is which, and
-you do not type anything: each side is recognised by the colour of its centre.
+Choose **Scan a cube** on the start screen. The camera opens. Cubeulator reads
+the cube one side at a time. You do not tell it which side is which, and you do
+not type anything. Cubeulator recognises each side by the colour of its centre.
 
 !!! note "About the pictures"
-    The screenshots in this guide are made by the project's test suite with
-    drawn camera frames, so that nobody is in them. The grey wall and the
-    drawn cube stand in for what your camera sees.
+    The test suite of the project makes the screenshots in this guide. It uses
+    drawn camera frames, so nobody is in the pictures. The grey wall and the
+    drawn cube represent what your camera sees.
 
 ## Before you start
 
-- Put the cube where the light falls on the side you are holding, and avoid a
-  bright window or lamp behind it.
-- Hold it **square to the camera**, as if you were showing it to someone: the
-  side flat towards the lens, not tilted. On its own, a side seen at an angle
-  is not read; the exception is a cube held on a corner, below.
-- Keep your fingers off the stickers. A thumb on the edge of the cube is fine;
-  a finger across a sticker makes its colour unreliable.
-- Hold it close enough that the stickers are clearly visible, with the whole
-  side in view.
+- Put the cube where the light falls on the side that you hold. Do not put a
+  bright window or lamp behind the cube.
+- Hold the cube **square to the camera**. Show the side flat towards the lens,
+  not tilted. The scan does not read a side that you show at an angle. The one
+  exception is a cube that you hold on a corner. The section on corners below
+  explains this.
+- Keep your fingers off the stickers. A thumb on the edge of the cube is
+  correct. A finger across a sticker makes its colour unreliable.
+- Hold the cube close enough to the camera that the stickers are clearly
+  visible. Keep the whole side in view.
 
 ## Reading the six sides
 
 <figure markdown="span">
-  ![The scan screen with one side in view: nine green dots on its stickers, and the first of six chips filled.](img/scan-reading-wide-light.webp){ loading=lazy }
-  <figcaption>The first side is being read. A dot sits on each of its nine
-  stickers, and its chip, bottom left, is filling.</figcaption>
+  ![The scan screen shows one side with a green dot on each of its 9 stickers, and the first of the 6 chips starts to fill.](img/scan-reading-wide-light.webp){ loading=lazy }
+  <figcaption>The scan reads the first side. A dot sits on each of its 9
+  stickers. Its chip, at the bottom left, fills.</figcaption>
 </figure>
 
-1. **Hold one side up.** The top left of the screen says what it is waiting
-   for. As soon as it finds a side, a yellow dot appears on each of its nine
-   stickers.
-2. **Hold it still.** The dots turn green while it reads, and a bar fills along
-   the bottom of the next empty chip. It takes about a third of a second of
-   keeping still. The chip then shows the nine colours the camera measured
-   (not tidy swatches: they are the colours it actually saw).
-3. **Turn to another side.** Any side, in any order, and either way up. A side
-   it already has is not counted twice. The headline counts up: *1 of 6 sides
-   read*, *2 of 6*, and so on.
-4. **Keep going until six.** The chips fill left to right in the order you
-   showed the sides.
+1. **Hold one side up.** The top left of the screen says what Cubeulator needs.
+   When it finds a side, a yellow dot appears on each of the 9 stickers.
+2. **Hold it still.** The dots turn green while the camera reads the side. A bar
+   fills along the bottom of the next empty chip. The cube must stay still for
+   about a third of a second. The chip then shows the 9 colours that the
+   camera measured. They are not tidy swatches. They are the colours that the
+   camera saw.
+3. **Turn to another side.** Show any side, in any order, and either way up. The
+   scan does not count a side twice. The headline counts up from *1 of 6 sides
+   read* to *5 of 6 sides read*.
+4. **Show all six sides.** The chips fill from left to right in the order that
+   you show the sides.
 
 <figure markdown="span">
-  ![Three chips filled, and the guidance asking for a side that is not filled in.](img/scan-three-sides-wide-light.webp){ loading=lazy }
-  <figcaption>Three of six. It asks for a side that is not filled in yet.</figcaption>
+  ![Three chips are filled, and the guidance asks for a side that is not filled in.](img/scan-three-sides-wide-light.webp){ loading=lazy }
+  <figcaption>The scan reads 3 sides. The screen asks for a side that is not
+  in a chip yet.</figcaption>
 </figure>
 
-When the sixth is read, the six sides are checked against each other. If they
-make exactly one cube that can exist, the chips light up green, the headline
-says **Cube read**, and a moment later the solution appears.
+When the scan reads the sixth side, it checks the 6 sides against each other.
+If they make exactly one cube that can exist, the chips turn green and the
+headline says **Cube read**. A moment later the solution appears.
 
 <figure markdown="span">
-  ![All six chips filled with green outlines, and the headline Cube read.](img/scan-cube-read-wide-light.webp){ loading=lazy }
-  <figcaption>Cube read. The solution is being worked out behind this
+  ![All 6 chips are filled with green outlines, and the headline says Cube read.](img/scan-cube-read-wide-light.webp){ loading=lazy }
+  <figcaption>Cube read. Cubeulator works out the solution behind this
   screen.</figcaption>
 </figure>
 
 ## What the screen says
 
-The words at the top left are the guide. In the order you will meet them:
+The words at the top left are the guide. You will see them in this order:
 
-| It says | What is happening, and what to do |
+| It says | What happens, and what to do |
 | --- | --- |
-| *Starting the camera…* | The camera is opening. |
-| *Setting the camera's exposure and colour balance…* | The camera is being fixed to one setting so that colours do not drift while you scan. It takes a moment. |
-| *Hold one side of the cube square to the camera* | Waiting for the first side. |
-| *Hold it still* | It can see a side but it is moving. Keep it steady. |
-| *Reading this side. Hold it there* | It is reading. Keep still until the chip fills. |
-| *Turn to a side that is not filled in below, square to the camera* | That side is done; show it another one. |
-| *These six sides do not make a valid cube yet. Show each side again, square to the camera.* | One or more stickers were read wrongly, or a side was counted twice. Show each side again; if it keeps saying this, use **Start over** and improve the light. |
-| *Turn the cube slowly to show the corner where Yellow, Green and Red meet.* | The six sides fit together in more than one way (about one scrambled cube in eighty, and more often a patterned one). Colours named are the centres of the three sides that meet at one corner of your cube: hold that corner towards the camera, with all three sides in view, and keep it still. Seeing it settles which cube yours is. |
-| *These six sides fit together in more than one way. Turn the cube slowly so that two sides show at once.* | The same, when no one corner would help more than another. Turn the cube slowly so that the camera sees two sides at the same moment. |
-| *All six sides make a valid cube. Working out the solution…* | Done. |
+| *Starting the camera…* | The camera opens. |
+| *Setting the camera's exposure and colour balance…* | Cubeulator fixes the camera to one setting, so that the colours do not change during the scan. This takes a moment. |
+| *Hold one side of the cube square to the camera* | Cubeulator waits for the first side. |
+| *Hold it still* | The camera can see a side, but the side moves. Keep the cube steady. |
+| *Reading this side. Hold it there* | The camera reads the side. Keep the cube still until the chip fills. |
+| *Turn to a side that is not filled in below, square to the camera* | The scan has that side. Show another side. |
+| *These six sides do not make a valid cube yet. Show each side again, square to the camera.* | The scan read one or more stickers wrongly, or it counted a side twice. Show each side again. If this message stays, press **Start over** and improve the light. |
+| *Turn the cube slowly to show the corner where Yellow, Green and Red meet.* | The 6 sides fit together in more than one way. This is true for about 1 scrambled cube in 80, and more often for a patterned cube. The colours in the message are the centres of the 3 sides that meet at one corner of your cube. Hold that corner towards the camera, with all 3 sides in view. Keep the cube still. When the camera sees the corner, it can tell which cube is yours. |
+| *These six sides fit together in more than one way. Turn the cube slowly so that two sides show at once.* | The 6 sides fit together in more than one way, and no one corner helps more than another. Turn the cube slowly. The camera must see 2 sides at the same time. |
+| *All six sides make a valid cube. Working out the solution…* | The scan is done. |
 
 ## The buttons
 
-- **Cancel** (or <kbd>Esc</kbd>) goes back to the start screen. It does not ask first.
-- **Start over** forgets the sides read so far and begins again. It is greyed
-  out until the first side is read.
-- **Try again** takes the place of *Start over* when the camera could not be
-  started. It asks for the camera again, so once whatever was in the way is
-  sorted you do not have to go back to the start screen.
-- **Check the colours** appears once six sides are in. It opens the colours the
-  camera read, side by side, so that you can put right whatever it got wrong
-  instead of scanning again: see [When the camera misreads a
-  colour](troubleshooting.md#when-the-camera-misreads-a-colour).
+- **Cancel** (or <kbd>Esc</kbd>) goes back to the start screen. It does not ask
+  first.
+- **Start over** removes the sides that the scan read so far and begins again.
+  The button is grey until the scan reads the first side.
+- **Try again** takes the place of *Start over* when the camera could not start.
+  It asks for the camera again. You do not have to go back to the start screen
+  after you remove the cause of the problem.
+- **Check the colours** appears when the scan reads all six sides. It opens the
+  colours that the camera read, side by side. You can then correct what the
+  camera got wrong, and you do not have to scan again. See [When the camera
+  misreads a colour](troubleshooting.md#when-the-camera-misreads-a-colour).
 
 ## If the camera will not open
 
 The screen says **Camera unavailable** and gives the reason, for example *no
-camera device was found* or *the camera could not be started*. Another program
-may be using the camera, or the system may be blocking it. Sort that out (see
-[Troubleshooting](troubleshooting.md#the-camera-does-not-open)), then press
-**Try again**.
+camera device was found* or *the camera could not be started*. The cause is likely
+another program that uses the camera, or the system that blocks it. See
+[Troubleshooting](troubleshooting.md#the-camera-does-not-open) to fix the cause.
+Then press **Try again**.
 
 <figure markdown="span">
-  ![The scan screen reading Camera unavailable: no camera device was found.](img/scan-camera-unavailable-wide-light.webp){ loading=lazy }
-  <figcaption>Camera unavailable, with <strong>Try again</strong> to ask for
+  ![The scan screen shows Camera unavailable: no camera device was found.](img/scan-camera-unavailable-wide-light.webp){ loading=lazy }
+  <figcaption>Camera unavailable. Press <strong>Try again</strong> to ask for
   the camera once more.</figcaption>
 </figure>
 
 ## Holding a corner to the camera
 
-A cube held on a corner shows two or three sides in one picture, and the scan
-uses that. A side of such a view counts as a read of that side when it has
-held still, most of its nine stickers are in view, and it is not seen too
-edge-on. Holding one corner and then the corner across from it can read all
-six sides, and it is how a cube that six flat sides leave in doubt is
-settled.
+A cube that you hold on a corner shows 2 or 3 sides in one picture. The
+scan uses this. A side in such a view counts as a read of that side if it meets
+3 conditions. The side does not move. Most of its 9 stickers are in view.
+The camera does not see it at too sharp an angle.
 
-A corner is marked as a side is, with a dot on each sticker the scan found,
-but in a colour to each side (blue, violet and pink) instead of the yellow
-and green of a side held square. If you see them, the scan has found the
-sides of the corner.
+Hold one corner and then the opposite corner, and the scan can read all 6
+sides. This is also how Cubeulator finds out which cube you have when 6 flat
+sides do not decide it.
+
+The scan marks a corner as it marks a side, with a dot on each sticker that it
+found. But the dots have a colour for each side (blue, violet and pink). They do
+not have the yellow and green of a side that you hold square. If you see these
+dots, the scan found the sides of the corner.
 
 <figure markdown="span">
-  ![The scan screen with a cube held on a corner: a blue, violet or pink dot on every sticker of the three sides in view, and three of the six chips filled.](img/scan-corner-wide-light.webp){ loading=lazy }
-  <figcaption>A cube held on a corner. A dot, in a colour for each side (blue, violet or pink), marks every sticker the scan found.</figcaption>
+  ![The scan screen shows a cube on a corner. Every sticker of the 3 sides in view has a blue, violet or pink dot, and 3 of the 6 chips are filled.](img/scan-corner-wide-light.webp){ loading=lazy }
+  <figcaption>A cube on a corner. A dot marks each sticker that the scan found.
+  The dot is blue, violet or pink for each side.</figcaption>
 </figure>
 
-It is the newer of the two ways: showing one side square to the camera at a
-time is still the most dependable. The screen's words still
-say *this side* for a corner; watch the chips fill. In poor light the third side of a corner is often missed, and the scan
-carries on with the sides it did read.
+The corner is the newer of the 2 ways. Showing one side square to the camera
+at a time is still the most reliable. The screen still says *this side* for a
+corner, so watch the chips as they fill. In poor light the camera often misses
+the third side of a corner. The scan then continues with the sides that it read.
 
 ## How it tells the sides apart
 
-Each side is identified by what is on it, not by where it is. The centre
-sticker never moves on a real cube, so six distinct centres name six distinct
-sides, and the colours around them say how they are placed. The six sides are
-then tried in every way up until exactly one cube that can exist is left; that
-check is also what tells red from orange under a warm bulb, where their hue
-alone is only a few degrees apart. The details are in the
-[How it works](how-it-works.md), and the
-[vision pipeline](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/vision-pipeline.md) on GitHub for the detail.
+Cubeulator identifies each side by what is on it, not by where it is. The centre
+sticker never moves on a real cube. The 6 centres differ, and they name 6 different
+sides, and the colours around them show how the sides sit.
+
+Cubeulator then tries the 6 sides in every way up. It stops when the sides fit
+only one cube that can exist. This check also tells red from orange under a warm
+bulb, where the hue of the 2 colours differs by only a few degrees. The page [How it
+works](how-it-works.md) has the details. The [vision
+pipeline](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/vision-pipeline.md)
+page on GitHub has more.
 
 ## Next
 
