@@ -14,7 +14,7 @@
 #     requires of an upload;
 #   * Info.plist has a build number and declares that the app uses no encryption beyond
 #     the system's (ITSAppUsesNonExemptEncryption), as TestFlight asks;
-#   * the compiled asset catalogue (the icon) is in the bundle;
+#   * the compiled asset catalogue (the icon) and Apple's privacy manifest are in the bundle;
 #   * the executable is for arm64 and links nothing outside the system: Qt is
 #     static on iOS, so a link to a Qt framework or to a path on the build
 #     machine means the wrong kit was used;
@@ -87,11 +87,13 @@ if [ -n "$version" ]; then
 fi
 echo "    Info.plist: identifier, executable, version, icon, camera text, launch screen, iOS $(key MinimumOSVersion) or later"
 
-for required in "$app/$executable" "$app/Assets.car"; do
+for required in "$app/$executable" "$app/Assets.car" "$app/PrivacyInfo.xcprivacy"; do
   [ -e "$required" ] || fail "missing ${required#"$app"/}"
 done
 ls -d "$app"/*.lproj > /dev/null 2>&1 || fail "no <language>.lproj folder: the camera text is not translated"
-echo "    executable, asset catalogue, translations"
+plutil -lint "$app/PrivacyInfo.xcprivacy" > /dev/null || fail "PrivacyInfo.xcprivacy is not a valid property list"
+[ "$(/usr/libexec/PlistBuddy -c "Print :NSPrivacyTracking" "$app/PrivacyInfo.xcprivacy" 2>/dev/null)" = "false" ] || fail "PrivacyInfo.xcprivacy does not say the app does no tracking"
+echo "    executable, asset catalogue, privacy manifest, translations"
 
 archs="$(lipo -archs "$app/$executable" 2>/dev/null || true)"
 [ "$archs" = "arm64" ] || fail "the executable is for '$archs', expected arm64"

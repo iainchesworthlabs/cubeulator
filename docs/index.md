@@ -6,7 +6,7 @@ description: "Hold each side of a scrambled Rubik's Cube up to the camera. Cubeu
 ---
 <section class="icl-hero icl-hero--app"><div class="icl-wrap"><div class="icl-hero__grid">
 <div>
-<img class="icl-hero__icon" src="assets/img/icon.svg" width="80" height="80" alt="The Cubeulator icon: a cube drawn in ink on pale paper, with its top layer turned part-way round.">
+<img class="icl-hero__icon" src="assets/img/icon.svg" width="80" height="80" alt="The Cubeulator icon: a cube drawn in ink on pale paper, with a red top layer turned part-way round and a blue and a green side.">
 <h1>Cubeulator</h1>
 <p class="icl-lead">Hold each side of a scrambled Rubik's Cube up to your camera. Cubeulator reads the whole cube, works out a solution and shows you the turns, one at a time, on a 3D cube.</p>
 <div class="icl-actions" id="get">

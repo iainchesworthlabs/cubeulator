@@ -1,7 +1,7 @@
 # Identity
 
 > [!NOTE]
-> **Status in 0.2.0-beta.4:** The icon is in use.
+> **Status in 1.0.0:** The icon is in use, with a blue and a green side.
 > `packaging/make_platform_icons.py` turns `icon.svg` and `icon-small.svg` into
 > the `.ico`, `.icns`, PNG and `hicolor` files the desktop packages carry, and,
 > with `--ios-assets`, into the iPhone app's asset catalogue (one 1024 px icon
@@ -23,8 +23,11 @@ E4a and E4b turn it into the per-platform files listed in
 
 The app's own drawing of a cube, caught with its top layer part-way
 through a turn. Flat, square-cornered, ruled in ink on paper like the
-screens. The turning layer is the one red thing, as the next action is the
-one red thing on every screen.
+screens. The turning layer is the red one, as the next action is the
+one red thing on every screen. The two sides that face you are two of the
+app's own cube colours, blue on the left and green on the right
+(`SIDES` in `make_icon.py`), so the sides are never two of the same
+colour.
 
 | file | what | used for |
 |---|---|---|
@@ -43,9 +46,12 @@ Why this and not something else:
 - **It is the product's one idea.** A cube, and what to do to it next.
 - **It survives 16 px.** At that size it is a dark block with a red slab
   askew on top. The grid lines are dropped, not shrunk.
-- **It is two tones and one accent.** No six-colour cube: at icon size the
-  six colours turn to noise, and a multicoloured 3x3 grid is what every
-  other cube app uses.
+- **It is three colours.** The red top and two sides, blue and green. The
+  first drawing had both sides in paper white, which read as one blank
+  slab and gave the App Store icon nothing to tell it by. No six-colour
+  cube: at icon size six colours turn to noise, and a multicoloured 3x3
+  grid is what every other cube app uses. Blue and green are the pair of
+  the cube colours furthest from red under colour-vision deficiency.
 - **It is not the Rubik's logo.** No brand name, no brand colours in the
   brand's arrangement. E6 should still have the icon and the name looked
   at before a store release; this is not legal advice.

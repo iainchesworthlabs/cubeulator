@@ -29,7 +29,7 @@ the cube, solves it and shows you the turns, one at a time, on a 3D cube.
 
 ## The app icon
 
-A cube drawn in ink on pale paper, with its top layer turned part-way round. The files are SVG, so they scale to any
+A cube drawn in ink on pale paper, with a red top layer turned part-way round and a blue and a green side. The files are SVG, so they scale to any
 size. They are part of the source and under the same licence. Please do not change the drawing.
 
 <ul class="cu-icons">
