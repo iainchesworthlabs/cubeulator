@@ -136,6 +136,9 @@ Item {
 
         Text {
             id: label
+            // A button that is an icon alone (it has an accessibleName) has no
+            // label to keep room for, and the icon is centred.
+            visible: root.text !== ""
             text: root.text
             font.family: Theme.fontHeading
             font.weight: Font.ExtraBold
