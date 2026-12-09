@@ -1,69 +1,77 @@
 # In your browser
 
-Cubeulator runs in a web browser, as WebAssembly, alongside the Windows, macOS and Linux apps. It is the same app: the
-same solver, the same camera reader and the same screens, built from the same source.
+Cubeulator runs in a web browser as WebAssembly. The Windows, macOS and Linux apps are also available. It is the same
+app, with the same solver, the same camera reader and the same screens. The source is the same.
 
 [Open Cubeulator](../../app/){ .md-button .md-button--primary target=_blank rel=noopener }
 
-It opens in its own tab, because it wants the whole window and, on a phone, the whole screen.
+It opens in its own tab, because it needs the whole window. On a phone, it needs the whole screen.
 
-No camera to hand? [Open a scrambled cube](../../app/?demo=7){ target=_blank rel=noopener } to see the solve screen, with a
-solution already worked out. Any number after `demo=` is a different scramble, and `&size=5` makes it a 5x5 (2 to 9).
+If you have no camera, [open a scrambled cube](../../app/?demo=7){ target=_blank rel=noopener }. It shows the solve
+screen with a solution that is ready. Each number after `demo=` gives a different scramble. `&size=5` makes the cube a
+5x5. The size can be 2 to 9.
 
-What the screens are and how to use them is in the rest of the [user guide](index.md); this page is about running it in a
-browser.
+The rest of the [user guide](index.md) describes the screens and how to use them. This page is about how to run the app
+in a browser.
 
 ## What you need
 
-- A current Chrome, Edge, Firefox or Safari. The page needs WebAssembly
-  threads, WebAssembly SIMD and WebGL 2; Safari has had all three since 16.4.
-- A camera, if you want to scan a cube. A phone's rear camera is the one to
-  use; a laptop's webcam works too.
-- A secure page. The camera is only available to `https://` pages (and to
-  `localhost`), which is how this one is served.
-- Service workers allowed for the site. Some browsers turn them off in
-  private windows; the page says so when it cannot start (see
-  [below](#how-it-works-in-short) for why it needs one).
+- A current version of Chrome, Edge, Firefox or Safari. The page needs WebAssembly
+  threads, WebAssembly SIMD and WebGL 2. Safari supports all 3 from version 16.4.
+- A camera, if you want to scan a cube. Use the rear camera of a phone. The
+  webcam of a laptop also works.
+- A secure page. The camera is available only to `https://` pages and to
+  `localhost`. This site uses `https://`.
+- Service workers that the browser allows for the site. Some browsers turn them
+  off in private windows. The page says so when it cannot start. See
+  [below](#how-it-works-in-short) for the reason why the page needs a service
+  worker.
 
-The first visit downloads the app and then reloads the page once. Later visits
-start from the browser's cache.
+On the first visit, the browser downloads the app. Then the page reloads one
+time. Later visits start from the cache of the browser.
 
 ## Privacy
 
-The page is static files. There is no server for the app to talk to, so
-nothing it sees leaves your device: the camera frames are read, and the cube
-solved, inside the page, in your browser. The browser asks for camera access
-the first time the app opens the camera, shows its own indicator while the
-camera is on, and you can withdraw the permission from the site settings in
-the address bar at any time. The app's settings are kept in your browser's
-local storage for this site, and nowhere else.
+The page is static files. The app has no server to talk to. Nothing that the app
+sees leaves your device. The page reads the camera frames and solves the cube in
+your browser.
+
+The browser asks for camera access the first time the app opens the camera. The
+browser shows its own indicator when the camera is on. You can withdraw the
+permission at any time in the site settings in the address bar. The browser keeps
+the settings of the app in its local storage for this site, and nowhere else.
 
 ## Differences from the desktop apps
 
 | | Desktop apps | In the browser |
 |---|---|---|
-| **Camera permission** | The OS asks the first time a camera is opened | The browser asks the same way. It also hides the cameras' names until you have allowed one, so the list says *Back camera* and *Front camera* until then; once you have allowed one, the app reads the list again and shows them by name. On a phone the scan opens the back camera, and a **Switch camera** button on the scan screen changes to the front one and back |
-| **Exposure and white balance** | Locked for a scan where the camera allows it (Windows) | Locked for a scan where the browser and the camera both allow it, and not otherwise. Chrome and Edge ask the camera to hold them when it lists a manual exposure or white balance, and check that it did; Firefox and Safari do not offer a page these controls, and whether a given webcam or phone camera does is up to its driver. Where it is not held the camera's own automatics run and colours can drift between sides under changing light, so scan under steady, even light. What the camera allowed is in the [diagnostics](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/diagnostics.md) record |
-| **Settings** | Kept between launches | Kept in the browser's local storage for this site: they survive a reload and are lost with the site's data |
-| **Text** | The system's fonts | A browser has no system fonts, so the app carries its own Japanese and Simplified Chinese faces (Noto Sans JP and SC, cut down to the characters of the Japanese and Chinese translations and the language names: about 350 and 270 kilobytes). Everything else, accented German, French and Spanish letters included, is drawn with the face Qt bundles |
-| **Speed** | Native | The solver and the reader are WebAssembly. Expect the same results, somewhat slower |
+| **Camera permission** | The system asks the first time that the app opens a camera | The browser asks in the same way. The browser hides the names of the cameras until you allow one. Until then, the list says *Back camera* and *Front camera*. After you allow one, the app reads the list again and shows the cameras by name. On a phone, the scan opens the back camera. The **Switch camera** button on the scan screen changes to the front camera, and back again |
+| **Exposure and white balance** | On Windows, locked for a scan if the camera allows it | Locked for a scan if the browser and the camera both allow it. Otherwise they are not locked. Chrome and Edge ask the camera to hold the exposure and white balance if the camera lists a manual exposure or white balance. Then they check that the camera did this. Firefox and Safari do not give a page these controls. The driver of a webcam or phone camera decides if it gives them. If the exposure and white balance are not held, the automatic controls of the camera run. Colours can then change between sides if the light changes, so scan under steady, even light. The [diagnostics](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/diagnostics.md) record shows what the camera allowed |
+| **Settings** | The settings stay between launches | The browser keeps the settings in its local storage for this site. They stay after a reload. They are lost when you remove the data of the site |
+| **Text** | The fonts of the system | A browser has no system fonts, so the app has its own Japanese and Simplified Chinese typefaces. These are Noto Sans JP and SC. Each typeface has only the characters of the translation and the language names. The sizes are about 350 and 270 kilobytes. The app draws all other text with the typeface that comes with Qt. This includes the accented German, French and Spanish letters |
+| **Speed** | Native | The solver and the reader run as WebAssembly. The results are the same. The app is slightly slower |
 
 ## How it works, in short
 
-The app is built for the browser with [Emscripten](https://emscripten.org/) and Qt for WebAssembly, and drawn with WebGL. The
-camera is the browser's `getUserMedia()`. Threads are Web Workers on shared memory, which browsers allow only for a page
-that is served with two headers that isolate it from other sites. A static host cannot always send them, so the app
-carries a small service worker that adds them to the app's own files and reloads the page once; its scope is the `/app/`
-folder, so nothing else on this site is touched. The scan's reader runs on the page's main thread, so a slow frame is one the
-page does not draw. How the build is made and measured is in the
-[developer notes](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/web.md).
+The build for the browser uses [Emscripten](https://emscripten.org/) and Qt for WebAssembly. The app draws with
+WebGL. The camera is the `getUserMedia()` function of the browser.
+
+The threads are Web Workers on shared memory. Browsers allow shared memory only for a page that the server sends with 2
+headers. These headers isolate the page from other sites.
+
+A static host cannot always send the headers. For this reason,
+the app includes a small service worker. The service worker adds the headers to the files of the app and reloads the
+page one time. Its scope is the `/app/` folder, so it does not change anything else on this site.
+
+The reader of the scan runs on the main thread of the page. A slow frame is a frame that the page does not draw. The
+[developer notes](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/web.md) describe how to make and
+measure the build.
 
 ## Hosting it yourself
 
-Each release carries the same site as `Cubeulator-<version>-web.zip`: the
-files above and nothing else, with the licence, the third-party notices and a
-`HOSTING.txt` that says what a host has to do. Unzip it behind any static
-server, over https:
+Each release includes the same site as the file `Cubeulator-<version>-web.zip`. The file has the files of the site and
+nothing else. It also has the licence, the third-party notices and a `HOSTING.txt` file. `HOSTING.txt` says what a host
+must do. Unzip the file and put it behind any static server, over https:
 
 ```sh
 unzip Cubeulator-<version>-web.zip
@@ -71,7 +79,6 @@ python3 -m http.server 8000 --directory Cubeulator-<version>-web
 # then open http://localhost:8000/
 ```
 
-The zip is built by the same workflow, from the same commit, as the
-installers, and is covered by the release's `SHA512SUMS`, GPG signatures and
-provenance attestation (see [Verifying a download](verify.md)).
-It is what the hosted copy serves, so the two behave alike.
+The same workflow builds the zip from the same commit as the installers. The `SHA512SUMS` of the release, the GPG
+signatures and the provenance attestation cover the zip. See [Verifying a download](verify.md). The hosted copy serves
+the same files, so the 2 copies behave in the same way.

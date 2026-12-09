@@ -3,108 +3,123 @@ template: marketing.html
 layout: prose
 title: Privacy
 title_tag: "Privacy: what Cubeulator does with the camera picture"
-description: "The camera picture is read on your device and nowhere else. Nothing is saved or uploaded, and there is no account, no telemetry and no update check."
+description: "The app reads the camera picture on your device and nowhere else. It saves no picture and uploads nothing. There is no account, no telemetry and no update check."
 ---
 # Privacy
 
 Cubeulator uses your camera to read the colours on a cube. This page says what
-it does with the picture, and what it keeps.
+Cubeulator does with the picture and what it keeps.
 
 ## The short version
 
-- The camera picture is used **on your device, and nowhere else**.
-- **No picture is saved.** Nothing is uploaded or shared.
+- The app uses the camera picture **on your device, and nowhere else**.
+- **Cubeulator saves no picture.** It uploads and shares nothing.
 - There is **no account, no telemetry, no crash upload and no update check.**
-  The application's own code contains no network calls at all.
-- What it remembers is a handful of settings and the list of cubes you have
-  solved, kept on your device.
+  The code that this project wrote for the app has no network calls at all.
+- The app remembers a few settings and the list of cubes you solved. It keeps
+  them on your device.
 
 ## When the camera is on
 
-The camera is on only on two screens:
+The camera is on two screens only:
 
 - **The scan screen**, to read the six sides.
-- **The solve screen**, to see how you are holding the cube and to notice the
-  move you make (the small picture in the corner).
+- **The solve screen**, to see how you hold the cube and to see the move that
+  you make. The camera picture is the small picture in the corner.
 
-It is off on the start screen, in Settings and on the solved screen. Your
-computer's own camera light is the proof: if it is lit, Cubeulator is looking.
+The camera is off on the start screen, in Settings and on the solved screen.
+The camera light of your computer is the proof. If the light is on, Cubeulator
+uses the camera.
 
-Each camera frame is shrunk to 640 pixels across, analysed in memory for the
-colours of nine stickers, and then dropped. The next frame replaces it. The
-cube, as its colours, is held in memory for the solve and is gone when you scan
-another cube or close the app.
+The app shrinks each camera frame to 640 pixels across. It analyses the frame
+in memory for the colours of nine stickers. Then it discards the frame. The
+next frame replaces it. The app holds the cube, as its colours, in memory for
+the solve. The colours are gone when you scan another cube or close the app.
 
 ## What is kept
 
-On your device, in the system's settings store:
+The app keeps these items on your device, in the settings store of the system:
 
-- the solve method, the appearance and the language you chose;
-- the graphics system you chose, if you changed it;
-- the window's size, position and whether it was maximised.
+- The solve method, the appearance and the language you chose.
+- The graphics system you chose, if you changed it.
+- The size and position of the window, and if you maximised the window.
 
-[Settings and shortcuts](guide/settings.md#where-the-settings-are-kept) says where
-that is on each system. Uninstalling Cubeulator does not remove it.
+[Settings and shortcuts](guide/settings.md#where-the-settings-are-kept) says
+where the store is on each system. If you uninstall Cubeulator, the items stay.
 
-And, in a file of its own in the app's data folder, the history of your
-solves: for each, when it started, the cube's colours, the turn reached,
-how many turns and how long. Never a picture. It is
-`%APPDATA%\Cubeulator\solve-history.json` on Windows,
+The app also keeps the history of your solves. It keeps the history in a file
+of its own, in the data folder of the app. For each solve, the file holds when
+the solve started and the colours of the cube. It also holds the turn reached,
+how many turns and how long the solve took. The file never holds a picture.
+
+The file is `%APPDATA%\Cubeulator\solve-history.json` on Windows,
 `~/Library/Application Support/Cubeulator/solve-history.json` on macOS and
-`~/.config/cubeulator/solve-history.json` on Linux, the newest 100 are kept,
-and in a browser it is the page's own storage. **Settings > History** turns
-keeping it off and clears it. See [Past solves](guide/history.md).
+`~/.config/cubeulator/solve-history.json` on Linux. The file keeps the newest
+100 solves. In a browser, the storage of the page holds the history. Use
+**Settings > History** to turn the history off and to clear it. See
+[Past solves](guide/history.md).
 
 ## Developer recording and diagnostics
 
-Two things can write more than the above to disk. Both are for people building
-and testing Cubeulator, both are off unless someone switches them on, and
-neither sends anything anywhere.
+Two things can write more to disk than the items above. Both are for people who
+build and test Cubeulator. Both are off unless someone turns them on. Neither
+sends anything anywhere.
 
-**Recording a scan.** If the environment variable `CUBE_SCAN_RECORD_DIR` is
-set to a folder when the app starts, each scan's frames (at the 640-pixel
-working size) are saved under it, in the format described in
-[Recording format](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/recording-format.md). While it is on, the scan screen
-shows a red dot and *Recording this scan to* and the folder, so a recording is
-never silent. Only a scan is recorded, never the solve screen's camera.
+**Recording a scan.** If you set the environment variable `CUBE_SCAN_RECORD_DIR`
+to a folder before the app starts, the app saves the frames of each scan under
+that folder. The frames are at the 640-pixel working size. The format is in
+[Recording format](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/recording-format.md).
 
-**Diagnostics.** **Settings > Write diagnostics to a file** (or
-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, or `CUBE_DIAGNOSTICS=1`) writes
-what the scan reads and decides (each side's colours, how they were named, how
-the cube was put together) as lines of text to a file in a per-user folder on
-your device. It is off every time the app starts, and while it is on every
-screen shows a strip saying so and where the file is. It holds numbers and
-names and no picture, unless a second switch, **Also keep camera frames**, is
-also on. See [Live diagnostics](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/diagnostics.md).
+While the recording is on, the scan screen shows a red dot, the words
+*Recording this scan to* and the folder. So a recording is never silent. The
+app records a scan only. It never records the camera of the solve screen.
 
-Frames can show whoever was holding the cube, so keep any recording private.
+**Diagnostics.** **Settings > Write diagnostics to a file** turns on the
+diagnostics. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> and
+`CUBE_DIAGNOSTICS=1` do the same. The diagnostics write what the scan reads and
+decides to a file, as lines of text. The file is in a per-user folder on your
+device. The lines show the colours of each side, how the app named the colours
+and how the app put the cube together.
+
+The diagnostics are off every time the app starts. While they are on, every
+screen shows a strip. The strip says that the diagnostics are on and where the
+file is.
+
+The file holds numbers and names and no picture. The exception is the second
+switch, **Also keep camera frames**. If that switch is also on, the diagnostics
+keep camera frames. See
+[Live diagnostics](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/diagnostics.md).
+
+Frames can show the person who holds the cube. Keep each recording private.
 
 ## In a browser
 
-[The browser version](guide/web.md) is a set of static files with no server behind
-it. The page asks your browser for the camera, and the browser shows its own
-indicator and lets you withdraw permission at any time. Settings are kept in
-the browser's local storage for that site.
+[The browser version](guide/web.md) is a set of static files. No server is
+behind it. The page asks your browser for the camera. The browser shows its own
+indicator. You can withdraw the permission at any time. The browser keeps the
+settings in its local storage for that site.
 
 ## Permissions
 
-Only the camera. The macOS permission prompt reads: *Cubeulator uses the camera
-to read the colours on your cube. Pictures stay on this device.* You can take
-the permission away at any time in your system's privacy settings, and
-scanning will then say *Camera unavailable*.
+The only permission is the camera. The macOS permission prompt says:
+*Cubeulator uses the camera to read the colours on your cube. Pictures stay on
+this device.* You can withdraw the permission at any time in the privacy
+settings of your system. The scan screen will then say *Camera unavailable*.
 
 ## Third-party code
 
-Cubeulator is built from open-source components, which are credited in the
-installed package, in the app (**Settings > About Cubeulator > Licences**) and
-in [Licensing](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/licensing.md). Each release file
-carries a GPG signature and a build attestation, so you can
-[check](guide/verify.md) that a download is the one
-this project built.
+Cubeulator includes open-source components. The components have credits in the
+installed package, in the app and in
+[Licensing](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/licensing.md).
+In the app, see **Settings > About Cubeulator > Licences**. Each release file
+has a GPG signature and a build attestation. You can [check](guide/verify.md)
+that a download is the one that this project built.
 
 ## This site
 
-These pages set no cookies, run no analytics and load nothing from other sites. The company's own policy, for
-iainchesworthlabs.com as a whole, is at [Privacy](/privacy/). Questions about this page go to
-[GitHub issues](https://github.com/iainchesworthlabs/cubeulator/issues); a security matter goes through the
+These pages set no cookies, run no analytics and load nothing from other sites.
+The policy of the company for iainchesworthlabs.com as a whole is at
+[Privacy](/privacy/). Send questions about this page to
+[GitHub issues](https://github.com/iainchesworthlabs/cubeulator/issues). Send a
+security matter through the
 [private route](https://github.com/iainchesworthlabs/cubeulator/security/advisories/new).

@@ -7,48 +7,51 @@ description: "What each Cubeulator version changed. The latest is 1.0.0-rc.1, th
 ---
 # What's new
 
-The latest version is **1.0.0-rc.1**, of 25 November 2026, the release candidate for 1.0. Download it from the
-[Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The full record, with every change, is the
-[changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md).
+The latest version is **1.0.0-rc.1** of 25 November 2026. It is the release candidate for 1.0. Download it from the
+[Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
+[changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md) is the full record, with every change.
 
 ## 1.0.0-rc.1 (25 November 2026)
 
-The release candidate for 1.0. If nothing turns up that needs fixing, 1.0 follows with these changes.
+This is the release candidate for 1.0. If nobody finds a fault to fix, 1.0 will have these same changes.
 
-- **The whole app works from the keyboard.** <kbd>Tab</kbd> moves between the buttons, choices and switches, <kbd>Enter</kbd> or <kbd>Space</kbd> presses one, and a ring shows where you are. <kbd>Esc</kbd> goes back on Settings, cancels a scan and says *Not now* on the camera permission screen.
-- **Screen readers get names and headings for every screen and control,** and are told when the scan's guidance, a turn of the solve or a mistake in a typed scramble changes.
-- **The app moves less when you ask it to.** Settings has a **Motion** row (the same as this device, reduced, or full), and by default the app follows the device's own request.
-- **Every word of the scan and solve screens is in the language you chose,** in all nine languages. The solve screen's stages are named *Yellow top* and *Top layer in order*, as the solution screen's are.
-- **About and Licences can be opened on the iPhone,** and the About screen no longer says Cubeulator is for the 3x3 only.
-- **Cancelling a scan as the camera opens lets go of the camera,** and the scan size row marks only Auto while it is finding the size.
-- **Allowing the camera on the iPhone takes you to the scan.** Before, the app kept saying the camera was off even after you allowed it.
-- **Borderlands Cel-Shading no longer draws a pale square behind the cube.** The cube is drawn on the page again, with the halftone dots and the dark edges still in place.
-- **Downloads are signed and can be checked.** Every file carries a GPG signature, and each release has build attestations and bills of materials. The signing key is published with the source; [checking a download](guide/verify.md) says how.
+- **The whole app works from the keyboard.** <kbd>Tab</kbd> moves between the buttons, choices and switches. <kbd>Enter</kbd> or <kbd>Space</kbd> presses the control that you are on, and a ring shows where you are. <kbd>Esc</kbd> goes back on Settings and cancels a scan. On the camera permission screen, <kbd>Esc</kbd> chooses *Not now*.
+- **Screen readers get a name and a heading for every screen and control.** Screen readers also say when the guidance of the scan changes. They say the same for a turn of the solve and for a mistake in a typed scramble.
+- **The app moves less when you ask it to.** Settings has a **Motion** row with three choices: the same as this device, reduced or full. By default the app follows the request of the device.
+- **Every word of the scan and solve screens is in the language you chose,** in all nine languages. The stages of the solve screen have the names *Yellow top* and *Top layer in order*. The solution screen has the same names.
+- **You can open About and Licences on the iPhone.** The About screen no longer says that Cubeulator is for the 3x3 only.
+- **If you cancel a scan as the camera opens, the app now releases the camera.** The scan size row marks only Auto while the app finds the size.
+- **If you allow the camera on the iPhone, the app takes you to the scan.** Before, the app continued to say that the camera was off after you allowed it.
+- **Borderlands Cel-Shading no longer draws a pale square behind the cube.** The app draws the cube on the page again. The halftone dots and the dark edges stay.
+- **Every download has a signature that you can check.** Every file has a GPG signature. Each release has build attestations and bills of materials. The project publishes the signing key with the source. The guide page [Verifying a download](guide/verify.md) says how.
 
 ## 0.2.0-beta.2 (31 October 2026)
 
-- **A side held the wrong way up is found and turned back for you** on the colours screen, and the screen offers the
-  fewest turns that make a cube.
-- **The scan screen marks a corner** when it sees two or three sides at once, with a coloured dot on each sticker.
-- **The camera stays on a cube whose colours you corrected.**
-- **A noisy camera frame no longer stalls the scan.**
+- **The colours screen finds a side that you held the wrong way up and turns the side back for you.** The screen also
+  offers the fewest turns that make a cube.
+- **The scan screen marks a corner** when it sees two or three sides at the same time. It puts a coloured dot on each
+  sticker.
+- **The camera stays on a cube when you correct its colours.**
+- **A noisy camera frame no longer stops the scan.**
 - **The Linux package starts on Ubuntu 24.04 and Debian 13** again.
-- **The iPhone app no longer closes as it opens**, and goes to TestFlight for the author's invited testers.
+- **The iPhone app no longer closes when it opens.** The app goes to TestFlight for the invited testers of the author.
 - **The About screen says version 3 of the GPL**, because the program includes a part that Qt offers only under version 3.
 
 ## 0.2.0-beta.1 (22 October 2026)
 
-- **Another size of cube.** A 2×2 to a 5×5 can be scanned, or typed in as a scramble or a colour at a time, and followed
-  turn by turn on a 3D cube drawn at its size. The camera follows a bigger cube's turns as it does a 3×3.
-- **Put right what the camera misread.** *Check the colours* opens what it read, side by side, from the scan or from the
-  solve screen, instead of making you scan again.
-- **About and Licences are real screens**, in all nine languages, and the app carries its own type.
-- **Screens with the 3D cube come up about a third faster**, and the scan finds a bigger cube's sides in more frames.
-- **The browser version opens a phone's back camera** and can switch cameras.
-- **A first iPhone build**, for the author's registered devices.
+- **Another size of cube.** You can scan a cube from a 2×2 to a 5×5. You can also type it in, as a scramble or one colour
+  at a time. Then you follow the solution turn by turn on a 3D cube that has the same size. The camera follows the turns
+  of a bigger cube as it does for a 3×3.
+- **Correct what the camera misread.** *Check the colours* opens the colours that the app read, side by side. You can
+  open it from the scan screen or from the solve screen. You do not have to scan again.
+- **About and Licences are real screens in all nine languages.** The app includes its own fonts.
+- **Screens with the 3D cube open about a third faster.** The scan finds the sides of a bigger cube in more frames.
+- **The browser version opens the back camera of a phone** and can switch cameras.
+- **A first iPhone build**, for the registered devices of the author.
 
 ## 0.1.0-beta.1 (15 October 2026)
 
-The first release. Hold each side of a scrambled cube up to the camera and it works out the cube, solves it and shows you
-the solution turn by turn on a 3D cube, on Windows, macOS and Linux, and in a browser. Red and orange are told apart under
-warm light by letting the cube decide: only one naming of the colours makes a cube that can exist.
+This is the first release. It runs on Windows, macOS and Linux, and in a browser. Hold each side of a scrambled cube up
+to the camera. The app works out the cube, solves it and shows you the solution turn by turn on a 3D cube. To tell red
+and orange apart under warm light, the app uses the rules of the cube. Only one way to name the colours makes a cube that
+can exist.

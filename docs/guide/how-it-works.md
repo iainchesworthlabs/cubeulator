@@ -1,57 +1,65 @@
 # How it works
 
-A short account of what Cubeulator does between your camera and the 3D cube, for anyone who is curious. The code is open,
-and the detail is in the [developer documentation](https://github.com/iainchesworthlabs/cubeulator/tree/develop/docs) on
-GitHub.
+This page is a short account of what Cubeulator does between your camera and the 3D cube. It is for anyone who wants to
+know. The code is open. The [developer documentation](https://github.com/iainchesworthlabs/cubeulator/tree/develop/docs)
+on GitHub has the detail.
 
 ## Reading the cube
 
-Cubeulator reads one side at a time, from whichever side is held square to the camera. It finds the nine stickers by the dark
-plastic around them, measures the colour of each, and groups the reads into sides.
+Cubeulator reads one side at a time, the side that you hold square to the camera. It finds the 9 stickers by the dark
+plastic around them, measures the colour of each sticker and groups the reads into sides.
 
-It does not need to know which side is which by where it is. The centre sticker of a side never moves on a real cube, so six
-different centres name six different sides, and the colours around each centre say how they sit. Once six sides are in,
-Cubeulator tries each of them in every way up (four to the sixth power ways) and keeps only the arrangements that are a cube
-that can exist. Usually exactly one is left.
+Cubeulator does not need the position of a side to name the side. The centre sticker of a side never moves on a real cube.
+So 6 different centres name 6 different sides. The colours around each centre show how the sides fit together.
 
-That check is also what tells red from orange. Under a warm bulb their hue is only a few degrees apart, so a name read from
-the colour alone is a guess; the cube settles it, because only one naming makes a cube that can exist.
+When it has 6 sides, Cubeulator tries each side in every way up. There are 4 to the power of 6 ways. It keeps only the
+arrangements that make a cube that can exist. Usually only 1 arrangement remains.
 
-About one scrambled cube in eighty looks the same from its six flat sides in two different ways. For those, Cubeulator asks you
-to turn the cube so the camera sees two or three sides at once, as when a cube is held on a corner. Seeing a corner settles which
-cube yours is. See [Scanning a cube](scan.md).
+That check also tells red from orange. Under a warm bulb the hue of red and the hue of orange are only a few degrees apart.
+A name that comes from the colour alone is then a guess. The cube decides the names, because only 1 way to name them makes
+a cube that can exist.
 
-The camera picture is shrunk to 640 pixels across, read in memory and dropped. Nothing is saved or sent anywhere
-([Privacy](../privacy.md)).
+About 1 scrambled cube in 80 looks the same from its 6 flat sides in 2 different ways. For these cubes, Cubeulator asks you
+to turn the cube. Then the camera sees 2 or 3 sides at once, as when you hold the cube on a corner. A view of a corner shows
+which cube you have. See [Scanning a cube](scan.md).
+
+Cubeulator shrinks the camera picture to 640 pixels across, reads it in memory and discards it. Cubeulator saves nothing and
+sends nothing. See [Privacy](../privacy.md).
 
 ## Three methods
 
-The same cube can be solved three ways. They are three separate engines, not one engine with a setting.
+Cubeulator has 3 methods to solve the same cube. Each method is a separate engine. It is not one engine with a setting.
 
 | Method | What it is | Turns, on average |
 | --- | --- | --- |
-| **Beginner** | Layer by layer: the cross, the first-layer corners, the middle edges, then the last layer in two looks | about 100 |
-| **Intermediate** | CFOP, the method fast solvers use: the cross, the first two layers in pairs, then the last layer in one look each for orientation and permutation | about 50 |
-| **Advanced** | Kociemba's two-phase search, which looks for the fewest turns | about 20 |
+| **Beginner** | Layer by layer: the cross, the corners of the first layer, the middle edges, then the last layer in 2 looks | about 100 |
+| **Intermediate** | CFOP, the method that fast solvers use. The cross, then the first 2 layers in pairs. Then the last layer, with 1 look for orientation and 1 look for permutation | about 50 |
+| **Advanced** | Kociemba's two-phase search. It looks for the fewest turns | about 20 |
 
-The figures are averages over many random scrambles on a desktop. A solution is worked out in about a second or less. Beginner
-is the default, and you can change method at any moment: the cube is solved from where it stands now.
+The figures are averages over many random scrambles on a desktop. Cubeulator finds a solution in about 1 second or less.
+Beginner is the default. You can change the method at any time. Cubeulator then solves the cube from the position it has
+now.
 
 ## Following your turns
 
-On the solve screen the camera stays on. If the side it sees matches the cube *after* the turn that was asked for, the solution
-steps on by itself. It never steps on while the cube it sees and the solution disagree, and a turn it cannot see (a layer
-behind the front one, or a turn that changes almost nothing on the visible side) is a turn you confirm with **Next turn**.
+On the solve screen the camera stays on. If the side that the camera sees matches the cube *after* the turn that the
+solution shows, the solution goes to the next turn. It does not go to the next turn if the cube that the camera sees and the
+solution do not agree.
+
+The camera cannot see some turns. One example is a layer behind the front layer. Another is a turn that
+changes almost nothing on the visible side. For these turns, press **Next turn**.
 See [Following the solution](solve.md#the-camera-follows-you).
 
 ## Bigger cubes
 
-A cube from 2×2 to 5×5 is first made to look like a 3×3: its centres are gathered into blocks, then its edges are paired up,
-and then what is left is solved as a 3×3 with the method you chose. See [Another size of cube](other-sizes.md).
+Cubeulator first changes a cube from 2×2 to 5×5 to look like a 3×3. It gathers the centres into blocks and then pairs the
+edges. Then it solves the cube that remains as a 3×3 with the method you chose. See [Another size of cube](other-sizes.md).
 
 ## Where to read more
 
-On GitHub: the [vision pipeline](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/vision-pipeline.md),
-[solve methods](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/solver-methods.md), the
-[solver for bigger cubes](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/nxn-solver.md) and the
-[architecture](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/architecture.md).
+These pages on GitHub have more detail:
+
+- the [vision pipeline](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/vision-pipeline.md)
+- the [solve methods](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/solver-methods.md)
+- the [solver for bigger cubes](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/nxn-solver.md)
+- the [architecture](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/architecture.md)
