@@ -625,7 +625,7 @@ jobs:
     needs: [publish]
     if: ${{ !cancelled() && github.ref_type == 'tag' && needs.publish.result == 'success' }}
     permissions: {}
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-move.yml@2b063b3e9c5b61476365f01ef388d773defe3343 # icl-common-infra#92
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-move.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
     secrets:
       RELEASE_BOT_APP_ID: ${{ secrets.RELEASE_BOT_APP_ID }}
       RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}

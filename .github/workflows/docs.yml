@@ -45,7 +45,7 @@ jobs:
     name: Check what the push to site changed
     permissions:
       contents: read
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-guard.yml@2b063b3e9c5b61476365f01ef388d773defe3343 # icl-common-infra#92
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-guard.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
 
   # A push to `site`. The browser build is its own job: it is the slow one (vcpkg builds OpenCV for WebAssembly), and the
   # pages do not need it to render. It is built only when something it is built from has changed since the last publish:
