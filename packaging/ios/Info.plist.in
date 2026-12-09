@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Info.plist for Cubeulator.app on an iPhone. Configured by
+  Info.plist for Cubeulator.app on an iPhone or iPad. Configured by
   packaging/ios/ConfigureApp.cmake (@VARIABLES@); Xcode then adds the keys that
   come from the SDK and the target (DTPlatformName, MinimumOSVersion,
   UIDeviceFamily, the compiled icon).
@@ -72,6 +72,15 @@
     <key>UISupportedInterfaceOrientations</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <!-- An iPad app shares the screen with other apps, and App Store Connect
+         refuses an upload that does that without all four orientations. -->
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
         <string>UIInterfaceOrientationLandscapeLeft</string>
         <string>UIInterfaceOrientationLandscapeRight</string>
     </array>

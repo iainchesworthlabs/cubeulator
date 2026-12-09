@@ -450,33 +450,21 @@ TEST_CASE("choosing a language in Settings switches it at once and keeps it",
     CHECK(app.screen() == "settings");
 }
 
-TEST_CASE(
-    "in Hebrew, Arabic and Yiddish every control on every screen is inside the window, bar the "
-    "known few",
-    "[system][language][rtl][layout]") {
+TEST_CASE("in Hebrew, Arabic and Yiddish every control on every screen is inside the window",
+          "[system][language][rtl][layout]") {
     // tests/system/layout_test.cpp's rule, in a right-to-left language, where
     // what was pushed past the right edge is now pushed past the left. A
     // screen that was laid out with `left` and `right` written into its
     // anchors, or a number worked out for one direction, shows here. Each of
     // the three drafts is its own run: Arabic is the widest of them.
     const char* language = GENERATE("he", "ar", "yi");
-    //
-    // The known few are listed as they are, so that a new one fails and so
-    // does the day one of these is fixed. Owner of each is named.
-    const std::set<std::string> known = {
-        // As in layout_test.cpp: the Complete screen's buttons below the fold
-        // of a large window (experience lane, E3d).
-        "complete.review @ 1280x800",
-        "complete.scanAnother @ 1280x800",
-    };
 
-    const std::vector<QSize> sizes = {{375, 667}, {390, 844}, {719, 640},
-                                      {720, 640}, {900, 640}, {1280, 800}};
+    const std::vector<QSize> sizes = {{375, 667}, {390, 844},  {719, 640},  {720, 640},
+                                      {900, 640}, {1280, 800}, {744, 1133}, {1032, 1376}};
     const char* screens[] = {"launch",   "permission", "scan",     "solve",
                              "settings", "history",    "complete", "solution"};
 
     std::set<std::string> overflowing;
-    std::set<std::string> on_show;
     for (const char* name : screens) {
         // One reset and one switch of language per screen, then the sizes by
         // resizing (as layout_test.cpp does): the switch re-translates the
@@ -512,7 +500,6 @@ TEST_CASE(
                     (app.control_key(control) + " @ " + QString::number(size.width()) + "x" +
                      QString::number(size.height()))
                         .toStdString();
-                on_show.insert(key);
                 const QRect box = control->mapRectToScene(control->boundingRect()).toAlignedRect();
                 if (!window.contains(box)) {
                     overflowing.insert(key);
@@ -524,19 +511,8 @@ TEST_CASE(
     }
 
     for (const std::string& key : overflowing) {
-        INFO("a control outside the window, in " << language
-                                                 << ", that is not in the known list: " << key);
-        CHECK(known.count(key) == 1);
-    }
-    for (const std::string& key : known) {
-        // Said, not failed: see layout_test.cpp. The list is of controls that
-        // overflow somewhere; one that fits on this platform is not a fix.
-        if (on_show.count(key) == 1 && overflowing.count(key) == 0) {
-            WARN(
-                "fits in its window on this platform; remove it from the known list when it does "
-                "on all of them: "
-                << key);
-        }
+        INFO("a control outside the window, in " << language << ": " << key);
+        CHECK(false);
     }
 }
 
