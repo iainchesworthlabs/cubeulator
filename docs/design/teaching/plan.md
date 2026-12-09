@@ -179,8 +179,9 @@ Three things learned from the code that packages must respect:
 
 ## Checks
 
-These stand in for CI. **They were read from the workflows and not yet run; P0
-proves them.**
+These stand in for CI. The design check and the pre-check have been run here and
+pass. **The build and test commands were read from the workflows and not yet run;
+P0 proves them.**
 
 Each package, once per shell (`$id` is the package):
 
