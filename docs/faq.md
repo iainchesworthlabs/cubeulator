@@ -3,47 +3,47 @@ template: marketing.html
 layout: prose
 title: FAQ
 title_tag: "FAQ: Cubeulator questions and answers"
-description: "Answers to common questions about Cubeulator: which cubes it reads, what it needs, whether anything is uploaded, how many turns a solution takes, and why it is free software."
+description: "Common questions about Cubeulator: which cubes it reads, what it needs, what it uploads, how many turns a solution has and why it is free software."
 ---
 # FAQ
 
-Something not working? [Troubleshooting](guide/troubleshooting.md) goes through what the screen says and what to do about it.
+Does something not work? [Troubleshooting](guide/troubleshooting.md) explains what the screen says and what to do about it.
 
-Does Cubeulator actually solve cubes?
-:   Yes, on Windows, macOS and Linux, and in a browser: hold each side of a cube up to the camera and it solves it and shows you the turns. The [user guide](guide/index.md) takes you through it, and [What's new](whats-new.md) says what each version changed.
+Does Cubeulator solve cubes?
+:   Yes, on Windows, macOS and Linux, and in a browser. Hold each side of a cube up to the camera. Cubeulator solves the cube and shows you the turns. The [user guide](guide/index.md) describes each step, and [What's new](whats-new.md) says what each version changed.
 
-Is anything uploaded?
-:   No. The camera picture is read on your device and not saved. There is no account, no telemetry, no crash upload and no update check. See [Privacy](privacy.md).
+Does the app upload anything?
+:   No. Your device reads the camera picture and does not save it. There is no account, no telemetry, no crash upload and no update check. See [Privacy](privacy.md).
 
 Which cubes does it read?
-:   A standard 3×3 with dark (black) plastic between the stickers, in even light. A cube with white or light plastic, or with flush tiles and no visible gap, is not read yet. A 2×2 up to a 5×5 can be scanned too; the scan is tuned for a 3×3, so on the other sizes check the colours screen after the scan, or type a scramble or the colours in ([Another size of cube](guide/other-sizes.md)).
+:   A standard 3×3 with black plastic between the stickers, in even light. Cubeulator does not yet read a cube with white or light plastic, or with flush tiles and no visible gap. You can scan a 2×2 up to a 5×5 too. The design of the scan is for a 3×3. On the other sizes, check the colours screen after the scan, or type in a scramble or the colours. See [Another size of cube](guide/other-sizes.md).
 
 What do I need?
-:   A cube, a camera (a laptop's webcam is enough), and steady, even light on the side you are holding. Windows 10 or later (64-bit), a Mac with Apple silicon on macOS 14.4 or later, Debian 13 or later, Ubuntu 24.04 or later, or Fedora, or a current browser with nothing to install. See [the user guide](guide/index.md#what-you-need).
+:   You need a cube, a camera and steady, even light on the side that you hold. The webcam of a laptop is enough. The app runs on Windows 10 or later (64-bit), or on a Mac with Apple silicon on macOS 14.4 or later. It also runs on Debian 13 or later, Ubuntu 24.04 or later or Fedora, and in a current browser with nothing to install. See [the user guide](guide/index.md#what-you-need).
 
 Can I use it on a phone?
-:   In the phone's browser, yes: [open it](guide/web.md) and use the rear camera. There is an iPhone app on TestFlight for invited testers ([the iPhone build](guide/iphone.md)). There is no Android app yet.
+:   Yes, in the browser of the phone. [Open it](guide/web.md) and use the rear camera. There is an iPhone app on TestFlight for invited testers. See [the iPhone build](guide/iphone.md). There is no Android app yet.
 
 Can I type the colours in by hand?
-:   Yes. If the camera misreads a sticker, press *Check the colours* after the scan and paint over it, or type a whole side as letters. For a cube you have no scan of, choose *Another size of cube*, then *Enter colours by hand*. See [When the camera misreads a colour](guide/troubleshooting.md#when-the-camera-misreads-a-colour).
+:   Yes. If the camera misreads a sticker, press *Check the colours* after the scan. Then paint over the sticker, or type a whole side as letters. If you have no scan of the cube, choose *Another size of cube*, then *Enter colours by hand*. See [When the camera misreads a colour](guide/troubleshooting.md#when-the-camera-misreads-a-colour).
 
-Why does it say "Windows protected your PC", or macOS will not open it?
-:   The installers are not yet signed with a certificate from Microsoft or Apple. On Windows choose *More info*, then *Run anyway*. On macOS right-click the app and choose *Open*, or use *Open Anyway* in System Settings, Privacy & Security. Whether a file really came from this project is checked with the attestation and the GPG signature: [Verifying a download](guide/verify.md).
+What if Windows says "Windows protected your PC" or macOS will not open the app?
+:   The installers do not yet have a certificate from Microsoft or Apple. On Windows, choose *More info*, then *Run anyway*. On macOS, right-click the app and choose *Open*. Or use *Open Anyway* in System Settings, Privacy & Security. You can check that a file came from this project with the attestation and the GPG signature. See [Verifying a download](guide/verify.md).
 
 It does not read my cube.
-:   It reads one side at a time, square on, in even light. Strong backlight (a window behind the cube), a cube with very light plastic and flush tiles, and a side shown at an angle are what it finds hardest. See [Scanning a cube](guide/scan.md) and [Troubleshooting](guide/troubleshooting.md#it-will-not-read-a-side).
+:   The app reads one side at a time, square to the camera, in even light. Three cases are the hardest. The first is strong backlight, for example a window behind the cube. The second is a cube with very light plastic and flush tiles. The third is a side that you show at an angle. See [Scanning a cube](guide/scan.md) and [Troubleshooting](guide/troubleshooting.md#it-will-not-read-a-side).
 
-How many turns is the solution?
-:   It depends on the method: about 100 for *Beginner* (layer by layer, in steps you can learn), about 50 for *Intermediate* (CFOP, the way fast solvers do it) and about 20 for *Advanced* (the fewest, with no stages to learn). You can change method at any time and it carries on from where the cube stands. See [Following the solution](guide/solve.md#three-ways-to-solve-it).
+How many turns does a solution have?
+:   The number depends on the method. *Beginner* solves layer by layer, in steps that you can learn, in about 100 turns. *Intermediate* uses CFOP, the method of fast solvers, in about 50 turns. *Advanced* uses the fewest turns, about 20, with no stages to learn. You can change the method at any time, and the solution continues from the state of the cube. See [Following the solution](guide/solve.md#three-ways-to-solve-it).
 
 Is there an update check?
-:   No. Cubeulator never contacts a server. To update, download the newer package and install it over the old one; your settings are kept.
+:   No. Cubeulator never contacts a server. To update, download the newer package and install it over the old one. The app keeps your settings.
 
-Which languages does it speak?
-:   Nine: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish. Every screen is in all nine, the solve screen included. English came first and the other eight were translated with machine help, so some wording may read oddly to a native speaker; if you spot one, please [tell us](support.md). See [Settings](guide/settings.md#language).
+Which languages does it use?
+:   It uses nine languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish. Every screen has all nine languages, the solve screen too. English came first. The translation of the other eight languages used machine help, so some wording can read oddly to a native speaker. If you find wording that reads oddly, [tell us](support.md). See [Settings](guide/settings.md#language).
 
 How do I report a problem?
 :   Open an [issue on GitHub](https://github.com/iainchesworthlabs/cubeulator/issues). [Support](support.md) says what to put in it.
 
-<span id="why-gpl"></span>Why GPL-3.0-or-later, if this is meant to reach app stores?
-:   The source is GPL-3.0-or-later and the binaries are GPL-3.0-only (they include Qt Quick 3D, which Qt offers only under GPL-3.0-only or a commercial licence). The tension with the stores is written down, not settled, in [LICENSE-NOTE.md](https://github.com/iainchesworthlabs/cubeulator/blob/main/LICENSE-NOTE.md): the Apple stores are deferred, and the question returns before any Apple submission.
+<span id="why-gpl"></span>Why GPL-3.0-or-later, if the plan is to put the app in app stores?
+:   The source is GPL-3.0-or-later. The binaries are GPL-3.0-only, because they include Qt Quick 3D, which Qt offers only under GPL-3.0-only or a commercial licence. [LICENSE-NOTE.md](https://github.com/iainchesworthlabs/cubeulator/blob/main/LICENSE-NOTE.md) describes the conflict with the stores. The conflict is not settled. The project leaves out the Apple stores for now. The question returns before any Apple submission.

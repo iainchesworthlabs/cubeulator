@@ -1,5 +1,5 @@
 site_name: Cubeulator
-site_description: A camera-driven Rubik's Cube solver for Windows, macOS, Linux and the browser. Nothing is uploaded.
+site_description: A Rubik's Cube solver that uses your camera, for Windows, macOS, Linux and the browser. Nothing is uploaded.
 repo_url: https://github.com/iainchesworthlabs/cubeulator
 repo_name: iainchesworthlabs/cubeulator
 # The one place that holds the site's address. Pages write {{ site_url }} where they need it. The web app is served under
@@ -43,6 +43,7 @@ exclude_docs: |
   requirements.txt
   SECURITY.md
   signing-key.asc
+  site-style.md
   solver-methods.md
   testing.md
   vision-pipeline.md
