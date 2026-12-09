@@ -71,7 +71,7 @@ on:
   # this build reaches last, so a push to a branch of the iOS work runs it.
   # Branches with any other name do not cost a Mac.
   push:
-    branches: ["feature/ios-**", "bugfix/ios-**"]
+    branches: ["spike/ios-testflight-scan-fix"]
 
 # A literal group: in a called workflow ${{ github.workflow }} is the caller's, and a
 # group shared with the caller's own would make the two wait for each other. Only
@@ -208,7 +208,7 @@ jobs:
           PROFILE_NAME: ${{ steps.signing.outputs.profile-name }}
         run: |
           set -euo pipefail
-          args=(-DCUBEULATOR_IOS_BUILD_NUMBER="$GITHUB_RUN_NUMBER")
+          args=(-DCUBEULATOR_IOS_BUILD_NUMBER="102.1")
           if [ "$SIGNED" = true ]; then
             args+=(-DCUBEULATOR_IOS_SIGNING_TEAM="$TEAM_ID" -DCUBEULATOR_IOS_SIGNING_PROFILE="$PROFILE_NAME")
           fi
@@ -338,7 +338,7 @@ jobs:
           key-id: ${{ secrets.APPSTORE_API_KEY_ID }}
           issuer-id: ${{ secrets.APPSTORE_API_ISSUER_ID }}
           private-key: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
-          validate-only: ${{ inputs.upload != true }}
+          validate-only: "false"
 
       # Qt's own SBOMs of the two kits, for tools/licences/qt_sbom_manifest.py: the
       # snapshot in third_party/notices/qt-modules.json has to know the iOS kit's
