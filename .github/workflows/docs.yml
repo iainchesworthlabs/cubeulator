@@ -5,7 +5,11 @@ name: Docs
 # https://iainchesworthlabs.com/_preview/cubeulator/pr-<n>/ (the pages only: a preview blocks every script, so the web app
 # is not built for it). A push to the branch `site` builds the pages and the web app, and publishes both.
 #
-# The branch `site` is moved only by publish-site.yml, by hand, to the tip of develop. A merge to develop does not publish.
+# The branch `site` is moved by two things, both with the release bot's App token: a release (the job `site` of release.yml,
+# to the tag) and publish-site.yml (a commit of site files only, after the owner approves it). A merge to develop does not
+# publish by itself. The job `guard` checks every push to `site` before anything is built: it may change site files
+# (tools/docs/site_paths.json) and nothing else, unless it is the move of a release (docs/ci.md, "Publishing the site between
+# releases").
 
 on:
   pull_request:
@@ -35,12 +39,21 @@ jobs:
       requirements: docs/requirements.txt
       site-artifact: docs-site
 
+  # A push to `site` may change site files and nothing else, unless it moves the branch to a release. The shared workflow
+  # skips the job for every other event. The browser build and the deploy need it, so a push that fails it builds nothing.
+  guard:
+    name: Check what the push to site changed
+    permissions:
+      contents: read
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-guard.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+
   # A push to `site`. The browser build is its own job: it is the slow one (vcpkg builds OpenCV for WebAssembly), and the
   # pages do not need it to render. It is built only when something it is built from has changed since the last publish:
   # a change to the pages alone (the usual publish) finds the app of the last publish in the cache and finishes in a minute
   # or two. The key is the hash of every file the browser build reads, so a cache hit is exactly the app this source makes.
   web:
     name: Build the web app
+    needs: guard
     if: github.event_name == 'push'
     runs-on: ubuntu-26.04
     timeout-minutes: 120
@@ -156,8 +169,10 @@ jobs:
   # commit again, re-run the run of that push.
   deploy:
     name: Deploy site
-    needs: assemble
-    if: github.event_name == 'push'
+    needs: [assemble, guard]
+    # The guard is skipped for every event but a push to `site`, and a job that needs a skipped job is skipped too, so the
+    # condition names the results.
+    if: ${{ always() && needs.assemble.result == 'success' && needs.guard.result == 'success' && github.event_name == 'push' }}
     permissions:
       contents: read
       id-token: write
