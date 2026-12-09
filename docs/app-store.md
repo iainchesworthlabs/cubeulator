@@ -14,7 +14,7 @@ licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https:/
 | Icon | One 1024 px icon from `docs/design/identity/icon.svg`, now a red top with a blue and a green side (it had two white sides). `packaging/make_platform_icons.py --ios-assets` makes the catalogue |
 | Privacy manifest | `packaging/ios/PrivacyInfo.xcprivacy`, in the bundle root; `verify_ipa.sh` checks it is there. **Not yet seen by Apple**: the first upload after this change tells whether a reason code is missing |
 | Listing text | Below |
-| Screenshots | `docs/store/screenshots/`, made by `tools/store/make_screenshots.py` from the screenshot tour (see [Screenshots](#screenshots)) |
+| Screenshots | Five, `docs/store/screenshots/iphone-6.9/`, made by `tools/store/make_screenshots.py` from the screenshot tour (see [Screenshots](#screenshots)) |
 | App Store Connect record | Made by the account holder (the *Apps*, **New App** step in [iPhone build: signing and releasing](ios-signing.md)) |
 
 ## The listing
@@ -140,8 +140,12 @@ become required.
 
 The six shots and their captions are the table in [Identity](design/identity/README.md#store-screenshots)
 (captions are `store.caption.*` in `docs/design/strings.json`). They come from the screenshot tour, with a drawn cube
-as the camera picture: **no camera frame of a real room or a person is ever used.** Regenerate them with
-`python tools/store/make_screenshots.py` after a tour run. Look at every picture before uploading: the tour is
+as the camera picture: **no camera frame of a real room or a person is ever used.** There are **five** shots, not six: the sixth caption, "Colours you can tell apart", is about the marks on the cube
+colours in the dark theme, and the tour's dark picture does not show them, so it is left out until the tour does. The
+solved picture (shot 6 in the file name) carries the caption "Solved", the same word as its own heading. Shots 2, 3 and 4's
+camera picture is the tour's drawn stand-in room, a grey wall with coloured rectangles. Regenerate them with
+`python tools/store/make_screenshots.py <tour screens folder>` after a tour run at three times the scale (the script's own
+header says how). Look at every picture before uploading: the tour is
 checked for being written and not blank, not for being right.
 
 ## Steps for the account holder

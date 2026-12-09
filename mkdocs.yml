@@ -47,6 +47,7 @@ exclude_docs: |
   testing.md
   vision-pipeline.md
   /web.md
+  store/
 strict: true
 validation:
   anchors: warn
