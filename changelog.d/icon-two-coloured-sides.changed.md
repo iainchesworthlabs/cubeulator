@@ -1,0 +1,1 @@
+**The app icon has a blue side and a green side.** The cube in the icon had a red top and two white sides, which read as one blank slab at small sizes. The two sides are now two of the app's own cube colours, so the icon is easy to tell apart on a home screen or in a list. The drawing is the same.

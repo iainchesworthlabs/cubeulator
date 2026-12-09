@@ -247,7 +247,7 @@ fails the company's checker (`check-palette.mjs`, Node 20 or later: shape, and W
 - a key fingerprint on `guide/verify/` that is not the one of `docs/SECURITY.md`.
 
 Both run in the **Site** job of `ci.yml`, which `CI Status` waits for. Their unit tests are `tools/tests/test_check_site.py`, which the
-Site job runs with Node and jinja2 required (`CUBEULATOR_SITE_TESTS_STRICT=1`). To look at the site: `pip install -r docs/requirements.txt`,
+Site job runs with Node and jinja2 required (`CUBEULATOR_SITE_TESTS_STRICT=1`). To look at the site: `pip install --require-hashes -r docs/requirements.txt`,
 then `mkdocs serve`. The web app is not part of that; `docs.yml` adds it.
 
 **Pictures.** The pictures of the guide (`docs/guide/img/`) are screenshots of the app, made by its own screenshot tour with a drawn camera
@@ -564,7 +564,7 @@ actions of `icl-common-infra` read the same file.
 | Playwright | 1.61.1 (`tests/web/package.json`, exact) | Maybe: the browser tests' only dependency. Pinned exactly because the Chromium it drives is the build that release names; a bump is a deliberate change to that file and the lockfile, checked by the `web-test` leg. Dependabot does not watch it (an npm entry would put test-runner bumps in the auto-merge lane). |
 | Android | NDK r28c (28.2.13676358), JDK 21, platform 36, build-tools 36.0.0 | r30 exists. r28c is newer than the r27c Qt 6.12 names and builds its libraries with: Qt recommends matching it but does not rule a newer NDK out, so this is outside Qt's tested configuration on purpose (r27c is the fallback). r28c's libc++ has `std::expected::transform`/`and_then`, `std::format`/`std::print`, `ranges::contains`/`fold_left` and `mdspan`, which r26b lacks; it still lacks float `from_chars`, `views::enumerate` and `flat_map`. |
 | CMake | 4.4.2, exact (`lukka/get-cmake`'s catalog; the project's policies go to 4.4) | Yes: Kitware has 4.4.4, which the pinned action cannot install until it is bumped (see [What CI pins](#what-ci-pins)). |
-| mkdocs / mkdocs-material | 1.6.x / 9.7.x, exact (`docs/requirements.txt`) | mkdocs 2.0 is still only a development release and mkdocs-material has no series newer than 9, so the pins stay on those lines. |
+| mkdocs / mkdocs-material | 1.6.x / 9.8.x, exact (`docs/requirements.txt`, from `docs/requirements.in`) | mkdocs 2.0 is still only a development release and mkdocs-material has no series newer than 9, so the pins stay on those lines. |
 | vcpkg libraries | OpenCV 4.x, fmt, Catch2 (the `tests` feature), Tracy (the `profiling` feature, on by default on the desktop, built from the overlay port in `vcpkg-overlay-ports/tracy`) | Upstream is ahead (OpenCV 5.0) but vcpkg's registry has no newer major, so it cannot move without a port of our own. A newer baseline only brings minors. |
 | iOS deployment target | 18.0 (`CMakePresets.json`) | No - 18 is Qt 6.12's minimum iOS (it was 16.3 for Qt 6.8), built with Xcode 16's iOS 18 SDK. iOS CI is build-only and does not build Qt, so this is the project's own floor, not something Qt exercises there. |
 
@@ -580,7 +580,8 @@ change is a reviewed diff (the exceptions are listed under the table):
 | NSIS (`choco install nsis`) | `--version`, exact | By hand |
 | `gcovr` | `ci/requirements-coverage.txt`, exact **with hashes** (`pip install --require-hashes`), dependencies included | Dependabot (`pip`, `/ci`), weekly |
 | zizmor | `ci/requirements-zizmor.txt`, exact | Dependabot (`pip`, `/ci`), weekly |
-| mkdocs and its theme | `docs/requirements.txt`, exact (their own dependencies still float) | By hand |
+| mkdocs and its theme | `docs/requirements.txt`, exact **with hashes**, dependencies included (`pip install --require-hashes`); made from `docs/requirements.in` with `uv pip compile --generate-hashes --universal` | Dependabot (`pip`, `/docs`), weekly |
+| `aqtinstall` (`ci/install-qt.sh`) | `ci/requirements-aqtinstall.txt`, exact **with hashes**, dependencies included | Dependabot (`pip`, `/ci`), weekly |
 | Qt (`install-qt-action`) | `6.12.0`, the LTS line (see Toolchain versions above) | By hand, deliberately: moving Qt moves the app's platform, and its minimum macOS and Windows with it |
 | vcpkg and the ports | `builtin-baseline` in `vcpkg.json`, a commit of the labs' fork | Dependabot's `vcpkg` ecosystem, monthly, reviewed by hand; the `vcpkg-baseline-in-fork` check fails until the fork holds the commit |
 | Runner images | The label (`ubuntu-26.04`, `macos-26`, `windows-2025-vs2026`; `macos-15` for iOS; `ubuntu-24.04` for the short control jobs and the scanners) | By hand |

@@ -85,6 +85,15 @@ set(_assets "${_assets_dir}/Assets.xcassets")
 target_sources(${target} PRIVATE "${_assets}")
 set_source_files_properties("${_assets}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
 
+# --- Apple's privacy manifest ---------------------------------------------------
+# The App Store refuses an upload that uses a "required reason" API (Qt and the C++
+# library do, and Qt is static here) without declaring why. It sits at the root of
+# the bundle; verify_ipa.sh checks that it got there.
+set(_privacy "${PROJECT_SOURCE_DIR}/packaging/ios/PrivacyInfo.xcprivacy")
+target_sources(${target} PRIVATE "${_privacy}")
+set_source_files_properties("${_privacy}" PROPERTIES MACOSX_PACKAGE_LOCATION "")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_privacy}")
+
 # --- code signing --------------------------------------------------------------
 # Both empty for the unsigned compile check, which needs no Apple account; the
 # workflow gives both together (the team and the profile's NAME, which the

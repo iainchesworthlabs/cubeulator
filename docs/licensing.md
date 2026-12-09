@@ -14,6 +14,17 @@ taken, see below.** The facts were re-checked on 2026-11-22 against 0.2.0-beta.4
 > becomes a goal. It is the only reason a Qt commercial licence (Option B)
 > would be needed.
 
+> **Decision (the maintainer, 2026-12-09): the iPhone app goes to the App Store for
+> 1.0.0, free, with the source published.** The maintainer checked that Qt Quick 3D
+> under GPL-3.0-only, with the full source public, is acceptable for the App Store and
+> decided to ship it. This replaces the 2026-10-13 decision above for the iPhone; the
+> Mac App Store stays skipped. The sections below are the analysis that was done before
+> the decision, kept as the record of what was weighed: they are an engineering
+> inventory, not legal advice, and their [L] marks were not cleared by a lawyer. The
+> submission keeps the obligations the notices stand for: the licence, the
+> third-party notices and the source address are in the app and in the listing
+> ([LICENSE-NOTE.md](../LICENSE-NOTE.md)).
+
 > **Decision (the maintainer, 2026-10-30): the source is GPL-3.0-or-later, the
 > binaries are GPL-3.0-only.** Qt Quick 3D, which the app links, is available
 > only under GPL-3.0-only or a commercial licence (point 1 of the summary), so
@@ -451,7 +462,7 @@ LGPL-obligations page, "Modules Not Available Under LGPL"].
 | **Google Play** | No contradiction found. The FSF's objections were to Apple's Usage Rules and DRM, not to Play; Play App Signing means Google holds the signing key, but Android lets a user install their own modified build (sideload), which is what the Installation Information clause asks for [I]. I found no official Google statement on GPLv3. | probably clear [I][L] |
 | **F-Droid** | Builds from source and signs with its own key; designed for GPL apps [I] | clear [I] |
 | **TestFlight** (the iPhone app, internal testers) | Not examined in a primary source. In use since 0.2.0-beta.2: the app goes to the maintainer's internal testers, not to the App Store, and a release carries no iPhone file. Option D (section 5) lists TestFlight among the routes expected to be possible [I][L]; it is not the store submission the next row is about. The About and Licences screens cannot be reached on an iPhone (section 7) | in use; **not confirmed** [I][L] |
-| **Apple App Store (iOS)** | The FSF analysis above; Qt's own page warns that stores "may have rules that are in conflict with LGPL" [V]; Quick 3D is GPL-3.0-only [V]; Installation Information on a locked device [L] | **open - needs a decision** |
+| **Apple App Store (iOS)** | The FSF analysis above; Qt's own page warns that stores "may have rules that are in conflict with LGPL" [V]; Quick 3D is GPL-3.0-only [V]; Installation Information on a locked device [L] | **decided 2026-12-09: ship it for 1.0.0, free, source published** (the maintainer's check; not cleared by a lawyer) |
 
 ## 5. Options
 

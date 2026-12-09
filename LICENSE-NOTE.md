@@ -13,9 +13,8 @@ At 0.2.0-beta.4 (the facts were last checked on 2026-11-22):
   SPDX header, and [`REUSE.toml`](REUSE.toml) covers the other files) and the
   binaries are GPL-3.0-only (2026-10-30, below). [LICENSE](LICENSE) is the GPL
   text. Nothing in this note changes any of it.
-- **Apple App Store and Mac App Store:** skipped for now. That is a deferral,
-  not a decision against them for ever: the question below has to be answered
-  before any Apple submission.
+- **Apple App Store (iPhone):** the goal for 1.0.0, as a free app
+  (2026-12-09, below). The Mac App Store is still skipped.
 - **The iPhone:** since 0.2.0-beta.2 the iPhone app goes to TestFlight for the
   maintainer's internal testers. That is not an App Store submission, and the
   question below is about the stores. [docs/licensing.md](docs/licensing.md)
@@ -89,6 +88,19 @@ stays; dropping it, or buying the commercial licence, is the Apple-store
 question above and is not decided here. This is recorded in the Licence row of
 the decisions in [docs/migration.md](docs/migration.md#decisions-made), and
 the wording went in with pull request #277.
+
+**2026-12-09 - decision: the iPhone app goes to the App Store, free.** The
+maintainer checked the position and decided that the app, with Qt Quick 3D
+linked and the full source published under the GPL, goes to the Apple App
+Store for 1.0.0, at no price. This replaces the 2026-10-13 decision to skip
+the Apple stores for the iPhone. What that rests on is the maintainer's own
+check, not a ruling or legal advice, and the engineering analysis in
+[docs/licensing.md](docs/licensing.md) (the FSF's reading of Apple's terms,
+GPLv3 section 6) is kept as the record of what was weighed. What the
+submission keeps true: the licence text, the third-party notices and the
+address of the source are in the app (Settings, then About, then Licences) and
+in the listing, and the binaries stay GPL-3.0-only. The Mac App Store was not
+part of this decision and is still skipped.
 
 **2026-11-22 - facts brought up to date, conclusion unchanged.** The facts this
 note rests on were checked against 0.2.0-beta.4: the About screen, the RPM's

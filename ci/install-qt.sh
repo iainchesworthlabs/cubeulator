@@ -18,7 +18,7 @@ case "$(uname -s)" in
     *) echo "Unsupported host: $(uname -s)" >&2; exit 1 ;;
 esac
 
-python3 -m pip install --quiet --upgrade aqtinstall
+python3 -m pip install --quiet --require-hashes -r "$(dirname "${BASH_SOURCE[0]}")/requirements-aqtinstall.txt"
 python3 -m aqt install-qt "$HOST" desktop "$QT_VERSION" "$ARCH" -m qtquick3d qtshadertools --outputdir "$OUT_DIR"
 
 echo

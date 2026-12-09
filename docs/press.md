@@ -29,8 +29,9 @@ Cubeulator reads the cube, solves it and shows you the turns, one at a time, on 
 
 ## The app icon
 
-The icon is a cube drawn in ink on pale paper, with its top layer turned part of the way round. The files are SVG, so you
-can scale them to any size. They are part of the source and have the same licence. Do not change the drawing.
+The icon is a cube drawn in ink on pale paper. Its top layer is red and turned part of the way round. The two sides you see
+are blue and green. The files are SVG, so you can scale them to any size. They are part of the source and have the same
+licence. Do not change the drawing.
 
 <ul class="cu-icons">
 <li><img src="../assets/img/icon.svg" width="128" height="128" alt="The Cubeulator icon on pale paper."><a href="../assets/img/icon.svg">Light</a></li>
