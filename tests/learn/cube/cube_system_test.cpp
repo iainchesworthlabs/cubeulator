@@ -281,7 +281,7 @@ TEST_CASE("the on-screen cube is drawn where it is swiped, and a mouse or a fing
         mouse_swipe(app, host.at(0.45, out, 1), host.at(-0.55, out, 1));
         REQUIRE(host.turned(1));
         CHECK(host.seen() == QStringList{QStringLiteral("U1")});
-        CHECK(host.words() == QStringLiteral("Turn the top layer to the left"));
+        CHECK(host.words() == QStringLiteral("That was: Turn the top layer to the left"));
         expected.apply(Move{Face::U, 1});
         expect_drawn(app, host, expected);
 
@@ -289,7 +289,7 @@ TEST_CASE("the on-screen cube is drawn where it is swiped, and a mouse or a fing
         finger_swipe(app, host.at(out, -0.45, 1), host.at(out, 0.55, 1));
         REQUIRE(host.turned(2));
         CHECK(host.seen() == (QStringList{QStringLiteral("U1"), QStringLiteral("R1")}));
-        CHECK(host.words() == QStringLiteral("Turn the right side up"));
+        CHECK(host.words() == QStringLiteral("That was: Turn the right side up"));
         expected.apply(Move{Face::R, 1});
         expect_drawn(app, host, expected);
 

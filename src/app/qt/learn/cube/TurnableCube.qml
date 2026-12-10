@@ -576,7 +576,11 @@ Item {
         onTriggered: root.note = ""
     }
     readonly property string shownMove: dragMove !== "" ? dragMove : (note === "turn" ? noteMove : "")
-    readonly property string words: shownMove !== "" ? labelFor(shownMove)
+    // While a layer is being dragged, the turn it will make. Afterwards the one
+    // that was made, said to be that: alone it would read as the next thing to
+    // do.
+    readonly property string words: dragMove !== "" ? labelFor(dragMove)
+        : shownMove !== "" ? qsTrId("learn.cube.did").arg(labelFor(shownMove))
         : note === "middle" ? qsTrId("learn.cube.middle")
         : cubeArea.activeFocus ? qsTrId("learn.cube.keys") : qsTrId("learn.cube.hint")
 

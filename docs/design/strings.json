@@ -864,6 +864,7 @@
   "learn.cube.hint": ["Drag across the cube to turn it.", "Small line under the cube on screen. Drag means to move a finger (or the mouse) across part of the cube. Keep it short: it shares the line with a button."],
   "learn.cube.keys": ["Keys: U D L R F B. Shift: the other way.", "Small line under the cube on screen while a keyboard is on it. The six letters are the keys to press and are not translated. Keep it very short."],
   "learn.cube.help": ["Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube.", "What a screen reader says about the cube on screen: how to turn it. The six letters are keys and are not translated."],
+  "learn.cube.did": ["That was: %1", "Under the cube on screen, just after the learner has turned it: the turn they made. %1 is that turn as learn.say.* words it, such as 'Turn the left side down'. It must not read as the next thing to do."],
   "learn.cube.middle": ["The middle layer doesn’t turn. Drag one at the outside.", "Said under the cube on screen when someone drags across the middle, which does not turn: they should drag one of the rows at the outside of the cube instead."],
   "learn.cube.buttons.show": ["Show turn buttons", "Button under the cube on screen. Shows a button for every turn, for someone who cannot drag."],
   "learn.cube.buttons.hide": ["Hide turn buttons", "The same button as learn.cube.buttons.show while the turn buttons are on show."],

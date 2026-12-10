@@ -327,6 +327,8 @@ TEST_CASE("while it is swiped the layer follows the finger and is named", "[qml]
     cube.release(cube.at(along(from, kRight, 1.0)));
     REQUIRE(cube.settle());
     CHECK(cube.log() == QStringList{QStringLiteral("U3")});
+    // Once made it is called what was done, not what to do.
+    CHECK(cube.words() == QStringLiteral("learn.cube.did"));
 }
 
 TEST_CASE("a tap, a short swipe and a swipe taken back turn nothing", "[qml][learn][cube]") {
