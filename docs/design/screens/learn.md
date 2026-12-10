@@ -2,8 +2,8 @@
 
 > [!NOTE]
 > **Teaching mode, being built:** the path is built (`LearnScreen.qml`,
-> `PathList.qml`). The learners' menu in its top bar is still empty, and the
-> drawing for a finished course is not drawn yet. The design is in
+> `PathList.qml`). The learners' menu in its top bar is still empty. The design
+> is in
 > [the teaching mode design](../teaching/README.md), and the packages that build
 > it in [its plan](../teaching/plan.md).
 
@@ -20,7 +20,7 @@ what there is to know about the course: how to hold the cube, and for the 2x2
 what it is. With the course done, that line says so instead.
 
 **Wide** (720 or more: an iPad either way up, a computer, a wide browser). The
-path stays down the leading side, 28% of the width (240 to 320), with the switch
+path stays down the leading side, 26% of the width (240 to 320), with the switch
 at its head. Beside it, on `surface`, the lesson the learner is up to: its title,
 what it makes, the cube it makes, and **Start** or **Carry on** under that. With
 the course done, a drawing for it and the way to the other course.

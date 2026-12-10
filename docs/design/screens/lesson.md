@@ -3,9 +3,9 @@
 > [!NOTE]
 > **Teaching mode, being built:** the lesson is built (`LessonScreen.qml`). What
 > it leans on is not all there yet: the cube shows every sticker in colour until
-> the engine says which matter, the drawings are blank, there is no voice for
-> read aloud, the cube in the first lesson cannot be turned (**I've done it**
-> finishes it), and Check, Help and Practise open empty panels. The design is in
+> the engine says which matter, there is no voice for read aloud, the cube in the
+> first lesson cannot be turned (**I've done it** finishes it), and Check, Help
+> and Practise open empty panels. The design is in
 > [the teaching mode design](../teaching/README.md), and the packages that build
 > it in [its plan](../teaching/plan.md).
 
@@ -30,7 +30,7 @@ bottom and under the thumbs, **Help** and **Check my cube**.
 
 **Wide, with room across** (the space beside the path is at least 560 wide and
 wider than it is tall: an iPad on its side, a computer window). The path down
-the leading side; then the words in a column 300 to 480 wide, with the buttons
+the leading side; then the words in a column 350 to 480 wide, with the buttons
 at its foot; then the cube, large, on `surface`.
 
 **Wide, held upright.** The path down the leading side; beside it the cube above
@@ -39,11 +39,15 @@ the words, with the buttons at the foot.
 ## The words
 
 In this order, each only where the lesson has it: read aloud; that the lesson is
-done; what will be made; why; the drawings; the move to remember (its name, a
-strip drawing of it, the turns and the memory trick); a warning; the numbered
-steps, or for the yellow cross the four shapes and what to do with each; the two
-turns of the first lesson; what to do when stuck; the common slip. The 2x2's
-last lesson has the 3x3's words under its own title. The arrow keys scroll them.
+done; what will be made; why; the drawing; the move to remember (its name, for
+each Slide the upside-down T that calls for it, a drawing of its turns, the turns
+in words and the memory trick); a warning; the numbered steps, or for the yellow
+cross the four shapes and what to do with each; the two turns of the first
+lesson; what to do when stuck; the common slip. The 2x2's last lesson has the
+3x3's words under its own title. The arrow keys scroll them.
+
+The drawings (`LessonArt`) say nothing to a screen reader, so each is beside the
+words that say what it shows. In the 2x2 course they are drawn on a 2x2.
 
 ## The cube
 
@@ -68,14 +72,15 @@ so neither has a caption, Check, Help or Practise.
 | Read aloud | speaker button, only where the device has a voice | `learn.speak.*` | `lesson.speak` |
 | Done already | tick and a line | `learn.lesson.ticked` | `lesson.ticked` |
 | Headings | eyebrow | `learn.lesson.why`, `learn.lesson.move`, `learn.lesson.haveAGo`, `learn.lesson.slip` | - |
-| The move | a card for each: name, drawing, turns and trick | `learn.pattern.*` | `lesson.pattern.lift` and so on |
+| The move | a card for each: name, drawings, turns and trick | `learn.pattern.*` | `lesson.pattern.lift` and so on |
+| Drawings | 180 square, the three pieces twice as wide; the turns as many across as can be seen, four at most | - | `lesson.art.daisy` and so on |
 | A turn, in words | the first lesson's two turns, each ticked once made | `learn.say.*` | `lesson.turns` |
 | Practise this | button, ghost | `learn.drill.title` | `lesson.drill` |
 | I've done it | button, secondary (primary in a first lesson). Ticks the lesson | `learn.lesson.iveDoneIt` | `lesson.done` |
 | Next lesson | button, where I've done it was, once the lesson is done | `learn.lesson.next` | `lesson.next` |
 | Help | button, secondary | `common.help` | `lesson.help` |
 | Check my cube | button, primary | `learn.check.title` | `lesson.check` |
-| Celebration | drawing, squares of cube colour, heading and a line | `learn.lesson.wellDone`, `learn.lesson.finished`, `learn.course.*` | `lesson.celebration` |
+| Celebration | drawing, heading and a line | `learn.lesson.wellDone`, `learn.lesson.finished`, `learn.course.*` | `lesson.celebration` |
 | On to the next | button, primary, naming it | `learn.lesson.nextNamed` | `lesson.celebrate.next` |
 | The other course | button, primary, when a course is finished | `learn.course.tryCube2`, `learn.course.tryCube3` | `lesson.celebrate.otherCourse` |
 | All lessons | button | `learn.lesson.toPath` | `lesson.celebrate.path` |
@@ -104,8 +109,8 @@ the start. It is not there when every one is done.
 
 A lesson has just been ticked for the first time, by **I've done it**, by the
 two turns, or by a check (which calls `Learn.tick`: the celebration comes up
-once its panel is closed). Squares of cube colour fly out round a drawing, once;
-with reduced motion they are simply there. A screen reader is told. **Next:**
+once its panel is closed). Its drawing bursts open once; with reduced motion it
+is a still picture. A screen reader is told. **Next:**
 and the lesson's name goes on; **All lessons** goes to the path; Back puts the
 celebration away and leaves the lesson.
 

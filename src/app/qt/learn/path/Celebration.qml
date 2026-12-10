@@ -3,9 +3,9 @@
 import QtQuick
 import Cubeulator
 
-// What a lesson ticked off is met with: a drawing, a few squares of cube colour
-// thrown out round it, and the way on. Finishing a course gets a bigger one.
-// With less motion (Theme) nothing flies: it is the same picture, still.
+// What a lesson ticked off is met with: its drawing, and the way on. Finishing a
+// course gets a bigger one. The drawing (LessonArt) bursts open once as it
+// appears; with less motion it is the same picture, still.
 //
 // It covers the lesson until one of its buttons, or back, is pressed.
 Rectangle {
@@ -28,20 +28,11 @@ Rectangle {
         : cube3 ? qsTrId("learn.course.cube3.done") : qsTrId("learn.course.cube2.done")
     readonly property string line: wholeCourse ? qsTrId("learn.course.allDone")
         : qsTrId("learn.lesson.finished").arg(LessonText.title(lesson))
-    readonly property real drawingSize: wholeCourse ? 200 : 130
+    readonly property real drawingSize: wholeCourse ? 320 : 240
 
     color: Theme.paper
     Accessible.role: Accessible.Pane
     Accessible.name: headline
-
-    // 0 to 1 as the squares fly out. Once, and then they stay where they are.
-    property real burst: Theme.reducedMotion ? 1 : 0
-    NumberAnimation on burst {
-        from: 0; to: 1
-        duration: root.wholeCourse ? 1400 : 800
-        easing.type: Easing.OutCubic
-        running: !Theme.reducedMotion
-    }
 
     Flickable {
         id: page
@@ -58,36 +49,15 @@ Rectangle {
             y: Math.max(Theme.space6, (page.height - height) / 2)
             spacing: Theme.space3
 
-            // The picture: decoration, which the words beneath say.
-            Item {
-                id: picture
-                width: parent.width
-                height: root.drawingSize * 1.75
-                LayoutMirroring.enabled: false
-                LayoutMirroring.childrenInherit: true
-                Accessible.ignored: true
-
-                Repeater {
-                    model: root.wholeCourse ? 40 : 16
-                    Rectangle {
-                        required property int index
-                        // Round the drawing, nearer and further, by a rule: the
-                        // still picture is the same one every time.
-                        readonly property real angle: index * 2.39996
-                        readonly property real reach: root.drawingSize * (0.55 + 0.07 * ((index * 7) % 5))
-                        width: 8 + (index % 3) * 4; height: width
-                        x: picture.width / 2 + Math.cos(angle) * reach * root.burst - width / 2
-                        y: picture.height / 2 + Math.sin(angle) * reach * root.burst - height / 2
-                        rotation: ((index * 37) % 90) * root.burst
-                        color: [Theme.faceD, Theme.faceR, Theme.faceF, Theme.faceB, Theme.faceL][index % 5]
-                    }
-                }
-                LessonArt {
-                    anchors.centerIn: parent
-                    width: root.drawingSize; height: width
-                    drawing: root.wholeCourse ? "courseDone" : "lessonDone"
-                    scale: 0.6 + 0.4 * root.burst
-                }
+            // The picture: decoration, which the words beneath say. Smaller
+            // where the window is short, so that the buttons are in sight.
+            LessonArt {
+                objectName: "lesson.celebrate.art"
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: Math.min(root.drawingSize, parent.width, Math.max(120, page.height - 270))
+                height: width
+                drawing: root.wholeCourse ? "courseDone" : "lessonDone"
+                cubeSize: Learn.cubeSize
             }
 
             Text {

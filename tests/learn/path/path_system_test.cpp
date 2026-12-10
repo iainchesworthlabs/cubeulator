@@ -16,6 +16,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <QByteArray>
 #include <QCoreApplication>
 #include <QMetaObject>
 #include <QQuickItem>
@@ -25,6 +26,7 @@
 #include <QVariant>
 
 #include <cstdint>
+#include <functional>
 
 namespace {
 
@@ -99,6 +101,40 @@ void wait_for_control(App& app, const char* name) {
     INFO("no visible item named " << name);
     REQUIRE(item != nullptr);
     return item->mapRectToScene(item->boundingRect());
+}
+
+// The first item under `from` that is of a QML type, `from` included.
+[[nodiscard]] QQuickItem* first_of(QQuickItem* from, const char* type) {
+    if (QByteArray(from->metaObject()->className()).startsWith(type)) {
+        return from;
+    }
+    for (QQuickItem* child : from->childItems()) {
+        if (QQuickItem* found = first_of(child, type)) {
+            return found;
+        }
+    }
+    return nullptr;
+}
+
+// Every drawing on show is of the cube the course is about, and has room.
+// Returns how many there are.
+int expect_drawings_of(App& app, int size) {
+    int count = 0;
+    const std::function<void(QQuickItem*)> look = [&](QQuickItem* item) {
+        if (QByteArray(item->metaObject()->className()).startsWith("LessonArt") &&
+            item->isVisible()) {
+            INFO("the drawing " << item->property("drawing").toString().toStdString());
+            CHECK(item->property("cubeSize").toInt() == size);
+            CHECK(item->width() >= 90);
+            CHECK(item->height() >= 60);
+            ++count;
+        }
+        for (QQuickItem* child : item->childItems()) {
+            look(child);
+        }
+    };
+    look(app.screen_item());
+    return count;
 }
 
 // The path on show, with the learner as given.
@@ -315,6 +351,8 @@ TEST_CASE("finishing a course gets the bigger celebration, and offers the other"
         wait_for_control(app, "lesson.celebrate.otherCourse");
         CHECK(text_of(app, "lesson.celebrate.headline") == qtTrId("learn.course.cube2.done"));
         CHECK(app.find("lesson.celebrate.next") == nullptr);
+        // The crowned cube is the 2x2 that was solved.
+        CHECK(expect_drawings_of(app, 2) == 1);
         app.click("lesson.celebrate.otherCourse");
         wait_for_screen(app, "learn");
         CHECK(learn(app).course() == LearnController::Cube3);
@@ -326,6 +364,8 @@ TEST_CASE("finishing a course gets the bigger celebration, and offers the other"
         if (layout == Layout::wide) {
             CHECK(text_of(app, "learn.upNext") == qtTrId("learn.course.cube2.done"));
             CHECK(app.find("learn.start") == nullptr);
+            wait_for_control(app, "learn.courseDone");
+            CHECK(expect_drawings_of(app, 2) == 1);
             wait_for_control(app, "learn.otherCourse");
             app.click("learn.otherCourse");
             CHECK(learn(app).course() == LearnController::Cube3);
@@ -491,6 +531,9 @@ TEST_CASE("a lesson lays itself out for the room there is", "[system][learn][lay
         CHECK(check.bottom() >= room.size.height() - 20);
         CHECK(check.bottom() <= room.size.height());
         CHECK(box_of(app, "lesson.help").top() == check.top());
+        // Their words on one line: a button that wraps them grows taller.
+        CHECK(check.height() == 56);
+        CHECK(box_of(app, "lesson.done").height() == 48);
         // The same cube, moved: turning an iPad does not make it again.
         CHECK(app.find("lesson.cube") == cube);
     }
@@ -523,6 +566,9 @@ TEST_CASE("every lesson opens with its words and nothing to complain of", "[syst
             // An id on show is a string that was never written.
             CHECK_FALSE(text_of(app, "lesson.title").startsWith("learn."));
             CHECK(app.find("lesson.words") != nullptr);
+            // Every lesson but meeting the 2x2 has a drawing.
+            const int size = number >= LearnController::Meet2 ? 2 : 3;
+            CHECK((expect_drawings_of(app, size) > 0) == (number != LearnController::Meet2));
         }
         expect_no_qml_warnings();
     }
@@ -535,10 +581,10 @@ TEST_CASE("with less motion the celebration is a still picture", "[system][learn
     app.click("learn.row2");
     wait_for_lesson(app, LearnController::Daisy);
     app.click("lesson.done");
-    QQuickItem* holder = app.find("lesson.celebration");
-    REQUIRE(holder != nullptr);
-    auto* celebration = qvariant_cast<QQuickItem*>(holder->property("item"));
-    REQUIRE(celebration != nullptr);
-    // All the way out at once, and it stays there.
-    CHECK(celebration->property("burst").toDouble() == 1.0);
+    QQuickItem* art = app.find("lesson.celebrate.art");
+    REQUIRE(art != nullptr);
+    QQuickItem* drawing = first_of(art, "ArtCelebration");
+    REQUIRE(drawing != nullptr);
+    // Its pieces are where they land from the start.
+    CHECK(drawing->property("progress").toDouble() == 1.0);
 }

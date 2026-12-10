@@ -14,7 +14,7 @@ Rectangle {
     color: Theme.paper
     readonly property bool wide: width >= Theme.wideBreakpoint
     // The same width the lesson screen gives its path.
-    readonly property real sideWidth: Math.round(Math.min(320, Math.max(240, width * 0.28)))
+    readonly property real sideWidth: Math.round(Math.min(320, Math.max(240, width * 0.26)))
 
     readonly property bool cube3: Learn.course === Learn.Cube3
     readonly property int upNext: Learn.upNext
@@ -190,7 +190,7 @@ Rectangle {
                 Item {
                     width: parent.width
                     height: root.upNext >= 0 ? Math.max(180, Math.min(480, parent.width, scroller.height - 320))
-                                             : 240
+                                             : 260
                     Loader {
                         anchors.horizontalCenter: parent.horizontalCenter
                         width: parent.height; height: width
@@ -200,11 +200,17 @@ Rectangle {
                             lesson: root.upNext >= 0 ? root.upNext : Learn.Daisy
                         }
                     }
-                    LessonArt {
-                        visible: root.upNext < 0
+                    // Made when there is something to show, so that it bursts
+                    // open in sight.
+                    Loader {
                         anchors.centerIn: parent
-                        width: Math.min(240, parent.height); height: width
-                        drawing: "courseDone"
+                        width: Math.min(260, parent.width); height: width
+                        active: root.wide && root.upNext < 0
+                        sourceComponent: LessonArt {
+                            objectName: "learn.courseDone"
+                            drawing: "courseDone"
+                            cubeSize: Learn.cubeSize
+                        }
                     }
                 }
 

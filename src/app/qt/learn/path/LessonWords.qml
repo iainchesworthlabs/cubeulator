@@ -79,7 +79,7 @@ Column {
         Body { width: parent.width; text: LessonText.why(root.lesson) }
     }
 
-    Flow {
+    Column {
         visible: drawings.count > 0
         width: parent.width
         spacing: Theme.space4
@@ -90,12 +90,17 @@ Column {
                 required property string modelData
                 objectName: "lesson.art." + modelData
                 drawing: modelData
-                width: 150; height: 150
+                cubeSize: Learn.cubeSize
+                anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
+                // The three pieces are side by side, twice as wide as tall.
+                width: Math.min(parent ? parent.width : 0, wide ? 360 : 180)
+                height: wide ? width / 2 : width
             }
         }
     }
 
-    // The move to remember: its name, a drawing of it, the turns and the trick.
+    // The move to remember: its name, when to use it where that is drawn, the
+    // turns as pictures and in words, and the trick.
     Column {
         visible: moves.count > 0
         width: parent.width
@@ -119,7 +124,25 @@ Column {
                     width: parent.width - 2 * Theme.space4
                     spacing: Theme.space3
                     Strong { width: parent.width; text: LessonText.patternName(card.modelData) }
-                    LessonArt { drawing: card.modelData; width: parent.width; height: 64 }
+                    LessonArt {
+                        objectName: visible ? "lesson.art." + drawing : ""
+                        visible: drawing !== ""
+                        drawing: LessonText.patternDrawing(card.modelData)
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: Math.min(parent.width, 180); height: width
+                    }
+                    // One small cube a turn, as many across as can each be seen:
+                    // the drawing arranges them in the room it is given.
+                    LessonArt {
+                        id: strip
+                        objectName: "lesson.art." + card.modelData
+                        drawing: card.modelData
+                        cubeSize: Learn.cubeSize
+                        readonly property int turns: scene.turns ? scene.turns.length : 4
+                        readonly property int across: Math.max(1, Math.min(turns, 4, Math.floor(width / 68)))
+                        width: parent.width
+                        height: Math.ceil(turns / across) * Math.min(96, width / across)
+                    }
                     Body { width: parent.width; text: LessonText.patternMoves(card.modelData) }
                     // The memory trick, which is the part to take away.
                     Row {
@@ -229,9 +252,10 @@ Column {
                 height: Math.max(shapeArt.height, shapeWords.implicitHeight)
                 LessonArt {
                     id: shapeArt
+                    objectName: "lesson.art." + drawing
                     anchors.left: parent.left
                     drawing: shape.modelData.drawing
-                    width: 72; height: 72
+                    width: 96; height: 96
                 }
                 Column {
                     id: shapeWords

@@ -233,7 +233,18 @@ QtObject {
         return "";
     }
 
-    // The lesson's drawings, by LessonArt's names. A pattern's strip is drawn
+    // The drawing of when to use a pattern, which goes beside its name: the
+    // upside-down T that goes right, or left. A drawing says nothing to a screen
+    // reader, so each is where the words say which it is.
+    function patternDrawing(pattern) {
+        switch (pattern) {
+        case "slideRight": return "tGoesRight";
+        case "slideLeft": return "tGoesLeft";
+        }
+        return "";
+    }
+
+    // The lesson's own drawings, by LessonArt's names. A pattern's are drawn
     // with the pattern, and a shape with the shape.
     function drawings(lesson) {
         switch (lesson) {
@@ -243,7 +254,6 @@ QtObject {
         case Learn.WhiteCorners:
         case Learn.WhiteSide2:
             return ["cornerAbove"];
-        case Learn.MiddleLayer: return ["tGoesRight", "tGoesLeft"];
         case Learn.MatchEdges: return ["matchingPair"];
         case Learn.PlaceCorners3:
         case Learn.TwistCorners3:

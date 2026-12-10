@@ -24,7 +24,7 @@ Rectangle {
     id: root
     color: Theme.paper
     readonly property bool wide: width >= Theme.wideBreakpoint
-    readonly property real sideWidth: wide ? Math.round(Math.min(320, Math.max(240, width * 0.28))) : 0
+    readonly property real sideWidth: wide ? Math.round(Math.min(320, Math.max(240, width * 0.26))) : 0
 
     readonly property int lesson: Learn.lesson
     readonly property string titleWords: LessonText.title(lesson)
@@ -179,8 +179,10 @@ Rectangle {
             // Words beside the cube where there is width for both; the cube
             // above them where there is not.
             readonly property bool beside: root.wide && width >= 560 && width > height
+            // At least wide enough that two buttons side by side each keep their
+            // words on one line.
             readonly property real wordsWidth: beside
-                ? Math.round(Math.min(480, Math.max(300, width * 0.46))) : width
+                ? Math.round(Math.min(480, Math.max(350, width * 0.46))) : width
             readonly property real stageHeight: beside ? height
                 : Math.round(root.wide ? Math.min(width * 0.8, height * 0.48)
                                        : Math.min(360, Math.max(150, height * 0.33)))
