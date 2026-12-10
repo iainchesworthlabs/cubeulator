@@ -718,6 +718,22 @@ TEST_CASE("once the camera has been closed, turns are counted by Next", "[learn]
     CHECK(f.drill.stage() == LessonDrill::Ready);
 }
 
+TEST_CASE("a scan whose camera is closed before the drill hears of it is not followed",
+          "[learn][drill]") {
+    Fixture f;
+    f.show_to_camera(cube::solver::random_scramble(52));
+    // Check my cube lets go of the camera while the scan is still being passed
+    // round.
+    f.camera.setUse(LessonCamera::Off);
+    f.camera.takeScan();
+
+    f.comeBack(LessonId::MiddleLayer);
+    CHECK_FALSE(f.drill.watchWanted());
+    f.drill.takeMeThere();
+    REQUIRE(f.drill.stage() == LessonDrill::Turns);
+    CHECK_FALSE(f.drill.following());
+}
+
 TEST_CASE("a camera still on is kept for the turns to come", "[learn][drill]") {
     Fixture f;
     f.show_to_camera(cube::solver::random_scramble(50));

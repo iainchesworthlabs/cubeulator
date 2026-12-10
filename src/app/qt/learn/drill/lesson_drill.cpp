@@ -507,8 +507,10 @@ void LessonDrill::cameraChanged() {
 }
 
 void LessonDrill::cubeScanned() {
-    // The camera is open and has just measured this cube's colours.
-    colours_fresh_ = true;
+    // The camera has just measured this cube's colours. It may be closed
+    // already: Check my cube closes it as soon as it has its answer, which can
+    // be before this is told.
+    colours_fresh_ = parts_.camera.use() != LessonCamera::Off;
     const std::optional<NCube>& read = parts_.camera.cube();
     if (stage_ == Scanning && same_size(read, cubeSize())) {
         useCube(*read);
