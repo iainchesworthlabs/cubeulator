@@ -6,6 +6,9 @@
 target_sources(cube_lib
     PRIVATE
         src/teach/lessons.cpp
+        src/teach/model.cpp
+        src/teach/method.cpp
+        src/teach/standing.cpp
         src/teach/check.cpp
         src/teach/next_step.cpp
         src/teach/drill.cpp

@@ -4,4 +4,8 @@
 # Included by tests/CMakeLists.txt, so that a new test file is listed here.
 target_sources(cube_unit_tests
     PRIVATE
-        "${CMAKE_CURRENT_LIST_DIR}/teach_test.cpp")
+        "${CMAKE_CURRENT_LIST_DIR}/teach_test.cpp"
+        "${CMAKE_CURRENT_LIST_DIR}/course_test.cpp"
+        "${CMAKE_CURRENT_LIST_DIR}/cases_test.cpp"
+        "${CMAKE_CURRENT_LIST_DIR}/words_test.cpp"
+        "${CMAKE_CURRENT_LIST_DIR}/drill_test.cpp")
