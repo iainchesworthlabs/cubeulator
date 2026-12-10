@@ -86,7 +86,8 @@ struct AppControllers {
     // and write it into their history.
     SolveController lessonSolve;
     HeldCube lessonHeld{directScan, lessonSolve};
-    ReadAloud readAloud;
+    // Whether to read aloud is kept with the learner.
+    ReadAloud readAloud{learners};
     // Behind the lesson's panels.
     LessonCheck lessonCheck{lessonParts()};
     LessonHelp lessonHelp{lessonParts()};

@@ -4,7 +4,8 @@
 
 namespace cube::app {
 
-ReadAloud::ReadAloud(QObject* parent) : QObject(parent) {}
+ReadAloud::ReadAloud(LearnerStore& learners, QObject* parent)
+    : QObject(parent), learners_(learners) {}
 
 void ReadAloud::setLanguage(const QLocale& language) {
     language_ = language;

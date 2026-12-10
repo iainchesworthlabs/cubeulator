@@ -8,6 +8,8 @@
 
 namespace cube::app {
 
+class LearnerStore;
+
 // Reads words out with the device's own voice, in the app's language
 // (docs/design/teaching/README.md, "Read aloud"). Nothing is sent anywhere.
 // QML knows it as `ReadAloud`.
@@ -21,7 +23,8 @@ class ReadAloud : public QObject {
     Q_PROPERTY(bool available READ available NOTIFY availableChanged)
 
 public:
-    explicit ReadAloud(QObject* parent = nullptr);
+    // Whether to read aloud is kept in the current learner's record.
+    explicit ReadAloud(LearnerStore& learners, QObject* parent = nullptr);
 
     [[nodiscard]] bool available() const noexcept { return false; }
 
@@ -38,6 +41,7 @@ signals:
     void availableChanged();
 
 private:
+    LearnerStore& learners_;
     QLocale language_;
 };
 
