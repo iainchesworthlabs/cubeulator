@@ -384,9 +384,13 @@ Teaching mode, over a lesson. Lane: experience. Spec: `screens/hint.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `hint.which-piece` | **Help** once: the piece to work on is lit | **Help** again > `hint.idea`. Back > `lesson.default` |
-| `hint.idea` | **Help** twice: a sentence and a drawing | **Show me** > `hint.show-me`. Back > `lesson.default` |
-| `hint.show-me` | The exact turns, one at a time, with the camera following | Next turn. Back > `lesson.default` |
+| `hint.need-cube` | **Help**, and the app does not know the learner's cube | **Show my cube to the camera** > `hint.scanning`. **Use a cube on the screen** > `hint.which-piece`. Back > `lesson.default` |
+| `hint.scanning` | **Show my cube to the camera**, or **Show my cube again** | The cube read > `hint.which-piece`, `hint.not-ready` or `hint.done`. **Use a cube on the screen** > `hint.which-piece`. Back > `lesson.default` |
+| `hint.not-ready` | Much of an earlier lesson is still to do | **Yes, help me** or **Use a cube on the screen** > `hint.which-piece`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.which-piece` | **Help**, when the cube is known: the piece to work on is lit | **How to do it** > `hint.idea`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.idea` | **How to do it**: a sentence and a drawing | **Show me** > `hint.show-me`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.show-me` | **Show me**: the exact turns, one at a time, with the camera following or on the cube on screen | **Next turn**, or the turn seen or made > the next one, and after a piece's last the next piece's first. The lesson made > `hint.done`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.done` | The cube has what the lesson makes | **I've done it** > `lesson.celebrating`. **Try another one** > `hint.which-piece`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
 
 ### drill
 
