@@ -3750,6 +3750,61 @@ F1 abre la Ayuda.</translation>
         <extracomment>What a screen reader calls the cube on screen that the learner can turn.</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message id="learn.cube.hint">
+        <source>Swipe a layer to turn it.</source>
+        <extracomment>Small line under the cube on screen. Swipe means to drag a finger (or the mouse) across part of the cube. A layer is one slice of the cube, such as the whole top row of pieces, which turns together. Keep it short: it shares the line with a button.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.keys">
+        <source>Keys: U D L R F B. Shift: the other way.</source>
+        <extracomment>Small line under the cube on screen while a keyboard is on it. The six letters are the keys to press and are not translated. Keep it very short.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.help">
+        <source>Swipe a layer to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube.</source>
+        <extracomment>What a screen reader says about the cube on screen: how to turn it. The six letters are keys and are not translated.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.middle">
+        <source>The middle stays put. Swipe along an edge.</source>
+        <extracomment>Said under the cube on screen when someone swipes the middle layer, which does not turn: they should swipe one of the layers at an edge of the cube instead.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.twice">
+        <source>%1 twice</source>
+        <extracomment>A turn made two times over. %1 is a turn as learn.say.* words it, such as 'top left'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.buttons">
+        <source>Buttons</source>
+        <extracomment>Button under the cube on screen. Shows a button for every turn, for someone who cannot swipe.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.buttons.show">
+        <source>Show turn buttons</source>
+        <extracomment>What a screen reader calls learn.cube.buttons while the turn buttons are hidden.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.buttons.hide">
+        <source>Hide turn buttons</source>
+        <extracomment>What a screen reader calls learn.cube.buttons while the turn buttons are on show.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.buttons.title">
+        <source>Turn buttons</source>
+        <extracomment>Heading of the panel of buttons that turn the cube on screen, one for every turn.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.say.backClockwise">
+        <source>back clockwise</source>
+        <extracomment>A turn of the side facing away, said like the phrases of learn.say.*. Clockwise as seen from the front, not from behind.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cube.say.backAnticlockwise">
+        <source>back anticlockwise</source>
+        <extracomment>See learn.cube.say.backClockwise. US: 'counterclockwise'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="learn.check.title">
         <source>Check my cube</source>
         <extracomment>Button on a lesson. The learner shows the camera their cube and the app says how they got on.</extracomment>
