@@ -2775,6 +2775,191 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <extracomment>Title of the screen with a picture card for each person who is learning on this device.</extracomment>
         <translation>[Whõ's léàrnîng? ~~~~~ ~]</translation>
     </message>
+    <message id="learn.cards.card">
+        <source>%1, up to %2</source>
+        <extracomment>What a screen reader says for a person's card. %1 is their name, or their picture's name; %2 is the title of the lesson they are up to (learn.lesson.*.title).</extracomment>
+        <translation>[%1, ûp tõ %2 ~~~~~]</translation>
+    </message>
+    <message id="learn.cards.card.finished">
+        <source>%1, all lessons done</source>
+        <extracomment>What a screen reader says for the card of a person who has done every lesson. %1 is their name, or their picture's name.</extracomment>
+        <translation>[%1, àll léssõns dõné ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.cards.allDone">
+        <source>All lessons done</source>
+        <extracomment>On a person's card, in place of the lesson they are up to, when they have ticked every lesson of the course.</extracomment>
+        <translation>[Àll léssõns dõné ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.cards.someoneNew">
+        <source>Someone new</source>
+        <extracomment>A card with a plus sign on it, for adding another person who is learning. Also the title of the screen where that person picks a picture.</extracomment>
+        <translation>[Sõméõné néw ~~~~]</translation>
+    </message>
+    <message id="learn.cards.notMe">
+        <source>Not me</source>
+        <extracomment>Button beside the only card on a shared device: the person using it is someone else, and wants a card of their own.</extracomment>
+        <translation>[Nõt mé ~~]</translation>
+    </message>
+    <message id="learn.cards.remove">
+        <source>Remove</source>
+        <extracomment>Small button under a person's card, and the button that does it in the question that follows.</extracomment>
+        <translation>[Rémõvé ~~]</translation>
+    </message>
+    <message id="learn.cards.remove.name">
+        <source>Remove the card for %1</source>
+        <extracomment>What a screen reader says for the Remove button under a card. %1 is the person's name, or their picture's name.</extracomment>
+        <translation>[Rémõvé thé càrd fõr %1 ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.cards.remove.title">
+        <source>Remove the card for %1?</source>
+        <extracomment>Dialog title. %1 is the person's name, or their picture's name.</extracomment>
+        <translation>[Rémõvé thé càrd fõr %1? ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.cards.remove.body">
+        <source>The lessons ticked on it will be forgotten.</source>
+        <extracomment>Dialog body, under learn.cards.remove.title.</extracomment>
+        <translation>[Thé léssõns tîckéd õn ît wîll bé fõrgõttén. ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.cards.remove.keep">
+        <source>Keep it</source>
+        <extracomment>Dialog button: the safe choice. Keeps the card.</extracomment>
+        <translation>[Kéép ît ~~~]</translation>
+    </message>
+    <message id="learn.cards.welcome">
+        <source>Welcome back</source>
+        <extracomment>Title of the screen someone sees on coming back to the web app, with the choice to carry on or to start fresh.</extracomment>
+        <translation>[Wélcõmé bàck ~~~~~]</translation>
+    </message>
+    <message id="learn.cards.welcome.upTo">
+        <source>You're up to: %1</source>
+        <extracomment>Said to someone coming back to the web app. %1 is the title of the lesson they are up to (learn.lesson.*.title).</extracomment>
+        <translation>[Yõû'ré ûp tõ: %1 ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.cards.startFresh">
+        <source>Start fresh</source>
+        <extracomment>Button for someone coming back to the web app who is not the person who was learning, or wants to begin again: forgets the progress saved in this browser.</extracomment>
+        <translation>[Stàrt frésh ~~~~]</translation>
+    </message>
+    <message id="learn.cards.startFresh.title">
+        <source>Start fresh?</source>
+        <extracomment>Dialog title.</extracomment>
+        <translation>[Stàrt frésh? ~~~~~]</translation>
+    </message>
+    <message id="learn.cards.startFresh.body">
+        <source>The lessons ticked in this browser will be forgotten.</source>
+        <extracomment>Dialog body, under learn.cards.startFresh.title.</extracomment>
+        <translation>[Thé léssõns tîckéd în thîs brõwsér wîll bé fõrgõttén. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.cards.startFresh.keep">
+        <source>Keep them</source>
+        <extracomment>Dialog button: the safe choice. Keeps the ticked lessons.</extracomment>
+        <translation>[Kéép thém ~~~~]</translation>
+    </message>
+    <message id="learn.cards.startAgain">
+        <source>Start again</source>
+        <extracomment>Button in the menu on the list of lessons, and the button that does it in the question that follows. Clears every tick, back to the first lesson.</extracomment>
+        <translation>[Stàrt àgàîn ~~~~]</translation>
+    </message>
+    <message id="learn.cards.startAgain.title">
+        <source>Start again?</source>
+        <extracomment>Dialog title.</extracomment>
+        <translation>[Stàrt àgàîn? ~~~~~]</translation>
+    </message>
+    <message id="learn.cards.startAgain.body">
+        <source>Every tick will be cleared, and you will be back at the first lesson.</source>
+        <extracomment>Dialog body, under learn.cards.startAgain.title.</extracomment>
+        <translation>[Évéry tîck wîll bé cléàréd, ànd yõû wîll bé bàck àt thé fîrst léssõn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.cards.startAgain.keep">
+        <source>Keep my ticks</source>
+        <extracomment>Dialog button: the safe choice.</extracomment>
+        <translation>[Kéép my tîcks ~~~~~]</translation>
+    </message>
+    <message id="learn.cards.addPerson">
+        <source>Add a person</source>
+        <extracomment>Button in the menu on the list of lessons. Makes a picture card for another person.</extracomment>
+        <translation>[Àdd à pérsõn ~~~~~]</translation>
+    </message>
+    <message id="learn.cards.pickPicture">
+        <source>Pick a picture</source>
+        <extracomment>Button, and the title of the screen where a person chooses the picture for their card. Keep it short: it sits in a narrow top bar.</extracomment>
+        <translation>[Pîck à pîctûré ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.cards.changePicture">
+        <source>Change my picture</source>
+        <extracomment>Button in the menu on the list of lessons.</extracomment>
+        <translation>[Chàngé my pîctûré ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.cards.menu.name">
+        <source>Menu for %1</source>
+        <extracomment>What a screen reader says for the button that opens the menu, when the button shows a person's name. %1 is the name, or their picture's name.</extracomment>
+        <translation>[Ménû fõr %1 ~~~~]</translation>
+    </message>
+    <message id="learn.cards.name">
+        <source>Name, if you like</source>
+        <extracomment>Label of the box where a person may type a name for their card. They do not have to.</extracomment>
+        <translation>[Nàmé, îf yõû lîké ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.fox">
+        <source>Fox</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation>[Fõx ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.frog">
+        <source>Frog</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation>[Frõg ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.owl">
+        <source>Owl</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The bird.</extracomment>
+        <translation>[Õwl ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.cat">
+        <source>Cat</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation>[Càt ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.dog">
+        <source>Dog</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation>[Dõg ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.rabbit">
+        <source>Rabbit</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation>[Ràbbît ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.lion">
+        <source>Lion</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation>[Lîõn ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.penguin">
+        <source>Penguin</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The bird.</extracomment>
+        <translation>[Péngûîn ~~~]</translation>
+    </message>
+    <message id="learn.cards.picture.turtle">
+        <source>Turtle</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation>[Tûrtlé ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.whale">
+        <source>Whale</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation>[Whàlé ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.bee">
+        <source>Bee</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The insect.</extracomment>
+        <translation>[Béé ~~]</translation>
+    </message>
+    <message id="learn.cards.picture.octopus">
+        <source>Octopus</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The sea animal.</extracomment>
+        <translation>[Õctõpûs ~~~]</translation>
+    </message>
     <message id="learn.path.title">
         <source>Learn</source>
         <extracomment>Title of the screen that lists the lessons in order.</extracomment>

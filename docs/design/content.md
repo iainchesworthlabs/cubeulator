@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-705 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+742 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -858,6 +858,43 @@ Review the solution.
 |---|---|---|
 | `learn.home` | Learn | Button on the home screen. Opens the mode that teaches a person to solve the cube themselves. |
 | `learn.cards.title` | Who's learning? | Title of the screen with a picture card for each person who is learning on this device. |
+| `learn.cards.card` | %1, up to %2 | What a screen reader says for a person's card. %1 is their name, or their picture's name; %2 is the title of the lesson they are up to (learn.lesson.*.title). |
+| `learn.cards.card.finished` | %1, all lessons done | What a screen reader says for the card of a person who has done every lesson. %1 is their name, or their picture's name. |
+| `learn.cards.allDone` | All lessons done | On a person's card, in place of the lesson they are up to, when they have ticked every lesson of the course. |
+| `learn.cards.someoneNew` | Someone new | A card with a plus sign on it, for adding another person who is learning. Also the title of the screen where that person picks a picture. |
+| `learn.cards.notMe` | Not me | Button beside the only card on a shared device: the person using it is someone else, and wants a card of their own. |
+| `learn.cards.remove` | Remove | Small button under a person's card, and the button that does it in the question that follows. |
+| `learn.cards.remove.name` | Remove the card for %1 | What a screen reader says for the Remove button under a card. %1 is the person's name, or their picture's name. |
+| `learn.cards.remove.title` | Remove the card for %1? | Dialog title. %1 is the person's name, or their picture's name. |
+| `learn.cards.remove.body` | The lessons ticked on it will be forgotten. | Dialog body, under learn.cards.remove.title. |
+| `learn.cards.remove.keep` | Keep it | Dialog button: the safe choice. Keeps the card. |
+| `learn.cards.welcome` | Welcome back | Title of the screen someone sees on coming back to the web app, with the choice to carry on or to start fresh. |
+| `learn.cards.welcome.upTo` | You're up to: %1 | Said to someone coming back to the web app. %1 is the title of the lesson they are up to (learn.lesson.*.title). |
+| `learn.cards.startFresh` | Start fresh | Button for someone coming back to the web app who is not the person who was learning, or wants to begin again: forgets the progress saved in this browser. |
+| `learn.cards.startFresh.title` | Start fresh? | Dialog title. |
+| `learn.cards.startFresh.body` | The lessons ticked in this browser will be forgotten. | Dialog body, under learn.cards.startFresh.title. |
+| `learn.cards.startFresh.keep` | Keep them | Dialog button: the safe choice. Keeps the ticked lessons. |
+| `learn.cards.startAgain` | Start again | Button in the menu on the list of lessons, and the button that does it in the question that follows. Clears every tick, back to the first lesson. |
+| `learn.cards.startAgain.title` | Start again? | Dialog title. |
+| `learn.cards.startAgain.body` | Every tick will be cleared, and you will be back at the first lesson. | Dialog body, under learn.cards.startAgain.title. |
+| `learn.cards.startAgain.keep` | Keep my ticks | Dialog button: the safe choice. |
+| `learn.cards.addPerson` | Add a person | Button in the menu on the list of lessons. Makes a picture card for another person. |
+| `learn.cards.pickPicture` | Pick a picture | Button, and the title of the screen where a person chooses the picture for their card. Keep it short: it sits in a narrow top bar. |
+| `learn.cards.changePicture` | Change my picture | Button in the menu on the list of lessons. |
+| `learn.cards.menu.name` | Menu for %1 | What a screen reader says for the button that opens the menu, when the button shows a person's name. %1 is the name, or their picture's name. |
+| `learn.cards.name` | Name, if you like | Label of the box where a person may type a name for their card. They do not have to. |
+| `learn.cards.picture.fox` | Fox | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.frog` | Frog | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.owl` | Owl | Name of one of twelve pictures a person can choose for their card. The bird. |
+| `learn.cards.picture.cat` | Cat | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.dog` | Dog | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.rabbit` | Rabbit | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.lion` | Lion | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.penguin` | Penguin | Name of one of twelve pictures a person can choose for their card. The bird. |
+| `learn.cards.picture.turtle` | Turtle | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.whale` | Whale | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.bee` | Bee | Name of one of twelve pictures a person can choose for their card. The insect. |
+| `learn.cards.picture.octopus` | Octopus | Name of one of twelve pictures a person can choose for their card. The sea animal. |
 | `learn.path.title` | Learn | Title of the screen that lists the lessons in order. |
 | `learn.course.cube3` | The 3x3 course | Name of the set of lessons for a cube with three squares along each edge. |
 | `learn.course.cube2` | The 2x2 course | Name of the set of lessons for a cube with two squares along each edge. |

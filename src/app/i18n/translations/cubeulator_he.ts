@@ -2775,6 +2775,191 @@ F1 פותח את העזרה.</translation>
         <extracomment>Title of the screen with a picture card for each person who is learning on this device.</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message id="learn.cards.card">
+        <source>%1, up to %2</source>
+        <extracomment>What a screen reader says for a person's card. %1 is their name, or their picture's name; %2 is the title of the lesson they are up to (learn.lesson.*.title).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.card.finished">
+        <source>%1, all lessons done</source>
+        <extracomment>What a screen reader says for the card of a person who has done every lesson. %1 is their name, or their picture's name.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.allDone">
+        <source>All lessons done</source>
+        <extracomment>On a person's card, in place of the lesson they are up to, when they have ticked every lesson of the course.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.someoneNew">
+        <source>Someone new</source>
+        <extracomment>A card with a plus sign on it, for adding another person who is learning. Also the title of the screen where that person picks a picture.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.notMe">
+        <source>Not me</source>
+        <extracomment>Button beside the only card on a shared device: the person using it is someone else, and wants a card of their own.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.remove">
+        <source>Remove</source>
+        <extracomment>Small button under a person's card, and the button that does it in the question that follows.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.remove.name">
+        <source>Remove the card for %1</source>
+        <extracomment>What a screen reader says for the Remove button under a card. %1 is the person's name, or their picture's name.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.remove.title">
+        <source>Remove the card for %1?</source>
+        <extracomment>Dialog title. %1 is the person's name, or their picture's name.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.remove.body">
+        <source>The lessons ticked on it will be forgotten.</source>
+        <extracomment>Dialog body, under learn.cards.remove.title.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.remove.keep">
+        <source>Keep it</source>
+        <extracomment>Dialog button: the safe choice. Keeps the card.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.welcome">
+        <source>Welcome back</source>
+        <extracomment>Title of the screen someone sees on coming back to the web app, with the choice to carry on or to start fresh.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.welcome.upTo">
+        <source>You're up to: %1</source>
+        <extracomment>Said to someone coming back to the web app. %1 is the title of the lesson they are up to (learn.lesson.*.title).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.startFresh">
+        <source>Start fresh</source>
+        <extracomment>Button for someone coming back to the web app who is not the person who was learning, or wants to begin again: forgets the progress saved in this browser.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.startFresh.title">
+        <source>Start fresh?</source>
+        <extracomment>Dialog title.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.startFresh.body">
+        <source>The lessons ticked in this browser will be forgotten.</source>
+        <extracomment>Dialog body, under learn.cards.startFresh.title.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.startFresh.keep">
+        <source>Keep them</source>
+        <extracomment>Dialog button: the safe choice. Keeps the ticked lessons.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.startAgain">
+        <source>Start again</source>
+        <extracomment>Button in the menu on the list of lessons, and the button that does it in the question that follows. Clears every tick, back to the first lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.startAgain.title">
+        <source>Start again?</source>
+        <extracomment>Dialog title.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.startAgain.body">
+        <source>Every tick will be cleared, and you will be back at the first lesson.</source>
+        <extracomment>Dialog body, under learn.cards.startAgain.title.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.startAgain.keep">
+        <source>Keep my ticks</source>
+        <extracomment>Dialog button: the safe choice.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.addPerson">
+        <source>Add a person</source>
+        <extracomment>Button in the menu on the list of lessons. Makes a picture card for another person.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.pickPicture">
+        <source>Pick a picture</source>
+        <extracomment>Button, and the title of the screen where a person chooses the picture for their card. Keep it short: it sits in a narrow top bar.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.changePicture">
+        <source>Change my picture</source>
+        <extracomment>Button in the menu on the list of lessons.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.menu.name">
+        <source>Menu for %1</source>
+        <extracomment>What a screen reader says for the button that opens the menu, when the button shows a person's name. %1 is the name, or their picture's name.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.name">
+        <source>Name, if you like</source>
+        <extracomment>Label of the box where a person may type a name for their card. They do not have to.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.fox">
+        <source>Fox</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.frog">
+        <source>Frog</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.owl">
+        <source>Owl</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The bird.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.cat">
+        <source>Cat</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.dog">
+        <source>Dog</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.rabbit">
+        <source>Rabbit</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.lion">
+        <source>Lion</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.penguin">
+        <source>Penguin</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The bird.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.turtle">
+        <source>Turtle</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.whale">
+        <source>Whale</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.bee">
+        <source>Bee</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The insect.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.cards.picture.octopus">
+        <source>Octopus</source>
+        <extracomment>Name of one of twelve pictures a person can choose for their card. The sea animal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="learn.path.title">
         <source>Learn</source>
         <extracomment>Title of the screen that lists the lessons in order.</extracomment>
