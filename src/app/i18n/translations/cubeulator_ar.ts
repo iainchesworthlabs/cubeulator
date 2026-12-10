@@ -550,6 +550,11 @@ In your hands.</source>
         <extracomment>The main button. Starts the camera.</extracomment>
         <translation>مسح مكعب</translation>
     </message>
+    <message id="home.scan.line">
+        <source>Point the camera at it and follow the turns.</source>
+        <extracomment>Under home.scan on the same large button: what scanning does. Short.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="home.history">
         <source>History</source>
         <extracomment>Button. Opens the list of past solves.</extracomment>
@@ -2802,8 +2807,13 @@ F1 opens Help.</source>
         <translation>إحضار الكل إلى الأمام</translation>
     </message>
     <message id="learn.home">
-        <source>Learn</source>
+        <source>Learn to solve it</source>
         <extracomment>Button on the home screen. Opens the mode that teaches a person to solve the cube themselves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.home.line">
+        <source>Step by step, until you can do it yourself.</source>
+        <extracomment>Under learn.home on the same large button: what Learn does. Short.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.title">
@@ -3052,12 +3062,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.course.hold">
-        <source>Yellow stays on top and white underneath for the whole course.</source>
+        <source>Always hold your cube with yellow on top and white on the bottom.</source>
         <extracomment>How to hold the cube in every lesson.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.course.cube2.intro">
-        <source>A 2x2 is a 3x3 with only the corners, so it uses three patterns a 3x3 learner already knows: the Lift, the Chase and the Twist. It is also a good place to start.</source>
+        <source>A 2x2 has only corners. You need just three moves: the Lift, the Chase and the Twist. It’s a good one to start with.</source>
         <extracomment>Introduces the 2x2 course. Use the pattern names as learn.pattern.*.name have them.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3087,63 +3097,98 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.topLeft">
-        <source>top left</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the top layer to the left</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The top layer moves the way its front edge goes: to the left. Never mirrored: it is the physical left.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.topRight">
-        <source>top right</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the top layer to the right</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. As learn.say.topLeft, to the right.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.rightUp">
-        <source>right up</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the right side up</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The right side's front edge goes up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.rightDown">
-        <source>right down</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the right side down</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The right side's front edge goes down.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.leftUp">
-        <source>left up</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the left side up</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The left side's front edge goes up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.leftDown">
-        <source>left down</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the left side down</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The left side's front edge goes down.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.bottomLeft">
-        <source>bottom left</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the bottom layer to the left</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The bottom layer's front edge goes to the left.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.bottomRight">
-        <source>bottom right</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the bottom layer to the right</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The bottom layer's front edge goes to the right.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.frontClockwise">
-        <source>front clockwise</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the front the way a clock goes</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing the person, clockwise. Said without the word 'clockwise', which a young child may not know.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.frontAnticlockwise">
-        <source>front anticlockwise</source>
-        <extracomment>How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes.</extracomment>
+        <source>Turn the front against the clock</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing the person, anticlockwise.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.say.backClockwise">
+        <source>Turn the back the way a clock goes</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing away, clockwise as seen from the front, not from behind.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.say.backAnticlockwise">
+        <source>Turn the back against the clock</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing away, anticlockwise as seen from the front.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.say.topTwice">
+        <source>Turn the top layer two times</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.say.bottomTwice">
+        <source>Turn the bottom layer two times</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.say.leftTwice">
+        <source>Turn the left side two times</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.say.rightTwice">
+        <source>Turn the right side two times</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.say.frontTwice">
+        <source>Turn the front two times</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.say.backTwice">
+        <source>Turn the back two times</source>
+        <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.lift.name">
         <source>The Lift</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.pattern.lift.moves">
-        <source>right up, top left, right down, top right</source>
-        <extracomment>The turns of the pattern, in order, said with the phrases of learn.say.*.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.lift.trick">
@@ -3156,14 +3201,9 @@ F1 opens Help.</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.pattern.slideRight.moves">
-        <source>top left, right up, top right, right down, top right, front anticlockwise, top left, front clockwise</source>
-        <extracomment>The turns of the pattern, in order, said with the phrases of learn.say.*.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="learn.pattern.slideRight.trick">
-        <source>First push it away from where it wants to go.</source>
-        <extracomment>A memory trick for the pattern.</extracomment>
+        <source>First turn the top layer away from where the piece wants to go.</source>
+        <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.slideLeft.name">
@@ -3171,14 +3211,9 @@ F1 opens Help.</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.pattern.slideLeft.moves">
-        <source>top right, left up, top left, left down, top left, front clockwise, top right, front anticlockwise</source>
-        <extracomment>The turns of the pattern, in order, said with the phrases of learn.say.*.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="learn.pattern.slideLeft.trick">
-        <source>The same, in a mirror.</source>
-        <extracomment>A memory trick for the pattern.</extracomment>
+        <source>The Slide to the right, the other way round.</source>
+        <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.door.name">
@@ -3186,9 +3221,9 @@ F1 opens Help.</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.pattern.door.moves">
-        <source>front clockwise, the Lift, front anticlockwise</source>
-        <extracomment>The turns of the pattern, in order, said with the phrases of learn.say.*.</extracomment>
+    <message id="learn.pattern.door.doLift">
+        <source>Do the Lift</source>
+        <extracomment>The middle step of the Door, in the list of its turns. The Lift is learn.pattern.lift.name. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.door.trick">
@@ -3201,14 +3236,9 @@ F1 opens Help.</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.pattern.fish.moves">
-        <source>right up, top left, right down, top left, right up, top left twice, right down, top left</source>
-        <extracomment>The turns of the pattern, in order, said with the phrases of learn.say.*.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="learn.pattern.fish.trick">
-        <source>The right side bobs up and down. The top only ever goes left.</source>
-        <extracomment>A memory trick for the pattern.</extracomment>
+        <source>The right side goes up and down. The top layer only ever goes left.</source>
+        <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.chase.name">
@@ -3216,13 +3246,8 @@ F1 opens Help.</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.pattern.chase.moves">
-        <source>top left, right up, top right, left up, top left, right down, top right, left down</source>
-        <extracomment>The turns of the pattern, in order, said with the phrases of learn.say.*.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="learn.pattern.chase.trick">
-        <source>The top goes left, right, left, right. Your hands take turns.</source>
+        <source>The top layer goes left, right, left, right. Your hands take turns.</source>
         <extracomment>A memory trick for the pattern.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3231,49 +3256,69 @@ F1 opens Help.</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.pattern.twist.moves">
-        <source>right down, bottom left, right up, bottom right</source>
-        <extracomment>The turns of the pattern, in order, said with the phrases of learn.say.*.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
     <message id="learn.pattern.twist.trick">
         <source>Down, left, up, right.</source>
         <extracomment>A memory trick for the pattern.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.why">
-        <source>Why</source>
+        <source>Why do this?</source>
         <extracomment>Small heading above the sentence saying why a lesson's step matters.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.move">
-        <source>The move</source>
+        <source>The move to learn</source>
         <extracomment>Small heading above the pattern a lesson uses.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.slip">
-        <source>Common slip</source>
+        <source>Watch out</source>
         <extracomment>Small heading above a mistake people often make.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.haveAGo">
-        <source>Have a go</source>
+        <source>What to do</source>
         <extracomment>Small heading above a lesson's instructions.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.goal">
-        <source>What you're making</source>
-        <extracomment>Under the cube on screen, which shows the cube as the lesson leaves it. Grey squares do not matter yet.</extracomment>
+        <source>A picture of what you will make</source>
+        <extracomment>Under the cube on screen in a lesson, which shows the cube as the lesson leaves it, and is only to be looked at. Grey squares do not matter yet.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.goalUnderneath">
-        <source>What you're making, seen from underneath</source>
+        <source>What you will make, seen from underneath</source>
         <extracomment>As learn.lesson.goal, where the cube on screen is shown from below.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.cubeName">
         <source>The cube when this lesson is done</source>
         <extracomment>What a screen reader calls the cube on screen in a lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.useScreen">
+        <source>Use the cube on the screen</source>
+        <extracomment>A banner at the top of a lesson that is done on the cube drawn on the screen, not a real one. Short. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.useScreenLine">
+        <source>You don’t need your own cube yet.</source>
+        <extracomment>Under learn.lesson.useScreen. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.useOwn">
+        <source>Use the cube in your hand</source>
+        <extracomment>A banner at the top of a lesson done on a real cube, in the learner’s hands. Short. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.useOwn2">
+        <source>Use the 2x2 in your hand</source>
+        <extracomment>As learn.lesson.useOwn, in the course for the 2x2 cube. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.useOwnLine">
+        <source>Turn the real cube, not the picture.</source>
+        <extracomment>Under learn.lesson.useOwn. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.iveDoneIt">
@@ -3294,6 +3339,11 @@ F1 opens Help.</source>
     <message id="learn.lesson.wellDone">
         <source>Well done!</source>
         <extracomment>Heading shown when the learner finishes a lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.nextOwnCube">
+        <source>Next, you need your own cube. Go and get it!</source>
+        <extracomment>After the lesson done on the screen, before the first one done on a real cube. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.finished">
@@ -3317,33 +3367,98 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.meet3.make">
-        <source>You will learn the three kinds of piece, and the words for a turn.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.lesson.meet3.step1">
         <source>Your cube has three kinds of piece.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <extracomment>First line of a lesson. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.lesson.meet3.step2">
-        <source>A centre has one colour. Centres never move, so each one tells you what colour its side is going to be.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+    <message id="learn.lesson.meet3.centre">
+        <source>Centre</source>
+        <extracomment>Name of a kind of piece of the cube: the one in the middle of a side.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.lesson.meet3.step3">
-        <source>An edge has two colours.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+    <message id="learn.lesson.meet3.centreLine">
+        <source>One colour. It’s in the middle of a side, and never moves. It tells you that side’s colour.</source>
+        <extracomment>Under learn.lesson.meet3.centre, beside a picture of one. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.lesson.meet3.step4">
-        <source>A corner has three colours.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+    <message id="learn.lesson.meet3.edge">
+        <source>Edge piece</source>
+        <extracomment>Name of a kind of piece of the cube: the one with two colours.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.lesson.meet3.step5">
-        <source>Now try. On the cube on screen, turn the top left. Turn the right side up.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+    <message id="learn.lesson.meet3.edgeLine">
+        <source>Two colours. It sits between two corners.</source>
+        <extracomment>Under learn.lesson.meet3.edge, beside a picture of one. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.meet3.corner">
+        <source>Corner</source>
+        <extracomment>Name of a kind of piece of the cube: the one with three colours.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.meet3.cornerLine">
+        <source>Three colours. It sits on a point of the cube.</source>
+        <extracomment>Under learn.lesson.meet3.corner, beside a picture of one. A point is where three sides meet. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.meet3.next">
+        <source>Next, you will turn the cube on the screen.</source>
+        <extracomment>Under the three kinds of piece, before the button that goes to the turning. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.meet3.tryIt">
+        <source>Try some turns</source>
+        <extracomment>Button under the three kinds of piece. Goes to the part where the learner turns the cube on screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.meet3.pieces">
+        <source>The three pieces</source>
+        <extracomment>Button on the turning part of the first lesson. Goes back to the three kinds of piece.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.progress">
+        <source>Turn %1 of %2</source>
+        <extracomment>Small heading above a turn the learner is asked to make: which one of how many. Here "turn" is the turn of the cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.how">
+        <source>Follow the arrow. Press the coloured button, or drag the cube.</source>
+        <extracomment>Under the turn that is asked for: how to make it. An arrow on the cube shows the way, and the button that makes it is filled with colour, where the others are only outlines. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.yes">
+        <source>Yes, that’s it!</source>
+        <extracomment>Said when the learner has made the turn that was asked for, above the next one. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.wrongWay">
+        <source>Oops, wrong way!</source>
+        <extracomment>The learner turned the side that was asked for, but the other way. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.wrongSide">
+        <source>Oops! You turned the %1.</source>
+        <extracomment>The learner turned a different side from the one asked for. %1 is where that side is (solve.mistake.place.*): top, left side and so on. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.wrongHow">
+        <source>Press Undo to put it back.</source>
+        <extracomment>Under learn.lesson.try.wrongWay or wrongSide. Undo is the button learn.lesson.try.undo. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.undo">
+        <source>Undo</source>
+        <extracomment>Button. Takes back the turns that were not asked for.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.back">
+        <source>Good, it’s back. Now try again.</source>
+        <extracomment>Said once a turn that was not asked for has been taken back. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.try.done">
+        <source>You made both turns!</source>
+        <extracomment>Said when the learner has made every turn asked for. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.title">
@@ -3352,38 +3467,103 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.make">
-        <source>You will make a yellow centre with four white petals round it.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Put four white edge pieces round the yellow centre, like a daisy.</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.goal">
+        <source>Each white edge piece on top is called a petal.</source>
+        <extracomment>Under a drawing of the daisy: a yellow middle with four white pieces round it. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.why">
-        <source>It gets all four white edges together, where you can see them.</source>
+        <source>It gets the white edge pieces together, ready for the white cross.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.step1">
         <source>Hold your cube with yellow on top.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.step2">
-        <source>Find an edge with white on it.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Find a white edge piece that isn’t on top yet.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.step3">
-        <source>Turn the side it is on until the white sticker comes up to the top.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn the whole cube until its white faces you, or is underneath. Keep yellow on top.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.step4">
-        <source>If a turn would knock off a petal you already have, spin the top first to move that petal out of the way.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Find your picture below. Do what it says.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
-    <message id="learn.lesson.daisy.step5">
-        <source>Do this until you have four petals.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+    <message id="learn.lesson.daisy.casesTitle">
+        <source>Where is the white?</source>
+        <extracomment>Heading above five pictures, one for each place the white sticker of an edge can be. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.makeRoom">
+        <source>Before each turn, look at the top, just above the side you will turn. Is a petal there? Turn the top layer until it moves away.</source>
+        <extracomment>A rule that applies to every one of the five pictures, shown above them. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseRight">
+        <source>The white faces you, on the right</source>
+        <extracomment>One of the five places the white sticker can be: on the side facing the learner, in the middle row, at its right. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseRightDo">
+        <source>Turn the right side up. That’s a petal!</source>
+        <extracomment>What to do for learn.lesson.daisy.caseRight. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseLeft">
+        <source>The white faces you, on the left</source>
+        <extracomment>One of the five places: on the side facing the learner, in the middle row, at its left. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseLeftDo">
+        <source>Turn the left side up. That’s a petal!</source>
+        <extracomment>What to do for learn.lesson.daisy.caseLeft. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseTop">
+        <source>The white faces you, at the top</source>
+        <extracomment>One of the five places: on the side facing the learner, in the middle of its top row. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseTopDo">
+        <source>Turn the front the way a clock goes. Now the white is on the right. Turn the right side up.</source>
+        <extracomment>What to do for learn.lesson.daisy.caseTop. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseBottom">
+        <source>The white faces you, at the bottom</source>
+        <extracomment>One of the five places: on the side facing the learner, in the middle of its bottom row. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseBottomDo">
+        <source>Turn the front the way a clock goes. Now the white is on the left. Turn the left side up.</source>
+        <extracomment>What to do for learn.lesson.daisy.caseBottom. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseUnder">
+        <source>The white is underneath</source>
+        <extracomment>One of the five places: facing down, at the front. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.caseUnderDo">
+        <source>Turn the front two times. That’s a petal!</source>
+        <extracomment>What to do for learn.lesson.daisy.caseUnder. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.daisy.again">
+        <source>Do it again with the next white edge piece, until you have four petals.</source>
+        <extracomment>Under the five pictures. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.hintPiece">
@@ -3397,7 +3577,7 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.slip">
-        <source>A white corner is not a petal. Petals are edges: two colours, not three.</source>
+        <source>A white corner is not a petal. A petal is an edge piece: it has two colours, not three.</source>
         <extracomment>A common mistake, under the heading learn.lesson.slip.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3407,33 +3587,63 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.make">
-        <source>You will make a white cross underneath, with every side colour matching its centre.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Make a white cross on the bottom. The side colours must match too.</source>
+        <extracomment>First line of a lesson: what the learner will make. Both halves matter: the cross goes underneath, and each side colour must match the centre beside it. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteCross.before">
+        <source>Now: petals on top</source>
+        <extracomment>Under a picture of the daisy, which the learner has made: what the cube is like before this lesson. Short. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteCross.after">
+        <source>Goal: cross underneath, colours matching</source>
+        <extracomment>Under a picture of the cube seen from below with a white cross, each side colour matching the middle beside it: what the cube will be like after this lesson. Short. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteCross.yellowStays">
+        <source>Yellow stays on top. The white pieces move down to the bottom.</source>
+        <extracomment>Under the two pictures, before and after. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteCross.noMatch">
+        <source>Not this one. The cross is there, but the side colours don’t match.</source>
+        <extracomment>Beside a picture of a white cross whose side colours do not match. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.why">
-        <source>The cross is the floor of your cube. If the side colours don't match, nothing else will fit on it.</source>
+        <source>The cross is the floor of your cube. Everything else is built on it.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.step1">
-        <source>Pick a petal. Look at its other colour.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Hold your cube with yellow on top.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.step2">
-        <source>Spin the top until that colour sits above the centre of the same colour.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Pick a petal. Look at the colour on its side.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.step3">
-        <source>Turn that side twice. The petal drops to the bottom.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn the top layer until that colour is right above the centre of the same colour.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.step4">
-        <source>Do all four petals.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn that side two times. The petal goes to the bottom.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteCross.step5">
+        <source>Do the same with the other three petals.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteCross.step6">
+        <source>Turn your cube over to check. Do you see a white cross, with matching sides?</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.hintPiece">
@@ -3447,7 +3657,7 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.slip">
-        <source>Dropping a petal before its colour is lined up. Turn that side twice again to bring it back.</source>
+        <source>Turned it before the colours matched? Turn that side two times again. The petal comes back up.</source>
         <extracomment>A common mistake, under the heading learn.lesson.slip.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3457,52 +3667,62 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.make">
-        <source>You will make a whole white side, with a band of matching colours round the bottom.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Fill in the four white corners, so the whole bottom is white.</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.why">
-        <source>The corners fill the gaps in your cross and finish the first layer.</source>
+        <source>This finishes the bottom of your cube.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.step1">
-        <source>Find a corner in the top layer with white on it.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Hold your cube with yellow on top and your white cross underneath.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.step2">
-        <source>Look at its other two colours. It belongs between those two centres.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Look at the top. Find a corner with white on it.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.step3">
-        <source>Spin the top until the corner is right above that space.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Look at its other two colours. It goes between the centres of those colours.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.step4">
-        <source>Hold your cube so the space is at the front, on the right.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn the top layer until the corner is right above where it goes.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.step5">
-        <source>Do the Lift again and again until the corner drops in with white underneath. It takes one, three or five goes.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn the whole cube until that corner is at the front, on your right.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteCorners.step6">
+        <source>Do the Lift until the corner drops in, white side down. It takes one, three or five goes.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteCorners.step7">
+        <source>Do the same for all four corners.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.stuckTitle">
-        <source>Stuck at the bottom?</source>
+        <source>A white corner stuck at the bottom?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.stuck">
-        <source>If a white corner is down there in the wrong place, or twisted, hold it at the front right and do the Lift once. It pops up to the top.</source>
+        <source>Is it in the wrong place, or twisted? Hold it at the front, on your right. Do the Lift once. It pops up to the top.</source>
         <extracomment>What to do, under the question before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.hintPiece">
-        <source>This corner goes next. It belongs between these two colours.</source>
+        <source>Do this corner next. It goes between these two colours.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3517,52 +3737,57 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.make">
-        <source>You will make two whole layers.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Fill in the middle layer, all the way round.</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.why">
-        <source>With two layers done, only the top is left.</source>
+        <source>After this, only the top is left!</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.step1">
-        <source>Find an edge on top with no yellow on it.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Hold your cube with yellow on top.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.step2">
-        <source>Spin the top until its front colour matches the centre below. It makes an upside-down T.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Look at the top. Find an edge piece with no yellow on it.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.step3">
-        <source>Look at the colour on top of that edge. Is that centre on your right, or on your left?</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn the top layer until its front colour is above the same colour. You see an upside-down T.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.step4">
-        <source>Do the Slide to that side.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Look at the colour on top of that piece. Is its centre on your right, or your left?</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.step5">
-        <source>Do all four edges.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Do the Slide to that side.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.middleLayer.step6">
+        <source>Do the same for all four edge pieces.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.stuckTitle">
-        <source>Stuck in the middle?</source>
+        <source>A piece in the middle layer, but wrong?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.stuck">
-        <source>If an edge is in the middle layer but wrong, hold it at the front right and do the Slide to the right once. It comes out on top.</source>
+        <source>Hold it at the front, on your right. Do the Slide to the right once. It comes out on top.</source>
         <extracomment>What to do, under the question before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.hintPiece">
-        <source>This edge piece has no yellow. So it belongs in the middle layer.</source>
+        <source>This edge piece has no yellow. So it goes in the middle layer.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3577,23 +3802,23 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.make">
-        <source>You will make a yellow plus sign on top. The corners don't matter yet.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Make a yellow cross on top. Don’t worry about the corners yet.</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.why">
-        <source>It is the first step of the last layer.</source>
+        <source>It’s the first thing to do on top.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.look">
-        <source>Look only at the yellow edges on top. You will see one of these:</source>
+        <source>Look down at the top. Look only at the yellow edge pieces. Which shape do you see?</source>
         <extracomment>Comes before the list of shapes.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.dot">
-        <source>A dot: just the centre</source>
-        <extracomment>A shape the yellow stickers on top can make.</extracomment>
+        <source>A dot: only the centre</source>
+        <extracomment>A shape the yellow stickers on top can make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.dotDo">
@@ -3602,37 +3827,37 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.bent">
-        <source>A bent line, like an L</source>
-        <extracomment>A shape the yellow stickers on top can make.</extracomment>
+        <source>A bent line, like the letter L</source>
+        <extracomment>A shape the yellow stickers on top can make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.bentDo">
-        <source>Spin the top until the L points to the back and to the left. Do the Door.</source>
+        <source>Turn the top layer until the L points to the back and to the left. Then do the Door.</source>
         <extracomment>What to do when the top shows the shape before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.line">
         <source>A straight line</source>
-        <extracomment>A shape the yellow stickers on top can make.</extracomment>
+        <extracomment>A shape the yellow stickers on top can make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.lineDo">
-        <source>Spin the top until the line goes from left to right. Do the Door.</source>
+        <source>Turn the top layer until the line goes from left to right. Then do the Door.</source>
         <extracomment>What to do when the top shows the shape before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.plus">
-        <source>A plus sign</source>
-        <extracomment>A shape the yellow stickers on top can make.</extracomment>
+        <source>A cross</source>
+        <extracomment>A shape the yellow stickers on top can make: a plus sign. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.plusDo">
-        <source>You're done.</source>
+        <source>You’re done!</source>
         <extracomment>What to do when the top shows the shape before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.atMost">
-        <source>You will never need the Door more than three times.</source>
+        <source>Look again after each Door. You never need it more than three times.</source>
         <extracomment>A reassurance under the list of shapes.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3652,33 +3877,33 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.make">
-        <source>You will make a yellow cross where every arm matches the centre under it.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Make every yellow edge piece match the centre on its side.</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.why">
-        <source>It puts the last four edges where they belong.</source>
+        <source>It puts the top edge pieces where they go.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.step1">
-        <source>Spin the top until at least two edges match their centres.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Look at the sides of the top layer. Turn it until two pieces, or more, match the centre below.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.step2">
-        <source>All four match? You're done.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Do all four match? You’re done!</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.step3">
-        <source>Two next to each other match? Hold them at the back and on the right. Do the Fish.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Do two next to each other match? Hold one at the back and one on your right. Do the Fish.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.step4">
-        <source>Two opposite each other match? Do the Fish from any side, then go back to step 1.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Do two across from each other match? Do the Fish once. Then start again at step 1.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.hintPiece">
@@ -3687,7 +3912,7 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.hintIdea">
-        <source>Hold them at the back and on the right. Then do the Fish.</source>
+        <source>Hold them at the back and on your right. Then do the Fish.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3697,33 +3922,33 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.make">
-        <source>You will make every top corner sit between its own three colours. Some may still be twisted. That's fine.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Move each top corner to the right place. It may be twisted. That’s fine.</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.why">
-        <source>After this, every piece is home. Only the twisting is left.</source>
+        <source>After this, every piece is in the right place. Only twisting is left.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.step1">
-        <source>Look for a corner that is in the right place: its three colours are the same as the three centres around it, even if they face the wrong way.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Find a top corner in the right place. It has the colours of the three centres round it, on any side.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.step2">
-        <source>Hold it at the front, on the right.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Hold your cube so that corner is at the front, on your right.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.step3">
         <source>Do the Chase.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.step4">
-        <source>Not all in place yet? Do the Chase again.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Are all four corners in the right places now? If not, do the Chase again.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.stuckTitle">
@@ -3732,7 +3957,7 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.stuck">
-        <source>Do the Chase once from any side, then look again.</source>
+        <source>Do the Chase once. Then look again.</source>
         <extracomment>What to do, under the question before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3752,38 +3977,43 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.make">
-        <source>You will make a solved cube.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Twist the corners the right way up. Then your cube is solved!</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.warning">
-        <source>Halfway through, your cube will look broken. It isn't. Keep going and it all comes back.</source>
+        <source>Halfway through, your cube will look broken. It isn’t! Keep going and it all comes back.</source>
         <extracomment>A warning shown before the steps, so that nobody gives up halfway.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.step1">
-        <source>Keep yellow on top. Hold a twisted corner at the front, on the right.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Hold your cube with yellow on top.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.step2">
-        <source>Do the Twist until that corner has yellow on top. It takes two or four goes.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Find a top corner where yellow is not on top. Hold it at the front, on your right.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.step3">
-        <source>Spin only the top to bring the next twisted corner to the front right. Do not turn the whole cube round.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Do the Twist until yellow is on top of that corner. It takes two or four goes.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.step4">
-        <source>Do the same for every twisted corner.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn only the top layer, to bring the next twisted corner to the front, on your right.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.step5">
-        <source>Spin the top to finish.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Do the Twist again. Carry on until every corner has yellow on top.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.twistCorners3.step6">
+        <source>Turn the top layer until the colours match. You solved it!</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.hintPiece">
@@ -3797,7 +4027,7 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.slip">
-        <source>Turning the whole cube to reach the next corner. Only the top moves.</source>
+        <source>Don’t turn the whole cube to reach the next corner. Turn only the top layer.</source>
         <extracomment>A common mistake, under the heading learn.lesson.slip.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3807,8 +4037,18 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.meet2.step1">
-        <source>Your 2x2 is all corners. There are no centres, so the first corner you place decides where every colour goes.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Your 2x2 is made of corners, and nothing else.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.meet2.step2">
+        <source>Every corner has three colours.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.meet2.step3">
+        <source>There are no centres. So the first corner you put down decides where every colour goes.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.title">
@@ -3817,33 +4057,43 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.make">
-        <source>You will make a whole white side, with matching colours round the bottom.</source>
-        <extracomment>First line of a lesson: what the learner will make.</extracomment>
+        <source>Make one side all white, with the colours round it matching.</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step1">
-        <source>Pick any corner with white. Turn your cube so that white is underneath. That is your first corner, done.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Pick a corner with white on it. Hold it so its white faces down. That’s your first corner!</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step2">
-        <source>Find a white corner that shares a colour with it.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Look at the top. Find another corner with white on it.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step3">
-        <source>Spin the top until that corner is above the space where the colours will match.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>It goes next to a corner on the bottom with the same colour. Find that spot.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step4">
-        <source>Hold the space at the front right. Do the Lift until the corner drops in.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn the top layer until your corner is right above that spot.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step5">
-        <source>Do all the corners.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn the whole cube until the spot is at the front, on your right. Keep white underneath.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteSide2.step6">
+        <source>Do the Lift until the corner drops in, white side down.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteSide2.step7">
+        <source>Do the same until the whole bottom is white.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.hintPiece">
@@ -3861,23 +4111,38 @@ F1 opens Help.</source>
         <extracomment>Title of a lesson. A 2x2 lesson: moving the top corners to where they belong.</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message id="learn.lesson.placeCorners2.make">
+        <source>Move each top corner to the right place. It may be twisted. That’s fine.</source>
+        <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="learn.lesson.placeCorners2.step1">
-        <source>A corner is in the right place when its side colours match the ones underneath. Spin the top. All four right? You're done.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>A top corner is in the right place when it has the same colours as the two sides under it.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.step2">
-        <source>If not, spin until exactly one is right. Hold it at the front right and do the Chase until the rest are home.</source>
-        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
+        <source>Turn the top layer. Are all four in the right places? Then you’re done!</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.placeCorners2.step3">
+        <source>If not, turn the top layer until just one is. Hold it at the front, on your right.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.placeCorners2.step4">
+        <source>Do the Chase until all four are in the right places.</source>
+        <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.stuckTitle">
-        <source>Can't get exactly one?</source>
+        <source>Can’t get just one?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.stuck">
-        <source>Do the Chase once, then try again.</source>
+        <source>Do the Chase once. Then try again.</source>
         <extracomment>What to do, under the question before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3912,8 +4177,8 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cube.hint">
-        <source>Swipe a layer to turn it.</source>
-        <extracomment>Small line under the cube on screen. Swipe means to drag a finger (or the mouse) across part of the cube. A layer is one slice of the cube, such as the whole top row of pieces, which turns together. Keep it short: it shares the line with a button.</extracomment>
+        <source>Drag across the cube to turn it.</source>
+        <extracomment>Small line under the cube on screen. Drag means to move a finger (or the mouse) across part of the cube. Keep it short: it shares the line with a button.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cube.keys">
@@ -3922,48 +4187,33 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cube.help">
-        <source>Swipe a layer to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube.</source>
+        <source>Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube.</source>
         <extracomment>What a screen reader says about the cube on screen: how to turn it. The six letters are keys and are not translated.</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message id="learn.cube.did">
+        <source>That was: %1</source>
+        <extracomment>Under the cube on screen, just after the learner has turned it: the turn they made. %1 is that turn as learn.say.* words it, such as 'Turn the left side down'. It must not read as the next thing to do.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="learn.cube.middle">
-        <source>The middle stays put. Swipe along an edge.</source>
-        <extracomment>Said under the cube on screen when someone swipes the middle layer, which does not turn: they should swipe one of the layers at an edge of the cube instead.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.cube.twice">
-        <source>%1 twice</source>
-        <extracomment>A turn made two times over. %1 is a turn as learn.say.* words it, such as 'top left'.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.cube.buttons">
-        <source>Buttons</source>
-        <extracomment>Button under the cube on screen. Shows a button for every turn, for someone who cannot swipe.</extracomment>
+        <source>The middle layer doesn’t turn. Drag one at the outside.</source>
+        <extracomment>Said under the cube on screen when someone drags across the middle, which does not turn: they should drag one of the rows at the outside of the cube instead.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cube.buttons.show">
         <source>Show turn buttons</source>
-        <extracomment>What a screen reader calls learn.cube.buttons while the turn buttons are hidden.</extracomment>
+        <extracomment>Button under the cube on screen. Shows a button for every turn, for someone who cannot drag.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cube.buttons.hide">
         <source>Hide turn buttons</source>
-        <extracomment>What a screen reader calls learn.cube.buttons while the turn buttons are on show.</extracomment>
+        <extracomment>The same button as learn.cube.buttons.show while the turn buttons are on show.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cube.buttons.title">
         <source>Turn buttons</source>
         <extracomment>Heading of the panel of buttons that turn the cube on screen, one for every turn.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.cube.say.backClockwise">
-        <source>back clockwise</source>
-        <extracomment>A turn of the side facing away, said like the phrases of learn.say.*. Clockwise as seen from the front, not from behind.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.cube.say.backAnticlockwise">
-        <source>back anticlockwise</source>
-        <extracomment>See learn.cube.say.backClockwise. US: 'counterclockwise'.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.title">
@@ -4177,7 +4427,7 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.turned">
-        <source>You turned your whole cube round. Only the top should turn.</source>
+        <source>You turned your whole cube round. Only the top layer should turn.</source>
         <extracomment>Last lesson: the learner turned the whole cube to reach the next corner, instead of only its top layer. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4669,96 +4919,6 @@ F1 opens Help.</source>
     <message id="learn.help.wholeCube.idea">
         <source>Do the Twist this many times: %1. Don't turn the whole cube.</source>
         <extracomment>How to put learn.help.wholeCube right. %1 is a number, from 2 to 5 or so. 'The Twist' is learn.pattern.twist.name. Written so that no plural is needed.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.topLeft">
-        <source>Turn the top layer to the left</source>
-        <extracomment>A turn, as a whole instruction. The top layer moves the way its front edge goes: to the left.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.topRight">
-        <source>Turn the top layer to the right</source>
-        <extracomment>A turn, as a whole instruction, like learn.help.turn.topLeft.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.rightUp">
-        <source>Turn the right side up</source>
-        <extracomment>A turn, as a whole instruction. The right side's front edge goes up.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.rightDown">
-        <source>Turn the right side down</source>
-        <extracomment>A turn, as a whole instruction.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.leftUp">
-        <source>Turn the left side up</source>
-        <extracomment>A turn, as a whole instruction.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.leftDown">
-        <source>Turn the left side down</source>
-        <extracomment>A turn, as a whole instruction.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.bottomLeft">
-        <source>Turn the bottom layer to the left</source>
-        <extracomment>A turn, as a whole instruction.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.bottomRight">
-        <source>Turn the bottom layer to the right</source>
-        <extracomment>A turn, as a whole instruction.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.frontClockwise">
-        <source>Turn the front the way a clock goes</source>
-        <extracomment>A turn of the side facing the person, clockwise. Said without the word 'clockwise', which a young child may not know.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.frontAnticlockwise">
-        <source>Turn the front against the clock</source>
-        <extracomment>A turn of the side facing the person, anticlockwise.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.backClockwise">
-        <source>Turn the back the way a clock goes</source>
-        <extracomment>A turn of the side facing away, clockwise as seen from the front.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.backAnticlockwise">
-        <source>Turn the back against the clock</source>
-        <extracomment>A turn of the side facing away, anticlockwise as seen from the front.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.topTwice">
-        <source>Turn the top layer two times</source>
-        <extracomment>A turn made twice, either way.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.bottomTwice">
-        <source>Turn the bottom layer two times</source>
-        <extracomment>A turn made twice, either way.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.leftTwice">
-        <source>Turn the left side two times</source>
-        <extracomment>A turn made twice, either way.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.rightTwice">
-        <source>Turn the right side two times</source>
-        <extracomment>A turn made twice, either way.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.frontTwice">
-        <source>Turn the front two times</source>
-        <extracomment>A turn made twice, either way.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.help.turn.backTwice">
-        <source>Turn the back two times</source>
-        <extracomment>A turn made twice, either way.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.onYourCube">
@@ -5404,96 +5564,6 @@ F1 opens Help.</source>
     <message id="learn.drill.ready.start">
         <source>Start the lesson</source>
         <extracomment>Button: closes this and shows the lesson.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.u1">
-        <source>Turn the top layer to the left.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the top moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.u2">
-        <source>Turn the top layer two times.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the top moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.u3">
-        <source>Turn the top layer to the right.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the top moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.d1">
-        <source>Turn the bottom layer to the right.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the bottom moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.d2">
-        <source>Turn the bottom layer two times.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the bottom moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.d3">
-        <source>Turn the bottom layer to the left.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the bottom moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.r1">
-        <source>Turn the right side up.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the right side moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.r2">
-        <source>Turn the right side two times.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the right side moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.r3">
-        <source>Turn the right side down.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the right side moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.l1">
-        <source>Turn the left side down.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the left side moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.l2">
-        <source>Turn the left side two times.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the left side moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.l3">
-        <source>Turn the left side up.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the left side moves.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.f1">
-        <source>Turn the front clockwise.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Clockwise as seen from the front. US: 'counterclockwise'.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.f2">
-        <source>Turn the front two times.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Clockwise as seen from the front. US: 'counterclockwise'.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.f3">
-        <source>Turn the front anticlockwise.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Clockwise as seen from the front. US: 'counterclockwise'.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.b1">
-        <source>Turn the back anticlockwise.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. The side facing away, clockwise as seen from the front, not from behind. US: 'counterclockwise'.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.b2">
-        <source>Turn the back two times.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. The side facing away, clockwise as seen from the front, not from behind. US: 'counterclockwise'.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message id="learn.drill.turn.b3">
-        <source>Turn the back clockwise.</source>
-        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. The side facing away, clockwise as seen from the front, not from behind. US: 'counterclockwise'.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="store.summary">
