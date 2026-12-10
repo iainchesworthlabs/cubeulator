@@ -351,7 +351,8 @@ Teaching mode. Lane: experience. Spec: `screens/learn.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `learn.path` | The lessons of a course in order, ticked, current and to do | A lesson > `lesson.default`. Back > `home.*` |
+| `learn.path` | The lessons of a course in order: done, the one the learner is up to, and still to do | A step, or **Start** or **Carry on** beside the path when wide > `lesson.default`. The course switch > the other course's path. Back > `home.*` |
+| `learn.course-done` | Every lesson of the course on show is ticked | A step > `lesson.ticked`. **Try the 2x2** (or the 3x3) > `learn.path`. Back > `home.*` |
 
 ### lesson
 
@@ -359,7 +360,11 @@ Teaching mode. Lane: experience. Spec: `screens/lesson.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `lesson.default` | A lesson is open: its words, a picture and the cube | **Check my cube** > `check.looking`. **Help** > `hint.which-piece`. **Practise this** > `drill.on-screen`. A cube that is not far enough along > `comeback.offer`. Back > `learn.path` |
+| `lesson.default` | A lesson not yet done is open: its words, a picture and the cube | **I've done it** > `lesson.celebrating`. **Check my cube** > `check.looking`. **Help** > `hint.which-piece`. **Practise this** > `drill.on-screen`. A cube that is not far enough along > `comeback.offer`. Another step of the path (wide) > that lesson. Back > `learn.path` |
+| `lesson.meet` | The first lesson of a course | The two turns (3x3), or **I've done it** > `lesson.celebrating`. Back > `learn.path` |
+| `lesson.ticked` | A lesson already done is open | **Next lesson** > the next that is not done. Otherwise as `lesson.default` |
+| `lesson.celebrating` | A lesson has just been ticked off | **Next** > `lesson.default`. **All lessons** > `learn.path`. Back > `lesson.ticked` |
+| `lesson.course-done` | The tick that finished a course | **Try the 2x2** (or the 3x3) > `learn.path`. **All lessons** > `learn.course-done`. Back > `lesson.ticked` |
 
 ### check
 
