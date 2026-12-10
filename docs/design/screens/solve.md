@@ -9,22 +9,25 @@
 > on a cube of 4 or more (`solve.skip`), **Previous** and **Next turn** (Right
 > arrow, Space and Enter also step; Left arrow steps back), **Finish** to
 > Complete, **Check the colours** (for a cube that came from a scan; it opens
-> the colours screen, `solve.checkColours`), **Out of step? Rescan**, and a
-> camera view that steps the solution on by itself, says which turn was made
-> wrong, and says when the cube and the picture part (the camera follows a
-> bigger cube's turns too, but cannot see a layer behind the side in view, and
-> then waits for **Next turn**). Not built: the hold step, the pause menu and
-> its sheets, the stage check, timer mode, the 96-high buttons, the three-line
-> instruction block, notation, sound, carrying on after leaving (a solve carried
-> on from History goes straight to its turn, with no camera), and keeping the
-> screen awake. For a screen reader the screen is a pane named by the hold line,
+> the colours screen, `solve.checkColours`), **Out of step? Rescan**, a way to
+> leave (a cross at the leading edge of the bar, `solve.leave`, named
+> `solve.menu.leave`; Esc and Android's Back do the same: to Home, asking
+> nothing), and a camera view that steps the solution on by itself, says which
+> turn was made wrong, and says when the cube and the picture part (the camera
+> follows a bigger cube's turns too, but cannot see a layer behind the side in
+> view, and then waits for **Next turn**). Not built: the hold step, the pause
+> menu and its sheets (the cross stands in for its **Leave this solve**), the
+> stage check, timer mode, the 96-high buttons, the three-line instruction
+> block, notation, sound, **Carry on** on Home (a solve that was left is carried
+> on from History, and goes straight to its turn, with no camera), and keeping
+> the screen awake. For a screen reader the screen is a pane named by the hold line,
 > the cube a graphic named by the turn in words (`solve.a11y.cube`), and each
 > turn is announced with its place in the solve, the stage first when it changes,
 > and what the camera makes of the cube beside it (the turn's direction is
 > clockwise or anticlockwise as the person looks at the side, `solve.a11y.move`,
-> not the design's "to the left"); Tab reaches the method, **Check the colours**,
-> **Previous**, **Next turn** and **Out of step? Rescan** in that order, and the
-> screen's keys act whatever has focus. Esc does nothing here. Where it differs
+> not the design's "to the left"); Tab reaches the cross, the method, **Check the
+> colours**, **Previous**, **Next turn** and **Out of step? Rescan** in that
+> order, and the screen's keys act whatever has focus. Where it differs
 > from this page: the cube can be dragged, and the camera follows the turns,
 > which the spec lists as later. Every word on it asks for its string by id,
 > and where the screen and this page worded a thing differently the owner

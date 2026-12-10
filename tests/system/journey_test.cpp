@@ -29,6 +29,7 @@
 #include <QQuickWindow>
 #include <QRegularExpression>
 #include <QThreadPool>
+#include <QVariantMap>
 
 namespace {
 
@@ -282,6 +283,60 @@ TEST_CASE("the solve screen has a way out that reads the cube again", "[system][
     }
     app.click("scan.size.auto");
     REQUIRE(app.wait_for([&]() { return scan.autoSize(); }));
+}
+
+TEST_CASE("a solve can be left part-way, and carried on from the history", "[system][solve]") {
+    const Layout layout = GENERATE(Layout::wide, Layout::narrow);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = App::fresh(App::Start::elsewhere);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        app.resize(size_for(layout));
+        auto& solve = app.runtime().solve();
+        auto& history = app.runtime().history();
+        history.clear();
+
+        solve.solveCube(cube::systest::scramble(23));
+        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+        // As after a scan. (Carrying a solve on, below, leaves it off.)
+        REQUIRE(app.app_state().setProperty("solveCamera", true));
+        app.go("solve");
+        app.settle();
+        REQUIRE(app.wait_for([&]() { return FakeCamera::instance().capturing(); }));
+        app.click("solve.next");
+        REQUIRE(app.wait_for([&]() { return solve.moveIndex() == 1; }, 15'000));
+
+        // The button asks nothing: Home, with the camera let go and the place kept.
+        app.click("solve.leave");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
+        REQUIRE(app.wait_for([&]() { return !FakeCamera::instance().capturing(); }));
+        REQUIRE(history.count() == 1);
+        CHECK(history.entries().first().toMap().value("turn").toInt() == 1);
+        CHECK_FALSE(history.entries().first().toMap().value("finished").toBool());
+
+        // Carried on from there, and left again by Esc, then by Android's back key.
+        for (const Qt::Key way_out : {Qt::Key_Escape, Qt::Key_Back}) {
+            app.click("launch.solveHistory");
+            REQUIRE(app.wait_for([&]() { return app.screen() == "history"; }));
+            app.pump(80);
+            app.click("history.row1");
+            REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
+            REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+            app.settle();
+            CHECK(solve.moveIndex() == 1);
+
+            app.key(way_out);
+            REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
+        }
+        CHECK(history.count() == 1);
+        history.clear();
+        REQUIRE(app.app_state().setProperty("solveCamera", true));
+
+        const auto warnings = cube::systest::take_qml_warnings();
+        for (const auto& warning : warnings) {
+            UNSCOPED_INFO(warning.where.toStdString() << ": " << warning.message.toStdString());
+        }
+        CHECK(warnings.empty());
+    }
 }
 
 TEST_CASE("cancelling mid-scan returns to launch and lets go of the camera", "[system][scan]") {

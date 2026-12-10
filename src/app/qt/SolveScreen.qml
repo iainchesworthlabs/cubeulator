@@ -389,6 +389,13 @@ Rectangle {
             AppState.screen = "complete";
     }
 
+    // Gives the solve up for now, and goes Home. It asks nothing
+    // (docs/design/brief.md, D5): the history already has a solve that has been
+    // started, at the turn it has reached, and carries it on from there.
+    function leaveSolve() {
+        AppState.goLaunch();
+    }
+
     // Hands are on the cube, not the mouse.
     focus: true
     Component.onCompleted: {
@@ -415,6 +422,9 @@ Rectangle {
     Keys.onSpacePressed: next()
     Keys.onReturnPressed: next()
     Keys.onLeftPressed: previous()
+    Keys.onEscapePressed: leaveSolve()
+    // Android's back key.
+    Keys.onBackPressed: leaveSolve()
 
     // ---- header -------------------------------------------------------------
     Item {
@@ -425,7 +435,8 @@ Rectangle {
         // Every move is named for a side as held this way; without it the
         // moves mean nothing.
         Text {
-            anchors.left: parent.left; anchors.leftMargin: Theme.space3
+            // The button that leaves the solve is at this edge.
+            anchors.left: parent.left; anchors.leftMargin: quit.width + 2 * Theme.space1
             anchors.right: progress.left
             // Wide, the way-out button sits between this and the count.
             anchors.rightMargin: Theme.space3 + (root.wide ? leave.width + Theme.space3 : 0)
@@ -445,6 +456,21 @@ Rectangle {
             font.family: Theme.fontMono; font.pixelSize: 13; color: Theme.ink
         }
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 2; color: Theme.divider }
+    }
+
+    // The way out of the solve altogether. Not part of the header, so that it can
+    // sit over the cover that is up while a solution is worked out: that is a wait
+    // a person may want out of too.
+    AppButton {
+        id: quit
+        objectName: "solve.leave"
+        anchors.left: parent.left; anchors.leftMargin: Theme.space1
+        y: (header.height - height) / 2
+        z: 1
+        width: 40; height: 40
+        variant: "ghost"; leadingIcon: "cross"
+        accessibleName: qsTrId("solve.menu.leave")
+        onClicked: root.leaveSolve()
     }
 
     // ---- the cube -----------------------------------------------------------
