@@ -139,6 +139,11 @@
 #   CUBEULATOR_PLATFORM_SOURCES        Compiled into cube_platform: one
 #                                      implementation of every interfaces/
 #                                      header (and of the detail/ seams).
+#   CUBEULATOR_PLATFORM_SPEECH_SOURCES The platform's own way of reading aloud,
+#                                      compiled into cube_app_controllers
+#                                      (src/app/qt/learn/speech/files.cmake):
+#                                      the browser's speech. Empty where Qt
+#                                      TextToSpeech does it.
 #   CUBEULATOR_PLATFORM_LINK_LIBRARIES System libraries cube_platform needs.
 #   CUBEULATOR_PLATFORM_QT_LINK_LIBRARIES
 #                                      Qt libraries cube_platform needs, linked
