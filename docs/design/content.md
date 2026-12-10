@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-1090 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+1091 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -416,6 +416,7 @@ Review the solution.
 | `permission.refused.body` | Cubeulator cannot scan without the camera. You can allow it in your device's settings, or enter the colours by hand. | Body. |
 | `permission.askAgain` | Ask again | Button. Tries the system prompt once more. |
 | `permission.system.camera` | Cubeulator uses the camera to read the colours on your cube. Pictures stay on this device. | The reason shown by iOS and macOS inside their own permission prompt (NSCameraUsageDescription). One or two sentences. |
+| `permission.system.microphone` | Cubeulator does not record sound. Sound is only used to read lessons aloud. | The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud. |
 
 #### `scan`
 

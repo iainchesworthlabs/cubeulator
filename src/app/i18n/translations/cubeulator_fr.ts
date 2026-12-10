@@ -800,6 +800,11 @@ Entre vos mains.</translation>
         <extracomment>The reason shown by iOS and macOS inside their own permission prompt (NSCameraUsageDescription). One or two sentences.</extracomment>
         <translation>Cubeulator utilise la caméra pour lire les couleurs de votre cube. Les images restent sur cet appareil.</translation>
     </message>
+    <message id="permission.system.microphone">
+        <source>Cubeulator does not record sound. Sound is only used to read lessons aloud.</source>
+        <extracomment>The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="scan.title.starting">
         <source>Starting the camera…</source>
         <extracomment>Headline on the scan screen.</extracomment>
