@@ -69,7 +69,7 @@ edit, done once.
 | **P7** | Trial: checking from only some sides | a spike and a note in `docs/investigations/` | Measured on real recordings; says **use it** or **always scan all six** |
 
 Start P1, P2, P3 and P4 first. P5, P6 and P7 take slots as they free up.
-**P1, P2, P4 and P7 are merged** (2026-12-10), and the maintainer has approved
+**P1, P2, P4, P6 and P7 are merged** (2026-12-10), and the maintainer has approved
 P4's art. P7's answer is **always scan all six**
 ([the note](../../investigations/2026-12-10-teach-partial-check.md)). It also
 found that today's scan never finishes on a solved 2x2, which P8 has to fix: see
@@ -88,14 +88,14 @@ repair step, so "take me there" is following `next_step` while `check` says
 |---|---|---|---|
 | **P8** | Check my cube | P7 | All four answers reachable in tests with the fake camera |
 | **P9** | Help in three layers, with Show me followed by the camera | | A learner can finish both courses on Show me alone |
-| **P10** | Practise this, and coming back (warm up, take me there, on-screen) | P6 | Drills work on screen and on a real cube (the two Twist lessons on screen only, L15); leaving loses nothing |
+| **P10** | Practise this, and coming back (warm up, take me there, on-screen) | P6 | Drills work on screen and on a real cube (the two Twist lessons on screen only, L15); leaving loses nothing. `TurnableCube` is always yellow up and green in front, so a 2x2 drill needs it to hold the cube as `Step.up` and `Step.front` say: P10 may change it |
 
 ### Wave 3: finishing
 
 | id | package | done when |
 |---|---|---|
 | **P11** | Translations into the other eight languages. Needs the maintainer's OK on the English | The i18n tests pass; right-to-left screens checked |
-| **P12** | Accessibility pass, tour tests, user guide, privacy page, one changelog fragment, update `../brief.md` | The gate passes |
+| **P12** | Accessibility pass, tour tests, user guide, privacy page, one changelog fragment, update `../brief.md`; find out why the "family's device" system test can take 975 s on a busy disk, near its shard's limit | The gate passes |
 | **P13** | Release candidate | The maintainer has learned a step from it with a real cube, ideally watching someone new; then the one pull request |
 
 ## Interfaces
