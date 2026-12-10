@@ -69,7 +69,7 @@ edit, done once.
 | **P7** | Trial: checking from only some sides | a spike and a note in `docs/investigations/` | Measured on real recordings; says **use it** or **always scan all six** |
 
 Start P1, P2, P3 and P4 first. P5, P6 and P7 take slots as they free up.
-**P1, P2, P4, P6 and P7 are merged** (2026-12-10), and the maintainer has approved
+**P1 to P7 are merged** (2026-12-10), and the maintainer has approved
 P4's art. P7's answer is **always scan all six**
 ([the note](../../investigations/2026-12-10-teach-partial-check.md)). It also
 found that today's scan never finishes on a solved 2x2, which P8 has to fix: see
@@ -445,6 +445,20 @@ cmake --build D:/cubeulator-build/teach-web-$id --parallel 8
 ```
 
 Serve its `bin` folder with `python -m http.server` and open it on `localhost`.
+
+## To settle before release
+
+Raised by read aloud (P5), none checkable on this machine:
+
+- **App Store:** the app now links Qt Multimedia, which may make an upload
+  demand a microphone usage string (inferred, not seen).
+- iPhone and iPad: the speech plugin names in `platform/ios/platform.cmake` are
+  unconfirmed, and the ring/silent switch may mute speech.
+- Linux: the new package dependencies (`libspeechd2`, `libpulse0`) and CI lines
+  have not run.
+- Android 11 and later wants a `<queries>` entry for speech services in the
+  manifest; it is not there.
+- Nobody has heard it yet: everything ran at volume zero.
 
 ## The one trip to GitHub
 
