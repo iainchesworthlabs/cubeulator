@@ -11,6 +11,10 @@ set_source_files_properties(qt/learn/path/LessonText.qml PROPERTIES
     QT_QML_SINGLETON_TYPE TRUE)
 
 qt_target_qml_sources(cube_app_qml QML_FILES
+    qt/learn/path/Celebration.qml
+    qt/learn/path/GoalCube.qml
     qt/learn/path/LearnScreen.qml
     qt/learn/path/LessonScreen.qml
-    qt/learn/path/LessonText.qml)
+    qt/learn/path/LessonText.qml
+    qt/learn/path/LessonWords.qml
+    qt/learn/path/PathList.qml)

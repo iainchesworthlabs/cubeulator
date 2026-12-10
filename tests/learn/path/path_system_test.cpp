@@ -1,52 +1,534 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Learn, in the real app: from Home to the path, into a lesson and back.
+// Learn, in the real app: the path and the lesson, with every control on them
+// pressed in both layouts (path_reach.cpp is what the reach gate wants seen).
 
 #include "app.hpp"
+#include "diagnostics.hpp"
 
+#include "app_runtime.hpp"
+#include "learn/cards/learner_store.hpp"
 #include "learn/path/learn_controller.hpp"
+
+#include <cube/learner/learner.hpp>
+#include <cube/teach/teach.hpp>
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
 #include <QCoreApplication>
 #include <QMetaObject>
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QRectF>
+#include <QString>
 #include <QVariant>
+
+#include <cstdint>
+
+namespace {
 
 using cube::app::LearnController;
 using cube::systest::App;
 using cube::systest::Layout;
 
+[[nodiscard]] QSize size_for(Layout layout) {
+    return layout == Layout::wide ? cube::systest::kDesktop : cube::systest::kPhone;
+}
+
+[[nodiscard]] constexpr std::uint32_t bit(LearnController::Lesson lesson) {
+    return 1U << static_cast<unsigned>(lesson);
+}
+
+constexpr std::uint32_t kEveryLesson = (1U << cube::teach::kLessonCount) - 1U;
+
+[[nodiscard]] LearnController& learn(App& app) {
+    return app.runtime().controllers().learn;
+}
+
+// The learner with these lessons ticked and this one last open. The app is one
+// for the whole run, so every case says where it starts from.
+void set_learner(App& app, std::uint32_t ticked, LearnController::Lesson last) {
+    auto& store = app.runtime().controllers().learners;
+    cube::teach::Learner learner = store.currentLearner();
+    learner.ticked = ticked;
+    learner.last = static_cast<cube::teach::LessonId>(last);
+    store.update(learner);
+    learn(app).endCelebration();
+    learn(app).setCourse(last >= LearnController::Meet2 ? LearnController::Cube2
+                                                        : LearnController::Cube3);
+}
+
+[[nodiscard]] bool is_ticked(App& app, LearnController::Lesson lesson) {
+    return (app.runtime().controllers().learners.currentLearner().ticked & bit(lesson)) != 0U;
+}
+
+void wait_for_screen(App& app, const char* name) {
+    INFO("waiting for the " << name << " screen");
+    REQUIRE(app.wait_for([&]() { return app.screen() == name; }));
+    app.pump(120);
+}
+
+void wait_for_lesson(App& app, LearnController::Lesson lesson) {
+    INFO("waiting for lesson " << static_cast<int>(lesson));
+    REQUIRE(
+        app.wait_for([&]() { return app.screen() == "lesson" && learn(app).lesson() == lesson; }));
+    app.pump(120);
+}
+
+void wait_for_control(App& app, const char* name) {
+    INFO("waiting for " << name);
+    REQUIRE(app.wait_for([&]() { return app.find(name) != nullptr; }));
+    // Long enough for the reach gate to see what is on screen with it.
+    app.pump(150);
+}
+
+[[nodiscard]] QString text_of(App& app, const char* name) {
+    QQuickItem* item = app.find(name);
+    INFO("no visible item named " << name);
+    REQUIRE(item != nullptr);
+    return item->property("text").toString();
+}
+
+[[nodiscard]] QString panel(App& app) {
+    return app.app_state().property("lessonPanel").toString();
+}
+
+[[nodiscard]] QRectF box_of(App& app, const char* name) {
+    QQuickItem* item = app.find(name);
+    INFO("no visible item named " << name);
+    REQUIRE(item != nullptr);
+    return item->mapRectToScene(item->boundingRect());
+}
+
+// The path on show, with the learner as given.
+App& at_path(Layout layout, std::uint32_t ticked = 0U,
+             LearnController::Lesson last = LearnController::Meet3) {
+    App& app = App::fresh(App::Start::elsewhere);
+    set_learner(app, ticked, last);
+    app.resize(size_for(layout));
+    app.go("learn");
+    app.pump(120);
+    return app;
+}
+
+void expect_no_qml_warnings() {
+    const auto warnings = cube::systest::take_qml_warnings();
+    for (const auto& warning : warnings) {
+        UNSCOPED_INFO(warning.where.toStdString() << ": " << warning.message.toStdString());
+    }
+    CHECK(warnings.empty());
+}
+
+}  // namespace
+
 TEST_CASE("Learn opens the path from Home, and back leads home", "[system][learn]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
         App& app = App::fresh();
-        app.resize(layout == Layout::wide ? cube::systest::kDesktop : cube::systest::kPhone);
+        set_learner(app, 0U, LearnController::Meet3);
+        app.resize(size_for(layout));
 
         app.click("launch.learn");
-        REQUIRE(app.wait_for([&]() { return app.screen() == "learn"; }));
+        wait_for_screen(app, "learn");
         CHECK(app.find("learn.path") != nullptr);
         app.click("learn.back");
-        REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
+        wait_for_screen(app, "launch");
     }
 }
 
-TEST_CASE("a lesson opens under its title, and back leads to the path", "[system][learn]") {
+TEST_CASE("the switch chooses the course, and the path lists its lessons", "[system][learn]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
-        App& app = App::fresh(App::Start::elsewhere);
-        app.resize(layout == Layout::wide ? cube::systest::kDesktop : cube::systest::kPhone);
-        app.go("learn");
+        App& app = at_path(layout);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        wait_for_control(app, "learn.row9");
+        CHECK(app.find("learn.row10") == nullptr);
+        CHECK(app.find("learn.course3")->property("checked").toBool());
 
-        // No control opens a lesson until the path lists them (path_reach.cpp).
-        REQUIRE(QMetaObject::invokeMethod(
-            &app.app_state(), "openLesson",
-            Q_ARG(QVariant, QVariant(static_cast<int>(LearnController::Daisy)))));
-        REQUIRE(app.wait_for([&]() { return app.screen() == "lesson"; }));
-        app.pump(80);
-        CHECK(app.find_text(qtTrId("learn.lesson.daisy.title")) != nullptr);
+        app.click("learn.course2");
+        REQUIRE(app.wait_for([&]() { return app.find("learn.row5") == nullptr; }));
+        CHECK(learn(app).course() == LearnController::Cube2);
+        wait_for_control(app, "learn.row4");
+        CHECK(app.find("learn.course2")->property("checked").toBool());
+        CHECK_FALSE(app.find("learn.course3")->property("checked").toBool());
 
-        app.click("lesson.back");
-        REQUIRE(app.wait_for([&]() { return app.screen() == "learn"; }));
+        app.click("learn.course3");
+        wait_for_control(app, "learn.row9");
+        CHECK(learn(app).course() == LearnController::Cube3);
+        expect_no_qml_warnings();
     }
+}
+
+TEST_CASE("a step of the path opens its lesson, and back leads to the path", "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        wait_for_control(app, "learn.row2");
+
+        app.click("learn.row2");
+        wait_for_lesson(app, LearnController::Daisy);
+        CHECK(text_of(app, "lesson.title") == qtTrId("learn.lesson.daisy.title"));
+        app.click("lesson.back");
+        wait_for_screen(app, "learn");
+
+        // By the keys: Tab to a step, Down to the one after, Return to open it,
+        // and Esc to come back.
+        for (int i = 0; i < 20 && app.focus_name() != "learn.row3"; ++i) {
+            app.key(Qt::Key_Tab);
+        }
+        REQUIRE(app.focus_name() == "learn.row3");
+        app.key(Qt::Key_Down);
+        CHECK(app.focus_name() == "learn.row4");
+        app.key(Qt::Key_Up);
+        CHECK(app.focus_name() == "learn.row3");
+        app.press_focused();
+        wait_for_lesson(app, LearnController::WhiteCross);
+        app.key(Qt::Key_Escape);
+        wait_for_screen(app, "learn");
+    }
+}
+
+TEST_CASE("when wide, the lesson the learner is up to is beside the path", "[system][learn]") {
+    App& app = at_path(Layout::wide);
+    wait_for_control(app, "learn.start");
+    CHECK(text_of(app, "learn.upNext") == qtTrId("learn.lesson.meet3.title"));
+    CHECK(text_of(app, "learn.start") == qtTrId("learn.path.start"));
+
+    set_learner(app, bit(LearnController::Meet3) | bit(LearnController::Daisy),
+                LearnController::WhiteCross);
+    app.pump(150);
+    CHECK(text_of(app, "learn.upNext") == qtTrId("learn.lesson.whiteCross.title"));
+    CHECK(text_of(app, "learn.start") == qtTrId("common.carryOn"));
+    app.click("learn.start");
+    wait_for_lesson(app, LearnController::WhiteCross);
+
+    // A narrow window has the path alone.
+    app.app_state().setProperty("screen", "learn");
+    app.resize(cube::systest::kPhone);
+    app.pump(150);
+    CHECK(app.find("learn.start") == nullptr);
+    CHECK(app.find("learn.path") != nullptr);
+}
+
+TEST_CASE("Check, Help and Practise open over a lesson, and back closes them", "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        wait_for_control(app, "learn.row2");
+        app.click("learn.row2");
+        wait_for_lesson(app, LearnController::Daisy);
+
+        const struct {
+            const char* button;
+            const char* panel;
+        } ways[] = {{"lesson.check", "check"}, {"lesson.help", "help"}, {"lesson.drill", "drill"}};
+        for (const auto& way : ways) {
+            INFO(way.button);
+            app.click(way.button);
+            CHECK(panel(app) == way.panel);
+            app.pump(150);
+            // The panel covers the lesson: nothing under it can be pressed.
+            CHECK(app.find(way.button) == nullptr);
+
+            app.click("lesson.back");
+            CHECK(panel(app).isEmpty());
+            REQUIRE(app.screen() == "lesson");
+            wait_for_control(app, way.button);
+        }
+        // Esc closes a panel too, and then the lesson.
+        app.click("lesson.help");
+        app.pump(80);
+        app.key(Qt::Key_Escape);
+        CHECK(panel(app).isEmpty());
+        CHECK(app.screen() == "lesson");
+        app.key(Qt::Key_Escape);
+        wait_for_screen(app, "learn");
+    }
+}
+
+TEST_CASE("I've done it ticks the lesson, celebrates and offers the next", "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        wait_for_control(app, "learn.row2");
+        app.click("learn.row2");
+        wait_for_lesson(app, LearnController::Daisy);
+        CHECK(app.find("lesson.next") == nullptr);
+
+        app.click("lesson.done");
+        CHECK(is_ticked(app, LearnController::Daisy));
+        wait_for_control(app, "lesson.celebrate.next");
+        CHECK(text_of(app, "lesson.celebrate.headline") == qtTrId("learn.lesson.wellDone"));
+        CHECK(app.find("lesson.celebrate.otherCourse") == nullptr);
+        CHECK(app.find("lesson.check") == nullptr);
+        app.click("lesson.celebrate.next");
+        wait_for_lesson(app, LearnController::WhiteCross);
+        CHECK(learn(app).celebrating() == -1);
+
+        // The daisy again, done now: Next lesson where I've done it was.
+        app.click("lesson.back");
+        wait_for_screen(app, "learn");
+        wait_for_control(app, "learn.row2");
+        app.click("learn.row2");
+        wait_for_lesson(app, LearnController::Daisy);
+        CHECK(app.find("lesson.done") == nullptr);
+        CHECK(app.find("lesson.ticked") != nullptr);
+        app.click("lesson.next");
+        wait_for_lesson(app, LearnController::WhiteCross);
+
+        // Back puts a celebration away and stays on the lesson.
+        app.click("lesson.done");
+        wait_for_control(app, "lesson.celebrate.path");
+        app.click("lesson.back");
+        CHECK(app.screen() == "lesson");
+        CHECK(learn(app).celebrating() == -1);
+        wait_for_control(app, "lesson.next");
+
+        // And All lessons goes to the path.
+        app.click("lesson.next");
+        wait_for_lesson(app, LearnController::WhiteCorners);
+        app.click("lesson.done");
+        wait_for_control(app, "lesson.celebrate.path");
+        app.click("lesson.celebrate.path");
+        wait_for_screen(app, "learn");
+        CHECK(learn(app).celebrating() == -1);
+        expect_no_qml_warnings();
+    }
+}
+
+TEST_CASE("finishing a course gets the bigger celebration, and offers the other",
+          "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        constexpr std::uint32_t kAllButTheLast = bit(LearnController::Meet2) |
+                                                 bit(LearnController::WhiteSide2) |
+                                                 bit(LearnController::PlaceCorners2);
+        App& app = at_path(layout, kAllButTheLast, LearnController::TwistCorners2);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        wait_for_control(app, "learn.row4");
+        app.click("learn.row4");
+        wait_for_lesson(app, LearnController::TwistCorners2);
+
+        app.click("lesson.done");
+        wait_for_control(app, "lesson.celebrate.otherCourse");
+        CHECK(text_of(app, "lesson.celebrate.headline") == qtTrId("learn.course.cube2.done"));
+        CHECK(app.find("lesson.celebrate.next") == nullptr);
+        app.click("lesson.celebrate.otherCourse");
+        wait_for_screen(app, "learn");
+        CHECK(learn(app).course() == LearnController::Cube3);
+
+        // The finished course says so on the path.
+        wait_for_control(app, "learn.course2");
+        app.click("learn.course2");
+        app.pump(200);
+        if (layout == Layout::wide) {
+            CHECK(text_of(app, "learn.upNext") == qtTrId("learn.course.cube2.done"));
+            CHECK(app.find("learn.start") == nullptr);
+            wait_for_control(app, "learn.otherCourse");
+            app.click("learn.otherCourse");
+            CHECK(learn(app).course() == LearnController::Cube3);
+        } else {
+            CHECK(app.find_text(qtTrId("learn.course.cube2.done")) != nullptr);
+        }
+
+        // With both courses done there is no other to offer.
+        set_learner(app, kEveryLesson & ~bit(LearnController::TwistCorners2),
+                    LearnController::TwistCorners2);
+        app.pump(150);
+        wait_for_control(app, "learn.row4");
+        app.click("learn.row4");
+        wait_for_lesson(app, LearnController::TwistCorners2);
+        app.click("lesson.done");
+        wait_for_control(app, "lesson.celebrate.path");
+        CHECK(app.find("lesson.celebrate.otherCourse") == nullptr);
+        app.click("lesson.celebrate.path");
+        wait_for_screen(app, "learn");
+        CHECK(app.find("learn.otherCourse") == nullptr);
+        expect_no_qml_warnings();
+    }
+}
+
+TEST_CASE("two turns on the cube finish Meet your cube", "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        wait_for_control(app, "learn.row1");
+        app.click("learn.row1");
+        wait_for_lesson(app, LearnController::Meet3);
+        // Nothing to check, ask help with or practise.
+        CHECK(app.find("lesson.check") == nullptr);
+        CHECK(app.find("lesson.help") == nullptr);
+        CHECK(app.find("lesson.drill") == nullptr);
+        CHECK(app.find("lesson.done") != nullptr);
+        QQuickItem* cube = app.find("lesson.turnable");
+        REQUIRE(cube != nullptr);
+
+        // What the cube says when a side of it is turned (TurnableCube.turned).
+        const auto turn = [&](const char* face, int turns) {
+            REQUIRE(
+                QMetaObject::invokeMethod(cube, "turned", Q_ARG(QString, face), Q_ARG(int, turns)));
+            app.pump(60);
+        };
+        turn("R", 3);  // right down, which is not asked for
+        turn("U", 1);
+        CHECK_FALSE(is_ticked(app, LearnController::Meet3));
+        turn("R", 1);
+        CHECK(is_ticked(app, LearnController::Meet3));
+        wait_for_control(app, "lesson.celebrate.next");
+        app.click("lesson.celebrate.next");
+        wait_for_lesson(app, LearnController::Daisy);
+
+        // I've done it does as well.
+        set_learner(app, 0U, LearnController::Meet3);
+        app.go("learn");
+        wait_for_control(app, "learn.row1");
+        app.click("learn.row1");
+        wait_for_lesson(app, LearnController::Meet3);
+        app.click("lesson.done");
+        CHECK(is_ticked(app, LearnController::Meet3));
+        expect_no_qml_warnings();
+    }
+}
+
+TEST_CASE("a lesson's cube can be looked round, by dragging and with the keys", "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        wait_for_control(app, "learn.row2");
+        app.click("learn.row2");
+        wait_for_lesson(app, LearnController::Daisy);
+        QQuickItem* cube = app.find("lesson.cube");
+        REQUIRE(cube != nullptr);
+        app.drag(cube, QPoint(60, 20));
+
+        const double yaw = cube->property("viewYaw").toDouble();
+        const double pitch = cube->property("viewPitch").toDouble();
+        cube->forceActiveFocus(Qt::TabFocusReason);
+        app.key(Qt::Key_Left);
+        CHECK(cube->property("viewYaw").toDouble() == yaw + 30);
+        app.key(Qt::Key_Right);
+        CHECK(cube->property("viewYaw").toDouble() == yaw);
+        app.key(Qt::Key_Down);
+        CHECK(cube->property("viewPitch").toDouble() == pitch - 30);
+        // No further than from straight above.
+        for (int i = 0; i < 8; ++i) {
+            app.key(Qt::Key_Up);
+        }
+        CHECK(cube->property("viewPitch").toDouble() == 90);
+        app.key(Qt::Key_Escape);
+        wait_for_screen(app, "learn");
+    }
+}
+
+TEST_CASE("when wide, the path stays beside a lesson and opens another", "[system][learn]") {
+    App& app = at_path(Layout::wide);
+    static_cast<void>(cube::systest::take_qml_warnings());
+    wait_for_control(app, "learn.row2");
+    app.click("learn.row2");
+    wait_for_lesson(app, LearnController::Daisy);
+    wait_for_control(app, "lesson.path");
+
+    app.click("lesson.row4");
+    wait_for_lesson(app, LearnController::WhiteCorners);
+    CHECK(text_of(app, "lesson.title") == qtTrId("learn.lesson.whiteCorners.title"));
+
+    app.resize(cube::systest::kPhone);
+    app.pump(150);
+    CHECK(app.find("lesson.path") == nullptr);
+    expect_no_qml_warnings();
+}
+
+TEST_CASE("a lesson lays itself out for the room there is", "[system][learn][layout]") {
+    App& app = at_path(Layout::narrow);
+    wait_for_control(app, "learn.row2");
+    app.click("learn.row2");
+    wait_for_lesson(app, LearnController::Daisy);
+    QQuickItem* cube = app.find("lesson.cube");
+    REQUIRE(cube != nullptr);
+
+    const struct {
+        const char* what;
+        QSize size;
+        bool path;    // down the leading side
+        bool beside;  // the words beside the cube, not under it
+    } rooms[] = {
+        {"a phone", {390, 844}, false, false},
+        {"an iPad held upright", {834, 1210}, true, false},
+        {"an iPad on its side", {1210, 834}, true, true},
+        {"a desktop window", {900, 640}, true, true},
+        {"a phone again", {390, 844}, false, false},
+    };
+    for (const auto& room : rooms) {
+        INFO(room.what);
+        app.resize(room.size);
+        app.pump(150);
+        CHECK((app.find("lesson.path") != nullptr) == room.path);
+        const QRectF stage = box_of(app, "lesson.stage");
+        const QRectF words = box_of(app, "lesson.words");
+        if (room.beside) {
+            CHECK(words.right() <= stage.left() + 0.5);
+        } else {
+            CHECK(stage.bottom() <= words.top() + 0.5);
+        }
+        if (room.path) {
+            CHECK(box_of(app, "lesson.path").right() <= words.left() + 0.5);
+        }
+        // Check and Help at the very bottom, under the thumbs.
+        const QRectF check = box_of(app, "lesson.check");
+        CHECK(check.bottom() >= room.size.height() - 20);
+        CHECK(check.bottom() <= room.size.height());
+        CHECK(box_of(app, "lesson.help").top() == check.top());
+        // The same cube, moved: turning an iPad does not make it again.
+        CHECK(app.find("lesson.cube") == cube);
+    }
+}
+
+TEST_CASE("the arrow keys scroll a lesson's words", "[system][learn]") {
+    App& app = at_path(Layout::narrow);
+    wait_for_control(app, "learn.row2");
+    app.click("learn.row2");
+    wait_for_lesson(app, LearnController::Daisy);
+    QQuickItem* words = app.find("lesson.words");
+    REQUIRE(words != nullptr);
+    REQUIRE(words->property("contentHeight").toDouble() > words->height());
+    app.key(Qt::Key_Down);
+    CHECK(words->property("contentY").toDouble() > 0);
+    app.key(Qt::Key_Up);
+    CHECK(words->property("contentY").toDouble() == 0);
+}
+
+TEST_CASE("every lesson opens with its words and nothing to complain of", "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        for (int number = 0; number < static_cast<int>(cube::teach::kLessonCount); ++number) {
+            INFO("lesson " << number);
+            REQUIRE(QMetaObject::invokeMethod(&app.app_state(), "openLesson",
+                                              Q_ARG(QVariant, QVariant(number))));
+            wait_for_lesson(app, static_cast<LearnController::Lesson>(number));
+            // An id on show is a string that was never written.
+            CHECK_FALSE(text_of(app, "lesson.title").startsWith("learn."));
+            CHECK(app.find("lesson.words") != nullptr);
+        }
+        expect_no_qml_warnings();
+    }
+}
+
+TEST_CASE("with less motion the celebration is a still picture", "[system][learn]") {
+    App& app = at_path(Layout::narrow);
+    app.settings_state().setProperty("motion", "reduced");
+    wait_for_control(app, "learn.row2");
+    app.click("learn.row2");
+    wait_for_lesson(app, LearnController::Daisy);
+    app.click("lesson.done");
+    QQuickItem* holder = app.find("lesson.celebration");
+    REQUIRE(holder != nullptr);
+    auto* celebration = qvariant_cast<QQuickItem*>(holder->property("item"));
+    REQUIRE(celebration != nullptr);
+    // All the way out at once, and it stays there.
+    CHECK(celebration->property("burst").toDouble() == 1.0);
 }
