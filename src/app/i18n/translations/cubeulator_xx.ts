@@ -2965,6 +2965,46 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <extracomment>Title of the screen that lists the lessons in order.</extracomment>
         <translation>[Léàrn ~~]</translation>
     </message>
+    <message id="learn.path.list">
+        <source>Lessons</source>
+        <extracomment>What a screen reader calls the list of lessons.</extracomment>
+        <translation>[Léssõns ~~~]</translation>
+    </message>
+    <message id="learn.path.done">
+        <source>Done</source>
+        <extracomment>Under a lesson in the list: the learner has done this one.</extracomment>
+        <translation>[Dõné ~~]</translation>
+    </message>
+    <message id="learn.path.here">
+        <source>You are here</source>
+        <extracomment>Under a lesson in the list: the one the learner is up to.</extracomment>
+        <translation>[Yõû àré héré ~~~~~]</translation>
+    </message>
+    <message id="learn.path.toDo">
+        <source>Not done yet</source>
+        <extracomment>Under a lesson in the list: the learner has still to do this one.</extracomment>
+        <translation>[Nõt dõné yét ~~~~~]</translation>
+    </message>
+    <message id="learn.path.step">
+        <source>Lesson %1: %2. %3</source>
+        <extracomment>What a screen reader says for a lesson in the list. %1 is its number, %2 its title, %3 one of learn.path.done, learn.path.here or learn.path.toDo.</extracomment>
+        <translation>[Léssõn %1: %2. %3 ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.path.solved">
+        <source>Solved</source>
+        <extracomment>The end of the list of lessons: where they lead, a solved cube.</extracomment>
+        <translation>[Sõlvéd ~~]</translation>
+    </message>
+    <message id="learn.path.upNext">
+        <source>Up next</source>
+        <extracomment>Small heading above the lesson the learner is up to.</extracomment>
+        <translation>[Ûp néxt ~~~]</translation>
+    </message>
+    <message id="learn.path.start">
+        <source>Start</source>
+        <extracomment>Button that opens the first lesson of a course.</extracomment>
+        <translation>[Stàrt ~~]</translation>
+    </message>
     <message id="learn.course.cube3">
         <source>The 3x3 course</source>
         <extracomment>Name of the set of lessons for a cube with three squares along each edge.</extracomment>
@@ -2984,6 +3024,31 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <source>A 2x2 is a 3x3 with only the corners, so it uses three patterns a 3x3 learner already knows: the Lift, the Chase and the Twist. It is also a good place to start.</source>
         <extracomment>Introduces the 2x2 course. Use the pattern names as learn.pattern.*.name have them.</extracomment>
         <translation>[À 2x2 îs à 3x3 wîth õnly thé cõrnérs, sõ ît ûsés thréé pàttérns à 3x3 léàrnér àlréàdy knõws: thé Lîft, thé Chàsé ànd thé Twîst. Ît îs àlsõ à gõõd plàcé tõ stàrt. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.course.cube3.done">
+        <source>You can solve the 3x3!</source>
+        <extracomment>Heading when every lesson of the 3x3 course has been done.</extracomment>
+        <translation>[Yõû càn sõlvé thé 3x3! ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.course.cube2.done">
+        <source>You can solve the 2x2!</source>
+        <extracomment>Heading when every lesson of the 2x2 course has been done.</extracomment>
+        <translation>[Yõû càn sõlvé thé 2x2! ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.course.allDone">
+        <source>You have done every lesson of this course. Brilliant.</source>
+        <extracomment>Under learn.course.cube3.done or learn.course.cube2.done.</extracomment>
+        <translation>[Yõû hàvé dõné évéry léssõn õf thîs cõûrsé. Brîllîànt. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.course.tryCube2">
+        <source>Try the 2x2</source>
+        <extracomment>Button after finishing the 3x3 course: goes to the lessons for the 2x2 cube.</extracomment>
+        <translation>[Try thé 2x2 ~~~~]</translation>
+    </message>
+    <message id="learn.course.tryCube3">
+        <source>Try the 3x3</source>
+        <extracomment>Button after finishing the 2x2 course: goes to the lessons for the 3x3 cube.</extracomment>
+        <translation>[Try thé 3x3 ~~~~]</translation>
     </message>
     <message id="learn.say.topLeft">
         <source>top left</source>
@@ -3154,6 +3219,61 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <source>Common slip</source>
         <extracomment>Small heading above a mistake people often make.</extracomment>
         <translation>[Cõmmõn slîp ~~~~]</translation>
+    </message>
+    <message id="learn.lesson.haveAGo">
+        <source>Have a go</source>
+        <extracomment>Small heading above a lesson's instructions.</extracomment>
+        <translation>[Hàvé à gõ ~~~~]</translation>
+    </message>
+    <message id="learn.lesson.goal">
+        <source>What you're making</source>
+        <extracomment>Under the cube on screen, which shows the cube as the lesson leaves it. Grey squares do not matter yet.</extracomment>
+        <translation>[Whàt yõû'ré màkîng ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.lesson.goalUnderneath">
+        <source>What you're making, seen from underneath</source>
+        <extracomment>As learn.lesson.goal, where the cube on screen is shown from below.</extracomment>
+        <translation>[Whàt yõû'ré màkîng, séén frõm ûndérnéàth ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.lesson.cubeName">
+        <source>The cube when this lesson is done</source>
+        <extracomment>What a screen reader calls the cube on screen in a lesson.</extracomment>
+        <translation>[Thé cûbé whén thîs léssõn îs dõné ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.lesson.iveDoneIt">
+        <source>I've done it</source>
+        <extracomment>Button on a lesson: the learner says they have done it, without the camera checking.</extracomment>
+        <translation>[Î'vé dõné ît ~~~~~]</translation>
+    </message>
+    <message id="learn.lesson.ticked">
+        <source>You've done this one.</source>
+        <extracomment>At the top of a lesson the learner has already done.</extracomment>
+        <translation>[Yõû'vé dõné thîs õné. ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.lesson.next">
+        <source>Next lesson</source>
+        <extracomment>Button on a lesson that has been done.</extracomment>
+        <translation>[Néxt léssõn ~~~~]</translation>
+    </message>
+    <message id="learn.lesson.wellDone">
+        <source>Well done!</source>
+        <extracomment>Heading shown when the learner finishes a lesson.</extracomment>
+        <translation>[Wéll dõné! ~~~~]</translation>
+    </message>
+    <message id="learn.lesson.finished">
+        <source>You finished “%1”.</source>
+        <extracomment>Under learn.lesson.wellDone. %1 is the lesson's title.</extracomment>
+        <translation>[Yõû fînîshéd “%1”. ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.lesson.nextNamed">
+        <source>Next: %1</source>
+        <extracomment>Button after finishing a lesson. %1 is the next lesson's title.</extracomment>
+        <translation>[Néxt: %1 ~~~]</translation>
+    </message>
+    <message id="learn.lesson.toPath">
+        <source>All lessons</source>
+        <extracomment>Button that goes back to the list of lessons.</extracomment>
+        <translation>[Àll léssõns ~~~~]</translation>
     </message>
     <message id="learn.lesson.meet3.title">
         <source>Meet your cube</source>
@@ -3706,14 +3826,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Cõrnérs în théîr plàcés ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.placeCorners2.step1">
-        <source>Spin the top until exactly one corner is in the right place: its side colours match the ones underneath.</source>
+        <source>A corner is in the right place when its side colours match the ones underneath. Spin the top. All four right? You're done.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
-        <translation>[Spîn thé tõp ûntîl éxàctly õné cõrnér îs în thé rîght plàcé: îts sîdé cõlõûrs màtch thé õnés ûndérnéàth. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+        <translation>[À cõrnér îs în thé rîght plàcé whén îts sîdé cõlõûrs màtch thé õnés ûndérnéàth. Spîn thé tõp. Àll fõûr rîght? Yõû'ré dõné. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.placeCorners2.step2">
-        <source>Hold it at the front right. Do the Chase until the rest are home.</source>
+        <source>If not, spin until exactly one is right. Hold it at the front right and do the Chase until the rest are home.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
-        <translation>[Hõld ît àt thé frõnt rîght. Dõ thé Chàsé ûntîl thé rést àré hõmé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+        <translation>[Îf nõt, spîn ûntîl éxàctly õné îs rîght. Hõld ît àt thé frõnt rîght ànd dõ thé Chàsé ûntîl thé rést àré hõmé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.placeCorners2.stuckTitle">
         <source>Can't get exactly one?</source>

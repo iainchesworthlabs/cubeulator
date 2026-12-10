@@ -282,9 +282,10 @@ decides where every colour goes.
 
 ### 2. Corners in their places
 
-1. Spin the top until **exactly one** corner is in the right place: its side
-   colours match the ones underneath.
-2. Hold it at the front right. Do the Chase until the rest are home.
+1. A corner is in the right place when its side colours match the ones
+   underneath. Spin the top. All four right? You're done.
+2. If not, spin until **exactly one** is right. Hold it at the front right and
+   do the Chase until the rest are home.
 
 **Can't get exactly one?** Do the Chase once, then try again.
 

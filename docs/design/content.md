@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-753 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+777 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -896,10 +896,23 @@ Review the solution.
 | `learn.cards.picture.bee` | Bee | Name of one of twelve pictures a person can choose for their card. The insect. |
 | `learn.cards.picture.octopus` | Octopus | Name of one of twelve pictures a person can choose for their card. The sea animal. |
 | `learn.path.title` | Learn | Title of the screen that lists the lessons in order. |
+| `learn.path.list` | Lessons | What a screen reader calls the list of lessons. |
+| `learn.path.done` | Done | Under a lesson in the list: the learner has done this one. |
+| `learn.path.here` | You are here | Under a lesson in the list: the one the learner is up to. |
+| `learn.path.toDo` | Not done yet | Under a lesson in the list: the learner has still to do this one. |
+| `learn.path.step` | Lesson %1: %2. %3 | What a screen reader says for a lesson in the list. %1 is its number, %2 its title, %3 one of learn.path.done, learn.path.here or learn.path.toDo. |
+| `learn.path.solved` | Solved | The end of the list of lessons: where they lead, a solved cube. |
+| `learn.path.upNext` | Up next | Small heading above the lesson the learner is up to. |
+| `learn.path.start` | Start | Button that opens the first lesson of a course. |
 | `learn.course.cube3` | The 3x3 course | Name of the set of lessons for a cube with three squares along each edge. |
 | `learn.course.cube2` | The 2x2 course | Name of the set of lessons for a cube with two squares along each edge. |
 | `learn.course.hold` | Yellow stays on top and white underneath for the whole course. | How to hold the cube in every lesson. |
 | `learn.course.cube2.intro` | A 2x2 is a 3x3 with only the corners, so it uses three patterns a 3x3 learner already knows: the Lift, the Chase and the Twist. It is also a good place to start. | Introduces the 2x2 course. Use the pattern names as learn.pattern.*.name have them. |
+| `learn.course.cube3.done` | You can solve the 3x3! | Heading when every lesson of the 3x3 course has been done. |
+| `learn.course.cube2.done` | You can solve the 2x2! | Heading when every lesson of the 2x2 course has been done. |
+| `learn.course.allDone` | You have done every lesson of this course. Brilliant. | Under learn.course.cube3.done or learn.course.cube2.done. |
+| `learn.course.tryCube2` | Try the 2x2 | Button after finishing the 3x3 course: goes to the lessons for the 2x2 cube. |
+| `learn.course.tryCube3` | Try the 3x3 | Button after finishing the 2x2 course: goes to the lessons for the 3x3 cube. |
 | `learn.say.topLeft` | top left | How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes. |
 | `learn.say.topRight` | top right | How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes. |
 | `learn.say.rightUp` | right up | How a lesson says a turn, as a bare phrase inside a sentence. 'Top left' is the top layer moving the way its front edge goes. |
@@ -934,6 +947,17 @@ Review the solution.
 | `learn.lesson.why` | Why | Small heading above the sentence saying why a lesson's step matters. |
 | `learn.lesson.move` | The move | Small heading above the pattern a lesson uses. |
 | `learn.lesson.slip` | Common slip | Small heading above a mistake people often make. |
+| `learn.lesson.haveAGo` | Have a go | Small heading above a lesson's instructions. |
+| `learn.lesson.goal` | What you're making | Under the cube on screen, which shows the cube as the lesson leaves it. Grey squares do not matter yet. |
+| `learn.lesson.goalUnderneath` | What you're making, seen from underneath | As learn.lesson.goal, where the cube on screen is shown from below. |
+| `learn.lesson.cubeName` | The cube when this lesson is done | What a screen reader calls the cube on screen in a lesson. |
+| `learn.lesson.iveDoneIt` | I've done it | Button on a lesson: the learner says they have done it, without the camera checking. |
+| `learn.lesson.ticked` | You've done this one. | At the top of a lesson the learner has already done. |
+| `learn.lesson.next` | Next lesson | Button on a lesson that has been done. |
+| `learn.lesson.wellDone` | Well done! | Heading shown when the learner finishes a lesson. |
+| `learn.lesson.finished` | You finished “%1”. | Under learn.lesson.wellDone. %1 is the lesson's title. |
+| `learn.lesson.nextNamed` | Next: %1 | Button after finishing a lesson. %1 is the next lesson's title. |
+| `learn.lesson.toPath` | All lessons | Button that goes back to the list of lessons. |
 | `learn.lesson.meet3.title` | Meet your cube | Title of a lesson. The first lesson of the 3x3 course. |
 | `learn.lesson.meet3.make` | You will learn the three kinds of piece, and the words for a turn. | First line of a lesson: what the learner will make. |
 | `learn.lesson.meet3.step1` | Your cube has three kinds of piece. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
@@ -1044,8 +1068,8 @@ Review the solution.
 | `learn.lesson.whiteSide2.hintPiece` | This corner goes next. It belongs where its colours match the corners already there. | Help, first press: which piece to work on. The app lights that piece up. |
 | `learn.lesson.whiteSide2.hintIdea` | Put it above its space, then do the Lift until it drops in. | Help, second press: the idea, without the exact turns. |
 | `learn.lesson.placeCorners2.title` | Corners in their places | Title of a lesson. A 2x2 lesson: moving the top corners to where they belong. |
-| `learn.lesson.placeCorners2.step1` | Spin the top until exactly one corner is in the right place: its side colours match the ones underneath. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
-| `learn.lesson.placeCorners2.step2` | Hold it at the front right. Do the Chase until the rest are home. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
+| `learn.lesson.placeCorners2.step1` | A corner is in the right place when its side colours match the ones underneath. Spin the top. All four right? You're done. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
+| `learn.lesson.placeCorners2.step2` | If not, spin until exactly one is right. Hold it at the front right and do the Chase until the rest are home. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
 | `learn.lesson.placeCorners2.stuckTitle` | Can't get exactly one? | A question heading a short note about getting unstuck. |
 | `learn.lesson.placeCorners2.stuck` | Do the Chase once, then try again. | What to do, under the question before it. |
 | `learn.lesson.placeCorners2.hintPiece` | This is the only corner in the right place. Keep it at the front right. | Help, first press: which piece to work on. The app lights that piece up. |
