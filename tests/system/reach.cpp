@@ -5,7 +5,7 @@
 #include "app_runtime.hpp"
 
 #include <QCoreApplication>
-#include <QDir>
+#include <QDirIterator>
 #include <QElapsedTimer>
 #include <QJsonArray>
 #include <QJsonValue>
@@ -307,7 +307,10 @@ std::vector<QString> gaps_of(const Seen& seen) {
     for (const auto& [file, why] : dead_screen_files()) {
         known.insert(file);
     }
-    for (const QString& file : QDir(":/qt/qml/Cubeulator").entryList({"*Screen.qml"})) {
+    QDirIterator screen_files(":/qt/qml/Cubeulator", {"*Screen.qml"}, QDir::Files,
+                              QDirIterator::Subdirectories);
+    while (screen_files.hasNext()) {
+        const QString file = screen_files.nextFileInfo().fileName();
         if (known.count(file) == 0) {
             gaps.push_back("screen file " + file + " is in the app but not in the reach inventory");
         }
