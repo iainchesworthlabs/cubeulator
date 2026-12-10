@@ -211,11 +211,14 @@ jobs:
 
       # Read-only: a release run restores the cache CI built and never writes
       # one, so that nothing a release run does can end up in what the other
-      # workflows trust. A cold cache only costs time.
+      # workflows trust. A cold cache only costs time. `cache-write` says so to
+      # the action, which would otherwise save the vcpkg tool on a rehearsal
+      # started from develop.
       - name: Set up vcpkg
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@e15f14812b7446517252d6677abf755698d57986 # v0.1.18
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
         with:
           cache-key-suffix: ${{ matrix.triplet }}
+          cache-write: "false"
 
       - name: Install CMake 4 + Ninja
         uses: lukka/get-cmake@a89e43e22a96abafcd7a62db652a65ecd33052c9 # v4.4.4
@@ -229,11 +232,15 @@ jobs:
       # .github/toolchain-versions.json.
       - name: Install GCC 16 (Linux)
         if: runner.os == 'Linux'
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-gcc@e15f14812b7446517252d6677abf755698d57986 # v0.1.18
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-gcc@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
 
+      # The update is this step's own: setup-gcc runs none when it installs GCC
+      # from its package cache, and the lists the runner image carries go stale.
       - name: Install vcpkg build dependencies (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get install -y libx11-dev libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev autoconf autoconf-archive automake libtool libltdl-dev libxtst-dev libpulse0 libspeechd2
+        run: |
+          sudo apt-get -o Acquire::Retries=5 update -qq
+          sudo apt-get install -y libx11-dev libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev autoconf autoconf-archive automake libtool libltdl-dev libxtst-dev libpulse0 libspeechd2
 
       - name: Install packaging tools (Linux)
         if: runner.os == 'Linux'
@@ -343,7 +350,7 @@ jobs:
       # package keeps the name docs and checks use, whatever the mode; the notes say what it is.
       - name: Sign the program (Windows)
         if: ${{ runner.os == 'Windows' }}
-        uses: iainchesworthlabs/icl-common-infra/actions/sign-windows@7343cae74fb2028b995b39cdec14a58b0f37f2e8 # v0.1.30
+        uses: iainchesworthlabs/icl-common-infra/actions/sign-windows@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
         with:
           mode: ${{ vars.SIGN_WINDOWS || 'false' }}
           files: build/${{ matrix.preset }}/bin/Cubeulator.exe
@@ -362,7 +369,7 @@ jobs:
 
       - name: Sign the installer (Windows)
         if: ${{ runner.os == 'Windows' }}
-        uses: iainchesworthlabs/icl-common-infra/actions/sign-windows@7343cae74fb2028b995b39cdec14a58b0f37f2e8 # v0.1.30
+        uses: iainchesworthlabs/icl-common-infra/actions/sign-windows@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
         with:
           mode: ${{ vars.SIGN_WINDOWS || 'false' }}
           files: Cubeulator-${{ needs.verify.outputs.version }}-windows-x64.exe
@@ -386,7 +393,7 @@ jobs:
 
       - name: Check the glibc the package needs (Linux)
         if: runner.os == 'Linux'
-        uses: iainchesworthlabs/icl-common-infra/actions/check-glibc-floor@e15f14812b7446517252d6677abf755698d57986 # v0.1.18
+        uses: iainchesworthlabs/icl-common-infra/actions/check-glibc-floor@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
         with:
           folder: ${{ runner.temp }}/deb
 
@@ -474,9 +481,10 @@ jobs:
 
       # Read-only, as the desktop legs: see there.
       - name: Set up vcpkg
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@e15f14812b7446517252d6677abf755698d57986 # v0.1.18
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
         with:
           cache-key-suffix: wasm32-emscripten-threads
+          cache-write: "false"
 
       - name: Build the web app
         uses: $/.github/actions/web-build
@@ -602,7 +610,7 @@ jobs:
       contents: write
       id-token: write
       attestations: write
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/release-publish.yml@7343cae74fb2028b995b39cdec14a58b0f37f2e8 # v0.1.30
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/release-publish.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
     with:
       generate-sbom: false
       spdx-sbom: Cubeulator-${{ needs.verify.outputs.version }}.spdx.json

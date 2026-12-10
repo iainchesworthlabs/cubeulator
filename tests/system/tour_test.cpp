@@ -67,6 +67,15 @@ struct Tour {
     }
 };
 
+// The camera as the pictures want it, for as long as this is in scope: a bare
+// wall behind the cube, put back for the cases that come after.
+struct BareWall {
+    BareWall() { cube::test::bare_wall() = true; }
+    ~BareWall() { cube::test::bare_wall() = false; }
+    BareWall(const BareWall&) = delete;
+    BareWall& operator=(const BareWall&) = delete;
+};
+
 // One layout's pictures, light and dark. The two layouts are cases (and ctest
 // entries) of their own so that they can run side by side: the tour is the
 // longest thing in the suite on a software renderer, and half of it is a
@@ -78,6 +87,7 @@ void tour_layout(const std::string& layout) {
     // Pictures that do not depend on when they were taken: the launch cube
     // holds still. (Its turning is checked in render_test.cpp.)
     app.settings_state().setProperty("cubeAutoRotate", false);
+    const BareWall wall;
 
     const cube::solver::Cube cube = cube::systest::scramble(3);
     std::vector<QString> all;
@@ -91,6 +101,14 @@ void tour_layout(const std::string& layout) {
         INFO("variant " << variant.layout << " " << variant.theme);
         app.go("launch");
         FakeCamera::instance().reset();
+        // A rear camera, as a phone's: its preview is not mirrored, so the cube
+        // in it matches the sides drawn from what was read.
+        FakeCamera::instance().set_devices(
+            {cube::platform::camera::DeviceInfo{.identifier = "fake:0",
+                                                .display_name = "Test camera (drawn frames)",
+                                                .facing = cube::platform::camera::Facing::rear}});
+        app.runtime().camera().refreshDevices();
+        REQUIRE(app.wait_for([&]() { return !app.runtime().camera().busy(); }));
         // The history starts empty in every variant: what the last one left (the 5x5's
         // solve) would be a third row in this one's picture.
         app.runtime().history().clear();

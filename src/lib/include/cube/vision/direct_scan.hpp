@@ -517,6 +517,14 @@ private:
     mutable std::optional<FailedAssembly> failed_;
     mutable std::size_t assemblies_ = 0;
     std::optional<cv::Point2f> previous_centre_;
+    // The side the frame before was counted for and what it read, while the
+    // lattice has held still since: the next read continues it (count_read).
+    // Broken by any frame that is not a steady square-on read.
+    struct Chain {
+        std::size_t group = 0;
+        std::vector<cv::Vec3f> lab;
+    };
+    std::optional<Chain> chain_;
     // Where each side's centre was in the previous corner frame, for the rule
     // that a side counts only if it has held still.
     std::vector<cv::Point2f> previous_corner_centres_;

@@ -34,9 +34,9 @@ No device frame, no gradient, no hand. The captions are `store.caption.1` to
 `store.caption.6` of docs/design/strings.json, so they cannot drift from the app's
 own words. Only the standard library and Pillow are needed.
 
-The App Store takes PNG without an alpha channel. 1320 x 2868 is the 6.9-inch
-iPhone, the size Apple asks for first and the only set made by default (Apple scales it
-down for smaller phones); `--sizes 6.7` makes the 1290 x 2796 6.7-inch set instead.
+The App Store takes PNG without an alpha channel. Both iPhone sets are made by default:
+1206 x 2622, the 6.3-inch iPhone, which App Store Connect requires, and 1320 x 2868, the
+6.9-inch one, which is optional. `--sizes 6.7` makes a 1290 x 2796 set instead.
 2064 x 2752 is the 13-inch iPad, which an app that runs on the iPad must have.
 """
 from __future__ import annotations
@@ -70,11 +70,12 @@ SHOTS = [
 
 # name: (the tour's layout, the picture's size, the caption's size as a part of the width)
 SIZES = {
+    "6.3": ("narrow", (1206, 2622), 0.075),
     "6.9": ("narrow", (1320, 2868), 0.075),
     "6.7": ("narrow", (1290, 2796), 0.075),
     "ipad-13": ("ipad", (2064, 2752), 0.055),
 }
-DEFAULT_SIZES = ["6.9"]  # Apple scales this set down for every smaller iPhone
+DEFAULT_SIZES = ["6.3", "6.9"]  # App Store Connect requires 6.3; the large display is optional
 
 
 def folder(label: str) -> str:

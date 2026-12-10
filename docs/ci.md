@@ -426,9 +426,9 @@ Things worth knowing:
 The Linux and macOS legs of `ci.yml` compile the project's own sources through
 ccache, set up by the shared `setup-ccache` action (it installs ccache if the image
 lacks it, points `CMAKE_CXX_COMPILER_LAUNCHER` at it, and restores the newest cache of
-the leg). A push to `develop` saves the cache under a key of its own commit; a pull
-request restores the newest one `develop` saved and saves nothing, so a branch cannot
-plant what the next run restores. Every run writes `ccache --show-stats` to its job
+the leg). A run of `develop` (a push, or a manual or scheduled run) saves the cache under
+a key of its own commit; a pull request restores the newest one `develop` saved and saves
+nothing, so a branch cannot plant what the next run restores. Every run writes `ccache --show-stats` to its job
 summary, which is how to tell whether it is working: a leg whose "Hits" stays near zero
 is not using the cache.
 
@@ -458,7 +458,7 @@ reference: `setup-vcpkg` clones the labs' fork at the `builtin-baseline` of
 | --- | --- |
 | `setup-vcpkg` | Points `VCPKG_DEFAULT_BINARY_CACHE` and `VCPKG_DOWNLOADS` at `~/.cache/vcpkg` and fills them from the **newest** entry whose key starts `vcpkg-<OS>-<arch>-<baseline>-<hash of vcpkg.json>-<lineage>-`, then the same manifest, the same baseline and the same OS and architecture. The lineage is the `cache-key-suffix`, which is the triplet here. |
 | *(build)* | vcpkg restores every archive whose ABI hash matches and builds only the rest. |
-| `save-vcpkg-cache` | Runs with `if: always()`, so a red or cancelled leg keeps what it already built. Stores the directory under the key plus a hash of its file listing - **only if** an archive was added since the restore **and** that exact key is not already readable from this ref. |
+| `save-vcpkg-cache` | Runs with `if: always()`, so a red or cancelled leg keeps what it already built. Stores the directory under the key plus a hash of its file listing - **only if** this is a run of `develop` ([below](#where-an-entry-can-be-read-from)), an archive was added since the restore **and** that exact key is not already readable from this ref. |
 
 The job summary of every leg carries one line saying which of those happened,
 and the log has `vcpkg cache: restored N archive(s) from <key>` and
@@ -491,13 +491,19 @@ multiply the 10 GB quota's consumption.
 ### Where an entry can be read from
 
 An Actions cache entry is readable from **its own ref, the base branch of a pull
-request, and the default branch (`main`)** - nothing else:
+request, and the default branch (`develop`)** - nothing else. So the shared
+actions write only from `develop`: a push to it, or a manual or scheduled run of
+it. Every other run restores and saves nothing:
 
 | Run | Reads | Writes to |
 | --- | --- | --- |
-| Pull request | `refs/pull/N/merge`, then `develop`, then `main` | `refs/pull/N/merge` |
-| Push to `develop` | `develop`, then `main` | `develop` |
-| Manual dispatch on a feature branch | that branch, then `main` - **not `develop`** | that branch |
+| Pull request, merge-queue entry | its base branch and `develop` | nothing |
+| Push, manual or scheduled run of `develop` | `develop` | `develop` |
+| Push to `main` or `site`, a tag, a manual run on another branch | its own ref and `develop` | nothing |
+
+`setup-vcpkg` and `setup-ccache` take a `cache-write` input (`auto` by default,
+which is the rule above). The release workflow passes `"false"` to `setup-vcpkg`,
+so that a release writes no vcpkg cache even when it is rehearsed from `develop`.
 
 Consequences worth knowing:
 
@@ -505,17 +511,11 @@ Consequences worth knowing:
   push to `develop` must run to the end. `ci.yml` and `codeql.yml` therefore do
   not cancel an in-progress run on `develop` or `main` (pull requests and
   dispatches still supersede themselves).
-- The first dispatch on a feature branch is cold, because it cannot see
-  `develop`'s entries; the second restores the first's. For a leg that has to
-  be fast, open the pull request instead.
-- A pull request whose dependency set equals `develop`'s stores nothing (the
-  save step's exact-key lookup finds `develop`'s entry). Before that check, a PR
-  that started from an older generation rebuilt the same set and stored its own
-  1.6 GB copy of it: on 2026-10-13 four closed PRs held 6.5 GB of the 10 GB
-  between them, three of them byte-for-byte the key `develop` already had.
-- A pull request that *changes* the dependency set builds it cold, stores it in
-  its own scope, and `develop` builds it cold again after the merge: the scopes
-  cannot be bridged.
+- A pull request that *changes* the dependency set builds the changed packages in
+  every job, on every push, until it is merged and `develop` has saved them. An
+  entry saved on the pull request's own ref would help only that pull request,
+  and such copies used to fill the quota: on 2026-10-13 four closed PRs held
+  6.5 GB of the 10 GB between them.
 
 ### Keeping inside the quota
 
@@ -528,9 +528,10 @@ finishes (that last trigger only works once the file is on `main`), and removes
 
 1. entries whose ref no longer exists (closed PR, deleted branch or tag, merge
    queue branch) - nothing can read them again;
-2. superseded generations: per ref, the newest vcpkg entry of each triplet and
-   the newest Qt install of each OS and target, unless something read the older
-   one in the last 20 minutes.
+2. superseded generations: per ref, the newest vcpkg entry of each triplet, the
+   newest Qt install of each OS and target, the newest vcpkg tool and the newest
+   package set that `setup-gcc` kept, unless something read the older one in the
+   last 20 minutes.
 
 Content-addressed keys mean every change stores a *full* new copy, and vcpkg
 never forgets an archive, so a family grows by the stale archives of every
@@ -561,18 +562,15 @@ shows the same report locally (it needs `gh` and `jq`).
   `packages: write` on the build jobs, `mono` on the Linux and macOS images, and
   a decision about sharing one feed with the other repositories. Take it if the
   measures above are not enough.
-- **Default branch `develop`** would make every `develop` entry readable from
-  dispatches on feature branches. It is a repository setting with wider effects
-  (Dependabot's target, Scorecard, the CodeQL default-branch scan) and is the
-  owner's call.
 
 ### The same shape in the other repositories
 
 The contract any repository should follow: one directory of archives per
 triplet; restore the newest entry of the triplet; save under a key derived from
-the directory's contents, from an `always()` step, and only when something was
-added and the key is not already readable; prune closed-PR and superseded
-entries. `ci/prune-actions-cache.sh` is the same file in all four repositories.
+the directory's contents, from an `always()` step, only from the default branch,
+and only when something was added and the key is not already readable; prune
+closed-PR and superseded entries. `ci/prune-actions-cache.sh` is a copy of
+`scripts/prune_actions_cache.sh` in `icl-common-infra`.
 The others differed from this in ways that cost them, and have a pull request
 each: aqualink-automate's hosted Linux and macOS legs restored a ~200-byte
 cache because `lukka/run-vcpkg` redirected vcpkg to another directory
