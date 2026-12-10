@@ -372,11 +372,11 @@ Teaching mode, over a lesson. Lane: scan. Spec: `screens/check.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `check.looking` | The camera is reading the learner's cube | Becomes one of the four answers below. Back > `lesson.default` |
-| `check.done` | The cube has what the lesson makes | The next lesson, or `learn.path` |
-| `check.nearly` | Something of this lesson is still to do; that piece is lit | `lesson.default`, or **Help** > `hint.which-piece` |
-| `check.earlier-broke` | Something from an earlier lesson came undone, and is named | Help putting it back, or `lesson.default` |
-| `check.unseen` | The camera could not read the cube | Try again > `check.looking`. **I've done it** ticks the lesson |
+| `check.looking` | The camera is reading the learner's cube | Becomes one of the four answers below. **I've done it** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
+| `check.done` | The cube has what the lesson makes, which is ticked | **Carry on** > `lesson.default`, which celebrates it and offers the next. Back > `lesson.default` |
+| `check.nearly` | Something of this lesson is still to do; that piece is lit | **Back to the lesson** or Back > `lesson.default`. **Help me** (**Help me fix it** where the whole cube was turned) > `hint.which-piece`. **Check again** > `check.looking` |
+| `check.earlier-broke` | Something from an earlier lesson came undone, and is named | **Help me fix it** > `hint.which-piece`, or with much undone **Help me get ready** > `comeback.offer`. **Back to the lesson** or Back > `lesson.default`. **Check again** > `check.looking` |
+| `check.unseen` | The camera could not read the cube | **Try again** > `check.looking`. **I've done it** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
 
 ### hint
 
