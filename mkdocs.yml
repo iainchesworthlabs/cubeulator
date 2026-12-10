@@ -10,6 +10,7 @@ docs_dir: docs
 # A new developer page goes in this list. The pictures, the key and the design files used by the pages are published.
 exclude_docs: |
   app-experience-plan.md
+  app-store.md
   architecture.md
   branch-protection.md
   building.md
@@ -47,6 +48,7 @@ exclude_docs: |
   testing.md
   vision-pipeline.md
   /web.md
+  store/
 strict: true
 validation:
   anchors: warn

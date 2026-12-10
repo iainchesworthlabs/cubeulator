@@ -11,8 +11,9 @@ general description). The IPA is not a release file: an App Store IPA installs o
 device, and a workflow artifact of a public repository can be downloaded by any
 signed-in GitHub account, so nothing keeps it.
 
-Internal testing needs no Apple review. External testing and a store listing are not
-planned: they wait on the licence position in [Licensing](licensing.md).
+Internal testing needs no Apple review. The App Store listing for 1.0.0 is decided
+(the licence position is in [Licensing](licensing.md)); the steps and the listing text
+are in [Releasing to the App Store](app-store.md).
 
 !!! warning "What is verified and what is not"
     Verified on a hosted Mac (CI): the app configures, builds, links with Qt's static

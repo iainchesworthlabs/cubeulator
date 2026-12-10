@@ -151,6 +151,18 @@ colour](troubleshooting.md#when-the-camera-misreads-a-colour). On that screen,
 **Solve** starts a new solution from the first turn, and **Back** returns to
 this solution.
 
+## Leaving a solve
+
+You can stop before the cube is solved. Press the cross at the top left of the
+screen. You can also press <kbd>Esc</kbd>, or **Back** on Android. Cubeulator
+returns to the start screen and does not ask you first.
+
+To continue later, open [History](history.md) and select the solve. The camera
+is off for a solve that you continue.
+
+Cubeulator keeps the solve only if you made at least one move, and
+**Keep a history of solves** is on.
+
 ## Finishing
 
 On the last move, the **Next turn** button changes to **Finish**. Press

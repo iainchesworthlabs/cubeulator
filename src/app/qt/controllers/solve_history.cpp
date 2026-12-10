@@ -294,14 +294,21 @@ void SolveHistory::onStateChanged() {
 }
 
 void SolveHistory::onSolutionChanged() {
-    if (resuming_ != 0) {
+    if (const qint64 resumed = std::exchange(resuming_, 0); resumed != 0) {
         // The solve asked for by resume() has landed, on the turn it was left
         // at. The entry already says everything it should; it is the one to
         // keep up to date, and no new one is made for it.
-        current_ = resuming_;
-        recorded_ = true;
-        resuming_ = 0;
-        return;
+        //
+        // Unless what landed is another cube's: a person can leave while a
+        // solve is still being worked out and start on something else, which
+        // replaces it. That one is not the entry's.
+        const HistoryEntry* kept = store_.find(resumed);
+        if (kept != nullptr && solve_.scannedNCube() == kept->scanned &&
+            solve_.solutionStartNCube() == kept->from) {
+            current_ = resumed;
+            recorded_ = true;
+            return;
+        }
     }
     if (!solve_.solutionContinuesCube()) {
         // Another cube: the entry before it stays as it was, unfinished.

@@ -509,6 +509,31 @@ TEST_CASE("an unfinished solve is picked up where it was left", "[qt][history]")
     CHECK(history.entry(id).value("turn").toInt() == 5);
 }
 
+TEST_CASE("a solve left before it is carried on is not mistaken for the next cube",
+          "[qt][history]") {
+    isolate_settings();
+    QTemporaryDir dir;
+    SolveController solve;
+    SolveHistory history(solve, dir.filePath(QStringLiteral("h.json")));
+
+    solve_and_wait(solve, scrambled(18));
+    solve.nextMove();
+    solve.nextMove();
+    const qlonglong left = history.carryOnId();
+    REQUIRE(left != 0);
+
+    // Carried on, left while the solution is still being worked out, and another
+    // cube started in its place: the answer asked for first never lands.
+    REQUIRE(history.resume(left));
+    REQUIRE(solve.isSolving());
+    solve_and_wait(solve, scrambled(19));
+    solve.nextMove();
+
+    CHECK(history.count() == 2);
+    CHECK(history.carryOnId() != left);
+    CHECK(history.entry(left).value("turn").toInt() == 2);
+}
+
 TEST_CASE("with history off nothing is added, and nothing is deleted", "[qt][history]") {
     isolate_settings();
     QTemporaryDir dir;

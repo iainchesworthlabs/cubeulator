@@ -237,7 +237,7 @@ TEST_CASE("stepping the solve screen keeps its cube the solver's cube, to solved
     screen.call("finish");
     CHECK(app_state->property("screen").toString() == "complete");
     REQUIRE(app_state->setProperty("screen", came_from));
-    for (const char* control : {"solve.next", "solve.previous", "solve.rescan"}) {
+    for (const char* control : {"solve.leave", "solve.next", "solve.previous", "solve.rescan"}) {
         INFO(control);
         CHECK(screen.find(control) != nullptr);
     }

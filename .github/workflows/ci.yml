@@ -155,7 +155,7 @@ jobs:
           cache-dependency-path: docs/requirements.txt
 
       - name: Install the docs tooling
-        run: python3 -m pip install --quiet -r docs/requirements.txt
+        run: python3 -m pip install --quiet --require-hashes -r docs/requirements.txt
 
       - name: Test the site checks
         env:

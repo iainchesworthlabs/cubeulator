@@ -276,8 +276,11 @@ python tools/release/render_release_notes.py --version 0.1.0-beta.1 \
    packages, the SBOMs, the signatures.
 7. **`main` moves by itself** after a final release: the job `Fast-forward release branch` makes `main` the tag's commit
    with the release bot. There is no back-merge. Check that `main` is the tag.
-8. **Publish the site's pages** if `docs/whats-new.md` changed: `gh workflow run publish-site.yml --ref develop`
-   ([Publishing the site](ci.md#publishing-the-site)). A release does not publish them.
+8. **The site moves by itself.** After the release exists, the job `Move the site branch` moves the branch `site` to the tag
+   (a release candidate and a beta too), and `docs.yml` builds the pages and the web app of that release and deploys them
+   ([The site](#the-site)). Check the run of `Docs` that the push to `site` started, and that
+   <https://iainchesworthlabs.com/cubeulator/> names the new release. `docs/whats-new.md` has to name it already (the Site job fails
+   until it does), so it is in the tag.
 9. **Look at the front page.** The README's badges show the latest runs of their workflows on the default branch. The
    OpenSSF Scorecard badge reads "invalid repo path" until Scorecard has published a result, which it does only from a
    run on the default branch; `scorecard.yml` still triggers on a push to `main` (and on Mondays), so it now runs when
@@ -290,6 +293,32 @@ python tools/release/render_release_notes.py --version 0.1.0-beta.1 \
    If it still reports no result a quarter of an hour after `main` moved, open the `OSSF Scorecard` run on `main`: a
    rejected result is a warning annotation on the *Run Scorecard analysis* step, with the API's reason (usually a step or
    setting added to `scorecard.yml` that its publishing rules do not allow; they are listed in that file).
+
+## The site
+
+The live site (<https://iainchesworthlabs.com/cubeulator/>, the pages and the web app under `app/`) describes the latest published
+release, a beta or a release candidate included. The company site's deploy role trusts a push to the branch `site` of this
+repository, and to no other branch, and `docs.yml` builds and deploys on that push. The job `site` of `release.yml` moves `site` to
+the tagged commit once the `publish` job has made the release. It is the shared `site-move.yml` of `icl-common-infra`, and it uses the
+release bot's App token, because a push made with `GITHUB_TOKEN` does not start workflows. A final release moves `main` as well; a
+beta or a candidate does not.
+
+The move is always a fast-forward. Between releases the pages can go live without a release
+([Publishing the site between releases](ci.md#publishing-the-site-between-releases)), which puts commits on `site` that the tag does
+not have. The job asks the compare API how the tag stands to `site`:
+
+- No branch: it is created at the tagged commit.
+- `ahead` or `identical`: nothing was published in between, and `site` moves to the tagged commit.
+- Anything else (`diverged`, after a pages-only publish): a merge commit that has the tree of the tagged commit and takes `site` and the
+  tag as its parents, with the message "Publish the site from <tag>", and `site` moves to it. The pages that were published in between
+  are in the tag already, because they came from `develop`.
+- `behind`: `site` is already past the tag (a re-run of an old release finds it so), and the job leaves it alone and says so.
+
+The `guard` job of `docs.yml` accepts that merge commit because its tree is the tree of a `v*` tag.
+
+The web app on the site is the app of the last release, not of `develop`: the pages-only publish copies pages, and the application
+code, the build files and the workflows stay at the tag. A page that depends on a change to the app goes out with the release that
+has the change.
 
 ## The rehearsal
 

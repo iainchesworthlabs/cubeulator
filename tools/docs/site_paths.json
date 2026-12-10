@@ -1,0 +1,13 @@
+{
+  "comment": "The paths that make up the Cubeulator pages, and nothing else. A change that touches only these goes live between releases (docs/ci.md, 'Publishing the site between releases'): the shared publish-site workflow of icl-common-infra copies only files that match one of these from develop to the branch `site`, and the Docs workflow refuses a push to `site` that changes any other file unless it moves the branch to a release. A pattern is relative to the repository root: `*` matches within one folder name, `**` matches across folders. The `paths:` of .github/workflows/publish-site.yml has to be this same list; tools/tests/test_publish_site.py checks that. The application code, the build files, the workflows, the CHANGELOG and docs/design (the app icon, the strings and the tokens are inputs of the app) are not site paths, so they reach `site` only with a release, and the web app on the site is the app of the last release.",
+  "paths": [
+    "docs/*",
+    "docs/assets/**",
+    "docs/guide/**",
+    "mkdocs.yml",
+    "tools/docs/**",
+    "tools/ci/check_site_*.py",
+    "tools/tests/test_check_site.py",
+    "tools/tests/test_publish_site.py"
+  ]
+}
