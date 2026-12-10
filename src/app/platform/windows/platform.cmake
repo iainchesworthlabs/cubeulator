@@ -40,6 +40,7 @@ set(CUBEULATOR_PLATFORM_QT_ARCH_DIRS msvc2022_64 msvc2019_64 mingw_64)
 set(CUBEULATOR_PLATFORM_NOTICES_DIR ".")
 
 set(CUBEULATOR_PLATFORM_SOURCES
+    platform/detail/accessibility_none.cpp
     platform/windows/camera_windows.cpp
     platform/windows/capture_thread_scope_windows.cpp
     platform/windows/crash_handler_windows.cpp

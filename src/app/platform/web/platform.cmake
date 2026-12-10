@@ -75,6 +75,7 @@ set(CUBEULATOR_PLATFORM_QT_ARCH_DIRS "")
 set(CUBEULATOR_PLATFORM_NOTICES_DIR ".")
 
 set(CUBEULATOR_PLATFORM_SOURCES
+    platform/detail/accessibility_none.cpp
     platform/web/camera_web.cpp
     platform/web/paths_web.cpp
     platform/web/platform_info_web.cpp

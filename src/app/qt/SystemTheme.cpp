@@ -11,6 +11,29 @@ SystemTheme::SystemTheme(QObject* parent) : QObject(parent) {
             [this](Qt::ColorScheme) { emit darkChanged(); });
     connect(qApp->styleHints()->accessibility(), &QAccessibilityHints::motionPreferenceChanged,
             this, [this](Qt::MotionPreference) { emit reducedMotionChanged(); });
+    connect(qApp->styleHints()->accessibility(), &QAccessibilityHints::contrastPreferenceChanged,
+            this, [this](Qt::ContrastPreference) { emit accessibilityChanged(); });
+    preferences_ = cube::platform::accessibility::current();
+    watch_ = cube::platform::accessibility::watch([this]() { readPreferences(); });
+}
+
+void SystemTheme::readPreferences() {
+    preferences_ = cube::platform::accessibility::current();
+    emit accessibilityChanged();
+}
+
+qreal SystemTheme::textScale() const {
+    return preferences_.text_scale;
+}
+
+bool SystemTheme::isHighContrast() const {
+    return preferences_.increase_contrast ||
+           qApp->styleHints()->accessibility()->contrastPreference() ==
+               Qt::ContrastPreference::HighContrast;
+}
+
+bool SystemTheme::differentiateWithoutColour() const {
+    return preferences_.differentiate_without_colour;
 }
 
 bool SystemTheme::isDark() const {

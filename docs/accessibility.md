@@ -51,6 +51,15 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
   solve screen is still and leans. It does not swing. A turn takes place at once. The cube does not swing to show its
   back. The finished screen does not move up and down. The app removes or shortens the pulses and fades.
 - **Light and dark.** In *Settings*, use *Appearance*. The choices are the same as the device, light or dark.
+- **Text size on iPhone and iPad.** The text of the app follows the text size of your device. It grows to about a third
+  larger than usual. The larger accessibility sizes give the same result.
+- **Increase Contrast.** When your device asks for more contrast, the app draws grey text and lines darker.
+- **Colours without colour vision, on iPhone and iPad.** Turn on *Differentiate Without Colour* in the accessibility
+  settings of your device. Each colour then has a shape on the colours screen and next to a move. Yellow has a ring,
+  orange a slash, red a plus, green a dot and blue a bar. White has no shape.
+- **VoiceOver gestures.** Scrub with two fingers to go back. Double-tap with two fingers for the next move.
+- **Smart Invert.** The app keeps its own colours, so the cube on screen agrees with your cube.
+- **Touch targets.** A button accepts a tap in an area of at least 44 points. Some buttons look smaller than that area.
 - **Moves in words.** The app shows every move in notation. The app also says every move in words, with the colour of the
   centre of the side. Examples are *Top · quarter turn* and *Right · layer 2 · quarter turn*. Each stage says what it
   does.
@@ -59,8 +68,8 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
 - **Nine languages.** The app mirrors the layout for Hebrew, Arabic and Yiddish. See [Settings](guide/settings.md#language).
 - **A typed way in.** You can correct a side that the camera misread. Type its colours as letters (`WWW/WRW/WWW`). Or use
   the keyboard on the colours screen. You can also paste in a scramble as text.
-- **Checked colours.** We check the colours of the app against WCAG 2.2 AA contrast. Some older screens do not reach
-  this contrast yet. See below.
+- **Checked colours.** We check the colours of the app against WCAG 2.2 AA contrast. Some lines do not reach this
+  contrast yet. See below.
 
 ## What is not there
 
@@ -68,21 +77,19 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
   camera can see it. Nothing says which way to tilt the cube. You can type in a cube instead. Use *Another
   size of cube*, or type the colours by hand. However, a person who cannot see the colours of their cube cannot read them for
   the app.
-- **Cube colours.** The stickers of the cube differ only by colour. The colours have no marks or patterns. The colours
-  screen marks a sticker that the camera was unsure of with a "?". The app gives the moves in words, so you do not have
-  to tell colours apart to follow them. To scan a cube and to check a cube, you must see its colours. No test of the
-  app with colour-vision differences exists.
-- **Text size.** The app does not follow the text-size setting of the system. The app has no setting of its own for text
-  size. The layouts fix the sizes. No test of the app with larger text exists.
+- **Shapes on every cube.** The 3D cube, the camera scan and the history show colours with no shape. The app gives the
+  moves in words, so you do not have to tell colours apart to follow them. To scan a cube, you must see its colours. No
+  test of the app with colour-vision differences exists.
+- **Very large text.** The text does not grow to twice its usual size. Windows, macOS, Linux, Android and the web
+  version do not follow the text-size setting of the system. The app has no setting of its own for text size.
 - **Esc on every screen.** <kbd>Esc</kbd> does nothing on the start screen, the solve screen or the solved screen. The
   app does not have these keys: <kbd>R</kbd>, <kbd>M</kbd> and <kbd>H</kbd> on the scan screen,
   <kbd>Alt</kbd>+<kbd>←</kbd> and the back button of the mouse.
 - **Spoken durations and directions.** A screen reader reads a time as the app writes it (*12:40*). The app says a
   quarter turn as clockwise or anticlockwise, as you look at that side. It does not say left or right.
-- **Contrast on every screen.** Some screens still use an older palette. In places, the palette has less than 4.5:1
-  contrast. These places are the red text and some of the muted text.
-- **Touch targets.** No measurement of the touch targets against a minimum size exists. Several buttons are shorter than 48
-  pixels.
+- **Contrast everywhere.** Text and buttons use colours that give 4.5:1 contrast. Some thin lines around controls have
+  less than 3:1 contrast unless your device asks for more contrast.
+- **Voice Control and Switch Control.** No one tried them.
 
 ## Still to do
 

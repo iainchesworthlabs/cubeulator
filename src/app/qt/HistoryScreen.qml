@@ -115,14 +115,14 @@ Rectangle {
             width: parent.width
             text: qsTrId("history.off.title")
             wrapMode: Text.WordWrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
             color: Theme.ink
         }
         Text {
             width: parent.width
             text: qsTrId("history.off.body")
             wrapMode: Text.WordWrap
-            font.family: Theme.fontHeading; font.pixelSize: 14
+            font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
             color: Theme.inkMuted(0.7)
         }
         AppButton {
@@ -188,7 +188,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: qsTrId("history.title")
                     wrapMode: Text.Wrap
-                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
                     color: Theme.ink
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
@@ -321,7 +321,7 @@ Rectangle {
                             width: parent.width
                             text: row.dateText
                             wrapMode: Text.Wrap
-                            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
+                            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(15)
                             color: Theme.ink
                             Accessible.ignored: true
                         }
@@ -329,7 +329,7 @@ Rectangle {
                             width: parent.width
                             text: row.summaryText
                             wrapMode: Text.Wrap
-                            font.family: Theme.fontHeading; font.pixelSize: 12
+                            font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                             color: Theme.inkMuted(0.6)
                             Accessible.ignored: true
                         }
@@ -402,7 +402,7 @@ Rectangle {
                 width: parent.width
                 text: qsTrId("history.empty.title")
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -411,7 +411,7 @@ Rectangle {
                 width: parent.width
                 text: qsTrId("history.empty.body")
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                 color: Theme.inkMuted(0.7)
             }
             AppButton {

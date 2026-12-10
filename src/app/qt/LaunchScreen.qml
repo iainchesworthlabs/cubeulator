@@ -60,7 +60,7 @@ Rectangle {
                 width: parent.width
                 text: choice.text
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
                 color: Theme.paper
                 Accessible.ignored: true
             }
@@ -68,7 +68,7 @@ Rectangle {
                 width: parent.width
                 text: choice.line
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13
+                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(13)
                 color: Theme.paper
                 Accessible.ignored: true
             }
@@ -132,9 +132,9 @@ Rectangle {
             id: narrowName
             text: qsTrId("app.name")
             font.capitalization: Font.AllUppercase
-            color: Theme.accent
+            color: Theme.accentOnPage
             font.family: Theme.fontHeading
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
             font.letterSpacing: 1.6
             Accessible.role: Accessible.Heading
             Accessible.name: text
@@ -244,13 +244,14 @@ Rectangle {
                 anchors.margins: leftPane.pad
                 text: qsTrId("app.name")
                 font.capitalization: Font.AllUppercase
-                color: Theme.accent
+                color: Theme.accentOnPage
                 font.family: Theme.fontHeading
-                font.pixelSize: 11
+                font.pixelSize: Theme.px(11)
                 font.letterSpacing: 1.8
             }
 
             Column {
+                id: hero
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.leftMargin: leftPane.pad
@@ -266,23 +267,34 @@ Rectangle {
                     Math.max(appName.y + appName.height + Theme.space2,
                              Math.min(centred, footer.y - Theme.space2 - height)) - centred
                 spacing: Theme.space3
+                // What the headline has to itself: the room between the name and
+                // the footer, less everything under it.
+                readonly property real headlineRoom:
+                    footer.y - appName.y - appName.height - 2 * Theme.space2
+                    - gap.height - wideScan.height - wideLearn.height - wideMore.height - 4 * spacing
                 Text {
                     text: qsTrId("app.tagline")
                     color: Theme.ink
                     font.family: Theme.fontHeading
                     font.weight: Font.ExtraBold
-                    font.pixelSize: 44
+                    font.pixelSize: Theme.px(44)
                     lineHeight: 0.98
                     lineHeightMode: Text.ProportionalHeight
                     // The line break is the author's; a longer line is not cut
                     // off or run into the other pane, it wraps.
                     width: parent.width
                     wrapMode: Text.WordWrap
+                    // Set smaller only where it would push the buttons into the
+                    // footer: a long translation at a large text size.
+                    height: Math.min(implicitHeight, Math.max(0, hero.headlineRoom))
+                    fontSizeMode: Text.VerticalFit
+                    minimumPixelSize: 28
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
                 }
-                Item { width: 1; height: Theme.space2 }
+                Item { id: gap; width: 1; height: Theme.space2 }
                 Choice {
+                    id: wideScan
                     width: Math.min(420, parent.width)
                     objectName: "launch.startScan"
                     text: qsTrId("home.scan"); line: qsTrId("home.scan.line")
@@ -290,6 +302,7 @@ Rectangle {
                     onClicked: AppState.beginScan()
                 }
                 Choice {
+                    id: wideLearn
                     width: Math.min(420, parent.width)
                     objectName: "launch.learn"
                     text: qsTrId("learn.home"); line: qsTrId("learn.home.line")
@@ -297,6 +310,7 @@ Rectangle {
                     onClicked: AppState.openLearn()
                 }
                 Flow {
+                    id: wideMore
                     width: parent.width
                     spacing: Theme.space2
                     AppButton {

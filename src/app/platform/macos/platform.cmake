@@ -31,6 +31,7 @@ set(CUBEULATOR_PLATFORM_QT_ARCH_DIRS macos clang_64)
 set(CUBEULATOR_PLATFORM_NOTICES_DIR ".")
 
 set(CUBEULATOR_PLATFORM_SOURCES
+    platform/detail/accessibility_none.cpp
     platform/macos/camera_macos.cpp
     platform/macos/paths_macos.cpp
     platform/macos/platform_info_macos.cpp
