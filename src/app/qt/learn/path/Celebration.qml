@@ -29,6 +29,10 @@ Rectangle {
     readonly property string line: wholeCourse ? qsTrId("learn.course.allDone")
         : qsTrId("learn.lesson.finished").arg(LessonText.title(lesson))
     readonly property real drawingSize: wholeCourse ? 320 : 240
+    // Going on from the cube on the screen to a real one is said here as well
+    // as at the top of the next lesson.
+    readonly property string cubeNews: next >= 0 && LessonText.onScreen(lesson) && !LessonText.onScreen(next)
+        ? qsTrId("learn.lesson.nextOwnCube") : ""
 
     color: Theme.paper
     Accessible.role: Accessible.Pane
@@ -54,7 +58,8 @@ Rectangle {
             LessonArt {
                 objectName: "lesson.celebrate.art"
                 anchors.horizontalCenter: parent.horizontalCenter
-                width: Math.min(root.drawingSize, parent.width, Math.max(120, page.height - 270))
+                width: Math.min(root.drawingSize, parent.width,
+                                Math.max(120, page.height - (root.cubeNews === "" ? 270 : 340)))
                 height: width
                 drawing: root.wholeCourse ? "courseDone" : "lessonDone"
                 cubeSize: Learn.cubeSize
@@ -80,6 +85,18 @@ Rectangle {
                 lineHeight: 1.2
                 font.family: Theme.fontHeading; font.pixelSize: 17
                 color: Theme.inkMuted(0.75)
+            }
+
+            Text {
+                objectName: "lesson.celebrate.cubeNews"
+                visible: text !== ""
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                text: root.cubeNews
+                wrapMode: Text.WordWrap
+                lineHeight: 1.2
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                color: Theme.ink
             }
 
             Item { width: 1; height: Theme.space2 }
@@ -116,6 +133,6 @@ Rectangle {
     // Said to a screen reader when it appears: nothing else would tell them.
     Announcer {
         objectName: "lesson.celebrate.announcement"
-        message: root.headline + " " + root.line
+        message: root.headline + " " + root.line + (root.cubeNews === "" ? "" : " " + root.cubeNews)
     }
 }

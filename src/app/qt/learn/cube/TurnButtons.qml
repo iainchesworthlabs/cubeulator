@@ -12,15 +12,22 @@ import Cubeulator
 // left and the right side on the right, then the bottom, the front and the back.
 // A button the pointer is over, or the keyboard is on, makes its layer lean the
 // way it would go.
+//
+// A lesson about a few turns shows only those (`moves`), and may mark the one it
+// asks for (`asked`).
 Grid {
     id: root
 
     // The TurnableCube that is turned.
     required property Item cube
+    // The turns to offer, or all twelve where there are none.
+    property var moves: []
+    // The one to draw filled in, or "".
+    property string asked: ""
 
     // A button is never narrower than this: "anticlockwise" has to fit beside
-    // its arrow.
-    readonly property real leastCell: 172
+    // its arrow. A lesson that has none of those words may ask for less.
+    property real leastCell: 172
     readonly property real rowHeight: 48
     readonly property real cellWidth: Math.floor((width - (columns - 1) * columnSpacing) / columns)
 
@@ -36,7 +43,8 @@ Grid {
         onItemAdded: root.made += 1
         onItemRemoved: root.made -= 1
         // A move is its side's letter and its quarter turns (cube::solver::Move).
-        model: root.columns === 4
+        model: root.moves.length > 0 ? root.moves
+            : root.columns === 4
             ? ["U1", "U3", "L3", "R1",
                "D3", "D1", "L1", "R3",
                "F3", "F1", "B1", "B3"]
@@ -67,7 +75,7 @@ Grid {
                 return most;
             }
             block: true
-            variant: "secondary"
+            variant: modelData === root.asked ? "primary" : "secondary"
             // Keeps the room at the end of the button that the arrow is drawn
             // in (Icon has nothing of this name to draw).
             trailingIcon: "turn"
@@ -84,6 +92,7 @@ Grid {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 18; height: 18
                 kind: root.cube.arrowFor(button.modelData)
+                color: button.primary ? Theme.paper : Theme.ink
             }
         }
     }

@@ -4,18 +4,16 @@ import QtQuick
 import Cubeulator
 
 // A lesson's words and drawings, one under another in the order they are used:
-// what will be made and why, the move to remember, the steps, and what to do
-// when stuck (docs/design/screens/lesson.md). As tall as it needs to be: the
-// lesson screen scrolls it.
+// what will be made, in a picture, and why; the move to remember; the steps;
+// the cases to look for; and what to do when stuck
+// (docs/design/screens/lesson.md). As tall as it needs to be: the lesson screen
+// scrolls it. LessonText.speech says the same things in the same order.
 Column {
     id: root
 
     // A Learn.Lesson.
     property int lesson: Learn.lesson
     property bool ticked: false
-    // The first lesson's two turns, once each has been made on the cube.
-    property bool turnedTop: false
-    property bool turnedRight: false
 
     spacing: Theme.space6
 
@@ -34,12 +32,12 @@ Column {
     component Body: Text {
         wrapMode: Text.WordWrap
         lineHeight: 1.25
-        font.family: Theme.fontHeading; font.pixelSize: 17
+        font.family: Theme.fontHeading; font.pixelSize: 18
         color: Theme.ink
     }
     component Strong: Text {
         wrapMode: Text.WordWrap
-        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 18
+        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 19
         color: Theme.ink
     }
 
@@ -67,16 +65,137 @@ Column {
         visible: text !== ""
         width: parent.width
         text: LessonText.make(root.lesson)
-        font.pixelSize: 21
+        font.pixelSize: 23
         lineHeight: 1.15
     }
 
+    // The kinds of piece, each beside a picture of one.
     Column {
-        visible: LessonText.why(root.lesson) !== ""
+        objectName: "lesson.pieces"
+        visible: kinds.count > 0
         width: parent.width
-        spacing: Theme.space1
-        Eyebrow { width: parent.width; text: qsTrId("learn.lesson.why") }
-        Body { width: parent.width; text: LessonText.why(root.lesson) }
+        spacing: Theme.space3
+        Repeater {
+            id: kinds
+            model: LessonText.pieces(root.lesson)
+            Item {
+                id: kind
+                required property var modelData
+                width: parent ? parent.width : 0
+                height: Math.max(kindArt.height, kindWords.implicitHeight)
+                LessonArt {
+                    id: kindArt
+                    objectName: "lesson.art." + drawing
+                    anchors.left: parent.left
+                    drawing: kind.modelData.drawing
+                    cubeSize: Learn.cubeSize
+                    width: 112; height: 128
+                }
+                Column {
+                    id: kindWords
+                    anchors.left: kindArt.right; anchors.leftMargin: Theme.space4
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: Theme.space1
+                    Strong { width: parent.width; text: kind.modelData.name; font.pixelSize: 22 }
+                    Body { width: parent.width; text: kind.modelData.line }
+                }
+            }
+        }
+        Body {
+            visible: text !== ""
+            width: parent.width
+            topPadding: Theme.space2
+            text: LessonText.piecesAfter(root.lesson)
+        }
+    }
+
+    // What there is now, and what to make of it, side by side.
+    Column {
+        objectName: "lesson.beforeAndAfter"
+        visible: pair.count > 0
+        width: parent.width
+        spacing: Theme.space3
+        Row {
+            id: sides
+            width: parent.width
+            readonly property real arrowRoom: 28
+            readonly property real each: Math.floor((width - arrowRoom) / 2)
+            Repeater {
+                id: pair
+                model: LessonText.beforeAndAfter(root.lesson)
+                Row {
+                    id: side
+                    required property var modelData
+                    required property int index
+                    // From the one to the other: the way the words are read.
+                    Item {
+                        visible: side.index > 0
+                        width: sides.arrowRoom
+                        height: Math.min(180, sides.each)
+                        Icon {
+                            anchors.centerIn: parent
+                            width: 24; height: 24
+                            name: "chevron-right"
+                            strokeWidth: 3.5
+                            color: Theme.accent
+                        }
+                    }
+                    Column {
+                        width: sides.each
+                        spacing: Theme.space2
+                        LessonArt {
+                            objectName: "lesson.art." + drawing
+                            drawing: side.modelData.drawing
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            width: Math.min(180, parent.width); height: width
+                        }
+                        Strong {
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            text: side.modelData.words
+                            font.pixelSize: 16
+                        }
+                    }
+                }
+            }
+        }
+        Body {
+            visible: text !== ""
+            width: parent.width
+            text: LessonText.beforeAndAfterNote(root.lesson)
+        }
+        // The one that looks right and is not.
+        Item {
+            id: wrong
+            readonly property var of: LessonText.notThis(root.lesson)
+            visible: of !== null
+            width: parent.width
+            height: visible ? Math.max(wrongArt.height, wrongWords.implicitHeight) : 0
+            LessonArt {
+                id: wrongArt
+                objectName: wrong.of ? "lesson.art." + drawing : ""
+                anchors.left: parent.left
+                drawing: wrong.of ? wrong.of.drawing : ""
+                width: 112; height: 112
+            }
+            Icon {
+                id: wrongMark
+                anchors.left: wrongArt.right; anchors.leftMargin: Theme.space3
+                anchors.verticalCenter: parent.verticalCenter
+                width: 28; height: 28
+                name: "cross"
+                strokeWidth: 3.5
+                color: Theme.accent
+            }
+            Body {
+                id: wrongWords
+                anchors.left: wrongMark.right; anchors.leftMargin: Theme.space3
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                text: wrong.of ? wrong.of.words : ""
+            }
+        }
     }
 
     Column {
@@ -86,17 +205,35 @@ Column {
         Repeater {
             id: drawings
             model: LessonText.drawings(root.lesson)
-            LessonArt {
+            Column {
+                id: drawn
                 required property string modelData
-                objectName: "lesson.art." + modelData
-                drawing: modelData
-                cubeSize: Learn.cubeSize
-                anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
-                // The three pieces are side by side, twice as wide as tall.
-                width: Math.min(parent ? parent.width : 0, wide ? 360 : 180)
-                height: wide ? width / 2 : width
+                width: parent ? parent.width : 0
+                spacing: Theme.space2
+                LessonArt {
+                    objectName: "lesson.art." + drawn.modelData
+                    drawing: drawn.modelData
+                    cubeSize: Learn.cubeSize
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: Math.min(parent.width, 180)
+                    height: width
+                }
+                Body {
+                    visible: text !== ""
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    text: LessonText.drawingWords(drawn.modelData)
+                }
             }
         }
+    }
+
+    Column {
+        visible: LessonText.why(root.lesson) !== ""
+        width: parent.width
+        spacing: Theme.space1
+        Eyebrow { width: parent.width; text: qsTrId("learn.lesson.why") }
+        Body { width: parent.width; text: LessonText.why(root.lesson) }
     }
 
     // The move to remember: its name, when to use it where that is drawn, the
@@ -143,7 +280,27 @@ Column {
                         width: parent.width
                         height: Math.ceil(turns / across) * Math.min(96, width / across)
                     }
-                    Body { width: parent.width; text: LessonText.patternMoves(card.modelData) }
+                    // The turns, one to a line and numbered, to be followed with
+                    // a finger; side by side in twos where there is room.
+                    Grid {
+                        id: turnList
+                        objectName: "lesson.turns." + card.modelData
+                        width: parent.width
+                        columns: width >= 400 ? 2 : 1
+                        columnSpacing: Theme.space3
+                        rowSpacing: Theme.space1
+                        Repeater {
+                            model: LessonText.patternTurns(card.modelData)
+                            Body {
+                                required property string modelData
+                                required property int index
+                                width: Math.floor((turnList.width - (turnList.columns - 1) * turnList.columnSpacing)
+                                                  / turnList.columns)
+                                text: root.digits(index + 1) + ". " + modelData
+                                font.pixelSize: 17
+                            }
+                        }
+                    }
                     // The memory trick, which is the part to take away.
                     Row {
                         width: parent.width
@@ -187,7 +344,7 @@ Column {
         }
     }
 
-    // Have a go: the numbered steps.
+    // What to do: the numbered steps, one action each.
     Column {
         visible: steps.count > 0
         width: parent.width
@@ -200,125 +357,92 @@ Column {
         Repeater {
             id: steps
             model: LessonText.steps(root.lesson)
-            Item {
+            Column {
                 id: step
                 required property string modelData
                 required property int index
                 width: parent ? parent.width : 0
-                height: Math.max(number.height, stepWords.implicitHeight + 4)
-                Rectangle {
-                    id: number
-                    anchors.left: parent.left
-                    width: 30; height: 30
-                    color: "transparent"
-                    border.width: 2
-                    border.color: Theme.outline
-                    Text {
-                        anchors.centerIn: parent
-                        text: root.digits(step.index + 1)
-                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
-                        color: Theme.ink
-                        Accessible.ignored: true
+                spacing: Theme.space2
+                Item {
+                    width: parent.width
+                    height: Math.max(number.height, stepWords.implicitHeight + 4)
+                    Rectangle {
+                        id: number
+                        anchors.left: parent.left
+                        width: 30; height: 30
+                        color: "transparent"
+                        border.width: 2
+                        border.color: Theme.outline
+                        Text {
+                            anchors.centerIn: parent
+                            text: root.digits(step.index + 1)
+                            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
+                            color: Theme.ink
+                            Accessible.ignored: true
+                        }
+                    }
+                    Body {
+                        id: stepWords
+                        objectName: "lesson.step" + (step.index + 1)
+                        anchors.left: number.right; anchors.leftMargin: Theme.space3
+                        anchors.right: parent.right
+                        y: 3
+                        text: step.modelData
+                        // "Go back to step 1" needs a reader to hear which is which.
+                        Accessible.name: root.digits(step.index + 1) + ". " + step.modelData
                     }
                 }
-                Body {
-                    id: stepWords
-                    objectName: "lesson.step" + (step.index + 1)
-                    anchors.left: number.right; anchors.leftMargin: Theme.space3
-                    anchors.right: parent.right
-                    y: 3
-                    text: step.modelData
-                    // "Go back to step 1" needs a reader to hear which is which.
-                    Accessible.name: root.digits(step.index + 1) + ". " + step.modelData
+                LessonArt {
+                    objectName: visible ? "lesson.art." + drawing : ""
+                    visible: drawing !== ""
+                    drawing: LessonText.stepDrawing(root.lesson, step.index)
+                    x: 30 + Theme.space3
+                    width: 150; height: 150
                 }
             }
         }
     }
 
-    // The yellow cross is done by the shape on top: each, and what to do.
+    // The cases to look for, each drawn, with what to do for it: where the
+    // white is (the daisy), the shape on top (the yellow cross).
     Column {
+        objectName: "lesson.cases"
         visible: shapes.count > 0
         width: parent.width
         spacing: Theme.space3
-        Eyebrow { width: parent.width; text: qsTrId("learn.lesson.haveAGo") }
+        Eyebrow { width: parent.width; text: LessonText.shapesTitle(root.lesson) }
         Body { width: parent.width; text: LessonText.shapesIntro(root.lesson) }
         Repeater {
             id: shapes
             model: LessonText.shapes(root.lesson)
-            Item {
+            Rectangle {
                 id: shape
                 required property var modelData
                 width: parent ? parent.width : 0
-                height: Math.max(shapeArt.height, shapeWords.implicitHeight)
+                height: Math.max(shapeArt.height, shapeWords.implicitHeight) + 2 * Theme.space2
+                color: "transparent"
+                border.width: 2
+                border.color: Theme.divider
                 LessonArt {
                     id: shapeArt
                     objectName: "lesson.art." + drawing
-                    anchors.left: parent.left
+                    anchors.left: parent.left; anchors.leftMargin: Theme.space2
+                    anchors.verticalCenter: parent.verticalCenter
                     drawing: shape.modelData.drawing
-                    width: 96; height: 96
+                    width: Math.round(Math.max(104, Math.min(144, shape.width * 0.36))); height: width
                 }
                 Column {
                     id: shapeWords
                     anchors.left: shapeArt.right; anchors.leftMargin: Theme.space3
-                    anchors.right: parent.right
+                    anchors.right: parent.right; anchors.rightMargin: Theme.space3
                     anchors.verticalCenter: parent.verticalCenter
-                    spacing: 2
+                    spacing: Theme.space2
                     Strong { width: parent.width; text: shape.modelData.name; font.pixelSize: 17 }
                     Body { width: parent.width; text: shape.modelData.todo }
                 }
             }
         }
         Body { width: parent.width; text: LessonText.shapesOutro(root.lesson) }
-    }
-
-    // The first lesson's two turns, ticked as they are made on the cube.
-    Column {
-        objectName: "lesson.turns"
-        visible: root.lesson === Learn.Meet3
-        width: parent.width
-        spacing: Theme.space2
-        Repeater {
-            model: [
-                { name: "lesson.turnTop", words: qsTrId("learn.say.topLeft"), made: root.turnedTop },
-                { name: "lesson.turnRight", words: qsTrId("learn.say.rightUp"), made: root.turnedRight }
-            ]
-            Item {
-                id: turn
-                required property var modelData
-                objectName: modelData.name
-                readonly property bool made: modelData.made || root.ticked
-                width: parent ? parent.width : 0
-                height: Math.max(34, turnWords.implicitHeight)
-                Accessible.role: Accessible.StaticText
-                Accessible.name: modelData.words + ", "
-                    + (made ? qsTrId("learn.path.done") : qsTrId("learn.path.toDo"))
-                Rectangle {
-                    id: box
-                    anchors.left: parent.left
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 30; height: 30
-                    color: "transparent"
-                    border.width: turn.made ? 3 : 2
-                    border.color: turn.made ? Theme.detected : Theme.outline
-                    Icon {
-                        visible: turn.made
-                        anchors.centerIn: parent
-                        width: 20; height: 20
-                        name: "check"
-                        strokeWidth: 3.5
-                        color: Theme.detected
-                    }
-                }
-                Strong {
-                    id: turnWords
-                    anchors.left: box.right; anchors.leftMargin: Theme.space3
-                    anchors.right: parent.right
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: turn.modelData.words
-                    Accessible.ignored: true
-                }
-            }
-        }
     }
 
     Column {

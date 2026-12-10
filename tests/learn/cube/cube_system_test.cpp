@@ -21,6 +21,7 @@
 #include <QAccessible>
 #include <QColor>
 #include <QImage>
+#include <QJSValue>
 #include <QMetaObject>
 #include <QPointF>
 #include <QPointingDevice>
@@ -33,6 +34,7 @@
 #include <QStringList>
 #include <QUrl>
 #include <QVariant>
+#include <QVariantList>
 #include <QtTest/QTest>
 
 #include <array>
@@ -234,14 +236,14 @@ struct Button {
     const char* label;
 };
 const std::array<Button, 12> kButtons = {{
-    {"learn.cube.turn.U1", "U1", "Top left"},
-    {"learn.cube.turn.U3", "U3", "Top right"},
-    {"learn.cube.turn.L3", "L3", "Left up"},
-    {"learn.cube.turn.R1", "R1", "Right up"},
-    {"learn.cube.turn.L1", "L1", "Left down"},
-    {"learn.cube.turn.R3", "R3", "Right down"},
-    {"learn.cube.turn.D3", "D3", "Bottom left"},
-    {"learn.cube.turn.D1", "D1", "Bottom right"},
+    {"learn.cube.turn.U1", "U1", "Top to the left"},
+    {"learn.cube.turn.U3", "U3", "Top to the right"},
+    {"learn.cube.turn.L3", "L3", "Left side upwards"},
+    {"learn.cube.turn.R1", "R1", "Right side upwards"},
+    {"learn.cube.turn.L1", "L1", "Left side downwards"},
+    {"learn.cube.turn.R3", "R3", "Right side downwards"},
+    {"learn.cube.turn.D3", "D3", "Bottom to the left"},
+    {"learn.cube.turn.D1", "D1", "Bottom to the right"},
     {"learn.cube.turn.F3", "F3", "Front anticlockwise"},
     {"learn.cube.turn.F1", "F1", "Front clockwise"},
     {"learn.cube.turn.B1", "B1", "Back anticlockwise"},
@@ -279,7 +281,7 @@ TEST_CASE("the on-screen cube is drawn where it is swiped, and a mouse or a fing
         mouse_swipe(app, host.at(0.45, out, 1), host.at(-0.55, out, 1));
         REQUIRE(host.turned(1));
         CHECK(host.seen() == QStringList{QStringLiteral("U1")});
-        CHECK(host.words() == QStringLiteral("Top left"));
+        CHECK(host.words() == QStringLiteral("Top to the left"));
         expected.apply(Move{Face::U, 1});
         expect_drawn(app, host, expected);
 
@@ -287,7 +289,7 @@ TEST_CASE("the on-screen cube is drawn where it is swiped, and a mouse or a fing
         finger_swipe(app, host.at(out, -0.45, 1), host.at(out, 0.55, 1));
         REQUIRE(host.turned(2));
         CHECK(host.seen() == (QStringList{QStringLiteral("U1"), QStringLiteral("R1")}));
-        CHECK(host.words() == QStringLiteral("Right up"));
+        CHECK(host.words() == QStringLiteral("Right side upwards"));
         expected.apply(Move{Face::R, 1});
         expect_drawn(app, host, expected);
 
@@ -488,6 +490,86 @@ TEST_CASE("a screen reader finds the on-screen cube and turns it",
         reader_presses(app, area);
         app.settle();
         CHECK(host.shown("learn.cube.turn.U1"));
+    }
+    expect_quiet();
+}
+
+TEST_CASE("a turn that is asked for has an arrow along its layer", "[system][learn][cube]") {
+    App& app = App::fresh(App::Start::elsewhere);
+    static_cast<void>(cube::systest::take_qml_warnings());
+    app.resize(cube::systest::kPhone);
+    {
+        Host host(app, kFullWidth);
+        CHECK_FALSE(host.shown("learn.cube.arrow"));
+        host.cube()->setProperty("asked", QStringLiteral("U1"));
+        app.settle();
+        REQUIRE(host.shown("learn.cube.arrow"));
+
+        // A script's list comes back wrapped up.
+        const auto plain = [](const QVariant& value) {
+            return value.userType() == qMetaTypeId<QJSValue>() ? value.value<QJSValue>().toVariant()
+                                                               : value;
+        };
+        // The arrow is drawn on the cube as the 3D view draws it, held still.
+        const auto point = [&](const char* by, double x, double y, double z) {
+            QVariant result;
+            REQUIRE(QMetaObject::invokeMethod(host.cube(), by, Q_RETURN_ARG(QVariant, result),
+                                              Q_ARG(QVariant, QVariant(QVariantList{x, y, z}))));
+            return plain(result);
+        };
+        for (const auto& [x, y, z] : {std::array{0.86, 0.67, 1.0}, std::array{-0.86, 0.67, 1.0},
+                                      std::array{0.67, -0.86, 1.0}}) {
+            const QVariantList still = point("projectStill", x, y, z).toList();
+            const QPointF drawn = point("project", x, y, z).toPointF();
+            REQUIRE(still.size() == 2);
+            CHECK(std::abs(still[0].toDouble() - drawn.x()) < 1.5);
+            CHECK(std::abs(still[1].toDouble() - drawn.y()) < 1.5);
+        }
+
+        // Each turn's arrow goes the way its words say: from its tail to its
+        // head, across the front of the cube.
+        const auto ends = [&](const char* move) {
+            QVariant result;
+            REQUIRE(QMetaObject::invokeMethod(host.cube(), "arrowPoints",
+                                              Q_RETURN_ARG(QVariant, result),
+                                              Q_ARG(QVariant, QString::fromLatin1(move))));
+            const QVariantList points = plain(result).toList();
+            REQUIRE(points.size() >= 2);
+            const QVariantList tail = points.first().toList();
+            const QVariantList head = points.last().toList();
+            return std::array<double, 4>{tail[0].toDouble(), tail[1].toDouble(), head[0].toDouble(),
+                                         head[1].toDouble()};
+        };
+        const auto left = ends("U1");
+        CHECK((left[2] < left[0] && left[1] > 0.0 && left[3] == left[1]));
+        const auto right = ends("U3");
+        CHECK((right[2] > right[0] && right[1] > 0.0));
+        const auto up = ends("R1");
+        CHECK((up[3] > up[1] && up[0] > 0.0 && up[2] == up[0]));
+        const auto down = ends("R3");
+        CHECK((down[3] < down[1] && down[0] > 0.0));
+        const auto left_up = ends("L3");
+        CHECK((left_up[3] > left_up[1] && left_up[0] < 0.0));
+        const auto bottom_left = ends("D3");
+        CHECK((bottom_left[2] < bottom_left[0] && bottom_left[1] < 0.0));
+
+        // The layer asked for leans the way it goes.
+        CHECK(host.view()->property("guideFace").toString() == "U");
+        // Asked for or not, a swipe turns what it turns; the arrow is gone
+        // while the finger is down.
+        const QPoint from = host.at(2.0 / 3.0, -0.4, 1);
+        QTest::mousePress(&app.window(), Qt::LeftButton, Qt::NoModifier, from);
+        app.pump(40);
+        CHECK_FALSE(host.shown("learn.cube.arrow"));
+        QTest::mouseRelease(&app.window(), Qt::LeftButton, Qt::NoModifier, from);
+        app.pump(40);
+        mouse_swipe(app, from, host.at(2.0 / 3.0, 0.55, 1));
+        REQUIRE(host.turned(1));
+        CHECK(host.seen() == QStringList{QStringLiteral("R1")});
+
+        host.cube()->setProperty("asked", QString());
+        app.settle();
+        CHECK_FALSE(host.shown("learn.cube.arrow"));
     }
     expect_quiet();
 }

@@ -361,7 +361,8 @@ Teaching mode. Lane: experience. Spec: `screens/lesson.md`.
 | id | when | leaves to |
 |---|---|---|
 | `lesson.default` | A lesson not yet done is open: its words, a picture and the cube | **I've done it** > `lesson.celebrating`. **Check my cube** > `check.looking`. **Help** > `hint.which-piece`. **Practise this** > `drill.on-screen`. A cube that is not far enough along > `comeback.offer`. Another step of the path (wide) > that lesson. Back > `learn.path` |
-| `lesson.meet` | The first lesson of a course | The two turns (3x3), or **I've done it** > `lesson.celebrating`. Back > `learn.path` |
+| `lesson.meet` | The first lesson of a course: its pieces | **Try some turns** (3x3) > `lesson.turning`. **I've done it** (2x2) > `lesson.celebrating`. Back > `learn.path` |
+| `lesson.turning` | The 3x3's first lesson: one turn at a time on the cube on screen | The two turns, or **I've done it** > `lesson.celebrating`. A different turn: **Undo**, or turn it back. Back or **The three pieces** > `lesson.meet` |
 | `lesson.ticked` | A lesson already done is open | **Next lesson** > the next that is not done. Otherwise as `lesson.default` |
 | `lesson.celebrating` | A lesson has just been ticked off | **Next** > `lesson.default`. **All lessons** or Back > `learn.path` |
 | `lesson.course-done` | The tick that finished a course | **Try the 2x2** (or the 3x3) > `learn.path`. **All lessons** or Back > `learn.course-done` |

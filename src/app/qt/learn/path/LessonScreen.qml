@@ -3,20 +3,26 @@
 import QtQuick
 import Cubeulator
 
-// One lesson: the cube as it will look when it is done, the words, and Check,
-// Help, Practise and I've done it (docs/design/screens/lesson.md).
+// One lesson: which cube to use, a picture of what it will look like when it is
+// done, the words, and Check, Help, Practise and I've done it
+// (docs/design/screens/lesson.md).
 //
-// Narrow: the cube above, the words below, and the buttons at the bottom under
-// the thumbs. Wide: the path stays down the leading side, with the words beside
-// a large cube where there is room across, and under it where there is not (an
-// iPad held upright). It is one set of items, moved: turning an iPad keeps the
-// cube and the place in the words.
+// Across the top, which cube: the learner's own, or the one on the screen.
+// Narrow: under that the picture, then the words, and the buttons at the bottom
+// under the thumbs. Wide: the path stays down the leading side, with the words
+// beside the picture where there is room across, and under it where there is not
+// (an iPad held upright). It is one set of items, moved: turning an iPad keeps
+// the cube and the place in the words.
+//
+// "Meet your cube" is two pages: the three kinds of piece, and then turning the
+// cube on the screen (TurnPractice).
 //
 // The panels are files of their own, one package's each, and which is up is
 // AppState.lessonPanel: "check" (CheckPanel), "help" (HelpPanel), "drill"
 // (DrillPanel) or "comeBack" (ComeBackPanel), opened with
 // AppState.openLessonPanel and closed with AppState.closeLessonPanel. A panel
-// covers the lesson, under the top bar and beside the path.
+// covers the lesson, under the top bar and beside the path. Whatever it shows,
+// Back in the bar, Esc and the system's back close it.
 //
 // A panel that finds the lesson done calls Learn.tick: the celebration comes up
 // once the panel has closed.
@@ -30,29 +36,48 @@ Rectangle {
     readonly property string titleWords: LessonText.title(lesson)
     // "Meet your cube" and its 2x2: nothing to check, help with or practise.
     readonly property bool meeting: LessonText.isMeeting(lesson)
-    // The first lesson is done by making two turns on the cube on screen.
-    readonly property bool turnsToTry: lesson === Learn.Meet3
+    // The first lesson is done by making two turns on the cube on screen,
+    // after reading about the pieces.
+    readonly property bool turnsToTry: LessonText.onScreen(lesson)
+    property bool trying: false
+    readonly property bool practising: turnsToTry && trying
     readonly property bool panelUp: AppState.lessonPanel !== ""
-    readonly property bool celebrating: Learn.celebrating === lesson && !panelUp
-
-    property bool turnedTop: false
-    property bool turnedRight: false
+    // The last turn is looked at for a moment before the celebration covers it.
+    property bool savouring: false
+    readonly property bool celebrating: Learn.celebrating === lesson && !panelUp && !savouring
 
     onLessonChanged: {
-        turnedTop = false;
-        turnedRight = false;
+        trying = false;
+        savouring = false;
+        savour.stop();
         words.contentY = 0;
+        which.arrive();
     }
 
-    // A turn the learner has made on the cube on screen, counted. "Top left" is
-    // the top a quarter turn clockwise, and "right up" the right side the same.
-    function sawTurn(face, turns) {
-        if (face === "U" && turns === 1)
-            turnedTop = true;
-        if (face === "R" && turns === 1)
-            turnedRight = true;
-        if (turnedTop && turnedRight)
-            Learn.tick(Learn.Meet3);
+    // Both turns have been made on the cube on screen.
+    function turnsMade() {
+        if (!Learn.lessonTicked) {
+            savouring = true;
+            savour.restart();
+        }
+        Learn.tick(Learn.Meet3);
+    }
+    Timer {
+        id: savour
+        interval: 1500
+        onTriggered: root.savouring = false
+    }
+
+    function tryTurning() {
+        root.forceActiveFocus();
+        root.trying = true;
+        which.arrive();
+    }
+    function seePieces() {
+        root.forceActiveFocus();
+        savouring = false;
+        savour.stop();
+        root.trying = false;
     }
 
     function openPanel(panel) {
@@ -72,10 +97,13 @@ Rectangle {
         AppState.openPath();
     }
 
-    // Back closes a panel that is up, and then the lesson, celebration and all.
+    // Back closes a panel that is up; from the turning goes back to the pieces;
+    // and otherwise leaves the lesson, celebration and all.
     function goBack() {
         if (root.panelUp)
             AppState.closeLessonPanel();
+        else if (root.practising && !root.celebrating)
+            root.seePieces();
         else
             root.leaveForPath();
     }
@@ -96,7 +124,7 @@ Rectangle {
     // U, D, L, R, F and B, with Shift for the other way. Not Keys.forwardTo,
     // which would give the cube the arrow keys that scroll the words as well.
     Keys.onPressed: (event) => {
-        const cube = turner.item;
+        const cube = practice.item ? practice.item.cube : null;
         if (!cube || !body.visible
                 || (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)))
             return;
@@ -118,10 +146,37 @@ Rectangle {
     onPanelUpChanged: if (!panelUp) forceActiveFocus()
     onCelebratingChanged: if (!celebrating) forceActiveFocus()
 
+    // Nobody may be stuck in a panel. If what had the keyboard inside one goes
+    // away, the keyboard falls to something around the screen, where Esc and the
+    // system's back reach no one: the screen takes it back. Not from anything
+    // else, such as a dialog a panel has put up.
+    Connections {
+        target: root.Window.window
+        enabled: root.panelUp
+        function onActiveFocusItemChanged() { orphaned.restart(); }
+    }
+    Timer {
+        id: orphaned
+        interval: 0
+        onTriggered: {
+            const window = root.Window.window;
+            if (!root.panelUp || !window)
+                return;
+            const held = window.activeFocusItem;
+            let fallen = held === null;
+            for (let around = root.parent; around && !fallen; around = around.parent)
+                fallen = around === held;
+            if (fallen)
+                root.forceActiveFocus();
+        }
+    }
+
     Item {
         id: bar
         width: parent.width
         height: Math.max(64, titleText.implicitHeight + 2 * Theme.space3)
+        // Over anything a panel draws: Back is never covered.
+        z: 10
 
         AppButton {
             id: back
@@ -192,35 +247,51 @@ Rectangle {
             anchors.fill: parent
             visible: !root.panelUp && !root.celebrating
 
-            // Words beside the cube where there is width for both; the cube
-            // above them where there is not.
-            readonly property bool beside: root.wide && width >= 560 && width > height
-            // At least wide enough that two buttons side by side each keep their
-            // words on one line (in English).
+            // What is left under the banner that says which cube.
+            readonly property real banner: which.visible ? which.height : 0
+            readonly property real room: height - banner
+            // A lesson done on the learner's own cube has a picture of what it
+            // makes. The first lesson's cube is in its turning page instead.
+            readonly property bool pictured: !root.turnsToTry
+            // Words beside the picture where there is width for both; the
+            // picture above them where there is not.
+            readonly property bool beside: pictured && root.wide && width >= 560 && width > height
+            // The words have the larger share: the cube beside them is only
+            // looked at.
             readonly property real wordsWidth: beside
-                ? Math.round(Math.min(480, Math.max(350, width * 0.46))) : width
-            // A cube to be turned wants more than one to be looked at: on a
-            // phone all the width, with its line of words under it, so long as
-            // some of the lesson's words still show beneath.
-            readonly property real stageHeight: beside ? height
-                : Math.round(root.turnsToTry
-                    ? (root.wide ? Math.min(width * 0.8, height * 0.56)
-                                 : Math.max(200, Math.min(width + 52, height - actions.height - 150)))
-                    : (root.wide ? Math.min(width * 0.8, height * 0.48)
-                                 : Math.min(360, Math.max(150, height * 0.33))))
+                ? Math.round(Math.min(640, Math.max(380, width * 0.58))) : width
+            readonly property real stageHeight: !pictured ? 0 : beside ? room
+                : Math.round(root.wide ? Math.min(width * 0.7, room * 0.38)
+                                       : Math.min(320, Math.max(120, room * 0.24)))
+
+            WhichCube {
+                id: which
+                objectName: "lesson.whichCube"
+                // Reading about the pieces needs neither.
+                visible: !root.turnsToTry || root.practising
+                width: parent.width
+                height: implicitHeight
+                compact: root.height < 600
+                screenCube: root.turnsToTry
+                title: LessonText.cubeTitle(root.lesson)
+                line: LessonText.cubeLine(root.lesson)
+            }
 
             Rectangle {
                 id: stage
                 objectName: "lesson.stage"
-                anchors.top: parent.top; anchors.right: parent.right
+                visible: body.pictured
+                anchors.top: parent.top; anchors.topMargin: body.banner
+                anchors.right: parent.right
                 width: body.beside ? body.width - body.wordsWidth : body.width
                 height: body.stageHeight
                 color: root.wide ? Theme.surface : "transparent"
 
                 readonly property real pad: root.wide ? Theme.space6 : Theme.space1
-                readonly property real captionRoom: caption.visible ? caption.implicitHeight + Theme.space2 : 0
+                readonly property real captionMargin: root.wide ? Theme.space4 : Theme.space2
+                readonly property real captionRoom: caption.visible ? caption.height + captionMargin : 0
                 readonly property real cubeSide:
-                    Math.max(0, Math.min(560, width - 2 * pad, height - captionRoom - 2 * pad))
+                    Math.max(0, Math.min(440, width - 2 * pad, height - captionRoom - 2 * pad))
 
                 // What done looks like.
                 Item {
@@ -230,7 +301,7 @@ Rectangle {
                     Loader {
                         id: goal
                         anchors.fill: parent
-                        active: !root.turnsToTry
+                        active: body.pictured
                         sourceComponent: GoalCube {
                             cubeName: "lesson.cube"
                             lesson: root.lesson
@@ -238,44 +309,29 @@ Rectangle {
                         }
                     }
                 }
-                // The first lesson's cube is a solved one the learner turns. It
-                // takes all of the width it can and puts its own words and
-                // buttons under itself.
-                Loader {
-                    id: turner
-                    readonly property real edge: root.wide ? stage.pad : 0
-                    active: root.turnsToTry
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    y: edge
-                    width: Math.min(560, stage.width - 2 * edge)
-                    height: stage.height - 2 * edge
-                    sourceComponent: TurnableCube {
-                        objectName: "lesson.turnable"
-                        size: 3
-                        onTurned: (face, turns) => root.sawTurn(face, turns)
-                    }
-                }
                 Text {
                     id: caption
                     objectName: "lesson.caption"
                     // A lesson that makes nothing has no goal to name.
                     visible: !root.meeting
-                    anchors.bottom: parent.bottom; anchors.bottomMargin: root.wide ? Theme.space4 : 0
+                    anchors.bottom: parent.bottom; anchors.bottomMargin: stage.captionMargin
                     anchors.horizontalCenter: parent.horizontalCenter
-                    width: Math.min(implicitWidth, parent.width - 2 * Theme.space4)
+                    width: parent.width - 2 * Theme.space4
                     horizontalAlignment: Text.AlignHCenter
                     text: goal.item ? goal.item.viewWords : ""
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 13
-                    color: Theme.inkMuted(0.65)
+                    font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 14
+                    color: Theme.inkMuted(0.75)
                 }
             }
 
             Flickable {
                 id: words
                 objectName: "lesson.words"
+                visible: !root.practising
                 anchors.left: parent.left
-                anchors.top: parent.top; anchors.topMargin: body.beside ? 0 : body.stageHeight
+                anchors.top: parent.top
+                anchors.topMargin: body.banner + (body.beside ? 0 : body.stageHeight)
                 anchors.bottom: actions.top
                 width: body.wordsWidth
                 contentWidth: width
@@ -290,13 +346,34 @@ Rectangle {
                     y: root.wide ? Theme.space6 : Theme.space3
                     lesson: root.lesson
                     ticked: Learn.lessonTicked
-                    turnedTop: root.turnedTop
-                    turnedRight: root.turnedRight
+                }
+            }
+
+            // Where the words scroll away under the picture.
+            Rectangle {
+                visible: body.pictured && !body.beside
+                anchors.bottom: words.top
+                width: parent.width
+                height: 2
+                color: Theme.divider
+            }
+
+            // The first lesson's turning, with a cube of its own each time.
+            Loader {
+                id: practice
+                anchors.left: parent.left; anchors.right: parent.right
+                anchors.top: parent.top; anchors.topMargin: body.banner
+                anchors.bottom: actions.top
+                active: root.practising
+                sourceComponent: TurnPractice {
+                    objectName: "lesson.practice"
+                    onPassed: root.turnsMade()
                 }
             }
 
             // Under the thumbs: Help and Check at the very bottom, Practise and
-            // I've done it above them.
+            // I've done it above them. In the first lesson, the way from the
+            // pieces to the turning and back.
             Item {
                 id: actions
                 anchors.left: parent.left; anchors.bottom: parent.bottom
@@ -317,8 +394,30 @@ Rectangle {
                     readonly property real lesser: Math.floor((width - Theme.space2) * 0.43)
                     readonly property real greater: width - Theme.space2 - lesser
 
+                    AppButton {
+                        objectName: "lesson.try"
+                        visible: root.turnsToTry && !root.practising
+                        width: buttons.width; height: Math.max(56, implicitHeight)
+                        variant: "primary"
+                        trailingIcon: "chevron-right"
+                        text: qsTrId("learn.lesson.meet3.tryIt")
+                        onClicked: root.tryTurning()
+                    }
                     Row {
                         spacing: Theme.space2
+                        // The first lesson, before the turning, has only its one
+                        // way on; a lesson done already offers the next.
+                        visible: !root.turnsToTry || root.practising || Learn.lessonTicked
+                        // Two across, or one the whole width.
+                        readonly property bool pair: !root.meeting || root.practising
+                        AppButton {
+                            objectName: "lesson.pieces"
+                            visible: root.practising
+                            width: buttons.lesser; height: Math.max(48, implicitHeight)
+                            variant: "ghost"
+                            text: qsTrId("learn.lesson.meet3.pieces")
+                            onClicked: root.seePieces()
+                        }
                         AppButton {
                             id: drill
                             objectName: "lesson.drill"
@@ -331,10 +430,10 @@ Rectangle {
                         AppButton {
                             id: done
                             objectName: "lesson.done"
-                            visible: !Learn.lessonTicked
-                            width: root.meeting ? buttons.width : buttons.greater
+                            visible: !Learn.lessonTicked && (!root.turnsToTry || root.practising)
+                            width: parent.pair ? buttons.greater : buttons.width
                             height: Math.max(48, implicitHeight)
-                            variant: root.meeting ? "primary" : "secondary"
+                            variant: root.meeting && !root.turnsToTry ? "primary" : "secondary"
                             leadingIcon: "check"
                             text: qsTrId("learn.lesson.iveDoneIt")
                             onClicked: Learn.tick(root.lesson)
@@ -342,9 +441,10 @@ Rectangle {
                         AppButton {
                             objectName: "lesson.next"
                             visible: Learn.lessonTicked && Learn.nextLesson >= 0
-                            width: root.meeting ? buttons.width : buttons.greater
+                            width: parent.pair ? buttons.greater : buttons.width
                             height: Math.max(48, implicitHeight)
-                            variant: root.meeting ? "primary" : "secondary"
+                            variant: root.practising || (root.meeting && !root.turnsToTry)
+                                     ? "primary" : "secondary"
                             trailingIcon: "chevron-right"
                             text: qsTrId("learn.lesson.next")
                             onClicked: AppState.openLesson(Learn.nextLesson)

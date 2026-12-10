@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 import Cubeulator
+import "../art/art_cube.js" as Art
 
 // A cube on screen that the learner turns by swiping a layer, with buttons and
 // keys for anyone who cannot swipe (docs/design/teaching/README.md, "Practise
@@ -20,6 +21,10 @@ import Cubeulator
 // turn that side clockwise, with Shift the other way; the arrow keys look round.
 // A screen that wants them wherever focus is gives the cube its own with
 // Keys.forwardTo.
+//
+// Whoever uses it can ask for a turn (`asked`): that layer leans the way it has
+// to go, over and over, with an arrow along it. And can leave out the line and
+// the button under the cube (`footerShown`), to say and offer its own.
 //
 // It fills the width it is given, or as much of it as the height leaves room
 // for.
@@ -59,8 +64,14 @@ Item {
     // True while a layer is going all the way round.
     readonly property bool turning: cube !== null && cube.playing
 
-    // The turn buttons are up. The "Buttons" button under the cube flips it.
+    // The turn buttons are up. The button under the cube, which says Show or
+    // Hide, flips it.
     property bool buttonsShown: false
+
+    // A turn the learner is asked to make ("U1"), or "".
+    property string asked: ""
+    // The line under the cube and the button that brings the turn buttons up.
+    property bool footerShown: true
 
     implicitWidth: 280
     implicitHeight: (width > 0 ? width : implicitWidth) + footer.height
@@ -252,6 +263,44 @@ Item {
             return null;
         side.at = from.map((value, i) => value + along[i] * near);
         return side;
+    }
+
+    // ---- the arrow for the turn asked for ----------------------------------
+    // Where a point of the cube is in cubeArea with the cube held still, as it
+    // is seen when nobody is looking round it: turned about the upright by
+    // viewYaw, then tipped by viewPitch. [x, y].
+    function projectStill(point) {
+        const yaw = viewYaw * Math.PI / 180;
+        const pitch = viewPitch * Math.PI / 180;
+        const x = Math.cos(yaw) * point[0] + Math.sin(yaw) * point[2];
+        const z = -Math.sin(yaw) * point[0] + Math.cos(yaw) * point[2];
+        const y = Math.cos(pitch) * point[1] - Math.sin(pitch) * z;
+        const near = Math.sin(pitch) * point[1] + Math.cos(pitch) * z;
+        const scale = focalLength() / (cameraAway - near);
+        return [cubeArea.width / 2 + x * scale, cubeArea.height / 2 - y * scale];
+    }
+    // The way a move's layer goes across the front of the cube, as points of
+    // the cube, from the tail of the arrow to its head. The back has no part of
+    // the front: [].
+    function arrowPoints(move) {
+        const out = size === 3 ? 2 / 3 : 0.5;  // the middle of an outer layer
+        const reach = 0.86;
+        const z = 1.02;
+        let line = [];
+        // Each as a quarter turn clockwise goes ("U1", "R1"...).
+        switch (move.charAt(0)) {
+        case "U": line = [[reach, out, z], [-reach, out, z]]; break;
+        case "D": line = [[-reach, -out, z], [reach, -out, z]]; break;
+        case "R": line = [[out, -reach, z], [out, reach, z]]; break;
+        case "L": line = [[-out, reach, z], [-out, -reach, z]]; break;
+        case "F":
+            for (let i = 0; i <= 30; ++i) {
+                const a = (150 - 210 * i / 30) * Math.PI / 180;
+                line.push([0.66 * Math.cos(a), 0.66 * Math.sin(a), z]);
+            }
+            break;
+        }
+        return move.charAt(1) === "3" ? line.reverse() : line;
     }
 
     // ---- swiping -----------------------------------------------------------
@@ -498,6 +547,9 @@ Item {
     // The move whose button the pointer or the keyboard is on: its layer leans
     // the way it would go.
     property string preview: ""
+    // The move the cube leans towards now: the one asked for, or the one under
+    // the pointer. None while a finger has hold of the cube.
+    readonly property string leaning: gesture !== null ? "" : asked !== "" ? asked : preview
     function pointAt(move, on) {
         if (on)
             preview = move;
@@ -564,7 +616,7 @@ Item {
         Accessible.description: qsTrId("learn.cube.help")
         Accessible.focusable: true
         // Pressed by a screen reader, it brings the buttons up.
-        Accessible.onPressAction: root.buttonsShown = !root.buttonsShown
+        Accessible.onPressAction: if (root.footerShown) root.buttonsShown = !root.buttonsShown
 
         // Each turn is said as it is made.
         Announcer {
@@ -577,6 +629,31 @@ Item {
             id: viewLoader
             anchors.fill: parent
             sourceComponent: root.size === 2 ? cube2 : cube3
+        }
+
+        // The way the turn asked for goes, drawn on the cube. Gone while the
+        // cube is moving or being looked round, when it would be somewhere else.
+        Canvas {
+            id: askedArrow
+            objectName: "learn.cube.arrow"
+            anchors.fill: parent
+            readonly property string move: root.asked
+            visible: move !== "" && root.gesture === null && !root.turning && root.lookKey === 0
+            Accessible.ignored: true
+            onMoveChanged: requestPaint()
+            onVisibleChanged: requestPaint()
+            onWidthChanged: requestPaint()
+            onHeightChanged: requestPaint()
+            onPaint: {
+                const ctx = getContext("2d");
+                ctx.reset();
+                ctx.clearRect(0, 0, width, height);
+                const points = root.arrowPoints(move).map((point) => root.projectStill(point));
+                if (points.length < 2 || width <= 0)
+                    return;
+                Art.arrow(ctx, points, root.edgeLength() * 0.085, "end",
+                          { halo: "#FFFFFF", arrow: Theme.accent });
+            }
         }
 
         MouseArea {
@@ -617,8 +694,8 @@ Item {
             viewPitch: root.viewPitch
             viewYaw: root.viewYaw
             faceletColors: root.painting
-            guideFace: root.preview.charAt(0)
-            guideTurns: root.preview === "" ? 1 : Number(root.preview.charAt(1))
+            guideFace: root.leaning.charAt(0)
+            guideTurns: root.leaning === "" ? 1 : Number(root.leaning.charAt(1))
             // The rest of the cube sits back while a layer is in hand.
             guideDim: 0.45
         }
@@ -636,8 +713,8 @@ Item {
             viewPitch: root.viewPitch
             viewYaw: root.viewYaw
             faceletColors: root.painting
-            guideFace: root.preview.charAt(0)
-            guideTurns: root.preview === "" ? 1 : Number(root.preview.charAt(1))
+            guideFace: root.leaning.charAt(0)
+            guideTurns: root.leaning === "" ? 1 : Number(root.leaning.charAt(1))
             guideDim: 0.45
         }
     }
@@ -646,7 +723,8 @@ Item {
     Item {
         id: footer
         width: root.width
-        height: Math.max(48, toggle.implicitHeight)
+        visible: root.footerShown
+        height: visible ? Math.max(48, toggle.implicitHeight) : 0
         y: cubeArea.y + cubeArea.height
 
         TurnArrow {
@@ -682,11 +760,11 @@ Item {
             objectName: "learn.cube.buttons"
             anchors.right: parent.right; anchors.rightMargin: Theme.space2
             anchors.verticalCenter: parent.verticalCenter
-            maxWidth: Math.max(80, parent.width * 0.5)
+            maxWidth: Math.max(80, parent.width * 0.55)
             variant: root.buttonsShown ? "secondary" : "ghost"
-            text: qsTrId("learn.cube.buttons")
-            accessibleName: root.buttonsShown ? qsTrId("learn.cube.buttons.hide")
-                                              : qsTrId("learn.cube.buttons.show")
+            // It says what pressing it will do.
+            text: root.buttonsShown ? qsTrId("learn.cube.buttons.hide")
+                                    : qsTrId("learn.cube.buttons.show")
             onClicked: {
                 const byKeyboard = toggle.activeFocus;
                 root.buttonsShown = !root.buttonsShown;
