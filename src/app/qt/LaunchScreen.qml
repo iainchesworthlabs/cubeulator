@@ -173,7 +173,8 @@ Rectangle {
                     color: Theme.inkMuted(0.55)
                     font.family: Theme.fontHeading
                     font.pixelSize: 15
-                    width: 340
+                    // 340 where the pane has it; an iPad mini held upright does not.
+                    width: Math.min(340, parent.width)
                     wrapMode: Text.WordWrap
                 }
                 Flow {

@@ -147,7 +147,8 @@ Rectangle {
             Text {
                 text: root.denied ? qsTrId("permission.refused.body") : qsTrId("permission.body")
                 font.family: Theme.fontHeading; font.pixelSize: 15; color: Theme.ink
-                width: 380; wrapMode: Text.WordWrap
+                // 380 where the pane has it; an iPad mini held upright does not.
+                width: Math.min(380, parent.width - parent.padding * 2); wrapMode: Text.WordWrap
             }
             // A Flow, not a Row: three buttons whose labels run to 40% more in
             // another language are wider than this pane, and in a right-to-left

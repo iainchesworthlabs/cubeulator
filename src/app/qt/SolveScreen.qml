@@ -512,7 +512,11 @@ Rectangle {
         // Every size has the preview: the cube in the hand, with a dot on each sticker of the
         // side the camera has found. (Only a 3x3 is followed from it, see cameraWords.)
         readonly property bool cameraOn: AppState.solveCamera
-        readonly property real insetWidth: root.wide ? 184 : 124
+        // Wide, the preview is 184, but gives way down to 124 where the stage
+        // is too narrow for it and the words beside it (an iPad mini held
+        // upright): squeezed, the words run to more lines than they are given.
+        readonly property real insetWidth: root.wide
+            ? Math.max(124, Math.min(184, width - labelMax - 3 * corner)) : 124
         readonly property real insetHeight: Math.round(insetWidth * 3 / 4)
         // The label's column, and the words wrap in it. Room is kept for
         // the words at three lines, the most there are of them at this
@@ -690,15 +694,19 @@ Rectangle {
         // That the cube can be picked up and looked round is not obvious
         // from a cube that is busy showing a move.
         Text {
-            visible: root.wide
+            // What a note beside it leaves. Where that is too little to set a word in
+            // (an iPad mini held upright), the note is what matters and the hint goes.
+            readonly property real room: parent.width - 2 * Theme.space4
+                - Math.max(mistakeNote.visible ? mistakeNote.width : 0,
+                           viewNote.visible ? viewNote.width : 0) - Theme.space2
+            readonly property bool fits: room >= 80
+            visible: root.wide && fits
             anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: Theme.space4
             // The notes are laid out from the left in either direction, so the hint keeps to the
             // right in either. Beside a note it takes the room the note leaves and wraps, rather
             // than lie over it.
             LayoutMirroring.enabled: false
-            width: Math.min(implicitWidth, parent.width - 2 * Theme.space4
-                            - Math.max(mistakeNote.visible ? mistakeNote.width : 0,
-                                       viewNote.visible ? viewNote.width : 0) - Theme.space2)
+            width: fits ? Math.min(implicitWidth, room) : implicitWidth
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignRight
             text: qsTrId("solve.hint.drag")

@@ -573,7 +573,11 @@ void holds_the_layout_of(const char* language, std::initializer_list<const char*
         int h;
         const char* what;
     };
-    const Size sizes[] = {{900, 640, "wide"}, {390, 780, "narrow"}};
+    const Size sizes[] = {{900, 640, "wide"},
+                          {390, 780, "narrow"},
+                          {744, 1133, "iPad mini"},
+                          {1032, 1376, "13-inch iPad"},
+                          {1376, 1032, "13-inch iPad sideways"}};
     for (const char* type : types) {
         for (const Size& size : sizes) {
             in_language(language);

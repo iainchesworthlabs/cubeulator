@@ -142,7 +142,10 @@ Rectangle {
             padding: Theme.space8 + Theme.space2 - 4
 
             Text { text: qsTrId("complete.eyebrow"); font.capitalization: Font.AllUppercase; color: Theme.accent; font.family: Theme.fontHeading; font.pixelSize: 11; font.letterSpacing: 1.6 }
-            Item { width: 1; height: Math.max(20, parent.height - 380) }
+            // The two gaps grow with the window up to a point and then stop, so
+            // that a tall one (an iPad) never pushes the buttons off its foot;
+            // past 800 the whole block is moved down to sit nearer the middle.
+            Item { width: 1; height: Math.max(20, Math.min(260, parent.height - 380)) + Math.max(0, parent.height - 800) / 2 }
 
             Column {
                 spacing: 6
@@ -168,7 +171,9 @@ Rectangle {
                     Column {
                         width: parent.width / 3; height: parent.height; padding: Theme.space4
                         Text { text: qsTrId("complete.time"); font.capitalization: Font.AllUppercase; font.pixelSize: 11; font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
-                        Text { text: AppState.elapsedLabel(); font.family: Theme.fontMono; font.pixelSize: 40; color: Theme.ink }
+                        // Smaller where a third of the box is narrower than the
+                        // time at full size (an iPad mini held upright).
+                        Text { text: AppState.elapsedLabel(); width: parent.width - 2 * Theme.space4; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 20; font.family: Theme.fontMono; font.pixelSize: 40; color: Theme.ink }
                     }
                     Rectangle { width: 2; height: parent.height; color: Theme.divider }
                     Column {
@@ -181,6 +186,9 @@ Rectangle {
                             text: root.methodNames[SolveController.method]
                             width: parent.width - 2 * Theme.space4
                             wrapMode: Text.WordWrap
+                            // A single word wider than the column ("Principiante"
+                            // on an iPad mini) is set smaller instead.
+                            fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11
                             font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
                             color: Theme.ink; topPadding: 14
                         }
@@ -188,7 +196,7 @@ Rectangle {
                 }
             }
 
-            Item { width: 1; height: Math.max(20, parent.height - 640) }
+            Item { width: 1; height: Math.max(20, Math.min(160, parent.height - 640)) }
 
             // A Flow, not a Row: two buttons whose labels run to 40% more in
             // another language do not fit side by side in this pane, and one

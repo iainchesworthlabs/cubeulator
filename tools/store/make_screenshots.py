@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Iain Chesworth
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Compose the App Store screenshots from a run of the screenshot tour.
+r"""Compose the App Store screenshots from a run of the screenshot tour.
 
     python tools/store/make_screenshots.py <tour screens folder> [--out docs/store/screenshots]
 
@@ -18,6 +18,15 @@ folder on PATH), which grabs the 390 x 844 window as 1170 x 2532:
 can fail at that scale; every picture is still written.) Then run this script on
 `<build>/system-test-output/tour/narrow/screens`.
 
+The iPad set comes from the tour's iPad case, which has no ctest entry, run at twice the
+scale (its 1032 x 1376 window is grabbed as 2064 x 2752), from the build's bin folder:
+
+    set QT_SCALE_FACTOR=2
+    set CUBE_SYSTEM_TEST_OUT=<build>\system-test-output\tour\ipad
+    .\cube_system_tests.exe "[tour][ipad]"
+
+    python tools/store/make_screenshots.py <build>/system-test-output/tour/ipad/screens --sizes ipad-13
+
 Each picture follows docs/design/identity/README.md, "Store screenshots": the caption
 in the `title` style (Archivo ExtraBold), the screen under it with a rule round it,
 all on the theme's `paper`.
@@ -27,7 +36,8 @@ own words. Only the standard library and Pillow are needed.
 
 The App Store takes PNG without an alpha channel. 1320 x 2868 is the 6.9-inch
 iPhone, the size Apple asks for first and the only set made by default (Apple scales it
-down for smaller phones); `--sizes 6.7` also makes the 1290 x 2796 6.7-inch set.
+down for smaller phones); `--sizes 6.7` makes the 1290 x 2796 6.7-inch set instead.
+2064 x 2752 is the 13-inch iPad, which an app that runs on the iPad must have.
 """
 from __future__ import annotations
 
@@ -46,18 +56,29 @@ FONT = ROOT / "src/app/qt/fonts/Archivo-ExtraBold.ttf"
 # (number, tour picture, theme). The theme picks the paper and the ink round the picture.
 # The number is the caption's (`store.caption.<number>`). There is no number 5: its caption,
 # "Colours you can tell apart", is about the marks on the cube colours in the dark theme, and
-# the tour's dark solve picture shows plain stickers. Put it back (as 5, "solve-start-narrow-dark")
+# the tour's dark solve picture shows plain stickers. Put it back (as 5, "solve-middle", "dark")
 # once the tour shows the marks.
 SHOTS = [
-    (1, "launch-narrow-light", "light"),
-    (2, "scan-reading-narrow-light", "light"),
-    (3, "solve-start-narrow-light", "light"),
-    (4, "solution-start-narrow-light", "light"),
-    (6, "complete-narrow-light", "light"),
+    (1, "launch", "light"),
+    (2, "scan-reading", "light"),
+    # Mid-solve rather than the start: the start picture catches a turn with the top
+    # of the lifted layer cut off by the edge of the 3D view.
+    (3, "solve-middle", "light"),
+    (4, "solution-start", "light"),
+    (6, "complete", "light"),
 ]
 
-SIZES = {"6.9": (1320, 2868), "6.7": (1290, 2796)}
+# name: (the tour's layout, the picture's size, the caption's size as a part of the width)
+SIZES = {
+    "6.9": ("narrow", (1320, 2868), 0.075),
+    "6.7": ("narrow", (1290, 2796), 0.075),
+    "ipad-13": ("ipad", (2064, 2752), 0.055),
+}
 DEFAULT_SIZES = ["6.9"]  # Apple scales this set down for every smaller iPhone
+
+
+def folder(label: str) -> str:
+    return label if label.startswith("ipad") else f"iphone-{label}"
 
 
 def caption(number: int) -> str:
@@ -86,7 +107,7 @@ def fit_text(draw, text, max_width, size):
     raise ValueError(f"caption does not fit: {text!r}")
 
 
-def compose(picture: Path, number: int, theme: str, size: tuple[int, int]) -> Image.Image:
+def compose(picture: Path, number: int, theme: str, size: tuple[int, int], title: float) -> Image.Image:
     width, height = size
     paper = TOKENS["paper"][theme]
     ink = TOKENS["ink"][theme]
@@ -94,7 +115,7 @@ def compose(picture: Path, number: int, theme: str, size: tuple[int, int]) -> Im
     draw = ImageDraw.Draw(canvas)
 
     margin = round(width * 0.07)
-    font, lines = fit_text(draw, caption(number), width - 2 * margin, round(width * 0.075))
+    font, lines = fit_text(draw, caption(number), width - 2 * margin, round(width * title))
     leading = round(font.size * 1.12)
     top = round(height * 0.04)
     for i, text in enumerate(lines):
@@ -117,21 +138,24 @@ def compose(picture: Path, number: int, theme: str, size: tuple[int, int]) -> Im
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("screens", type=Path, help="the tour's narrow screens folder")
+    parser.add_argument("screens", type=Path, help="the tour's screens folder: narrow for iPhone, ipad for iPad")
     parser.add_argument("--out", type=Path, default=ROOT / "docs/store/screenshots")
     parser.add_argument("--sizes", nargs="+", default=DEFAULT_SIZES, choices=list(SIZES))
     args = parser.parse_args()
 
-    missing = [name for _, name, _ in SHOTS if not (args.screens / f"{name}.png").exists()]
-    if missing:
-        print("missing from the tour: " + ", ".join(missing), file=sys.stderr)
-        return 1
     for label in args.sizes:
-        out = args.out / f"iphone-{label}"
+        layout, size, title = SIZES[label]
+        pictures = [(number, name, theme, args.screens / f"{name}-{layout}-{theme}.png")
+                    for number, name, theme in SHOTS]
+        missing = [path.name for *_, path in pictures if not path.exists()]
+        if missing:
+            print(f"missing from the tour for {label}: " + ", ".join(missing), file=sys.stderr)
+            return 1
+        out = args.out / folder(label)
         out.mkdir(parents=True, exist_ok=True)
-        for number, name, theme in SHOTS:
-            image = compose(args.screens / f"{name}.png", number, theme, SIZES[label])
-            target = out / f"{number:02d}-{name.replace('-narrow', '')}.png"
+        for number, name, theme, path in pictures:
+            image = compose(path, number, theme, size, title)
+            target = out / f"{number:02d}-{name}-{theme}.png"
             image.save(target, "PNG", optimize=True)
             print(f"{target.relative_to(ROOT) if target.is_relative_to(ROOT) else target}  {image.width}x{image.height}")
     return 0

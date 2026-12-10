@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Iain Chesworth
 # SPDX-License-Identifier: GPL-3.0-or-later
-# iOS: makes <target> an iPhone application bundle with its Info.plist, icon and
+# iOS: makes <target> an iPhone and iPad application bundle with its Info.plist, icon and
 # (when given a team and a profile) its code signature.
 #
 # Included by cube_platform_deploy_qt_runtime() in
@@ -56,8 +56,8 @@ set_target_properties(${target} PROPERTIES
     # otherwise invent com.yourcompany.<name>), and the profile is matched on it.
     MACOSX_BUNDLE_GUI_IDENTIFIER "${CUBEULATOR_BUNDLE_ID}"
     XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${CUBEULATOR_BUNDLE_ID}"
-    # iPhone only for now (1); the iPad is 2.
-    XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1"
+    # iPhone (1) and iPad (2).
+    XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1,2"
     # The icon set Info.plist.in's CFBundleIconName names; without this Xcode
     # has nothing to compile that slot from and the home screen shows a blank.
     XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME "AppIcon")
