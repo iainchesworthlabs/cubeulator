@@ -4865,6 +4865,601 @@ F1 ouvre l’aide.</translation>
         <extracomment>Button on a lesson. Starts a short, optional practice of that one skill.</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message id="learn.drill.cube.screen">
+        <source>The cube on this screen</source>
+        <extracomment>Heading along the top: the cube being talked about is the one drawn on the screen, not a real one.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.cube.yours">
+        <source>Your own cube</source>
+        <extracomment>Heading along the top: the cube being talked about is the real one in the person's hands, not the one on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.close">
+        <source>Back to the lesson</source>
+        <extracomment>Button. Leaves practice (or getting ready) and goes back to the lesson. Nothing is lost.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.choose.title">
+        <source>Which cube do you want to use?</source>
+        <extracomment>Heading when practice starts: the person picks the cube on the screen or their own real cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.choose.body">
+        <source>One little puzzle at a time. Stop whenever you like.</source>
+        <extracomment>Under 'Which cube do you want to use?'. Practice is short and optional.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.choose.screen">
+        <source>The cube on this screen</source>
+        <extracomment>Button: practise on the cube drawn on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.choose.screenAbout">
+        <source>It's ready now. Turn it with your finger.</source>
+        <extracomment>Under the button for the cube on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.choose.own">
+        <source>My own cube</source>
+        <extracomment>Button: practise on the person's real cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.choose.ownAbout">
+        <source>Start with it solved. I'll help you set it up.</source>
+        <extracomment>Under the button for the person's own cube. 'It' is their cube. The app speaks as 'I'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.useScreen">
+        <source>Use the cube on the screen</source>
+        <extracomment>Button: switch to the cube drawn on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.useOwn">
+        <source>Use my own cube</source>
+        <extracomment>Button: switch to the person's real cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.screenOnly">
+        <source>This one is only on the screen.</source>
+        <extracomment>Under the practice of the last lesson, which is only done on the cube on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solvedFirst.title">
+        <source>Is your cube solved?</source>
+        <extracomment>Heading before practising on a real cube: it has to be solved first.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solvedFirst.body">
+        <source>Every side should be all one colour.</source>
+        <extracomment>Under 'Is your cube solved?'. What solved means.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solvedFirst.yes">
+        <source>Yes, it's solved</source>
+        <extracomment>Button under 'Is your cube solved?'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solvedFirst.no">
+        <source>No, help me solve it</source>
+        <extracomment>Button under 'Is your cube solved?'. The app will give the turns.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.setUp">
+        <source>Set it up</source>
+        <extracomment>Small heading above the turns that mix up a solved cube a little, to make something to practise.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.setUp.body">
+        <source>These turns mix it up a little, so there's something to do.</source>
+        <extracomment>Under 'Set it up'. 'It' is the cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.showMe">
+        <source>Here's how</source>
+        <extracomment>Small heading above the turns that show how to do the practice.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.solveIt">
+        <source>Let's solve your cube</source>
+        <extracomment>Small heading above the turns that solve the person's real cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.getThere">
+        <source>Getting your cube ready</source>
+        <extracomment>Small heading above the turns that bring the person's cube to where a lesson starts.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.making">
+        <source>This part: %1</source>
+        <extracomment>Under the heading, while turns bring the cube to where a lesson starts. %1 is the title of the earlier lesson these turns redo.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.onScreen">
+        <source>On the screen</source>
+        <extracomment>Small heading above one turn: make it on the cube drawn on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.onYours">
+        <source>On your own cube</source>
+        <extracomment>Small heading above one turn: make it on the real cube in your hands.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turnOf">
+        <source>Turn %1 of %2</source>
+        <extracomment>Which turn this is. %1 and %2 are numbers.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.next">
+        <source>Next</source>
+        <extracomment>Button: the person has made the turn on their real cube, show the next one.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.back">
+        <source>Back one</source>
+        <extracomment>Button: go back to the turn before.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.doItForMe">
+        <source>Do it for me</source>
+        <extracomment>Button: the app makes this turn on the cube on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.looksDifferent">
+        <source>My cube looks different</source>
+        <extracomment>Button: the person's real cube does not match the picture. The camera looks at it again.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.swipe">
+        <source>Swipe the cube, or press Do it for me.</source>
+        <extracomment>Under a turn to make on the cube on the screen. Use the same words as learn.drill.doItForMe.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.pressNext">
+        <source>Make the turn, then press Next.</source>
+        <extracomment>Under a turn to make on the real cube, with no camera watching. Use the same word as learn.drill.next.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.onceMore">
+        <source>Good. Turn it the same way once more.</source>
+        <extracomment>A turn that is made twice has been made once.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turns.different">
+        <source>That was a different turn. Turn it back.</source>
+        <extracomment>Said when the person turned something other than what was asked on the cube on the screen. The next instruction shows how to undo it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turnRound">
+        <source>First, turn your whole cube round.</source>
+        <extracomment>Said before a turn when the person must hold their real cube another way up. How to hold it follows.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turnedRound">
+        <source>I turned the whole cube round for you.</source>
+        <extracomment>Said when the app has turned the cube on the screen to face another way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.hold">
+        <source>Hold your cube with %1 on top and %2 facing you.</source>
+        <extracomment>How to hold the real cube. %1 and %2 are colours, as colour.word.* has them.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.holdPicture">
+        <source>Hold your cube so it looks like the picture.</source>
+        <extracomment>How to hold a 2x2 cube, which has no middle squares to name sides by.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.picture">
+        <source>A picture of your cube</source>
+        <extracomment>Under a drawing of the person's real cube. It cannot be turned by touching it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.picture.copy">
+        <source>Turn yours like this</source>
+        <extracomment>Under a drawing of the person's real cube, which shows which way to turn it. 'Yours' is the person's cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.picture.solved">
+        <source>A solved cube</source>
+        <extracomment>Under a drawing of a solved cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.yourCube">
+        <source>Your cube</source>
+        <extracomment>A label on the camera picture.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.camera.starting">
+        <source>Starting the camera...</source>
+        <extracomment>While the camera opens.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.camera.show">
+        <source>Show your cube to the camera. Or just press Next.</source>
+        <extracomment>Under a turn, while the camera cannot see the cube. Use the same word as learn.drill.next.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.camera.watching">
+        <source>I can see your cube. Make the turn.</source>
+        <extracomment>Under a turn, while the camera sees the cube. The app speaks as 'I'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.camera.hidden">
+        <source>I can't see this turn. Make it, then press Next.</source>
+        <extracomment>The camera cannot see this particular turn. Use the same word as learn.drill.next.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.camera.wrongWay">
+        <source>You turned it the wrong way. Turn it back.</source>
+        <extracomment>The camera saw the right side of the cube turned, but the wrong way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.camera.wrongSide">
+        <source>You turned a different side. Turn it back.</source>
+        <extracomment>The camera saw another side of the cube turned.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.camera.mismatch">
+        <source>Your cube doesn't look like the picture. Hold it the same way.</source>
+        <extracomment>What the camera sees does not match the drawing of the cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.scan.title">
+        <source>Show me your cube</source>
+        <extracomment>Heading while the camera reads all six sides of the cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.scan.body">
+        <source>Hold your cube up to the camera. Show it one flat side.</source>
+        <extracomment>How to show the cube to the camera. The same words as learn.check.looking.first.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.scan.next">
+        <source>Got it! Now turn your cube. Show a different side.</source>
+        <extracomment>After the camera has read a side of the cube. The same words as learn.check.looking.next.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.scan.corner">
+        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <extracomment>Asked when the six sides could be more than one cube. The same words as learn.check.looking.twoSides.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.scan.progress">
+        <source>Sides seen: %1 of 6</source>
+        <extracomment>How many of the cube's six sides the camera has read. %1 is a number. The same words as learn.check.looking.sides.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.scan.unreadable">
+        <source>I couldn't read your cube. Let's try again.</source>
+        <extracomment>The camera's reading made no sense.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.scan.noCamera">
+        <source>I can't use the camera.</source>
+        <extracomment>The camera could not be started, or was not allowed.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.try.title">
+        <source>Your turn</source>
+        <extracomment>Small heading: now the person tries the practice themselves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.try.own">
+        <source>Do it on your own cube. Take your time.</source>
+        <extracomment>Practising on a real cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.use.lift">
+        <source>Use the Lift.</source>
+        <extracomment>Under what to do in a practice: which memorised run of turns helps. The lift is its name; use it as learn.pattern.*.name has it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.use.slide">
+        <source>Use the Slide.</source>
+        <extracomment>Under what to do in a practice: which memorised run of turns helps. The slide is its name; use it as learn.pattern.*.name has it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.use.door">
+        <source>Use the Door.</source>
+        <extracomment>Under what to do in a practice: which memorised run of turns helps. The door is its name; use it as learn.pattern.*.name has it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.use.fish">
+        <source>Use the Fish.</source>
+        <extracomment>Under what to do in a practice: which memorised run of turns helps. The fish is its name; use it as learn.pattern.*.name has it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.use.chase">
+        <source>Use the Chase.</source>
+        <extracomment>Under what to do in a practice: which memorised run of turns helps. The chase is its name; use it as learn.pattern.*.name has it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.use.twist">
+        <source>Use the Twist.</source>
+        <extracomment>Under what to do in a practice: which memorised run of turns helps. The twist is its name; use it as learn.pattern.*.name has it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.didIt">
+        <source>I did it!</source>
+        <extracomment>Button: the person says they have done it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.showHow">
+        <source>Show me how</source>
+        <extracomment>Button: the app gives the turns one at a time.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.undo">
+        <source>Undo</source>
+        <extracomment>Button: takes back the last turn made on the cube on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.different">
+        <source>A new one</source>
+        <extracomment>Button: swaps this practice for another one.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.daisy">
+        <source>Bring the white edge piece up to the top.</source>
+        <extracomment>What to do in this practice (the daisy lesson). An edge piece has two colours. Word it as learn.check.nearly.edgeOne does.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.daisyOwn">
+        <source>Bring the white edge piece up to the top. Then put it back down.</source>
+        <extracomment>As learn.drill.goal.daisy, on a real cube, which should end up solved again.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.whiteCross">
+        <source>Send the white petal down. Match its colour first.</source>
+        <extracomment>What to do in this practice (the white cross). A petal is a white edge on top, from the daisy.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.corner">
+        <source>Put the white corner back in its space.</source>
+        <extracomment>What to do in this practice. A corner is a piece with three colours.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.middle">
+        <source>Put the edge piece back in the middle layer.</source>
+        <extracomment>What to do in this practice (the middle layer).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.yellowCross">
+        <source>Make a yellow cross on top.</source>
+        <extracomment>What to do in this practice (the yellow cross).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.matchEdges">
+        <source>Make all the colours on your cross match.</source>
+        <extracomment>What to do in this practice: the colour on the side of each top edge matches the middle square below it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.placeCorners">
+        <source>Put all the top corners in the right places.</source>
+        <extracomment>What to do in this practice. A corner is in its place even if it is twisted.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.goal.twist">
+        <source>Twist the corners until your cube is solved.</source>
+        <extracomment>What to do in this practice (the last lesson).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solved.title">
+        <source>You did it!</source>
+        <extracomment>Heading when a practice is done.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solved.cube">
+        <source>Your cube is solved!</source>
+        <extracomment>Heading when the app has helped the person solve their cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solved.more">
+        <source>Want to try another one?</source>
+        <extracomment>Under 'You did it!'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solved.ask">
+        <source>Is your cube solved again? Is every side one colour?</source>
+        <extracomment>Under 'You did it!' on a real cube, before another practice.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solved.yes">
+        <source>Yes! Give me another</source>
+        <extracomment>Button: the cube is solved, start another practice.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solved.no">
+        <source>No, help me solve it</source>
+        <extracomment>Button: the cube is not solved.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.solved.again">
+        <source>Another one</source>
+        <extracomment>Button: another practice.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.heading">
+        <source>Get ready</source>
+        <extracomment>Heading along the top when a lesson needs a cube that is partly solved and the person's is not.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.title">
+        <source>Your cube isn't ready for this yet</source>
+        <extracomment>Heading when the lesson needs a cube that is further along than the person's.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.first">
+        <source>That's OK! Start with the lesson “%1”.</source>
+        <extracomment>%1 is the title of the earlier lesson the cube still needs. The same words as learn.check.notReady.first.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.body">
+        <source>Your cube needs some other steps first. That's OK!</source>
+        <extracomment>As learn.drill.comeBack.first, when the app does not know the person's cube. The same words as learn.check.notReady.body.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.startsLike">
+        <source>This lesson starts like this</source>
+        <extracomment>Under a drawing of how the cube should look at the start of the lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.fromUnderneath">
+        <source>(seen from underneath)</source>
+        <extracomment>Added after the words under a drawing that shows the cube from below.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.takeMe">
+        <source>Take me there</source>
+        <extracomment>Button: the app gives the turns, one at a time, until the person's cube is ready for the lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.takeMeAbout">
+        <source>I tell you every turn.</source>
+        <extracomment>Under 'Take me there'. The app speaks as 'I'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.warmUp">
+        <source>Warm up</source>
+        <extracomment>Button: the person does the earlier lessons again themselves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.warmUpAbout">
+        <source>You do the earlier steps again.</source>
+        <extracomment>Under 'Warm up'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.otherWays">
+        <source>Other ways to get ready</source>
+        <extracomment>Button in Help, when the cube is not ready for the lesson: offers warming up, being taken there, or the cube on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.comeBack.screenAbout">
+        <source>It's already set up for you.</source>
+        <extracomment>Under the button for the cube on the screen: it is ready for the lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.warmUp.step">
+        <source>Warm-up %1 of %2</source>
+        <extracomment>Which earlier step this is. %1 and %2 are numbers.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.warmUp.body">
+        <source>Do it on your own cube. Then press I did it!</source>
+        <extracomment>Under an earlier step to do again. Use the same words as learn.drill.didIt.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.warmUp.picture">
+        <source>Make yours look like this</source>
+        <extracomment>Under a drawing of how the cube should look after this step.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.ready.title">
+        <source>Your cube is ready!</source>
+        <extracomment>Heading when the person's cube is ready for the lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.ready.body">
+        <source>Now try this lesson: %1.</source>
+        <extracomment>%1 is the lesson's title.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.ready.start">
+        <source>Start the lesson</source>
+        <extracomment>Button: closes this and shows the lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.u1">
+        <source>Turn the top layer to the left.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the top moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.u2">
+        <source>Turn the top layer two times.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the top moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.u3">
+        <source>Turn the top layer to the right.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the top moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.d1">
+        <source>Turn the bottom layer to the right.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the bottom moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.d2">
+        <source>Turn the bottom layer two times.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the bottom moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.d3">
+        <source>Turn the bottom layer to the left.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Left and right are the way the front edge of the bottom moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.r1">
+        <source>Turn the right side up.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the right side moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.r2">
+        <source>Turn the right side two times.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the right side moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.r3">
+        <source>Turn the right side down.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the right side moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.l1">
+        <source>Turn the left side down.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the left side moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.l2">
+        <source>Turn the left side two times.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the left side moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.l3">
+        <source>Turn the left side up.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Up and down are the way the front of the left side moves.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.f1">
+        <source>Turn the front clockwise.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Clockwise as seen from the front. US: 'counterclockwise'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.f2">
+        <source>Turn the front two times.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Clockwise as seen from the front. US: 'counterclockwise'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.f3">
+        <source>Turn the front anticlockwise.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. Clockwise as seen from the front. US: 'counterclockwise'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.b1">
+        <source>Turn the back anticlockwise.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. The side facing away, clockwise as seen from the front, not from behind. US: 'counterclockwise'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.b2">
+        <source>Turn the back two times.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. The side facing away, clockwise as seen from the front, not from behind. US: 'counterclockwise'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.drill.turn.b3">
+        <source>Turn the back clockwise.</source>
+        <extracomment>One turn to make, as a short instruction, on Practise this and Coming back. The side facing away, clockwise as seen from the front, not from behind. US: 'counterclockwise'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="store.summary">
         <source>Scan your cube with the camera, then follow one turn at a time until it is solved.</source>
         <extracomment>The one-line description in app stores and software centres. 80 characters at most in every language.</extracomment>
