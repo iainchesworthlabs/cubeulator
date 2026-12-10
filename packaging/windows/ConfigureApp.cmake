@@ -91,8 +91,13 @@ set(CMAKE_INSTALL_SYSTEM_RUNTIME_DESTINATION "${_bindir}")
 set(CMAKE_INSTALL_UCRT_LIBRARIES FALSE)
 include(InstallRequiredSystemLibraries)
 
-# Qt's runtime, plugins and the QML modules the app imports: windeployqt.
-cube_deploy_qt_on_install(${target} NO_COMPILER_RUNTIME)
+# Qt's runtime, plugins and the QML modules the app imports: windeployqt. Not
+# Qt Multimedia's media backends or the FFmpeg they need (read aloud needs only
+# the library), nor Qt's pretend voice, which says nothing.
+cube_deploy_qt_on_install(${target} NO_COMPILER_RUNTIME
+    EXCLUDE_PLUGIN_TYPES multimedia
+    EXCLUDE_PLUGINS qtexttospeech_mock
+    DEPLOY_TOOL_OPTIONS --no-ffmpeg)
 
 # windeployqt copies the QML debugger and profiler servers (plugins/qmltooling:
 # ten DLLs). A release does not carry them; packaging/check-package.sh holds it.
