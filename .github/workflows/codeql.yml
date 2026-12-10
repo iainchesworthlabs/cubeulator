@@ -87,7 +87,7 @@ jobs:
 
       - name: Install CMake 4 + Ninja
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: lukka/get-cmake@a89e43e22a96abafcd7a62db652a65ecd33052c9 # v4.4.4
+        uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
           cmakeVersion: "4.4.2"
           ninjaVersion: "1.13.2"
@@ -127,7 +127,7 @@ jobs:
       # 380 "high" alerts in the vcpkg checkout's buildtrees/ that no one here can fix.
       - name: Initialize CodeQL
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: cpp
           build-mode: manual
@@ -152,7 +152,7 @@ jobs:
 
       - name: Perform CodeQL Analysis
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: "/language:cpp"
 
