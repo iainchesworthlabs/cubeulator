@@ -120,6 +120,7 @@ LessonDrill::LessonDrill(const LessonParts& parts, QObject* parent)
     : QObject(parent), parts_(parts), seed_(QRandomGenerator::global()->generate()) {
     connect(&parts_.camera, &LessonCamera::cubeChanged, this, &LessonDrill::cameraCubeChanged);
     connect(&parts_.camera, &LessonCamera::cubeScanned, this, &LessonDrill::cubeScanned);
+    connect(&parts_.scan, &DirectScan::runningChanged, this, &LessonDrill::cameraChanged);
     // The camera saw the turn asked for.
     connect(&parts_.held, &HeldCube::moveSeen, this, [this]() {
         if (stage_ == Turns && following_) {
@@ -130,6 +131,27 @@ LessonDrill::LessonDrill(const LessonParts& parts, QObject* parent)
 
 bool LessonDrill::canUseOwnCube() const noexcept {
     return !is_twist(lesson_);
+}
+
+bool LessonDrill::watchWanted() const noexcept {
+    if (!colours_fresh_ || camera_refused_ || on_screen_) {
+        return false;
+    }
+    switch (stage_) {
+        case GetReady:
+        case Turns:
+        case Try:
+        case Solved:
+        case Offer:
+            return true;
+        case Closed:
+        case Choose:
+        case WarmUp:
+        case Ready:
+        case Scanning:
+            break;
+    }
+    return false;
 }
 
 int LessonDrill::cubeSize() const noexcept {
@@ -475,7 +497,18 @@ void LessonDrill::cameraCubeChanged() {
     }
 }
 
+void LessonDrill::cameraChanged() {
+    if (!colours_fresh_ || parts_.scan.running() || parts_.scan.watching()) {
+        return;
+    }
+    colours_fresh_ = false;
+    following_ = false;
+    emit changed();
+}
+
 void LessonDrill::cubeScanned() {
+    // The camera is open and has just measured this cube's colours.
+    colours_fresh_ = true;
     const std::optional<NCube>& read = parts_.camera.cube();
     if (stage_ == Scanning && same_size(read, cubeSize())) {
         useCube(*read);
@@ -587,8 +620,8 @@ void LessonDrill::takeTurns(const NCube& from, std::vector<Move> turns) {
 
 void LessonDrill::follow() {
     following_ = false;
-    if (on_screen_ || !turns_.start() || !parts_.scan.colours().has_value() ||
-        parts_.scan.size() != cubeSize()) {
+    if (on_screen_ || camera_refused_ || !colours_fresh_ || !turns_.start() ||
+        !parts_.scan.colours().has_value() || parts_.scan.size() != cubeSize()) {
         return;
     }
     cube::nxn::Step step;

@@ -403,12 +403,14 @@ TEST_CASE("coming back from Check my cube: the cube it read is walked from at on
         picture(app, layout, "back-0-from-check");
 
         app.click("comeBack.takeMeThere");
-        // No second scan.
+        // No second scan. Check closed the camera, so Next does the counting.
         wait_for_stage(app, LessonDrill::Turns);
-        CHECK(drill(app).following());
+        CHECK_FALSE(drill(app).following());
+        CHECK_FALSE(scan.running());
+        press_next(app);
+        CHECK(drill(app).turnNumber() == 2);
         app.click("drill.close");
         REQUIRE(app.wait_for([&]() { return panel(app).isEmpty(); }));
-        REQUIRE(app.wait_for([&]() { return !scan.running() && !scan.starting(); }, 60'000));
         expect_no_qml_warnings();
     }
 }

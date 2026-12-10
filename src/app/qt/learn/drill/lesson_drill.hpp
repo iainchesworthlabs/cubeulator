@@ -46,9 +46,10 @@ namespace cube::app {
 // "D", "L", "R", "F", "B") and its quarter turns clockwise seen from outside it:
 // "R1" is right up.
 //
-// The learner's own cube is followed by the camera where the app knows what its
-// colours look like, which it does once a lesson has read it; otherwise, and
-// whenever the camera misses a turn, they press Next.
+// The learner's own cube is followed by the camera from a scan to the last turn,
+// as long as the camera is not closed in between: what a sticker measures drifts
+// from one opening of the camera to the next (LessonHelp, "The camera").
+// Otherwise, and whenever the camera misses a turn, they press Next.
 class LessonDrill : public QObject {
     Q_OBJECT
 
@@ -81,6 +82,9 @@ class LessonDrill : public QObject {
     Q_PROPERTY(QString holdFront READ holdFront NOTIFY changed)
     // The camera can follow the turns in hand.
     Q_PROPERTY(bool following READ following NOTIFY changed)
+    // The panel is to keep the camera on to follow turns: it has been on since
+    // it read the cube, and there are turns of it to follow, or may be next.
+    Q_PROPERTY(bool watchWanted READ watchWanted NOTIFY changed)
     // The camera was asked for and not given.
     Q_PROPERTY(bool cameraRefused READ cameraRefused NOTIFY changed)
     // The cube just read is none a person could hold.
@@ -160,6 +164,7 @@ public:
     [[nodiscard]] QString holdUp() const;
     [[nodiscard]] QString holdFront() const;
     [[nodiscard]] bool following() const noexcept { return following_; }
+    [[nodiscard]] bool watchWanted() const noexcept;
     [[nodiscard]] bool cameraRefused() const noexcept { return camera_refused_; }
     [[nodiscard]] bool unreadable() const noexcept { return unreadable_; }
     [[nodiscard]] bool sure() const noexcept { return sure_; }
@@ -275,6 +280,7 @@ private:
     void noteOwnCube();
     void cubeScanned();
     void cameraCubeChanged();
+    void cameraChanged();
     [[nodiscard]] int cubeSize() const noexcept;
     // A move of the cube's own, as the learner would say it.
     [[nodiscard]] QString said(const cube::solver::Move& move) const;
@@ -287,6 +293,8 @@ private:
     bool on_screen_ = false;
     bool want_screen_ = false;
     bool following_ = false;
+    // The camera has not been closed since the scan that last read the cube.
+    bool colours_fresh_ = false;
     bool camera_refused_ = false;
     bool unreadable_ = false;
     bool sure_ = false;

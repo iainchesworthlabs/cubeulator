@@ -9,7 +9,8 @@ import Cubeulator
 //
 // Where it has got to is LessonDrill's, so that a visit to Settings or to the
 // permission screen comes back to it. This puts up the view for it, and has the
-// camera on only while it is wanted: reading the cube, and following turns.
+// camera on only while it is wanted: reading the cube, and then, without closing
+// it in between, while there are turns to follow (LessonDrill.watchWanted).
 //
 // Along the top, in every state: which cube is meant - the one in the learner's
 // hand or the one on the screen - and the way back to the lesson. The Back in the
@@ -34,8 +35,7 @@ Rectangle {
 
     readonly property string cameraWanted:
         stage === LessonDrill.Scanning && !LessonDrill.cameraRefused ? "scan"
-        : stage === LessonDrill.Turns && LessonDrill.following && !LessonDrill.cameraRefused ? "watch"
-        : ""
+        : LessonDrill.watchWanted ? "watch" : ""
     // On the next tick: the stage can change in the middle of the scanner handing
     // over the cube it has just read.
     onCameraWantedChanged: if (ready) cameraSoon.restart()

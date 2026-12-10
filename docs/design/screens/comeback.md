@@ -17,6 +17,9 @@ so **Take me there** starts at once. Its words are `learn.drill.*`, and it is
 built from the same parts as [practice](drill.md): the bar along the top says
 which cube is meant and leads **Back to the lesson**.
 
+The camera follows the turns if it has been on ever since it read the cube. Check
+my cube closes it, and then **Next** does the counting.
+
 Whatever turns are made here, the lessons are left with the cube as it then is,
 or with none where the app has lost track of it, so that the next to need it
 looks again.
@@ -61,8 +64,8 @@ it already.
 
 One turn at a time until the cube is where the lesson starts (or, warming up,
 until that step is made), as in [practice](drill.md#turns-one-at-a-time). The
-camera follows; there is always **Next**, and **My cube looks different** reads it
-again.
+camera follows where it can; there is always **Next**, and **My cube looks
+different** reads the cube again.
 
 ### `comeback.ready`
 

@@ -700,6 +700,43 @@ TEST_CASE("looking again reads the cube afresh", "[learn][drill]") {
     CHECK(f.drill.purpose() == LessonDrill::TakeMeThere);
 }
 
+TEST_CASE("once the camera has been closed, turns are counted by Next", "[learn][drill]") {
+    Fixture f;
+    f.show_to_camera(cube::solver::random_scramble(49));
+    // What a sticker measures drifts from one opening of the camera to the next.
+    f.scan.setWatching(true);
+    f.scan.setWatching(false);
+
+    f.comeBack(LessonId::MiddleLayer);
+    CHECK_FALSE(f.drill.watchWanted());
+    // The cube that was read is still theirs: no second scan.
+    f.drill.takeMeThere();
+    REQUIRE(f.drill.stage() == LessonDrill::Turns);
+    CHECK_FALSE(f.drill.following());
+    CHECK_FALSE(f.drill.watchWanted());
+    follow_to_the_end(f.drill);
+    CHECK(f.drill.stage() == LessonDrill::Ready);
+}
+
+TEST_CASE("a camera still on is kept for the turns to come", "[learn][drill]") {
+    Fixture f;
+    f.show_to_camera(cube::solver::random_scramble(50));
+    f.comeBack(LessonId::MiddleLayer);
+    CHECK(f.drill.watchWanted());
+    f.drill.takeMeThere();
+    CHECK(f.drill.watchWanted());
+    follow_to_the_end(f.drill);
+    // There: nothing more to follow.
+    CHECK_FALSE(f.drill.watchWanted());
+    f.close();
+
+    // Nor ever for the cube on screen.
+    f.show_to_camera(cube::solver::random_scramble(51));
+    f.practise(LessonId::MiddleLayer);
+    f.drill.useScreenCube();
+    CHECK_FALSE(f.drill.watchWanted());
+}
+
 TEST_CASE("a camera that is not allowed leaves Next", "[learn][drill]") {
     Fixture f;
     f.show_to_camera(cube::solver::random_scramble(44));

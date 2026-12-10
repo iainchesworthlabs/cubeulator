@@ -38,9 +38,11 @@ keys U D L R F B (Shift for the other way). The app sees every turn, so it says
 
 **On their own cube** the practice starts from a solved one: a few turns make the
 situation. The cube on screen is then a picture, labelled as one, that shows the
-layer to turn leaning the way it goes. The camera follows the turns where the app
-knows what the cube's colours look like (a lesson has read it); there is always
-**Next**. The two Twist lessons are practised on screen only (L15 of the design).
+layer to turn leaning the way it goes. There is always **Next**. The camera
+follows the turns only from a scan to the last turn, kept on in between: after
+**Help me solve it**, say. What a sticker measures drifts from one opening of the
+camera to the next. The two Twist lessons are practised on screen only (L15 of the
+design).
 
 ## Turns, one at a time
 
