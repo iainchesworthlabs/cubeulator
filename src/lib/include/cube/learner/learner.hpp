@@ -7,6 +7,15 @@
 // as. The reader is here, in cube::lib, and not with the app's store, so that it
 // has a fuzz harness (src/lib/fuzz/fuzz_learners.cpp): harnesses cannot link Qt.
 //
+// The text is UTF-8, a line to a person under a line that says what it is:
+//
+//   cubeulator-learners 1
+//   <id> <picture> <ticked> <last> <read aloud> <name>
+//
+// with a tab between the fields, a newline after every line (CRLF is read too),
+// and numbers in decimal (read aloud is 0 or 1). The name is the last field and
+// may be empty.
+//
 // Part of the interface in docs/design/teaching/plan.md; a package that needs it
 // changed asks the coordinator.
 
@@ -26,6 +35,8 @@ namespace cube::teach {
 inline constexpr std::uint8_t kPictureCount = 12;
 // The most characters a name may have.
 inline constexpr std::size_t kNameLimit = 20;
+// The most people one device keeps.
+inline constexpr std::size_t kLearnerLimit = 24;
 
 struct Learner {
     std::uint32_t id = 0;
@@ -38,7 +49,18 @@ struct Learner {
     friend bool operator==(const Learner&, const Learner&) = default;
 };
 
+// `name` as it can be kept: no control characters and nothing that is not
+// UTF-8, no spaces at either end, and the first kNameLimit characters of what is
+// left (Unicode code points).
+[[nodiscard]] std::string tidy_name(std::string_view name);
+
+// The records as text. What cannot be kept is put right rather than refused, so
+// that what this writes always reads: a name is tidied, a picture or lesson
+// there is none of becomes the first, a record with no id of its own is left
+// out, and so are any past kLearnerLimit.
 [[nodiscard]] std::string write_learners(std::span<const Learner> learners);
+// The records `text` holds, or CubeError::invalid_learner_records for text that
+// is not all of them as write_learners writes them.
 [[nodiscard]] Result<std::vector<Learner>> read_learners(std::string_view text);
 
 }  // namespace cube::teach
