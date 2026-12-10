@@ -165,11 +165,14 @@ The learner shows the camera their cube. The answer is one of:
 | **Something earlier broke** | Names what came loose, and offers to help put it back |
 | **Couldn't see** | Says what to change (light, distance), and offers **I've done it** |
 
-It should feel quick. The first check of a visit is a full six-side scan, which
-also teaches the app this cube's colours. After that, where the lesson only
-needs some sides, it asks only for those, and says which one to show next. If
-that proves unreliable on real cubes, every check is a full scan, which still
-needs no taps.
+Every check is a full six-side scan, which needs no taps: show the cube, any way
+round. Asking for only the sides a lesson needs was tried and dropped. It saved
+a few seconds, and colours learned at one check often did not hold at the next
+([the trial](../../investigations/2026-12-10-teach-partial-check.md)).
+
+Some 2x2 cubes cannot be told apart from what a scan sees, a solved one among
+them. The check answers as soon as every cube it could be gives the same
+answer.
 
 ## Coming back
 
@@ -230,7 +233,7 @@ a faster method.
 
 | risk | what we do about it |
 |---|---|
-| The quick check is new camera work and has never been tried | It is built first as a measured trial; a full scan each time is the fallback |
+| A scan of some 2x2 cubes cannot say which cube it is, and now and then never finishes | The check answers when every possible cube agrees; **I've done it** is always there |
 | Some languages have no device voice (Yiddish above all) | The speaker button hides |
 | No ready-made speech for the browser build | The browser's own speech, behind the same interface; tried early |
 | The camera misses some turns during "Show me" | **Next** always works |
