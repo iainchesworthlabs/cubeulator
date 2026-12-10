@@ -69,6 +69,14 @@ edit, done once.
 | **P7** | Trial: checking from only some sides | a spike and a note in `docs/investigations/` | Measured on real recordings; says **use it** or **always scan all six** |
 
 Start P1, P2, P3 and P4 first. P5, P6 and P7 take slots as they free up.
+**P1 and P4 are merged** (2026-12-10); P4's art is waiting for the maintainer's
+approval.
+
+The engine is written: `teach.hpp` says how it behaves. The screens must hold
+the cube as both `Step.up` and `Step.front` say; ask `next_step` again only when
+all of a step's turns are made; and when an earlier lesson is undone it gives the
+repair step, so "take me there" is following `next_step` while `check` says
+`EarlierBroken`.
 
 ### Wave 2: after P1 and P3
 
@@ -121,14 +129,18 @@ struct Report {
     LessonId first_undone;              // the lesson itself when Nearly
     int pieces_left;
     std::vector<std::size_t> facelets;  // to light up
+    bool misplaced;                     // a piece has to come out before it goes back
 };
 Result<Report> check(const nxn::NCube& cube, LessonId lesson);
 
 struct Step {
     std::vector<std::size_t> piece;     // the piece to work on
     std::optional<Pattern> pattern;     // empty for free turns and top turns
-    solver::Face front;                 // the side held towards the learner; yellow stays up
+    solver::Face front;                 // the side held towards the learner
     std::vector<solver::Move> turns;    // in the cube's own frame, ready to follow
+    solver::Face up;                    // the side held on top: often not U on a 2x2
+    LessonId lesson;                    // whose method and words this step is
+    bool takes_out;                     // this step takes a stuck piece out
 };
 Result<Step> next_step(const nxn::NCube& cube, LessonId lesson);
 
