@@ -3856,6 +3856,11 @@ F1 打开帮助。</translation>
         <extracomment>Button beside a lesson's words. The device's own voice reads them.</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message id="learn.speak.stop">
+        <source>Stop reading</source>
+        <extracomment>What the Read aloud button says while the voice is reading. Pressing it stops the voice.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="learn.cube.title">
         <source>Cube on screen</source>
         <extracomment>What a screen reader calls the cube on screen that the learner can turn.</extracomment>

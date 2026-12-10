@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-777 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+778 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -1076,6 +1076,7 @@ Review the solution.
 | `learn.lesson.placeCorners2.hintIdea` | The Chase leaves that corner alone and moves the other three. | Help, second press: the idea, without the exact turns. |
 | `learn.lesson.twistCorners2.title` | Twist the corners | Title of a lesson. The last 2x2 lesson; its steps are those of learn.lesson.twistCorners3. |
 | `learn.speak.button` | Read aloud | Button beside a lesson's words. The device's own voice reads them. |
+| `learn.speak.stop` | Stop reading | What the Read aloud button says while the voice is reading. Pressing it stops the voice. |
 | `learn.cube.title` | Cube on screen | What a screen reader calls the cube on screen that the learner can turn. |
 | `learn.cube.hint` | Swipe a layer to turn it. | Small line under the cube on screen. Swipe means to drag a finger (or the mouse) across part of the cube. A layer is one slice of the cube, such as the whole top row of pieces, which turns together. Keep it short: it shares the line with a button. |
 | `learn.cube.keys` | Keys: U D L R F B. Shift: the other way. | Small line under the cube on screen while a keyboard is on it. The six letters are the keys to press and are not translated. Keep it very short. |
