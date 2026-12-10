@@ -3971,29 +3971,424 @@ F1 opens Help.</source>
         <extracomment>Button on a lesson. The learner shows the camera their cube and the app says how they got on.</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message id="learn.check.looking.title">
+        <source>Show me your cube</source>
+        <extracomment>Heading while the camera looks at the cube in the child's hand. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.starting">
+        <source>Wait. The camera is starting.</source>
+        <extracomment>While the camera is opening. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.settling">
+        <source>Wait a moment. Keep your cube still.</source>
+        <extracomment>While the camera gets used to the light. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.first">
+        <source>Hold your cube up to the camera. Show it one flat side.</source>
+        <extracomment>Before any side has been seen. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.hold">
+        <source>Good. Hold it still.</source>
+        <extracomment>A side of the cube is in view and being read. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.next">
+        <source>Got it! Now turn your cube. Show a different side.</source>
+        <extracomment>A side has been seen; asks for another. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.corner">
+        <source>Nearly done! Show the camera the corner that is %1, %2 and %3.</source>
+        <extracomment>All six sides are seen and one corner is needed to be sure. %1, %2 and %3 are colour words (colour.word.*).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.twoSides">
+        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <extracomment>All six sides are seen and the app needs to see two at once to be sure. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.mismatch">
+        <source>Something looked wrong. Show me all the sides again.</source>
+        <extracomment>All six sides were seen but they do not fit together. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.tip">
+        <source>Nothing happening? Go somewhere bright. Hold your cube closer.</source>
+        <extracomment>Smaller words under the instruction while the camera looks: what to do if it is not working. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.looking.sides">
+        <source>Sides seen: %1 of 6</source>
+        <extracomment>While the camera looks. %1 is a number from 0 to 6.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.title">
+        <source>You did it!</source>
+        <extracomment>Heading when the check finds the lesson done.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.daisy">
+        <source>You made a daisy on your cube. Well done!</source>
+        <extracomment>The daisy lesson is done. A daisy is four white pieces round the yellow centre. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="learn.check.done.whiteCross">
-        <source>That's your white cross. Brilliant.</source>
-        <extracomment>What the app says when the check finds the lesson done. This one is for the white cross.</extracomment>
+        <source>You made the white cross. Brilliant!</source>
+        <extracomment>The white cross lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.whiteCorners">
+        <source>One side of your cube is all white. Great job!</source>
+        <extracomment>The white corners lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.middleLayer">
+        <source>Two whole layers are finished. Superb!</source>
+        <extracomment>The middle layer lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.yellowCross">
+        <source>You made a yellow cross on top. Nice one!</source>
+        <extracomment>The yellow cross lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.matchEdges">
+        <source>All the colours on your cross match. Brilliant!</source>
+        <extracomment>The lesson that matches the top edge pieces to their centres is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.placeCorners">
+        <source>All the corners are in the right places. Great job!</source>
+        <extracomment>The lesson that puts the top corners where they belong is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.solved3">
+        <source>You solved the whole cube. Amazing!</source>
+        <extracomment>The last lesson of the 3x3 course is done.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.whiteSide">
+        <source>One side of your cube is all white. Great job!</source>
+        <extracomment>The white side lesson of the 2x2 course is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.done.solved2">
+        <source>You solved the whole cube. Amazing!</source>
+        <extracomment>The last lesson of the 2x2 course is done.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.title">
+        <source>Nearly there!</source>
+        <extracomment>Heading when the lesson is almost done.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.some">
+        <source>You have a little bit left to do.</source>
+        <extracomment>The lesson is not finished and the app cannot say how much is left. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.petalOne">
+        <source>You need one more white petal.</source>
+        <extracomment>One of the daisy's four white petals is not there yet. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.petalMany">
+        <source>White petals you still need: %1</source>
+        <extracomment>%1 is a number from 2 to 4.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.edgeOne">
+        <source>You need one more white edge piece.</source>
+        <extracomment>One piece of the white cross is not in yet. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.edgeMany">
+        <source>White edge pieces you still need: %1</source>
+        <extracomment>%1 is a number from 2 to 4.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.corners">
-        <source>Three corners are in. This one is still on top.</source>
-        <extracomment>Said when the lesson is nearly done. An example: three of the four white corners are in place.</extracomment>
+        <source>You need one more white corner.</source>
+        <extracomment>One of the four white corners is not in yet. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.cornersMany">
+        <source>White corners you still need: %1</source>
+        <extracomment>%1 is a number from 2 to 4.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.middleOne">
+        <source>You need one more piece in the middle layer.</source>
+        <extracomment>One edge piece of the middle layer is not in yet. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.middleMany">
+        <source>Middle layer pieces you still need: %1</source>
+        <extracomment>%1 is a number from 2 to 4.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.yellowCross">
+        <source>Your yellow cross isn't finished yet.</source>
+        <extracomment>Said in the yellow cross lesson. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.matchEdges">
+        <source>Some colours on your cross don't match yet.</source>
+        <extracomment>Said in the lesson that matches the top edge pieces to their centres. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.placeCorners">
+        <source>Some top corners are in the wrong places.</source>
+        <extracomment>Said in the lesson that puts the top corners where they belong. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.twistOne">
+        <source>One corner still needs a twist.</source>
+        <extracomment>Last lesson: one top corner is still twisted. 'Twist' is the move the lesson teaches.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.twistMany">
+        <source>Corners that still need a twist: %1</source>
+        <extracomment>%1 is a number from 2 to 4.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.spin">
+        <source>So close! Turn the top layer to finish.</source>
+        <extracomment>Last lesson: every corner is right and only the top has to be turned into place. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.wrongPlace">
-        <source>This edge is above the wrong centre. Bring it back up, line it up and drop it again.</source>
-        <extracomment>Said when a piece has been put in the wrong place.</extracomment>
+        <source>One white piece is in the wrong place. Take it back to the top. Then try again.</source>
+        <extracomment>A white edge piece was put in the wrong place. The picture lights it up. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.wrongCorner">
+        <source>One corner is stuck in the wrong place. Take it out. Then put it in again.</source>
+        <extracomment>The picture lights the corner up. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.wrongEdge">
+        <source>One piece is stuck in the wrong place. Take it out. Then put it in again.</source>
+        <extracomment>An edge piece of the middle layer. The picture lights it up. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.turned">
+        <source>You turned your whole cube round. Only the top should turn.</source>
+        <extracomment>Last lesson: the learner turned the whole cube to reach the next corner, instead of only its top layer. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.nearly.turnedFix">
+        <source>That's OK! Nothing is lost. Do you want help to fix it?</source>
+        <extracomment>Follows learn.check.nearly.turned. Goes with the button learn.check.putItBack. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.lit.next">
+        <source>Look at the picture. Do the bright piece next.</source>
+        <extracomment>'The picture' is the 3D cube on the screen, not the cube in the child's hand. One piece in it is brighter than the rest.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.lit.daisy">
+        <source>Look at the picture. Find the bright piece on your cube.</source>
+        <extracomment>'The picture' is the 3D cube on the screen, not the cube in the child's hand. One piece in it is brighter than the rest.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.lit.shape">
+        <source>Look at the yellow shape in the picture. Then do the Door.</source>
+        <extracomment>'The picture' is the 3D cube on the screen, not the cube in the child's hand. 'The Door' is the name of a move (learn.pattern.door.name).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.lit.match">
+        <source>The bright pieces in the picture already match.</source>
+        <extracomment>'The picture' is the 3D cube on the screen, not the cube in the child's hand.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.lit.home">
+        <source>Find the bright corner. Hold it at the front, on your right.</source>
+        <extracomment>'The picture' is the 3D cube on the screen, not the cube in the child's hand. That corner is already where it belongs.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.lit.noHome">
+        <source>No corner is in the right place yet. Do the Chase once. Then check again.</source>
+        <extracomment>'The Chase' is the name of a move (learn.pattern.chase.name). 'Check again' is the button learn.check.again.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.lit.twist">
+        <source>Look at the picture. Twist the bright corner first.</source>
+        <extracomment>'The picture' is the 3D cube on the screen, not the cube in the child's hand.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.title">
+        <source>A bit came undone</source>
+        <extracomment>Heading when something made in an earlier lesson has been undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.daisy">
+        <source>Some of your white petals came off.</source>
+        <extracomment>The daisy has come undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.whiteCross">
+        <source>Your white cross came apart.</source>
+        <extracomment>The white cross has come undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.cornerOne">
+        <source>One white corner came out.</source>
+        <extracomment>One of the white corners is no longer in place. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.cornerMany">
+        <source>Some white corners came out.</source>
+        <extracomment>More than one white corner is no longer in place. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.middleOne">
+        <source>One piece came out of the middle layer.</source>
+        <extracomment>Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.middleMany">
+        <source>Some pieces came out of the middle layer.</source>
+        <extracomment>Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.yellowCross">
+        <source>Your yellow cross came apart.</source>
+        <extracomment>The yellow cross has come undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.matchEdges">
+        <source>The colours on your cross got mixed up.</source>
+        <extracomment>The top edge pieces no longer match their centres. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.topCorners">
+        <source>Your top corners moved.</source>
+        <extracomment>The top corners are no longer where they belong. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.broke.ask">
+        <source>That's OK! It happens to everyone. Do you want help to fix it?</source>
+        <extracomment>Follows the sentence that says what came undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.earlierBroken">
-        <source>Your middle layer looks great, but one white corner came out. Shall we put it back?</source>
-        <extracomment>Said when something from an earlier lesson has come undone. An example.</extracomment>
+        <source>Something you made before came undone. Do you want help to fix it?</source>
+        <extracomment>When something from an earlier lesson came undone and the app cannot say what. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.notReady.title">
+        <source>Not ready yet</source>
+        <extracomment>Heading when the cube has not got as far as this lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.notReady.body">
+        <source>Your cube needs some other steps first. That's OK!</source>
+        <extracomment>A lot from earlier lessons is missing, perhaps because someone else has had the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.notReady.first">
+        <source>Start with the lesson “%1”.</source>
+        <extracomment>%1 is the title of an earlier lesson (learn.lesson.*.title).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.unseen.title">
+        <source>I couldn't see your cube</source>
+        <extracomment>Heading when the camera could not read the cube.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen">
-        <source>I couldn't read that side. Move into more light, or just tell me you've done it.</source>
-        <extracomment>Said when the camera could not read the cube.</extracomment>
+        <source>I didn't see all six sides. Go somewhere bright. Then try again.</source>
+        <extracomment>The camera read only some of the six sides. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.unseen.nothing">
+        <source>Go somewhere bright. Hold your cube close to the camera. Then try again.</source>
+        <extracomment>The camera never saw the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.unseen.mismatch">
+        <source>Some colours looked wrong. Move away from shiny lights. Then try again.</source>
+        <extracomment>All six sides were seen but they do not fit together. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.unseen.cannotTell">
+        <source>I'm not sure what I saw. Try again, and show me a corner too.</source>
+        <extracomment>All six sides were seen and they could be more than one cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.unseen.noCamera">
+        <source>I can't find a camera on this device.</source>
+        <extracomment>There is no camera. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.unseen.cameraFailed">
+        <source>The camera didn't start. Close your other apps. Then try again.</source>
+        <extracomment>The camera is there but would not open. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.unseen.notAllowed">
+        <source>I need the camera to see your cube. Press “%1”, then say yes.</source>
+        <extracomment>The app has not been let use the camera. %1 is the button common.tryAgain.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.unseen.orTell">
+        <source>Did you already do it? Press “%1”.</source>
+        <extracomment>Follows why the camera could not see the cube. %1 is the button learn.lesson.iveDoneIt.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.back">
+        <source>Back to the lesson</source>
+        <extracomment>Button, on every part of the check. Leaves the check and goes back to the lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.helpMe">
+        <source>Help me</source>
+        <extracomment>Button. Opens help with the lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.putItBack">
+        <source>Help me fix it</source>
+        <extracomment>Button. Opens help to repair what came undone.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.getReady">
+        <source>Help me get ready</source>
+        <extracomment>Button. Offers ways to get the cube as far as this lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.again">
+        <source>Check again</source>
+        <extracomment>Button. Uses the camera to check the cube once more.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.cube.yours">
+        <source>A picture of your cube</source>
+        <extracomment>Names the 3D picture of the learner's own cube to a screen reader.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.cube.edge">
+        <source>The bright piece is %1 and %2.</source>
+        <extracomment>Under the picture of the cube. %1 and %2 are colour words (colour.word.*).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.cube.corner">
+        <source>The bright corner is %1, %2 and %3.</source>
+        <extracomment>Under the picture of the cube. %1, %2 and %3 are colour words (colour.word.*).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.cube.hold">
+        <source>Hold your cube with yellow on top and %1 facing you.</source>
+        <extracomment>Under the picture, so the cube in the hand can be held the same way. %1 is a colour word (colour.word.*).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.check.cube.below">
+        <source>The picture shows the bottom of your cube.</source>
+        <extracomment>Under a picture of the cube seen from underneath.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.showMe">
