@@ -10,6 +10,7 @@
 #include "scan_script.hpp"
 
 #include "app_runtime.hpp"
+#include "learn/common/lesson_camera.hpp"
 #include "learn/drill/lesson_drill.hpp"
 #include "learn/path/learn_controller.hpp"
 
@@ -44,6 +45,8 @@ App& at_lesson(Layout layout, LearnController::Lesson lesson) {
     App& app = App::fresh(App::Start::elsewhere);
     app.resize(layout == Layout::wide ? cube::systest::kDesktop : cube::systest::kPhone);
     app.settings_state().setProperty("motion", "reduced");
+    // The app is one for the whole run: no cube read by the case before.
+    app.runtime().controllers().lessonCamera.forget();
     app.go("learn");
     app.pump(120);
     REQUIRE(QMetaObject::invokeMethod(&app.app_state(), "openLesson",

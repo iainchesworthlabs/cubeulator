@@ -64,19 +64,20 @@ DrillPage {
         width: parent.width
         text: root.turnRoundWords
     }
-    // The cube on screen says how to turn it, just under itself.
-    DrillText {
-        objectName: "drill.how"
-        visible: !root.onScreen
-        width: parent.width
-        text: qsTrId("learn.drill.try.own")
-    }
     DrillText {
         objectName: "drill.move"
         visible: text !== ""
         width: parent.width
         look: "small"
         text: DrillWords.move(LessonDrill.lesson)
+    }
+    // One thing at a time: not while there is a cube to turn round. (The cube on
+    // screen says how to turn it, just under itself.)
+    DrillText {
+        objectName: "drill.how"
+        visible: !root.onScreen && root.turnRoundWords === ""
+        width: parent.width
+        text: qsTrId("learn.drill.try.own")
     }
     // Part way through the Twist the cube looks broken.
     DrillText {
