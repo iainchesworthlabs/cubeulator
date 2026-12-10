@@ -678,7 +678,8 @@ TEST_CASE("the cube Check my cube worked out is helped with, without another sca
 }
 
 TEST_CASE("a 2x2 whose sides fit several ways does not leave help waiting", "[learn][help]") {
-    // A solved 2x2 always does: no further look at it can settle which it is.
+    // A solved 2x2 does where the scan is not sure of its colours' names, and so cannot
+    // leave out the mirror images: no further look at it will settle which it is.
     Fixture f;
     const NCube solved = NCube::solved(2).value();
     f.scan.setSize(2);
@@ -689,7 +690,8 @@ TEST_CASE("a 2x2 whose sides fit several ways does not leave help waiting", "[le
     constexpr int kFrames = static_cast<int>(cube::vision::SideScan::kMinReads) + 4;
     for (const Face face : cube::solver::kAllFaces) {
         const cv::Mat side =
-            cube::test::draw_side(cube::test::camera_view(solved, face), cube::test::Pose{});
+            cube::test::draw_side(cube::test::camera_view(solved, face), cube::test::Pose{},
+                                  cube::test::dark_orange_drawing());
         for (int i = 0; i < kFrames; ++i) {
             f.scan.processFrame(side);
         }

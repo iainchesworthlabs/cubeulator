@@ -199,11 +199,12 @@ private:
     return cube;
 }
 
-void show_two_by_two(const NCube& cube) {
+void show_two_by_two(const NCube& cube, const cube::test::Drawing& drawing = {}) {
     for (const cube::solver::Face face : cube::solver::kAllFaces) {
-        FakeCamera::instance().play(cube::test::draw_side(cube::nxn::outside_view(cube, face),
-                                                          cube::test::Pose{.pitch = 90.0F}),
-                                    cube::systest::kHoldFrames);
+        FakeCamera::instance().play(
+            cube::test::draw_side(cube::nxn::outside_view(cube, face),
+                                  cube::test::Pose{.pitch = 90.0F}, drawing),
+            cube::systest::kHoldFrames);
         cube::systest::show_empty_room();
     }
 }
@@ -451,7 +452,8 @@ TEST_CASE("check my cube answers Done for a solved 2x2, whose scan cannot finish
         lesson.open_check();
         const auto solved = NCube::solved(2);
         REQUIRE(solved.has_value());
-        show_two_by_two(*solved);
+        // A light in which the scan is not sure enough of the colours to finish.
+        show_two_by_two(*solved, cube::test::dark_orange_drawing());
         lesson.expect(LessonCheck::Done);
         CHECK_FALSE(app.runtime().directScan().complete());
         CHECK(lesson.text("check.message") ==

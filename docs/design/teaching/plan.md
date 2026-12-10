@@ -464,9 +464,12 @@ Raised by read aloud (P5), none checkable on this machine:
 
 From Check my cube (P8):
 
-- The maintainer's call: several 2x2 scans the app calls ambiguous have only one
-  real cube once mirror images are dropped. Dropping them in the solve scan too
-  would let more 2x2 scans finish, but changes how today's app behaves.
+- The maintainer's call: the solve scan now leaves mirror images out of a 2x2
+  only where it is sure which colour is which
+  ([the note](../../investigations/2026-12-10-teach-partial-check.md#since-the-solve-scan-leaves-mirror-images-out)),
+  but Check my cube's list still leaves them out always. Under a lamp that trades
+  red and orange it can then answer about a cube that is not the one in the hand.
+  Giving it the same test means it answers less often in such light.
 - Its system tests add about four and a half minutes; watch the shard limits on
   a slow CI runner.
 

@@ -479,6 +479,18 @@ TEST_CASE("a scramble in notation is solved at any size", "[qt][controllers]") {
     }
 }
 
+TEST_CASE("a solved 2x2 from the camera has no turns to make", "[qt][controllers]") {
+    // A scan can hand one over: its sides fit mirror images too, which are left out.
+    SolveController controller;
+    const auto solved = cube::nxn::NCube::solved(2);
+    REQUIRE(solved.has_value());
+    controller.solveCube(*solved);
+    REQUIRE(wait_until_solved(controller));
+    CHECK(controller.size() == 2);
+    CHECK(controller.totalMoves() == 0);
+    CHECK(controller.atEnd());
+}
+
 TEST_CASE("a scramble that is not one says why, where, and starts nothing", "[qt][controllers]") {
     SolveController controller;
     struct Refusal {

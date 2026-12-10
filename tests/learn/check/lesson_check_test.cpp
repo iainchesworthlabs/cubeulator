@@ -143,13 +143,13 @@ struct Bench {
     }
 
     // The first `sides` sides of `cube`, each held long enough to count.
-    void show(const NCube& cube, int sides = 6) {
+    void show(const NCube& cube, int sides = 6, const cube::test::Drawing& drawing = {}) {
         constexpr int kFrames = static_cast<int>(cube::vision::SideScan::kMinReads) + 4;
         const cube::test::Pose pose{.pitch = 180.0F / static_cast<float>(cube.size())};
         for (int i = 0; i < sides; ++i) {
             const auto stickers =
                 cube::nxn::outside_view(cube, kAllFaces.at(static_cast<std::size_t>(i)));
-            const cv::Mat frame = cube::test::draw_side(stickers, pose);
+            const cv::Mat frame = cube::test::draw_side(stickers, pose, drawing);
             for (int f = 0; f < kFrames; ++f) {
                 scan.processFrame(frame);
             }
@@ -348,13 +348,25 @@ TEST_CASE("something that came loose is named, and a cube not far enough along i
     CHECK(bench.check.piecesLeft() > 2);
 }
 
-TEST_CASE("a solved 2x2 is Done, though its scan can never finish", "[learn][check]") {
+TEST_CASE("a solved 2x2 is Done", "[learn][check]") {
+    Bench bench;
+    bench.look(LessonId::TwistCorners2);
+    bench.show(solved(2));
+    // Its sides fit mirror images too, which the scan leaves out.
+    CHECK(bench.scan.complete());
+    REQUIRE(bench.answered());
+    CHECK(bench.check.answer() == LessonCheck::Done);
+    CHECK(bench.ticked(LessonId::TwistCorners2));
+    REQUIRE(bench.camera.hasCube());
+}
+
+TEST_CASE("a solved 2x2 is Done, though its scan cannot finish", "[learn][check]") {
     Bench bench;
     // A cube from an earlier check, which this one replaces.
     bench.camera.keepCube(cube::teach::make_drill(LessonId::WhiteSide2, 1).value().start);
 
     bench.look(LessonId::TwistCorners2);
-    bench.show(solved(2));
+    bench.show(solved(2), 6, cube::test::dark_orange_drawing());
     CHECK_FALSE(bench.scan.complete());
     CHECK(bench.scan.ambiguous());
     REQUIRE(bench.answered());
