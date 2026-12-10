@@ -651,6 +651,13 @@ separate prebuilt install (`jurplel/install-qt-action` in CI,
 `ci/install-qt.*` locally) — kept out of vcpkg for build size and Windows
 `MAX_PATH` reasons.
 
+Every install step asks for the modules `qtquick3d qtshadertools qtmultimedia
+qtspeech`; the last two are for read aloud
+([building](building.md#read-aloud)). The WebAssembly one asks for the first two
+only, since the browser build speaks with the browser. The Linux jobs that
+build the app also `apt-get install libpulse0 libspeechd2`, the system
+libraries those two modules load.
+
 Mobile (arm64-ios/arm64-android) vcpkg builds of opencv4 are
 new; they have been green on 39 of the last 40 runs, so the `android-build`/
 `ios-build` jobs have no `continue-on-error` since 2026-10-21 — see

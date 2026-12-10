@@ -56,6 +56,11 @@ feature/* bugfix/* ──PR──▶ merge queue ──▶ develop
 | `Cubeulator-<version>.spdx.json` | an SPDX 2.3 SBOM: for each package, every component that ships in it, with version and licence, from the build's own third-party inventory; checksummed and signed like the packages |
 | `Cubeulator-<version>.cdx.json` | the same bill of materials as CycloneDX 1.6, for the scanners that read that format; made from the SPDX document, so the two cannot disagree; checksummed, signed and attested like it |
 
+The desktop packages carry Qt TextToSpeech, with Qt Multimedia under it, for
+[read aloud](building.md#read-aloud); `release.yml` installs those two Qt modules
+and, on Linux, the system libraries they load, as `ci.yml` does. What is left out
+of them is in [packaging.md](packaging.md#read-aloud-on-every-desktop).
+
 Every package also carries a **build-provenance attestation** (Sigstore, from
 the workflow's own identity) and an attestation of each SBOM (SPDX and CycloneDX), held by GitHub, not as
 files.

@@ -477,6 +477,12 @@ jobs:
         if: ${{ needs.plan.outputs.code == 'true' && (runner.os == 'Linux') }}
         run: sudo apt-get install -y libx11-dev libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev
 
+      # What Qt Multimedia and Qt Speech load, for read aloud: the app and its
+      # tests link them, and the packages are checked against them.
+      - name: Install speech libraries (Linux)
+        if: ${{ needs.plan.outputs.code == 'true' && (runner.os == 'Linux') }}
+        run: sudo apt-get install -y libpulse0 libspeechd2
+
       # E4a: tools CPack's package generators need. makensis has to be present
       # at configure time (cmake/Packaging.cmake looks for it then); rpmbuild
       # and fakeroot are for the .rpm and for root-owned files in the .deb.
@@ -560,7 +566,7 @@ jobs:
           # Drop this once a release after 3.3.0 exists and the action's
           # aqtversion default moves to it.
           aqtsource: ${{ runner.os == 'Windows' && 'git+https://github.com/miurahr/aqtinstall.git@076e1659807d0b362a3ed684d54c2e9c775eb9c7' || '' }}
-          modules: "qtquick3d qtshadertools"
+          modules: "qtquick3d qtshadertools qtmultimedia qtspeech"
           cache: true
 
       # ccache for the project's own compiles on Linux and macOS (vcpkg's ports have
@@ -784,7 +790,7 @@ jobs:
           version: "6.12.0"
           target: android
           arch: android_arm64_v8a
-          modules: "qtquick3d qtshadertools"
+          modules: "qtquick3d qtshadertools qtmultimedia qtspeech"
           cache: true
 
       # vcpkg now builds opencv4/onnxruntime here too, chainloaded onto
@@ -1150,6 +1156,7 @@ jobs:
           xvfb xauth mesa-utils libgl1-mesa-dri libglx-mesa0 libegl1 libfontconfig1 libxkbcommon-x11-0
           libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0
           libxcb-shape0 libxcb-xkb1 libxcb-xinerama0 libxcb-xinput0
+          libpulse0 libspeechd2
 
       - name: Install gcovr
         run: pip install --quiet --require-hashes -r ci/requirements-coverage.txt
@@ -1160,7 +1167,7 @@ jobs:
         uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125 # v4.4.1
         with:
           version: "6.12.0"
-          modules: "qtquick3d qtshadertools"
+          modules: "qtquick3d qtshadertools qtmultimedia qtspeech"
           cache: true
 
       - name: Configure

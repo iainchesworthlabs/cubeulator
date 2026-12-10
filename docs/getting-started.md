@@ -8,9 +8,10 @@ This page is for building Cubeulator from source. To use it, see the
 - A C++23 compiler with `<mdspan>`: GCC 16+, Clang 23+, MSVC 14.51+, or AppleClang 17+.
 - CMake 4+ and Ninja.
 - Qt 6.12.x, the current LTS (prebuilt, via [aqtinstall](https://github.com/miurahr/aqtinstall)),
-  with the Qt Quick 3D and Qt Shader Tools modules — only needed if you're
-  building the Qt app (the default). The CMake files accept Qt 6.5 or later;
-  6.12.0 is what CI and the helper scripts below install.
+  with the Qt Quick 3D, Qt Shader Tools, Qt Multimedia and Qt Speech modules —
+  only needed if you're building the Qt app (the default). Without Qt Speech the
+  app still builds, and cannot read aloud. The CMake files accept Qt 6.5 or
+  later; 6.12.0 is what CI and the helper scripts below install.
 - Git, and a place for vcpkg (the labs' fork, pinned by `vcpkg.json`; see
   [vcpkg](#vcpkg) below).
 
