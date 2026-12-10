@@ -48,7 +48,9 @@ design).
 
 Setting a practice up, being shown how, and getting a cube solved all give one
 turn at a time: the arrow, "Turn the right side up", "Turn 2 of 5", and which
-cube. A different turn is said ("That was a different turn. Turn it back."), and
+cube. The sentence is the one every screen of teaching mode uses
+([How we say a turn](../teaching/lessons.md#how-we-say-a-turn)), and on the cube
+on screen the arrow is drawn on the cube, as in the first lesson. A different turn is said ("That was a different turn. Turn it back."), and
 the next instruction undoes it. When a 2x2, or the next piece of a 3x3, has to be
 held another way round, the words say so first.
 
@@ -70,7 +72,7 @@ held another way round, the words say so first.
 | Undo | button, on screen | `learn.drill.undo` | `drill.undo` |
 | A new one | button, on screen | `learn.drill.different` | `drill.another` |
 | Use my own cube / the cube on the screen | buttons to switch | `learn.drill.useOwn`, `learn.drill.useScreen` | `drill.useOwn`, `drill.useScreen` |
-| The turn | arrow, which cube, the instruction and which turn it is | `learn.drill.turn.*`, `learn.drill.onScreen`, `learn.drill.onYours`, `learn.drill.turnOf` | `drill.turn`, `drill.where`, `drill.progress` |
+| The turn | arrow, which cube, the instruction and which turn it is | `learn.say.*`, `learn.drill.onScreen`, `learn.drill.onYours`, `learn.drill.turnOf` | `drill.turn`, `drill.where`, `drill.progress` |
 | What the turns are for | small heading and a line | `learn.drill.turns.*` | `drill.heading`, `drill.about`, `drill.status` |
 | Something to put right | tinted note | `learn.drill.turns.different`, `learn.drill.camera.*`, `learn.drill.turnRound`, `learn.drill.turnedRound` | `drill.problem`, `drill.turnRound` |
 | Next / Do it for me | button, primary | `learn.drill.next`, `learn.drill.doItForMe` | `drill.next` |

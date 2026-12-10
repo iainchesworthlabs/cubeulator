@@ -8,29 +8,9 @@ import Cubeulator
 // the colours its cube is drawn in. Every id is written out, as an id must be.
 QtObject {
     // A turn as LessonDrill gives it ("R1": the side as held, quarter turns
-    // clockwise), as a thing to do.
+    // clockwise), in the words the lessons and Help use.
     function turn(move) {
-        switch (move) {
-        case "U1": return qsTrId("learn.drill.turn.u1");
-        case "U2": return qsTrId("learn.drill.turn.u2");
-        case "U3": return qsTrId("learn.drill.turn.u3");
-        case "D1": return qsTrId("learn.drill.turn.d1");
-        case "D2": return qsTrId("learn.drill.turn.d2");
-        case "D3": return qsTrId("learn.drill.turn.d3");
-        case "R1": return qsTrId("learn.drill.turn.r1");
-        case "R2": return qsTrId("learn.drill.turn.r2");
-        case "R3": return qsTrId("learn.drill.turn.r3");
-        case "L1": return qsTrId("learn.drill.turn.l1");
-        case "L2": return qsTrId("learn.drill.turn.l2");
-        case "L3": return qsTrId("learn.drill.turn.l3");
-        case "F1": return qsTrId("learn.drill.turn.f1");
-        case "F2": return qsTrId("learn.drill.turn.f2");
-        case "F3": return qsTrId("learn.drill.turn.f3");
-        case "B1": return qsTrId("learn.drill.turn.b1");
-        case "B2": return qsTrId("learn.drill.turn.b2");
-        case "B3": return qsTrId("learn.drill.turn.b3");
-        }
-        return "";
+        return LessonText.turnWords(move);
     }
 
     // The arrow that goes with it (TurnArrow.kind).

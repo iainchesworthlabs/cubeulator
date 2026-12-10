@@ -127,7 +127,7 @@ DrillPage {
     picture: onScreen ? screenCube : following ? cameraAndPicture : ownPicture
 
     property Component screenCube: Component {
-        DrillTurnable { lean: LessonDrill.turn }
+        DrillTurnable { asked: LessonDrill.turn }
     }
     property Component ownPicture: Component {
         DrillPicture {

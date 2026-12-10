@@ -634,7 +634,9 @@ Item {
                 const points = root.arrowPoints(move).map((point) => root.projectStill(point));
                 if (points.length < 2 || width <= 0)
                     return;
-                Art.arrow(ctx, points, root.edgeLength() * 0.085, "end",
+                // Two heads for a turn made two times, as in the drawings.
+                Art.arrow(ctx, points, root.edgeLength() * 0.085,
+                          move.charAt(1) === "2" ? "twice" : "end",
                           { halo: "#FFFFFF", arrow: Theme.accent });
             }
         }

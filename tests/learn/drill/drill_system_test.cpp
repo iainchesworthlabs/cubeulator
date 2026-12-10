@@ -170,6 +170,9 @@ TEST_CASE("Practise this on the cube on screen: try it, be shown, and again",
         CHECK(text_of(app, "drill.where") == qtTrId("learn.drill.onScreen"));
         CHECK(app.find("drill.problem") == nullptr);
         picture(app, layout, "drill-3-show-me");
+        // The cube is asked for the turn the words name, arrow and all.
+        CHECK(app.find("drill.cube")->property("asked").toString() == drill(app).turn());
+        CHECK(app.find("learn.cube.arrow") != nullptr);
 
         // A turn that was not asked for is said, and Do it for me turns it back.
         const QString asked = drill(app).turn();
