@@ -8,8 +8,10 @@
 #include "must_have.hpp"
 
 #include <cube/error.hpp>
+#include <cube/model/facelet.hpp>
 #include <cube/nxn/cube.hpp>
 #include <cube/nxn/outside_view.hpp>
+#include <cube/nxn/scan_assembly.hpp>
 #include <cube/vision/color_resolution.hpp>
 #include <cube/vision/direct_scan.hpp>
 #include <cube/vision/prepared_frame.hpp>
@@ -772,6 +774,58 @@ std::size_t arrangements_of(const SideScan& scan) {
     return cube::test::must_have(diagnosis.assembly).candidates;
 }
 
+// A name the naming gave a sticker, as the colour it names.
+Color colour_named(cube::model::FacetColor name) {
+    using cube::model::FacetColor;
+    switch (name) {
+        case FacetColor::white:
+            return Color::White;
+        case FacetColor::yellow:
+            return Color::Yellow;
+        case FacetColor::green:
+            return Color::Green;
+        case FacetColor::blue:
+            return Color::Blue;
+        case FacetColor::orange:
+            return Color::Orange;
+        case FacetColor::red:
+        case FacetColor::unknown:
+            break;
+    }
+    return Color::Red;
+}
+
+// What the list would be if every mirror image were left out, sure of the names or not:
+// the arrangements of the sides, as named, that a person could be holding.
+std::vector<NCube> without_mirror_images(const SideScan& scan) {
+    const cube::vision::ScanDiagnosis diagnosis = scan.diagnose();
+    const auto& naming = cube::test::must_have(diagnosis.naming);
+    cube::nxn::ScannedSides sides;
+    for (std::size_t side = 0; side < sides.size(); ++side) {
+        for (const cube::model::Facelet& facelet : naming.faces.at(side)) {
+            sides.at(side).push_back(colour_named(facelet.color));
+        }
+    }
+    std::vector<NCube> cubes = cube::nxn::assemble_all_scanned_sides(2, sides, 257);
+    std::erase_if(cubes, [](const NCube& each) {
+        return std::ranges::none_of(cube::nxn::standard_renamings(each), [](const auto& to) {
+            return std::ranges::all_of(kColours, [&to](Color colour) {
+                return to.at(static_cast<std::size_t>(colour)) == colour;
+            });
+        });
+    });
+    return cubes;
+}
+
+NCube red_and_orange_traded(const NCube& cube) {
+    const std::array<Color, 6> to = red_and_orange_exchanged();
+    std::vector<Color> stickers(cube.facelets().begin(), cube.facelets().end());
+    for (Color& sticker : stickers) {
+        sticker = to.at(static_cast<std::size_t>(sticker));
+    }
+    return NCube::from_facelets(cube.size(), stickers).value();
+}
+
 NCube scrambled_2x2(unsigned seed) {
     // Every third one only a few turns from solved, where sides look alike and the
     // sides fit the most ways.
@@ -828,10 +882,23 @@ TEST_CASE("a lamp that trades red and orange does not make a 2x2's mirror image 
             CHECK(is_cube(made->cube, cube));
             continue;
         }
-        const std::vector<NCube> real = scan.candidates();
+        // The cube in the hand is never missing from those listed, its red and orange
+        // perhaps the other way round.
+        const std::vector<NCube> listed = scan.candidates();
+        if (!listed.empty()) {
+            CHECK(std::ranges::any_of(listed, [&](const NCube& each) {
+                return is_cube(each, cube) || is_cube(red_and_orange_traded(each), cube);
+            }));
+        }
+        if (scan.sides().size() < 6) {
+            continue;
+        }
+        const std::vector<NCube> real = without_mirror_images(scan);
         if (all_one_cube(real) && !is_cube(real.front(), cube)) {
             ++would_have_been_wrong;
             CHECK(made.error() == cube::CubeError::ambiguous_scan);
+            // So the list keeps the mirror images, which say that it cannot be sure.
+            CHECK(listed.size() > real.size());
         }
     }
     // The case means what it says only if the lamp did set that trap.

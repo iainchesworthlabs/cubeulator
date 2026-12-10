@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-1089 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+1090 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -1210,6 +1210,7 @@ Review the solution.
 | `learn.check.unseen.nothing` | Go somewhere bright. Hold your cube close to the camera. Then try again. | The camera never saw the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
 | `learn.check.unseen.mismatch` | Some colours looked wrong. Move away from shiny lights. Then try again. | All six sides were seen but they do not fit together. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
 | `learn.check.unseen.cannotTell` | I'm not sure what I saw. Try again, and show me a corner too. | All six sides were seen and they could be more than one cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.unseen.colours` | Some colours looked the same. Go somewhere bright. Then try again. | All six sides were seen, but the camera could not be sure which colour is which, as when red and orange look alike in poor light. Said by Check my cube and by Help, over a Try again button. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
 | `learn.check.unseen.noCamera` | I can't find a camera on this device. | There is no camera. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
 | `learn.check.unseen.cameraFailed` | The camera didn't start. Close your other apps. Then try again. | The camera is there but would not open. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
 | `learn.check.unseen.notAllowed` | I need the camera to see your cube. Press “%1”, then say yes. | The app has not been let use the camera. %1 is the button common.tryAgain. |

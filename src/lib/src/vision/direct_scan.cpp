@@ -3078,7 +3078,17 @@ std::vector<nxn::NCube> SideScan::candidates() const {
     if (cubes.size() > kMaxCandidates) {
         return {};
     }
-    std::erase_if(cubes, [](const nxn::NCube& cube) { return !is_real(cube); });
+    // A mirror image is no cube a person can be holding - if the names are right. Where a
+    // 2x2's are not sure, one of them may be the cube in the hand with two colours named
+    // the wrong way round, and what is left without it can all be wrong: none is left out.
+    std::array<CapturedFace, 6> faces{};
+    for (std::size_t i = 0; i < 6; ++i) {
+        faces.at(i).lab = diagnosis.sides.at(i).lab;
+    }
+    const NamedFaces& named = diagnosis.naming->faces;
+    if (size_ != 2 || names_are_sure(named, colours_of(named, faces))) {
+        std::erase_if(cubes, [](const nxn::NCube& cube) { return !is_real(cube); });
+    }
     return cubes;
 }
 

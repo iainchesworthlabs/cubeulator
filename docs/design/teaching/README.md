@@ -173,9 +173,10 @@ round. Asking for only the sides a lesson needs was tried and dropped. It saved
 a few seconds, and colours learned at one check often did not hold at the next
 ([the trial](../../investigations/2026-12-10-teach-partial-check.md)).
 
-Some 2x2 cubes cannot be told apart from what a scan sees, and in poor light,
-where red and orange look alike, there are more of them. The check answers as
-soon as every cube it could be gives the same answer.
+Some 2x2 cubes cannot be told apart from what a scan sees. The check answers as
+soon as every cube it could be gives the same answer. In poor light, where red
+and orange look alike, it cannot be sure of any of them: it asks to see the cube
+again somewhere brighter, and so does Help.
 
 ## Coming back
 

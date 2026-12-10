@@ -42,12 +42,15 @@ in a column, with a large cube beside them. **Couldn't see** has no cube.
 ## What it looks for
 
 Every check is a full six-side scan, which needs no taps. Some 2x2 cubes show six
-sides that fit more than one cube, so their scan does not finish on its own.
-Where the light leaves the scan unsure which colour is which there are more of
-them, a solved cube among them. The check answers as soon as every cube the sides
-could be gets the same verdict. Where those cubes differ by more than which way
-they are held, there is no one cube to show: the answer stands, and the picture
-is of what the lesson makes.
+sides that fit more than one cube, so their scan does not finish on its own. The
+check answers as soon as every cube the sides could be gets the same verdict.
+Where those cubes differ by more than which way they are held, there is no one
+cube to show: the answer stands, and the picture is of what the lesson makes.
+
+Where the light leaves the camera unsure which colour is which (a 2x2's red and
+orange under a lamp, say), the cube in the hand may be one with those two the
+other way round, so the check judges nothing. It goes on asking for two sides at
+once, which can settle it, and then says that some colours looked the same.
 
 The check says it could not see after half a minute without a side read, or 45
 seconds without getting any further. Pieces of what it says are asked for by
@@ -128,5 +131,6 @@ and it offers to get it ready (coming back).
 ### `check.unseen`
 
 The camera saw no cube, or only some of its sides, or sides that make no cube, or
-would not start, or was not allowed. Each says what to do about it, and offers
-**Try again**, **I've done it** and **Back to the lesson**.
+sides whose colours it could not be sure of, or would not start, or was not
+allowed. Each says what to do about it, and offers **Try again**, **I've done
+it** and **Back to the lesson**.

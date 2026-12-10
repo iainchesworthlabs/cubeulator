@@ -74,6 +74,7 @@ public:
         NotAllSides,   // some were
         DoesNotAddUp,  // all six, and they make no cube
         CannotTell,    // all six, and the cubes they could be get different answers
+        ColoursAlike,  // all six, and it is not sure which colour is which
         NoCamera,
         CameraFailed,
         NotAllowed,  // the person has not let the app use the camera

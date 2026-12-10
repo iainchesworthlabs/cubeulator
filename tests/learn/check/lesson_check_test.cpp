@@ -14,6 +14,7 @@
 #include "learn/path/learn_controller.hpp"
 #include "solve_controller.hpp"
 #include "unit/drawn_cube.hpp"
+#include "unit/two_by_two_done_two_ways.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -360,23 +361,44 @@ TEST_CASE("a solved 2x2 is Done", "[learn][check]") {
     REQUIRE(bench.camera.hasCube());
 }
 
-TEST_CASE("a solved 2x2 is Done, though its scan cannot finish", "[learn][check]") {
+TEST_CASE("a 2x2 whose sides fit two cubes that are both done is Done", "[learn][check]") {
+    const NCube either = cube::test::two_by_two_done_two_ways();
     Bench bench;
     // A cube from an earlier check, which this one replaces.
     bench.camera.keepCube(cube::teach::make_drill(LessonId::WhiteSide2, 1).value().start);
 
-    bench.look(LessonId::TwistCorners2);
-    bench.show(solved(2), 6, cube::test::dark_orange_drawing());
+    bench.look(LessonId::WhiteSide2);
+    bench.show(either);
     CHECK_FALSE(bench.scan.complete());
     CHECK(bench.scan.ambiguous());
     REQUIRE(bench.answered());
     CHECK(bench.check.answer() == LessonCheck::Done);
+    CHECK(bench.ticked(LessonId::WhiteSide2));
+    // Which of the two it is stays unknown, so the lessons are given neither.
+    CHECK_FALSE(bench.camera.hasCube());
+}
+
+TEST_CASE("a 2x2 whose colours look alike is not judged, and is asked for again",
+          "[learn][check]") {
+    Bench bench;
+    bench.check.setPatience({.for_first_side = 20s, .for_next_side = 600ms});
+    bench.look(LessonId::TwistCorners2);
+    // Solved, but its orange as dark as its red: it could be a cube with the two the
+    // other way round.
+    bench.show(solved(2), 6, cube::test::dark_orange_drawing());
+    CHECK(bench.scan.ambiguous());
+    REQUIRE(bench.answered());
+    CHECK(bench.check.answer() == LessonCheck::Unseen);
+    CHECK(bench.check.why() == LessonCheck::ColoursAlike);
+    CHECK_FALSE(bench.ticked(LessonId::TwistCorners2));
+    CHECK_FALSE(bench.camera.hasCube());
+
+    // Shown again in a better light, it is read.
+    bench.look(LessonId::TwistCorners2);
+    bench.show(solved(2));
+    REQUIRE(bench.answered());
+    CHECK(bench.check.answer() == LessonCheck::Done);
     CHECK(bench.ticked(LessonId::TwistCorners2));
-    // The cubes it could be are one cube turned round, so the lessons have it.
-    REQUIRE(bench.camera.hasCube());
-    const auto report = cube::teach::check(*bench.camera.cube(), LessonId::TwistCorners2);
-    REQUIRE(report.has_value());
-    CHECK(report->verdict == Report::Verdict::Done);
 }
 
 TEST_CASE("a check that gets nowhere says it could not see, and why", "[learn][check]") {

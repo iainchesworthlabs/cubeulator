@@ -464,12 +464,11 @@ Raised by read aloud (P5), none checkable on this machine:
 
 From Check my cube (P8):
 
-- The maintainer's call: the solve scan now leaves mirror images out of a 2x2
-  only where it is sure which colour is which
-  ([the note](../../investigations/2026-12-10-teach-partial-check.md#since-the-solve-scan-leaves-mirror-images-out)),
-  but Check my cube's list still leaves them out always. Under a lamp that trades
-  red and orange it can then answer about a cube that is not the one in the hand.
-  Giving it the same test means it answers less often in such light.
+- To try with a real 2x2 by lamplight: how often Check my cube and Help ask to
+  see it again. Since 2026-12-11 neither judges a 2x2 from sides whose colours the
+  camera is not sure of, which in made-up warm lamplight is about one check in
+  five more with no answer
+  ([the numbers](../../investigations/2026-12-10-teach-partial-check.md#since-the-check-asks-again-when-unsure-of-the-colours)).
 - Its system tests add about four and a half minutes; watch the shard limits on
   a slow CI runner.
 

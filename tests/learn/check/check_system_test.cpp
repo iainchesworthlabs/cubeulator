@@ -443,19 +443,32 @@ TEST_CASE("check my cube: I've done it is there while the camera looks", "[syste
     }
 }
 
-TEST_CASE("check my cube answers Done for a solved 2x2, whose scan cannot finish",
+TEST_CASE("check my cube asks again when it cannot tell a 2x2's colours apart",
           "[system][learn][check]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
         App& app = App::fresh(App::Start::elsewhere);
         Lesson lesson(app, window_for(layout), LearnController::TwistCorners2);
+        // Not so long as a learner is given to find a corner to show.
+        lesson.check().setPatience({.for_first_side = 30s, .for_next_side = 5s});
         lesson.open_check();
         const auto solved = NCube::solved(2);
         REQUIRE(solved.has_value());
-        // A light in which the scan is not sure enough of the colours to finish.
+        // A light in which its orange is as dark as its red.
         show_two_by_two(*solved, cube::test::dark_orange_drawing());
+        lesson.expect(LessonCheck::Unseen);
+        CHECK(lesson.check().why() == LessonCheck::ColoursAlike);
+        CHECK(lesson.text("check.message") ==
+              QStringLiteral("Some colours looked the same. Go somewhere bright. Then try again."));
+        CHECK_FALSE(lesson.ticked(LearnController::TwistCorners2));
+        CHECK(lesson.shown("check.iveDoneIt"));
+
+        // In a better light the same cube is read.
+        lesson.check().setPatience({});
+        lesson.press("check.tryAgain");
+        lesson.await_camera();
+        show_two_by_two(*solved);
         lesson.expect(LessonCheck::Done);
-        CHECK_FALSE(app.runtime().directScan().complete());
         CHECK(lesson.text("check.message") ==
               QStringLiteral("You solved the whole cube. Amazing!"));
         CHECK(lesson.ticked(LearnController::TwistCorners2));

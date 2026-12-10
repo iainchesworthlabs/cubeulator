@@ -322,6 +322,8 @@ LessonHelp::LessonHelp(const LessonParts& parts, QObject* parent)
     settling_.setSingleShot(true);
     settling_.setInterval(kSettle);
     connect(&settling_, &QTimer::timeout, this, &LessonHelp::judgeCandidates);
+    waiting_.setSingleShot(true);
+    connect(&waiting_, &QTimer::timeout, this, &LessonHelp::askAgainIfColoursAlike);
 }
 
 int LessonHelp::stepLesson() const noexcept {
@@ -513,6 +515,9 @@ QVariantMap LessonHelp::cube() const {
 
 void LessonHelp::setStage(Stage stage) {
     stage_ = stage;
+    if (stage_ != Scanning) {
+        waiting_.stop();
+    }
     emit changed();
     emit turnChanged();
 }
@@ -589,6 +594,7 @@ void LessonHelp::scan() {
     index_ = 0;
     partial_ = 0;
     strayed_.clear();
+    waiting_.stop();
     setStage(Scanning);
 }
 
@@ -811,8 +817,22 @@ void LessonHelp::cameraChanged() {
 }
 
 void LessonHelp::sidesChanged() {
-    if (stage_ == Scanning && parts_.scan.ambiguous() && !settling_.isActive()) {
+    if (stage_ != Scanning || !parts_.scan.ambiguous()) {
+        return;
+    }
+    if (!settling_.isActive()) {
         settling_.start();
+    }
+    if (!waiting_.isActive()) {
+        waiting_.start(patience_);
+    }
+}
+
+void LessonHelp::askAgainIfColoursAlike() {
+    if (stage_ == Scanning && parts_.scan.ambiguous() &&
+        parts_.camera.use() == LessonCamera::Scan &&
+        colours_look_alike(parts_.scan.candidates(), lesson_)) {
+        setStage(ColoursAlike);
     }
 }
 
