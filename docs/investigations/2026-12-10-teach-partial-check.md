@@ -174,8 +174,10 @@ For package P8:
    The scan does not hand its candidates over today. `SideScan::diagnose()` has
    the named sides, from which `nxn::assemble_all_scanned_sides` makes them; drop
    the mirror images (those for which `nxn::standard_renamings` does not include
-   "no change") and run `teach::check` on the rest. Getting at that through
-   `DirectScan` is a change to the shared scanner, so the coordinator's.
+   "no change") and run `teach::check` on the rest. If none is left, the colours
+   were named wrongly: leave it to the scan, which repairs that itself. Getting
+   at all this through `DirectScan` is a change to the shared scanner, so the
+   coordinator's.
 3. On a 2x2, expect the scan sometimes not to finish, and have **I've done it**
    in reach.
 
