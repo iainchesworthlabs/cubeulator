@@ -100,8 +100,9 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 ## The whole cube turned round
 
 The last lesson's common slip is turning the whole cube to reach the next corner,
-instead of only its top. The engine spots it, and Help says so: "Oops, you turned
-the whole cube. Only the top should move." It then says how to hold the cube,
+instead of only its top layer. The engine spots it, and Help says so: "You turned
+your whole cube round. Only the top layer should turn." It then says how to hold
+the cube,
 and gives the Twist as many times as undoes it, in three such steps at most,
 before the lesson carries on.
 
