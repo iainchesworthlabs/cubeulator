@@ -30,11 +30,13 @@
 #include <cube/solver/solver.hpp>
 
 #include <QAccessible>
+#include <QMetaObject>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QRegularExpression>
 #include <QSet>
 #include <QSettings>
+#include <QVariant>
 
 #include <functional>
 #include <map>
@@ -305,6 +307,23 @@ void each_screen(App& app, const std::function<void(const QString&)>& visit) {
     app.key(Qt::Key_Escape);
     wait_for_screen(app, "launch");
 
+    // Learn: the path, a lesson under it, and who is learning.
+    app.click("launch.learn");
+    wait_for_screen(app, "learn");
+    visit("learn");
+    QMetaObject::invokeMethod(&app.app_state(), "openLesson", Q_ARG(QVariant, QVariant(1)));
+    wait_for_screen(app, "lesson");
+    visit("lesson");
+    app.key(Qt::Key_Escape);
+    wait_for_screen(app, "learn");
+    app.key(Qt::Key_Escape);
+    wait_for_screen(app, "launch");
+    app.go("learners");
+    app.pump(80);
+    visit("learners");
+    app.key(Qt::Key_Escape);
+    wait_for_screen(app, "launch");
+
     // History: empty, then with a solve in it, and the question it asks.
     app.click("launch.solveHistory");
     wait_for_screen(app, "history");
@@ -509,6 +528,8 @@ TEST_CASE("the whole journey is made by keyboard alone",
         app.key(Qt::Key_Tab);
         CHECK(app.focus_name() == "launch.startScan");
         app.key(Qt::Key_Tab);
+        CHECK(app.focus_name() == "launch.learn");
+        app.key(Qt::Key_Tab);
         CHECK(app.focus_name() == "launch.other");
         app.key(Qt::Key_Tab);
         CHECK(app.focus_name() == "launch.solveHistory");
@@ -519,7 +540,7 @@ TEST_CASE("the whole journey is made by keyboard alone",
         // And back, with Shift+Tab.
         app.key(Qt::Key_Backtab, Qt::ShiftModifier);
         CHECK(app.focus_name() == "launch.language");
-        for (int i = 0; i < 3; ++i) {
+        for (int i = 0; i < 4; ++i) {
             app.key(Qt::Key_Backtab, Qt::ShiftModifier);
         }
         CHECK(app.focus_name() == "launch.startScan");

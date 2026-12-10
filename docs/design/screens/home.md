@@ -3,7 +3,8 @@
 > [!NOTE]
 > **Status in 0.2.0-beta.4:** Partly built, still as the legacy
 > `LaunchScreen.qml`: the eyebrow, the 3D cube (made a moment after the buttons
-> are drawn), **Scan a cube**, **Another size of cube**, **History** (the list
+> are drawn), **Scan a cube**, **Learn** (teaching mode, added since, for 1.0),
+> **Another size of cube**, **History** (the list
 > of solves), a language button and **Settings** (both open Settings), and, on
 > the wide layout only, the headline and lede. Not built: Enter colours by hand
 > (hand entry is reached through *Another size of cube*), Help, the
@@ -55,6 +56,7 @@ scrolls; the cube shrinks to its minimum first.
 | Headline | `display`, heading level 1 | `app.tagline` | `home.headline` |
 | Lede | `body`, `inkSecondary` | `home.lede` | `home.lede` |
 | Scan | button, primary, thumb, block, trailing chevron | `home.scan` | `home.scan` |
+| Learn | button, secondary, block, trailing chevron. Opens [teaching mode](learn.md) | `learn.home` | `launch.learn` |
 | Enter by hand | button, secondary, block, trailing chevron | `common.enterByHand` | `home.enterByHand` |
 | Another size | button, secondary, block, trailing chevron. Opens [the screen for another size or a typed scramble](review.md#a-cube-of-another-size) | `home.other` | `launch.other` |
 | History | button, ghost, clock icon | `home.history` | `home.history` |

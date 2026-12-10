@@ -8,4 +8,6 @@ if(CUBEULATOR_PLATFORM_DESKTOP)
     add_subdirectory(cfop_tables)
     add_subdirectory(solve_bench)
     add_subdirectory(nxn_bench)
+    # Teaching mode's trial (docs/design/teaching/plan.md, P7).
+    include("${CMAKE_CURRENT_SOURCE_DIR}/teach_partial_check/files.cmake")
 endif()

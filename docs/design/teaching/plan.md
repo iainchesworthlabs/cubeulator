@@ -1,8 +1,8 @@
 # Teaching mode: build plan
 
 > [!NOTE]
-> **Ready to start, 2026-12-10.** Built by several agents, on this Windows
-> machine, with GitHub CI used once at the end.
+> **The scaffold (P0) is built, 2026-12-10; wave 1 is next.** Built by several
+> agents, on this Windows machine, with GitHub CI used once at the end.
 
 What is being built: [README.md](README.md) and [lessons.md](lessons.md).
 
@@ -22,18 +22,15 @@ when everything is in:  feature/teaching-mode ──one push, one PR──> deve
   `C:\Repos\wt\Cubeulator-teach`, started from `develop` at `5bb9ba5`.
 - **Coordinator:** one session. It alone writes to the integration branch.
 - **Package:** branch `agent/teach-<id>-<slug>` from the integration branch, in
-  its own worktree `C:\Repos\wt\Cubeulator-teach-<id>`, building on `D:`.
+  its own worktree `C:\Repos\wt\Cubeulator-teach-<id>`, with its own build tree
+  ([sharing the machine](#checks)).
 - **At most four packages at once.**
 - **Nothing is pushed** until the end.
 
 ## Start with these
 
-1. **iPad support.** The app is iPhone-only on `develop`
-   (`TARGETED_DEVICE_FAMILY` is 1). Uncommitted iPad work is in
-   `E:\wt\Cubeulator\cubulator-v1-app-store-fa35c2`, and it edits
-   `LaunchScreen.qml`, `SolveScreen.qml` and the system tests. Once it is
-   committed, the coordinator merges it into the integration branch, preferably
-   before P0. Nobody on this plan edits that worktree.
+1. **iPad support.** **Done:** merged into the integration branch with
+   `develop` in `d267d5e`, before P0. (`develop` on its own is iPhone-only.)
 2. **Open pull requests** (#330 App Store, #332 site, #333 look-alike sides):
    merge `origin/develop` into the integration branch as each lands. #333
    changes the scan code that P7 and P8 build on.
@@ -42,20 +39,20 @@ when everything is in:  feature/teaching-mode ──one push, one PR──> deve
 
 ### Wave 0: alone
 
-**P0. Scaffold.** Everything that two packages would otherwise both edit, done
-once.
+**P0. Scaffold.** **Done.** Everything that two packages would otherwise both
+edit, done once.
 
 - A **Learn** button on Home, in both layouts; the routes in `AppState.qml` and
   `Main.qml`.
-- An empty file for every new screen, controller, library source and test,
-  **already listed** in `src/app/CMakeLists.txt`, `src/lib/CMakeLists.txt`,
-  `tests/CMakeLists.txt`, `tests/system/CMakeLists.txt` and
-  `tests/system/reach.cpp`.
-- The headers below, with stub bodies.
-- The camera no longer sends every finished scan to the solver
-  (`controllers/app_controllers.cpp`), and runs on the lesson screens too.
+- A stub for every new screen, controller, library source and test, already in
+  the build. Each package's folders list their own files, so a package adds
+  files without editing a shared `CMakeLists.txt`.
+- The headers below, with stub bodies, and every controller made and known to
+  QML.
+- A scan a lesson asks for no longer goes to the solver, and the camera runs on
+  the lesson screen too.
 - All the English strings from `lessons.md` into `../strings.json`.
-- Proves the commands under [Checks](#checks) and corrects this page.
+- Proved the commands under [Checks](#checks) and corrected them.
 
 *Done when* the full local gate passes and Learn opens an empty path.
 
@@ -63,7 +60,7 @@ once.
 
 | id | package | owns | done when |
 |---|---|---|---|
-| **P1** | Teaching engine, 3x3 and 2x2 | `src/lib/**/teach/`, `tests/unit/teach/` | On 10,000 scrambles per course, following `next_step` lesson by lesson solves every cube; no lesson undoes an earlier one; after lesson 2 only the taught patterns and top turns are used; every drill can be solved |
+| **P1** | Teaching engine, 3x3 and 2x2 | `src/lib/**/teach/`, `tests/unit/teach/` ([map](#who-owns-what)) | On 10,000 scrambles per course, following `next_step` lesson by lesson solves every cube; no lesson undoes an earlier one; after lesson 2 only the taught patterns and top turns are used; every drill can be solved |
 | **P2** | Learner records and the three ways in (iPhone, iPad, web) | learner reader/writer and its fuzz harness, `LearnerStore`, the who's-learning screens, device kind in `src/app/platform/` | Progress survives a restart, **in the browser too**; each way in has a QML test |
 | **P3** | Path and lesson screens, narrow and wide | path and lesson QML, `LearnController` | Every control pressed by a system test; both layouts match the design; works against P1's stubs |
 | **P4** | Drawings and the twelve card pictures | `src/app/qt/learn/art/` | The maintainer has approved them |
@@ -91,18 +88,31 @@ Start P1, P2, P3 and P4 first. P5, P6 and P7 take slots as they free up.
 
 ## Interfaces
 
-P0 writes these first, so that packages can be built against each other before
-any of them is finished. A package that needs one changed asks the coordinator.
+P0 wrote these, with stub bodies, so that packages can be built against each
+other before any of them is finished. A package that needs one changed asks the
+coordinator.
+
+### The library
+
+The engine is `cube/teach/teach.hpp`; the learner records are
+`cube/learner/learner.hpp`, in a folder of their own so that P1 and P2 share
+none. Both are `namespace cube::teach`.
 
 ```cpp
 namespace cube::teach {
 
+// cube/teach/teach.hpp
 enum class CourseId : std::uint8_t { Cube3, Cube2 };
 enum class LessonId : std::uint8_t {
     Meet3, Daisy, WhiteCross, WhiteCorners, MiddleLayer,
     YellowCross, MatchEdges, PlaceCorners3, TwistCorners3,
     Meet2, WhiteSide2, PlaceCorners2, TwistCorners2,
 };
+inline constexpr std::size_t kLessonCount = 13;
+std::span<const LessonId> lessons_of(CourseId course);   // written
+CourseId course_of(LessonId lesson);                     // written
+int cube_size(CourseId course);                          // written: 3 or 2
+
 enum class Pattern : std::uint8_t { Lift, SlideRight, SlideLeft, Door, Fish, Chase, Twist };
 
 struct Report {
@@ -112,7 +122,7 @@ struct Report {
     int pieces_left;
     std::vector<std::size_t> facelets;  // to light up
 };
-[[nodiscard]] Result<Report> check(const nxn::NCube& cube, LessonId lesson);
+Result<Report> check(const nxn::NCube& cube, LessonId lesson);
 
 struct Step {
     std::vector<std::size_t> piece;     // the piece to work on
@@ -120,14 +130,23 @@ struct Step {
     solver::Face front;                 // the side held towards the learner; yellow stays up
     std::vector<solver::Move> turns;    // in the cube's own frame, ready to follow
 };
-[[nodiscard]] Result<Step> next_step(const nxn::NCube& cube, LessonId lesson);
+Result<Step> next_step(const nxn::NCube& cube, LessonId lesson);
 
 struct Drill {
     nxn::NCube start;
     std::vector<solver::Move> setup_from_solved;
 };
-[[nodiscard]] Result<Drill> make_drill(LessonId lesson, std::uint32_t seed);
+Result<Drill> make_drill(LessonId lesson, std::uint32_t seed);
 
+struct Goal {                           // what "done" looks like
+    nxn::NCube cube;
+    std::vector<std::size_t> facelets;  // the stickers that matter; the rest grey
+};
+Goal goal(LessonId lesson);
+
+// cube/learner/learner.hpp
+inline constexpr std::uint8_t kPictureCount = 12;
+inline constexpr std::size_t kNameLimit = 20;
 struct Learner {
     std::uint32_t id;
     std::uint8_t picture;               // 0 to 11
@@ -136,19 +155,52 @@ struct Learner {
     LessonId last;
     bool read_aloud;
 };
-[[nodiscard]] std::string write_learners(std::span<const Learner> learners);
-[[nodiscard]] Result<std::vector<Learner>> read_learners(std::string_view text);
+std::string write_learners(std::span<const Learner> learners);
+Result<std::vector<Learner>> read_learners(std::string_view text);
 
 }  // namespace cube::teach
 ```
 
-In the app:
+### What QML knows
 
-| name | what it offers |
+All made in `AppControllers`. The headers say what each member means.
+
+| name | whose | what it offers |
+|---|---|---|
+| `Learn` | P3 | `deviceKind` (`onePerson`, `family`, `visitor`), `learners`, `learner`, `course`, `cubeSize`, `lessons` (`{lesson, ticked}`), `lesson`, `openLesson(n)`, `tick(n)`; the numbers are `Learn.Daisy` and so on |
+| `LearnerStore` | P2 | `deviceKind`, `opensOn` (`path`, `cards`, `lesson`), `learners`, `current`, `add(picture, name)`, `select(id)`, `remove(id)`; in C++, `currentLearner()` and `update()` |
+| `ReadAloud` | P5 | `available`, `say(text)`, `stop()`; in C++, `setLanguage()`, already called with the app's language |
+| `LessonCheck`, `LessonHelp`, `LessonDrill` | P8, P9, P10 | Nothing yet. Each is made with a `LessonParts`: `learn`, `camera`, `scan`, `solve`, `held` |
+| `LessonCamera` | coordinator | `use` (`Off`, `Scan`, `Watch`), `hasCube`; in C++, `cube()` and the `cubeScanned` signal. The cube stays until the learner leaves Learn |
+| `LessonSolve`, `LessonHeld` | coordinator | The lessons' own `SolveController` and `HeldCube`. To show turns and have them followed, hand `LessonSolve` a plan (`resumeCube` with a kept `Solution`) and listen to `LessonHeld.moveSeen` |
+
+### Getting about
+
+`AppState`, for every screen and panel:
+
+| call | does |
 |---|---|
-| `Learn` (controller) | the device kind (`onePerson`, `family`, `visitor`), the learners, the current one, the course, its lessons and ticks, `openLesson`, `tick` |
-| `ReadAloud` | `available`, `say(text)`, `stop()` |
-| `TurnableCube.qml` | `size`, `faceletColors`, `playMove(face, turns)`, signal `turned(face, turns)` |
+| `openLearn()` | From Home: the path, Who's learning? or straight into the learner's lesson, as `LearnerStore.opensOn` says |
+| `openLearners()`, `openPath()`, `closeLearn()` | Who's learning?, the path, Home |
+| `openLesson(n)`, `closeLesson()` | A lesson; back to the path |
+| `openLessonPanel(p)`, `closeLessonPanel()` | `"check"`, `"help"`, `"drill"` or `"comeBack"` over the lesson (`lessonPanel` says which). Closing also lets the camera go |
+| `useLessonCamera(u)` | `"scan"`, `"watch"` or `""`. Handles the permission screen, and the camera stops by itself when the lesson is left |
+
+Use `useLessonCamera`, never `DirectScan.start()` or `.watch()`: a scan started
+any other way goes to the solver and replaces the person's own solve.
+
+### Components
+
+| component | whose | give it |
+|---|---|---|
+| `CheckPanel`, `HelpPanel`, `DrillPanel` and `ComeBackPanel` | P8, P9, P10, P10 | Nothing: `LessonScreen` loads one over the lesson |
+| `LessonArt` | P4 | `drawing`, one of the names listed in the file |
+| `LearnerPicture` | P4 | `picture`, 0 to 11 |
+| `SpeakButton` | P5 | `words`, and an `objectName`; it hides itself when there is no voice |
+| `TurnableCube` | P6 | `size`, `faceletColors`; call `playMove(face, turns)`; signal `turned(face, turns)` |
+| `LessonCameraView` | coordinator | Nothing: the camera picture, with the numbers for drawing over it |
+| `LessonText.title(n)` | P3 | A lesson's title. The rest of a lesson's words go in the same file |
+| `LearnMenu` | P2 | Nothing: it is already in the path's top bar, for Start again, Add a person and choosing a picture |
 
 Three things learned from the code that packages must respect:
 
@@ -159,13 +211,112 @@ Three things learned from the code that packages must respect:
 - Their reader lives in `cube::lib`, with a fuzz harness: harnesses cannot link
   Qt.
 
+## Who owns what
+
+A package edits its own rows and nothing else. A folder includes everything in
+it, and each has a `files.cmake` listing its files: **add a new file there**.
+
+### Wave 1
+
+| package | owns | what is in it now |
+|---|---|---|
+| **P1** | `src/lib/include/cube/teach/` | `teach.hpp` (the interface above) |
+| | `src/lib/src/teach/` | `files.cmake`, `lessons.cpp` (written), `check.cpp`, `next_step.cpp`, `drill.cpp`, `goal.cpp` (stubs) |
+| | `tests/unit/teach/` | `files.cmake`, `teach_test.cpp` |
+| **P2** | `src/lib/include/cube/learner/` | `learner.hpp` |
+| | `src/lib/src/learner/` | `files.cmake`, `learner.cpp` (stub) |
+| | `src/lib/fuzz/fuzz_learners.cpp`, `seeds/learners/`, `regressions/learners/` | The harness; replace the seed once there is a format |
+| | `tests/unit/learner/` | `files.cmake`, `learner_test.cpp` |
+| | `src/app/qt/learn/cards/` | `files.cmake`, `learner_store.hpp`, `learner_store.cpp` (stub, in memory), `LearnersScreen.qml`, `LearnMenu.qml` (blank) |
+| | `tests/learn/cards/` | `files.cmake`, `learner_store_test.cpp`, `cards_system_test.cpp`, `cards_reach.cpp` |
+| | Device kind: `src/app/interfaces/platform_info.hpp`, `src/app/platform/*/platform_info_*.cpp`, `tests/unit/platform_facts_test.cpp` | Existing files |
+| | `docs/design/screens/learners.md`, the `learners` table in `journey.md` | |
+| | strings `learn.cards.*` | |
+| **P3** | `src/app/qt/learn/path/` | `files.cmake`, `learn_controller.hpp`, `learn_controller.cpp`, `LearnScreen.qml`, `LessonScreen.qml`, `LessonText.qml` |
+| | `tests/learn/path/` | `files.cmake`, `learn_controller_test.cpp`, `path_system_test.cpp`, `path_reach.cpp` |
+| | `docs/design/screens/learn.md` and `lesson.md`, the `learn` and `lesson` tables in `journey.md` | |
+| | strings `learn.path.*`, `learn.course.*`, `learn.say.*`, `learn.pattern.*`, `learn.lesson.*` | |
+| **P4** | `src/app/qt/learn/art/` | `files.cmake`, `LessonArt.qml`, `LearnerPicture.qml` (both blank) |
+| | `tests/learn/art/` | `files.cmake`, `art_test.cpp` (empty) |
+| **P5** | `src/app/qt/learn/speech/` | `files.cmake` (where TextToSpeech goes), `read_aloud.hpp`, `read_aloud.cpp` (stub), `SpeakButton.qml` |
+| | `tests/learn/speech/` | `files.cmake`, `read_aloud_test.cpp`, `speech_system_test.cpp` (empty) |
+| | `src/app/platform/*/platform.cmake`, new speech files beside them, `cmake/PlatformContract.cmake`, `docs/platform-isolation.md`, `third_party/notices/`, `docs/licensing.md` | Existing files |
+| | strings `learn.speak.*` | |
+| **P6** | `src/app/qt/learn/cube/`, and `src/app/qt/Cube3DView.qml` | `files.cmake`, `TurnableCube.qml` (interface only) |
+| | `tests/learn/cube/` | `files.cmake`, `turnable_cube_test.cpp`, `cube_system_test.cpp` (empty) |
+| | strings `learn.cube.*` | |
+| **P7** | `tools/teach_partial_check/` | `files.cmake` (where the spike's program goes) |
+| | `docs/investigations/` (its note, and the index) | |
+
+Where wave 1 packages meet, and the coordinator settles it at the merge:
+
+- **P2 and P5** may both need a line in `src/app/platform/ios/platform.cmake` or
+  `web/platform.cmake`. The files are P5's; P2 says what it needs. P2 should
+  need none if the device kind stays in `platform_info_*.cpp`.
+- **P3 and P5:** P3 puts the `SpeakButton` on the lesson
+  (`objectName: "lesson.speak"`). It is invisible until P5 gives the device a
+  voice, and from then `system.reach` wants it pressed: P5 writes that system
+  test, with a voice that makes no sound.
+- **P3 and the panels:** P3 puts the buttons on the lesson that call
+  `openLessonPanel("check")`, `("help")` and `("drill")`, with **I've done it**.
+  Wave 2 then need not touch the lesson screen. A button needs a system test
+  that presses it, from the day it is there.
+- **P2 and P3:** the path screen is P3's, and what the learners offer from it
+  is `LearnMenu`, P2's. P3 keeps the `LearnMenu` in the top bar; P2 fills it,
+  and its system test presses what it adds.
+- **P3 and P6:** `Cube3DView.qml` is P6's. P3 greys pieces through
+  `faceletColors`, which needs no change to it.
+- **P1 and P2:** either may need a value in `cube/error.hpp`.
+- **P2 and P4:** the twelve card pictures, by number, are: 0 fox, 1 frog,
+  2 owl, 3 cat, 4 dog, 5 rabbit, 6 lion, 7 penguin, 8 turtle, 9 whale, 10 bee,
+  11 octopus. P4 draws them in that order; P2 names them for screen readers
+  (`learn.cards.picture.fox` and so on).
+
+### Wave 2
+
+| package | owns | what is in it now |
+|---|---|---|
+| **P8** | `src/app/qt/learn/check/` | `files.cmake`, `lesson_check.hpp`, `lesson_check.cpp`, `CheckPanel.qml` (stubs) |
+| | `tests/learn/check/` | `files.cmake`, `lesson_check_test.cpp`, `check_system_test.cpp`, `check_reach.cpp` |
+| | `docs/design/screens/check.md`, the `check` table in `journey.md` | |
+| | strings `learn.check.*` | |
+| **P9** | `src/app/qt/learn/help/` | `files.cmake`, `lesson_help.hpp`, `lesson_help.cpp`, `HelpPanel.qml` (stubs) |
+| | `tests/learn/help/` | `files.cmake`, `lesson_help_test.cpp`, `help_system_test.cpp`, `help_reach.cpp` |
+| | `docs/design/screens/hint.md`, the `hint` table in `journey.md` | |
+| | `src/app/qt/controllers/held_cube.*`, if Show me needs more of it | |
+| | strings `learn.help.*` | |
+| **P10** | `src/app/qt/learn/drill/` | `files.cmake`, `lesson_drill.hpp`, `lesson_drill.cpp`, `DrillPanel.qml`, `ComeBackPanel.qml` (stubs) |
+| | `tests/learn/drill/` | `files.cmake`, `lesson_drill_test.cpp`, `drill_system_test.cpp`, `drill_reach.cpp` |
+| | `docs/design/screens/drill.md` and `comeback.md`, the `drill` and `comeback` tables in `journey.md` | |
+| | strings `learn.drill.*` | |
+
+Where wave 2 packages meet: `ComeBackPanel` is P10's, and P8 and P9 open it
+(`openLessonPanel("comeBack")`) when the cube is not far enough along. All
+three read the learner's cube from `LessonCamera`. A change to `Learn`,
+`LessonScreen` or `LessonCamera` goes through the coordinator.
+
+### The coordinator's
+
+| files | |
+|---|---|
+| Every `CMakeLists.txt`, `Main.qml`, `AppState.qml`, `controllers/app_controllers.*`, `app_runtime.*` | The wiring |
+| `src/app/qt/learn/common/` | `files.cmake`, `lesson_camera.hpp`, `lesson_camera.cpp`, `lesson_parts.hpp`, `LessonCameraView.qml` |
+| `tests/learn/common/` | `files.cmake`, `wiring_test.cpp`, `wiring_system_test.cpp` |
+| `tests/system/` | The shared sweeps (layout, accessibility, reach) already visit the three new screens; P12 adds them to the tour |
+| `tests/i18n/screen_test.cpp` | P11 adds the Learn screens to the languages' layout check |
+| Generated: the `.ts` catalogues, `docs/design/content.md`, `prototype/cubeulator-prototype.html` | Regenerated at each merge |
+| `docs/design/prototype/src/`, `docs/design/screens/README.md`, `screens/home.md` | |
+| `changelog.d/teaching-mode.added.md` | P12 rewrites it for what shipped |
+
 ## Sharing files without conflicts
 
 - After P0, only the coordinator edits the `CMakeLists.txt` files, `Main.qml`,
   `AppState.qml` and `controllers/app_controllers.*`.
-- `strings.json`: add under your own prefix (`learn.check.*`, `learn.cards.*`).
-  Regenerate the catalogues to test, but **commit only `strings.json`**; the
-  coordinator regenerates at merge:
+- A new source, QML or test file goes in the `files.cmake` of its folder.
+- `strings.json`: add under your own prefix (`learn.check.*`, `learn.cards.*`),
+  at the end of that prefix's block. No plural strings without asking: a test
+  counts them. Regenerate the catalogues to test, but **commit only
+  `strings.json`**; the coordinator regenerates at merge:
 
   ```powershell
   python tools/i18n/strings_to_ts.py --write
@@ -175,25 +326,32 @@ Three things learned from the code that packages must respect:
   python docs/design/tools/build.py
   ```
 
-- `reach.cpp`: add your states in one block of your own.
+  The other languages show the English until P11: their entries are unfinished,
+  which drafts are allowed to be. No test needs changing for that.
+- Reach: add your screens and states in your own `tests/learn/<folder>/*_reach.cpp`,
+  not in `tests/system/reach.cpp`.
 
 ## Checks
 
-These stand in for CI. The design check and the pre-check have been run here and
-pass. **The build and test commands were read from the workflows and not yet run;
-P0 proves them.**
+These stand in for CI. All of them have been run here, on the scaffold
+(2026-12-10).
 
-Each package, once per shell (`$id` is the package):
+Each package, once per shell (`$id` is the package). The first line prints
+`'vswhere.exe' is not recognized`, which does no harm.
 
 ```powershell
 & "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
 $id = 'p1'
-$bd = "D:/cubeulator-build/teach-$id"
+$bd = "D:/cubeulator-build/teach-$id"          # P2 and P3: C:/cubeulator-build/teach-$id
 $qt = 'C:/Repos/common/qt/6.12.0/msvc2022_64'
 $env:PATH = "$env:APPDATA\Python\Python314\Scripts;$env:PATH"
 $env:ICL_COMMON_INFRA = 'C:\Repos\icl-common-infra'
+# vcpkg takes the newest Visual Studio on the machine, which is not always this one.
+$env:VCPKG_VISUAL_STUDIO_PATH = 'C:\Program Files\Microsoft Visual Studio\18\Community'
 $env:TEMP = $env:TMP = "D:\cubeulator-build\tmp\teach-$id"
-New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+# A folder on C: for the few small files the slow tests save over and over.
+$appdata = "$env:LOCALAPPDATA\Temp\cubeulator-teach-$id"
+New-Item -ItemType Directory -Force $env:TEMP, $appdata | Out-Null
 cmake --preset windows-msvc-fastdebug -B $bd -DCMAKE_PREFIX_PATH=$qt "-DVCPKG_INSTALL_OPTIONS=--x-buildtrees-root=D:/cubeulator-build/vcpkg-buildtrees/teach-$id;--x-packages-root=D:/cubeulator-build/vcpkg-packages/teach-$id"
 ```
 
@@ -202,12 +360,37 @@ integration branch):
 
 ```powershell
 cmake --build $bd --parallel 8
-ctest --test-dir $bd -LE system -j 8 --output-on-failure
-ctest --test-dir $bd -L system --output-on-failure
+ctest --test-dir $bd -LE system -j 8 -E "the layer about to move is in view" --output-on-failure
+$env:CUBEULATOR_DATA_DIR = $appdata
+ctest --test-dir $bd -R "the layer about to move is in view" --output-on-failure
+Remove-Item Env:CUBEULATOR_DATA_DIR
+D:\cubeulator-build\run-system-tests.ps1 -BuildDir $bd -DataDir $appdata
 ./tools/checks/check_platform_isolation.ps1 -Root $PWD
 python docs/design/tools/check_design.py
-python tools/ci/precheck.py --base feature/teaching-mode
+python tools/ci/precheck.py --base origin/develop
 ```
+
+- **`D:` is a spinning disk, and the tests that step through a solve save the
+  history at every turn.** One of them ("the layer about to move is in view...")
+  saves about two thousand times: 13 seconds with its data on `C:`, over twenty
+  minutes on `D:` while something else was building. So it runs by itself with
+  `CUBEULATOR_DATA_DIR` on `C:`, and so do the system tests, which run one at a
+  time. Leave it unset for the parallel run, or every test would share one
+  history file.
+- A test that fails waiting for something while the machine is busy: run it
+  alone (with `CUBEULATOR_DATA_DIR` set) before believing it. Seen so far: "a
+  bigger cube whose red and orange were put right is solved with the camera on
+  it", and "pressing on before a turn has finished takes both steps".
+- The pre-check is run against `origin/develop`, not the integration branch: it
+  wants a changelog fragment with any change under `src/`, and the branch's one
+  fragment (`changelog.d/teaching-mode.added.md`) counts only from there.
+- Without `VCPKG_VISUAL_STUDIO_PATH`, vcpkg picked Visual Studio Build Tools
+  while the installer was upgrading it, and the configure failed with "No
+  CMAKE_C_COMPILER could be found". The app is built with Community's compiler,
+  so its packages should be too.
+- How long: a first configure about 80 seconds (the vcpkg packages come from the
+  cache), a clean build about 7 minutes, the other tests about 4 minutes, the
+  system tests 11 to 17. All of it is slower while another build is running.
 
 **After each merge** the coordinator runs the same on the integration branch.
 **After each wave**, also a `windows-msvc-release` build, its tests and the
@@ -217,9 +400,14 @@ AddressSanitizer.
 Sharing the machine:
 
 - Configure one build first, to warm the vcpkg cache.
-- `C:` has about 35 GB free: build trees (2 to 3 GB each) stay on `D:`.
+- `C:` is the only solid-state drive, with about 29 GB free. P2 and P3 build in
+  `C:\cubeulator-build\`, the rest in `D:\cubeulator-build\`. A build tree is
+  about 3 GB: delete it once its package is merged, and stop and say so if `C:`
+  has less than 8 GB free.
 - Each worktree has its own `TEMP`; some tests use fixed file names there.
 - **One system-test run at a time** on the whole machine.
+  `D:\cubeulator-build\run-system-tests.ps1` waits its turn, so run the system
+  tests only through it. It can wait a long while: run it in the background.
 
 ## What cannot be checked here
 
@@ -227,8 +415,20 @@ Sharing the machine:
 |---|---|
 | macOS, iPhone, iPad | Nothing Apple is compiled until the pull request. Read aloud and the iPad layout on a device are unproven until then |
 | Linux build, 80% coverage, clang-tidy, fuzzing under UBSan | First seen on the pull request; plan for a round of fixes |
-| Browser build | Needs Emscripten **5.0.5** installed beside the 6.0.6 that is here. With it, the web version can be built and tried locally |
 | Dependency review, CodeQL | GitHub only |
+
+The browser build **can** be checked here (Emscripten 5.0.5, built and loaded on
+2026-12-10). In a shell that has run the first line of [Checks](#checks):
+
+```powershell
+. C:\Repos\common\emsdk-5.0.5\emsdk_env.ps1
+$env:QT_ROOT_DIR = 'C:/Repos/common/qt/6.12.0/wasm_multithread'
+$host_qt = 'C:/Repos/common/qt/6.12.0/msvc2022_64'
+cmake --preset web-emscripten-release -B D:/cubeulator-build/teach-web-$id "-DQT_HOST_PATH=$host_qt" "-DQT_HOST_PATH_CMAKE_DIR=$host_qt/lib/cmake"
+cmake --build D:/cubeulator-build/teach-web-$id --parallel 8
+```
+
+Serve its `bin` folder with `python -m http.server` and open it on `localhost`.
 
 ## The one trip to GitHub
 

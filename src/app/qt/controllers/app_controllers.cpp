@@ -34,8 +34,13 @@ void AppControllers::wire() {
     (void)QtConcurrent::run([] { cube::nxn::prepare(3, cube::solver::SolveMethod::Advanced); });
 
     // A finished scan goes straight to the solver; the scan screen stays up
-    // meanwhile (see AppState.qml).
+    // meanwhile (see AppState.qml). Unless a lesson asked for it: then it is
+    // the lesson's, and the person's solve is left as it is (LessonCamera).
     QObject::connect(&directScan, &DirectScan::scanCompleted, &solve, [this]() {
+        if (lessonCamera.use() != LessonCamera::Off) {
+            lessonCamera.takeScan();
+            return;
+        }
         // A 3x3 goes to the solver as it always has; any other size as the cube it is.
         if (const auto cube = directScan.cube(); cube.has_value()) {
             solve.solveCube(*cube);
@@ -44,7 +49,18 @@ void AppControllers::wire() {
         }
     });
 
+    wireLessons();
     wireDiagnostics();
+}
+
+void AppControllers::wireLessons() {
+    // One camera, two holds: each follows what it sees only while the camera is
+    // its screen's.
+    lessonHeld.setActive(false);
+    QObject::connect(&lessonCamera, &LessonCamera::useChanged, &held, [this]() {
+        held.setActive(lessonCamera.use() == LessonCamera::Off);
+        lessonHeld.setActive(lessonCamera.use() == LessonCamera::Watch);
+    });
 }
 
 void AppControllers::wireDiagnostics() {
@@ -100,6 +116,15 @@ void AppControllers::registerWithQml() {
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "SolveHistory", &history);
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "ColourEntry", &colours);
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "Diagnostics", &diagnostics);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "LearnerStore", &learners);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "Learn", &learn);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "LessonCamera", &lessonCamera);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "LessonSolve", &lessonSolve);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "LessonHeld", &lessonHeld);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "ReadAloud", &readAloud);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "LessonCheck", &lessonCheck);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "LessonHelp", &lessonHelp);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "LessonDrill", &lessonDrill);
 }
 
 void AppControllers::addImageProviders(QQmlEngine& engine) {

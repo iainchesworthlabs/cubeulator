@@ -11,7 +11,7 @@ import Cubeulator
 QtObject {
     id: state
 
-    property string screen: "launch" // launch | entry | colours | permission | scan | solve | settings | history | about | licences | complete | solution
+    property string screen: "launch" // launch | entry | colours | permission | scan | solve | settings | history | about | licences | complete | solution | learners | learn | lesson
 
     // Camera-access screens exist only for mobile platforms, where the OS
     // requires an explicit in-app permission prompt. Desktop platforms grant
@@ -69,6 +69,20 @@ QtObject {
         if (screen === "complete") {
             SolveHistory.finish();
         }
+        // A lesson's panel and its camera end with leaving the lesson, except for
+        // a visit to Settings or the permission screen, which come back to it.
+        if (screen !== "lesson" && screen !== "settings" && screen !== "permission") {
+            lessonPanel = "";
+            lessonCamera = "";
+        }
+        if (screen !== "lesson") {
+            LessonCamera.stop();
+        }
+        // Leaving Learn forgets the cube the lessons read: someone else may have
+        // had it since.
+        if (screen === "launch" || screen === "learners" || screen === "scan") {
+            LessonCamera.forget();
+        }
         if (screen === "scan") {
             // A scan precedes whatever solve follows, so the camera has
             // something to be matched against again (resumeSolve turned it
@@ -81,6 +95,8 @@ QtObject {
             // balance still fixed, so the cube's colours measure what they
             // measured during the scan.
             DirectScan.watch(CameraController.selectedDeviceId);
+        } else if (screen === "lesson" && lessonCamera !== "") {
+            runLessonCamera();
         } else if (DirectScan.running || DirectScan.starting) {
             DirectScan.stop();
         }
@@ -186,6 +202,7 @@ QtObject {
     // or mid-solve, where leaving would throw the person's place away.
     readonly property bool canOpenAbout: screen === "launch" || screen === "settings"
         || screen === "history" || screen === "complete" || screen === "about" || screen === "licences"
+        || screen === "learners" || screen === "learn"
 
     function openAbout() {
         if (!canOpenAbout)
@@ -331,6 +348,10 @@ QtObject {
         return result;
     }
 
+    // What the permission screen is asking for: "" is a scan to solve, "lesson"
+    // the camera on a lesson, which it goes back to.
+    property string permissionFor: ""
+
     // `size` is the cube's, 3 unless a screen says (DirectScan.size; a developer's
     // CUBE_SCAN_SIZE changes what "unless" is).
     function beginScan(size) {
@@ -343,6 +364,7 @@ QtObject {
             elapsedSeconds = 0;
             screen = "scan";
         } else {
+            permissionFor = "";
             screen = "permission";
         }
     }
@@ -355,10 +377,27 @@ QtObject {
 
     // Called once CameraPermission reports Granted while the permission
     // screen is up (see its Connections block) - moves on to scanning the
-    // same way beginScan() does when permission was already granted.
+    // same way beginScan() does when permission was already granted, or back
+    // to the lesson that asked.
     function proceedToScan() {
+        if (permissionFor === "lesson") {
+            permissionFor = "";
+            lessonCamera = lessonCameraWanted;
+            screen = "lesson";
+            return;
+        }
         elapsedSeconds = 0;
         screen = "scan";
+    }
+
+    // "Not now" on the permission screen: home, or back to the lesson.
+    function declinePermission() {
+        if (permissionFor === "lesson") {
+            permissionFor = "";
+            screen = "lesson";
+            return;
+        }
+        goLaunch();
     }
 
     function restart() {
@@ -409,7 +448,92 @@ QtObject {
         if (cameraGranted || !isMobile) {
             screen = "scan";
         } else {
+            permissionFor = "";
             screen = "permission";
         }
+    }
+
+    // ---- Learn (docs/design/teaching) ----------------------------------------
+
+    // The panel up over the lesson: "" (the lesson itself), "check", "help",
+    // "drill" or "comeBack". Kept here, not on the screen, so that it is still
+    // up after a visit to Settings or the permission screen.
+    property string lessonPanel: ""
+    // What the camera is doing for the lesson: "" (nothing), "scan" or "watch".
+    // Set through useLessonCamera.
+    property string lessonCamera: ""
+    property string lessonCameraWanted: ""
+
+    // Learn, from Home. What shows first is for the learners to say, by whose
+    // device this is and who has used it (docs/design/teaching/README.md,
+    // "Finding your place, by device").
+    function openLearn() {
+        if (LearnerStore.opensOn === "cards")
+            openLearners();
+        else if (LearnerStore.opensOn === "lesson")
+            openLesson(LearnerStore.current.last);
+        else
+            openPath();
+    }
+
+    function openLearners() {
+        screen = "learners";
+    }
+
+    function openPath() {
+        screen = "learn";
+    }
+
+    function closeLearn() {
+        screen = "launch";
+    }
+
+    // Opens a lesson (a Learn.Lesson). Nothing happens for a number that is none.
+    function openLesson(lesson) {
+        if (!Learn.openLesson(lesson))
+            return;
+        closeLessonPanel();
+        screen = "lesson";
+    }
+
+    // Back from a lesson is the path.
+    function closeLesson() {
+        screen = "learn";
+    }
+
+    function openLessonPanel(panel) {
+        lessonPanel = panel;
+    }
+
+    // Closes the panel, and the camera with it.
+    function closeLessonPanel() {
+        useLessonCamera("");
+        lessonPanel = "";
+    }
+
+    // Asks for the camera on the lesson on show: "scan" to read the learner's
+    // cube (LessonCamera says when it has), "watch" to follow their turns
+    // (LessonHeld), "" to let it go. Where the platform asks permission first,
+    // the permission screen comes in between and comes back.
+    function useLessonCamera(use) {
+        if (screen !== "lesson")
+            return;
+        if (use !== "" && isMobile && !cameraGranted) {
+            lessonCameraWanted = use;
+            permissionFor = "lesson";
+            screen = "permission";
+            return;
+        }
+        lessonCamera = use;
+        runLessonCamera();
+    }
+
+    function runLessonCamera() {
+        if (lessonCamera === "scan")
+            LessonCamera.scan(CameraController.selectedDeviceId, Learn.cubeSize);
+        else if (lessonCamera === "watch")
+            LessonCamera.watch(CameraController.selectedDeviceId);
+        else
+            LessonCamera.stop();
     }
 }

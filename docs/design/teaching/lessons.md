@@ -1,10 +1,10 @@
 # Teaching mode: the method and the lesson words
 
 > [!NOTE]
-> **First draft, 2026-12-10, for the maintainer to read.** When the build starts,
-> the words move to `../strings.json` and that file becomes the source. Every move
-> pattern and every "how to hold it" rule here was checked on a sticker-level
-> model of the cube, on every case it can meet.
+> **First draft, 2026-12-10, for the maintainer to read.** The words are now in
+> `../strings.json` (the `learn.*` keys), which is the source: change them there.
+> Every move pattern and every "how to hold it" rule here was checked on a
+> sticker-level model of the cube, on every case it can meet.
 
 The design is in [README.md](README.md). The build plan is in [plan.md](plan.md).
 
@@ -274,6 +274,12 @@ decides where every colour goes.
 4. Hold the space at the front right. Do the Lift until the corner drops in.
 5. Do all the corners.
 
+| hint | words |
+|---|---|
+| Which piece | This corner goes next. It belongs where its colours match the corners already there. |
+| The idea | Put it above its space, then do the Lift until it drops in. |
+| Show me | The exact turns, one at a time. |
+
 ### 2. Corners in their places
 
 1. Spin the top until **exactly one** corner is in the right place: its side
@@ -282,9 +288,15 @@ decides where every colour goes.
 
 **Can't get exactly one?** Do the Chase once, then try again.
 
+| hint | words |
+|---|---|
+| Which piece | This is the only corner in the right place. Keep it at the front right. |
+| The idea | The Chase leaves that corner alone and moves the other three. |
+| Show me | The exact turns, one at a time. |
+
 ### 3. Twist the corners
 
-The same as lesson 8 of the 3x3 course.
+The same as lesson 8 of the 3x3 course, hints and all.
 
 ## What the app says when it checks
 
