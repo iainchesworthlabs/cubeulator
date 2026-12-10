@@ -249,7 +249,7 @@ again.
 | Show me | The exact turns, one at a time. |
 
 **Common slip:** turning the whole cube to reach the next corner. Only the top
-moves.
+moves. The app spots this and shows how to put it right.
 
 ## The 2x2 course
 

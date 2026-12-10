@@ -88,7 +88,7 @@ repair step, so "take me there" is following `next_step` while `check` says
 |---|---|---|---|
 | **P8** | Check my cube | P7 | All four answers reachable in tests with the fake camera |
 | **P9** | Help in three layers, with Show me followed by the camera | | A learner can finish both courses on Show me alone |
-| **P10** | Practise this, and coming back (warm up, take me there, on-screen) | P6 | Drills work on screen and on a real cube; leaving loses nothing |
+| **P10** | Practise this, and coming back (warm up, take me there, on-screen) | P6 | Drills work on screen and on a real cube (the two Twist lessons on screen only, L15); leaving loses nothing |
 
 ### Wave 3: finishing
 

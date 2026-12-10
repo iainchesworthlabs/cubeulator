@@ -36,6 +36,9 @@ The maintainer's, 2026-12-10:
 | L11 | It is **part of 1.0** |
 | L12 | **An iPhone is one person's, an iPad is a family's, the web is anyone's.** How a person gets back to their place follows from that |
 | L13 | The **iPad and the web have their own layouts and structure**, not a stretched iPhone screen |
+| L14 | If someone turns the whole cube during the last lesson, the app **spots it and helps them carry on**, instead of sending them back to the start |
+| L15 | The last lesson is **practised on screen only**: setting it up on a real cube takes nearly twenty turns |
+| L16 | On a shared device **anyone can remove any card**, after a confirmation |
 
 This reverses one earlier decision: [the brief](../brief.md) put reading aloud
 out of the first release.
@@ -192,7 +195,8 @@ be left at any moment with nothing lost. Nothing ever asks anyone to practise.
 
 - **On the screen:** a cube turned by swiping a layer, with buttons and keys for
   anyone who can't swipe.
-- **On a real cube:** the app gives a few set-up turns from a solved cube.
+- **On a real cube:** the app gives a few set-up turns from a solved cube. Not
+  for the last lesson of either course, which is practised on screen only (L15).
 
 ## Read aloud
 
