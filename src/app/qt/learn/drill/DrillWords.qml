@@ -65,12 +65,24 @@ QtObject {
         return "";
     }
 
-    // The move to remember for it, by name: "The move: The Lift". The middle
-    // layer has two, and says neither: which one is the thing to work out.
+    // The move to remember for it. The middle layer's Slide goes right or left,
+    // and which is the thing to work out.
     function move(lesson) {
-        const patterns = LessonText.patterns(lesson);
-        return patterns.length === 1 ? qsTrId("learn.drill.move").arg(LessonText.patternName(patterns[0]))
-                                     : "";
+        switch (lesson) {
+        case Learn.WhiteCorners:
+        case Learn.WhiteSide2:
+            return qsTrId("learn.drill.use.lift");
+        case Learn.MiddleLayer: return qsTrId("learn.drill.use.slide");
+        case Learn.YellowCross: return qsTrId("learn.drill.use.door");
+        case Learn.MatchEdges: return qsTrId("learn.drill.use.fish");
+        case Learn.PlaceCorners3:
+        case Learn.PlaceCorners2:
+            return qsTrId("learn.drill.use.chase");
+        case Learn.TwistCorners3:
+        case Learn.TwistCorners2:
+            return qsTrId("learn.drill.use.twist");
+        }
+        return "";
     }
 
     // A colour name from LessonDrill as the colour the app draws it. Theme names

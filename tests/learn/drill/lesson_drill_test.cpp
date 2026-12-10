@@ -596,9 +596,53 @@ TEST_CASE("a cube a lesson has just read is used, and followed by the camera", "
     follow_to_the_end(f.drill);
     CHECK(f.drill.stage() == LessonDrill::Ready);
 
-    // Their cube has been turned, so what the camera read is forgotten.
+    // The lessons are left with their cube as it now is, not as it was read.
+    const NCube now = shown(f.drill);
+    f.close();
+    REQUIRE(f.camera.hasCube());
+    CHECK(*f.camera.cube() == now);
+}
+
+TEST_CASE("a walk left part way hands the lessons the cube as it then is", "[learn][drill]") {
+    Fixture f;
+    f.show_to_camera(cube::solver::random_scramble(47));
+    f.comeBack(LessonId::MiddleLayer);
+    f.drill.takeMeThere();
+    for (int i = 0; i < 5; ++i) {
+        f.drill.next();
+    }
+    const NCube now = shown(f.drill);
+
+    // Over to the cube on screen, which is the other panel.
+    f.drill.wantScreenCube();
+    f.practise(LessonId::MiddleLayer);
+    REQUIRE(f.camera.hasCube());
+    CHECK(*f.camera.cube() == now);
+}
+
+TEST_CASE("practice on their own cube leaves the lessons to look at it again", "[learn][drill]") {
+    Fixture f;
+    f.show_to_camera(cube::solver::Cube::solved());
+    f.practise(LessonId::WhiteCorners);
+    f.drill.useOwnCube();
+    f.drill.cubeIsSolved();
+    f.drill.next();
+    // However far they get, it is no longer the cube that was read.
     f.close();
     CHECK_FALSE(f.camera.hasCube());
+}
+
+TEST_CASE("practice on screen leaves their cube as the lessons had it", "[learn][drill]") {
+    Fixture f;
+    f.show_to_camera(cube::solver::random_scramble(48));
+    const NCube read = f.camera.cube().value();
+    f.practise(LessonId::WhiteCorners);
+    f.drill.useScreenCube();
+    f.drill.showMe();
+    follow_to_the_end(f.drill);
+    f.close();
+    REQUIRE(f.camera.hasCube());
+    CHECK(*f.camera.cube() == read);
 }
 
 TEST_CASE("the camera sees the turns made on a real cube and moves on by itself",

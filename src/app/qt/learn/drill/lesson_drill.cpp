@@ -313,18 +313,23 @@ void LessonDrill::reset() {
     purpose_ = SetUp;
 }
 
+void LessonDrill::handBackCube() {
+    // Nothing to put right where the lessons have forgotten the cube already:
+    // the learner has left Learn.
+    if (!std::exchange(turned_own_, false) || !parts_.camera.hasCube()) {
+        return;
+    }
+    const std::optional<NCube> now = known_;
+    parts_.camera.keepCube(now);
+}
+
 void LessonDrill::panelGone(int visit) {
     if (visit != visit_ || stage_ == Closed) {
         return;
     }
-    // What the camera read is not the cube they now hold: whoever looks next
-    // has to look again.
-    const bool stale = std::exchange(turned_own_, false);
+    handBackCube();
     reset();
     setStage(Closed);
-    if (stale) {
-        parts_.camera.forget();
-    }
 }
 
 bool LessonDrill::isOpen(int lesson, bool comingBack) const noexcept {
@@ -336,6 +341,8 @@ void LessonDrill::open(int lesson, bool comingBack) {
         isOpen(lesson, comingBack)) {
         return;
     }
+    // Coming back may be handing over to practice, part way through.
+    handBackCube();
     reset();
     lesson_ = static_cast<LessonId>(lesson);
     step_lesson_ = lesson_;

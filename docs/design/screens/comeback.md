@@ -11,9 +11,15 @@ was, so a lesson may need a cube further along than the one in their hand
 ([the design](../teaching/README.md#coming-back)).
 
 Entered from: a lesson, when its cube is not far enough along
-(`AppState.openLessonPanel("comeBack")`). Its words are `learn.drill.*`, and it
-is built from the same parts as [practice](drill.md): the bar along the top says
+(`AppState.openLessonPanel("comeBack")`): **Help me get ready** on
+[Check my cube](check.md)'s "Not ready yet". The cube that was read comes with it,
+so **Take me there** starts at once. Its words are `learn.drill.*`, and it is
+built from the same parts as [practice](drill.md): the bar along the top says
 which cube is meant and leads **Back to the lesson**.
+
+Whatever turns are made here, the lessons are left with the cube as it then is,
+or with none where the app has lost track of it, so that the next to need it
+looks again.
 
 ## Parts
 

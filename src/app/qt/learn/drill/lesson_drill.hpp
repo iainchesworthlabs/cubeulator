@@ -261,6 +261,10 @@ private:
     // All the turns in hand are made.
     void turnsMade();
     void clearTurns();
+    // Gives the lessons back the learner's cube, if it has been turned here: as
+    // it now is where the app knows, and otherwise nothing, so that whoever needs
+    // it next looks again.
+    void handBackCube();
     // Whether `cube` is where the walk is going.
     [[nodiscard]] bool isThere(const cube::nxn::NCube& cube) const;
     void nextSkill();
@@ -287,7 +291,7 @@ private:
     bool unreadable_ = false;
     bool sure_ = false;
     // The learner has turned their own cube since the camera last read it, so
-    // what it read is not what they hold.
+    // what the lessons have (LessonCamera) is not what they hold.
     bool turned_own_ = false;
     int visit_ = 0;
     std::uint32_t seed_ = 0;

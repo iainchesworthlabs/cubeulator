@@ -19,7 +19,8 @@ DrillPage {
     readonly property string problemWords: noCamera ? qsTrId("learn.drill.scan.noCamera")
         : unread ? qsTrId("learn.drill.scan.unreadable") : ""
     readonly property string bodyWords: DirectScan.ambiguous ? qsTrId("learn.drill.scan.corner")
-                                                             : qsTrId("learn.drill.scan.body")
+        : DirectScan.sidesRead > 0 ? qsTrId("learn.drill.scan.next")
+        : qsTrId("learn.drill.scan.body")
 
     spoken: DrillWords.spoken([qsTrId("learn.drill.scan.title"), problemWords !== "" ? problemWords : bodyWords])
     pictureShare: 0.52

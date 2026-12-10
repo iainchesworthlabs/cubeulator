@@ -380,6 +380,36 @@ TEST_CASE("coming back: Take me there reads the cube and walks it to the lesson"
     }
 }
 
+TEST_CASE("coming back from Check my cube: the cube it read is walked from at once",
+          "[system][learn][drill]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_lesson(layout, LearnController::MiddleLayer);
+        app.click("lesson.check");
+        auto& scan = app.runtime().directScan();
+        REQUIRE(app.wait_for([&]() { return scan.running(); }, 60'000));
+        cube::systest::show_cube(cube::systest::scramble(62));
+        REQUIRE(app.wait_for([&]() { return app.find("check.getReady") != nullptr; }, 90'000));
+        app.pump(200);
+
+        app.click("check.getReady");
+        wait_for_stage(app, LessonDrill::Offer);
+        CHECK(panel(app) == "comeBack");
+        // It says what the cube needs first, as Check did.
+        REQUIRE(drill(app).needed() >= 0);
+        picture(app, layout, "back-0-from-check");
+
+        app.click("comeBack.takeMeThere");
+        // No second scan.
+        wait_for_stage(app, LessonDrill::Turns);
+        CHECK(drill(app).following());
+        app.click("drill.close");
+        REQUIRE(app.wait_for([&]() { return panel(app).isEmpty(); }));
+        REQUIRE(app.wait_for([&]() { return !scan.running() && !scan.starting(); }, 60'000));
+        expect_no_qml_warnings();
+    }
+}
+
 TEST_CASE("coming back: Warm up, and the cube on screen", "[system][learn][drill]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {

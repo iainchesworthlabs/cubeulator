@@ -15,8 +15,9 @@ when [coming back](comeback.md).
 ## The words
 
 For someone of about eight who has never solved a cube: short sentences, one
-thing to do in each, everyday words. A turn is a whole instruction, "Turn the
-right side up", with its arrow. Which cube is meant is always said: the one on
+thing to do in each, everyday words, and the same words as
+[Check my cube](check.md) for the same things. A turn is a whole instruction,
+"Turn the right side up", with its arrow. Which cube is meant is always said: the one on
 the screen, or the one in the learner's hand.
 
 ## Layout
@@ -61,7 +62,7 @@ held another way round, the words say so first.
 | Help me solve it | button: the camera reads the cube, then the turns | `learn.drill.solvedFirst.no`, `learn.drill.solved.no` | `drill.helpSolve` |
 | The cube on screen | `TurnableCube` | `learn.cube.*` | `drill.cube` |
 | The picture of their cube | not to be turned, and labelled | `learn.drill.picture`, `learn.drill.picture.*` | `drill.pictureCube`, `drill.pictureTag` |
-| What to do | heading and the goal in a sentence | `learn.drill.try.*`, `learn.drill.goal.*`, `learn.drill.move`, `learn.drill.screenOnly` | `drill.goal`, `drill.how`, `drill.move` |
+| What to do | heading, the goal in a sentence and the move to use | `learn.drill.try.*`, `learn.drill.goal.*`, `learn.drill.use.*`, `learn.drill.screenOnly` | `drill.goal`, `drill.how`, `drill.move` |
 | Show me how | button | `learn.drill.showHow` | `drill.showHow` |
 | I did it! | button, on their own cube | `learn.drill.didIt` | `drill.didIt` |
 | Undo | button, on screen | `learn.drill.undo` | `drill.undo` |

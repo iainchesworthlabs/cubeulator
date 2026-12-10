@@ -84,7 +84,8 @@ Rectangle {
     // A visit to Settings or the permission screen comes back to it as it was;
     // anything else ends it.
     Component.onDestruction: {
-        const away = AppState.screen === "settings" || AppState.screen === "permission";
+        const away = AppState.screen === "settings"
+            || (AppState.screen === "permission" && AppState.permissionFor === "lesson");
         if (!away || AppState.lessonPanel !== root.panelName)
             LessonDrill.panelGone(root.visit);
     }
