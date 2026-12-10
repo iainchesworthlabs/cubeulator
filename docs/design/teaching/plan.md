@@ -462,6 +462,14 @@ Raised by read aloud (P5), none checkable on this machine:
   manifest; it is not there.
 - Nobody has heard it yet: everything ran at volume zero.
 
+From Check my cube (P8):
+
+- The maintainer's call: several 2x2 scans the app calls ambiguous have only one
+  real cube once mirror images are dropped. Dropping them in the solve scan too
+  would let more 2x2 scans finish, but changes how today's app behaves.
+- Its system tests add about four and a half minutes; watch the shard limits on
+  a slow CI runner.
+
 ## The one trip to GitHub
 
 When P12 is in and CI is working again: merge `origin/develop` into the
