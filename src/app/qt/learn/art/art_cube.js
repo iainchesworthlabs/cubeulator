@@ -340,6 +340,32 @@ function paintCube(ctx, width, height, scene, palette) {
         ctx.setLineDash([]);
     });
 
+    // A frame round two stickers of one side that are to be looked at together:
+    // red with a white edge, like the arrows.
+    (scene.frames || []).forEach(function (f) {
+        var n = NORMALS[f.face];
+        var a = stickerCentre({ pos: f.cells[0], face: f.face }, size);
+        var b = stickerCentre({ pos: f.cells[1], face: f.face }, size);
+        if (!eye.sees(n, a))
+            return;
+        var axis = axisOf(f.face);
+        var u = (axis + 1) % 3, v = (axis + 2) % 3;
+        var corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (k) {
+            var p = a.slice();
+            p[u] = k[0] < 0 ? Math.min(a[u], b[u]) - 0.48 : Math.max(a[u], b[u]) + 0.48;
+            p[v] = k[1] < 0 ? Math.min(a[v], b[v]) - 0.48 : Math.max(a[v], b[v]) + 0.48;
+            return p;
+        }).map(page);
+        polygon(ctx, corners);
+        ctx.setLineDash([]);
+        ctx.strokeStyle = palette.halo;
+        ctx.lineWidth = Math.max(3, unit * 0.22);
+        ctx.stroke();
+        ctx.strokeStyle = palette.arrow;
+        ctx.lineWidth = Math.max(2, unit * 0.12);
+        ctx.stroke();
+    });
+
     // An arrow from where a lifted piece was up to where it has been put.
     if (scene.lift) {
         var lifted = blocks[1].centre;

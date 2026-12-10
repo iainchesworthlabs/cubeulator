@@ -39,31 +39,10 @@ QtObject {
         return "";
     }
 
-    // A turn as LessonHelp names it, "R1": the side as held, and quarter turns
-    // clockwise seen from outside it. The back is said as it is seen from the
-    // front, as everywhere in the app.
+    // A turn as LessonHelp names it, "R1", in the words the lessons and the
+    // turn buttons use.
     function turn(code) {
-        switch (code) {
-        case "U1": return qsTrId("learn.help.turn.topLeft");
-        case "U2": return qsTrId("learn.help.turn.topTwice");
-        case "U3": return qsTrId("learn.help.turn.topRight");
-        case "R1": return qsTrId("learn.help.turn.rightUp");
-        case "R2": return qsTrId("learn.help.turn.rightTwice");
-        case "R3": return qsTrId("learn.help.turn.rightDown");
-        case "L1": return qsTrId("learn.help.turn.leftDown");
-        case "L2": return qsTrId("learn.help.turn.leftTwice");
-        case "L3": return qsTrId("learn.help.turn.leftUp");
-        case "D1": return qsTrId("learn.help.turn.bottomRight");
-        case "D2": return qsTrId("learn.help.turn.bottomTwice");
-        case "D3": return qsTrId("learn.help.turn.bottomLeft");
-        case "F1": return qsTrId("learn.help.turn.frontClockwise");
-        case "F2": return qsTrId("learn.help.turn.frontTwice");
-        case "F3": return qsTrId("learn.help.turn.frontAnticlockwise");
-        case "B1": return qsTrId("learn.help.turn.backAnticlockwise");
-        case "B2": return qsTrId("learn.help.turn.backTwice");
-        case "B3": return qsTrId("learn.help.turn.backClockwise");
-        }
-        return "";
+        return LessonText.turnWords(code);
     }
     // The TurnArrow that goes with a turn.
     function arrow(code) {

@@ -9,8 +9,19 @@ import "art_scenes.js" as Scenes
 // the cube is held as the lessons hold it, yellow up and green to the front.
 //
 // The names a screen may ask for (docs/design/teaching/README.md, "Pictures"):
-//   pieces                           the three kinds of piece
+//   pieces                           the three kinds of piece, in a row
+//   pieceCentre, pieceEdge, pieceCorner
+//                                    one of them, on its own (the corner on a
+//                                    2x2 in its course)
 //   daisy, whiteCross
+//   whiteOnRight, whiteOnLeft, whiteAtTop, whiteAtBottom, whiteUnder
+//                                    the five places a white edge's white can
+//                                    be on the way to being a petal, each with
+//                                    the arrow for what to turn
+//   lineUp, turnTwice                a petal above its colour, and the two
+//                                    turns that take it down
+//   crossUnder, crossWrong           the white cross from underneath, its side
+//                                    colours matching and not
 //   cornerAbove                      a corner waiting above its space
 //   tGoesLeft, tGoesRight            the upside-down T
 //   yellowDot, yellowL, yellowLine, yellowPlus

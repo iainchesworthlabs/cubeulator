@@ -17,4 +17,6 @@ qt_target_qml_sources(cube_app_qml QML_FILES
     qt/learn/path/LessonScreen.qml
     qt/learn/path/LessonText.qml
     qt/learn/path/LessonWords.qml
-    qt/learn/path/PathList.qml)
+    qt/learn/path/PathList.qml
+    qt/learn/path/TurnPractice.qml
+    qt/learn/path/WhichCube.qml)

@@ -83,7 +83,7 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 | How to do it | a sentence, a drawing, and the move to remember | `learn.help.takeOut.*`, `learn.help.opposite.idea`, `learn.help.allMatch.idea`, `learn.help.noneHome.idea`, `learn.help.allHome.idea`, `learn.help.nextTwisted.idea`, `learn.help.finish.idea`, `learn.pattern.*` | `help.hint`, `help.art`, `help.pattern` |
 | How to do it, Show me | button, primary: one layer further | `learn.help.idea`, `learn.help.showMe` | `help.idea`, `help.showMe` |
 | On which cube | small heading over the turn | `learn.help.onYourCube`, `learn.help.onTheScreen` | `help.where` |
-| The turn | arrow and the instruction | `learn.help.turn.*` | `help.turn` |
+| The turn | arrow and the instruction, in the words every turn is said in | `learn.say.*` | `help.turn` |
 | How far | which turn, and which go at a pattern | `learn.help.turnOf`, `learn.help.patternRound` | `help.progress` |
 | Turn the whole cube | notice, between two steps | `learn.help.turnRound`, `learn.help.turnRoundPicture`, `learn.help.screenTurned` | `help.turnRound` |
 | The next piece | a line | `learn.help.nextPiece` | `help.nextPiece` |
@@ -100,8 +100,9 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 ## The whole cube turned round
 
 The last lesson's common slip is turning the whole cube to reach the next corner,
-instead of only its top. The engine spots it, and Help says so: "Oops, you turned
-the whole cube. Only the top should move." It then says how to hold the cube,
+instead of only its top layer. The engine spots it, and Help says so: "You turned
+your whole cube round. Only the top layer should turn." It then says how to hold
+the cube,
 and gives the Twist as many times as undoes it, in three such steps at most,
 before the lesson carries on.
 

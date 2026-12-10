@@ -54,9 +54,9 @@ function cube(size, notation, view, look) {
 }
 
 // One of the three kinds of piece, lifted out of the cube so that all of its
-// colours can be counted.
-function piece(position, showCentres) {
-    var scene = cube(3, "", { yaw: -35, pitch: 27 }, function (s) {
+// colours can be counted. A 2x2 has only corners.
+function piece(position, showCentres, size) {
+    var scene = cube(size === 2 ? 2 : 3, "", { yaw: -35, pitch: 27 }, function (s) {
         return showCentres && Cube.isCentre(s) ? "colour" : "grey";
     });
     var holes = [];
@@ -68,7 +68,7 @@ function piece(position, showCentres) {
         holes.push({ pos: s.pos, face: s.face, colour: s.colour, look: "space" });
     });
     scene.stickers = scene.stickers.concat(holes);
-    scene.lift = { piece: position, offset: [0, 1.95, 0] };
+    scene.lift = { piece: position, offset: [0, size === 2 ? 1.6 : 1.95, 0] };
     return scene;
 }
 
@@ -99,6 +99,90 @@ function whiteCross() {
         s.look = Cube.isCentre(s) || (Cube.isEdge(s) && s.pos[1] === -1) ? "colour" : "grey";
     });
     return { kind: "net", size: 3, notation: "", end: "D", stickers: stickers, matched: [] };
+}
+
+// The five places the white sticker of an edge can be while it is not yet a
+// petal, with the edge at the front: what has happened to a solved cube to put
+// it there, where the piece is, and where the arrow goes (the way the lesson's
+// words say to turn). tests/learn/art/art_test.cpp does each lesson's turns on
+// the solver's cube and finds the white sticker on top.
+var WHITE_EDGE = {
+    whiteOnRight: { notation: "R", at: [1, 0, 1], view: { yaw: -33, pitch: 29 } },
+    whiteOnLeft: { notation: "L'", at: [-1, 0, 1], view: { yaw: 33, pitch: 29 } },
+    whiteAtTop: { notation: "R F'", at: [0, 1, 1], view: { yaw: -24, pitch: 29 } },
+    whiteAtBottom: { notation: "R F", at: [0, -1, 1], view: { yaw: -24, pitch: 22 } },
+    whiteUnder: { notation: "", at: [0, -1, 1], view: { yaw: -26, pitch: -40 } }
+};
+
+// Part of a circle on the front of a 3x3, from one angle to another (degrees,
+// anticlockwise from the right, as on paper).
+function onTheFront(radius, from, to) {
+    var points = [];
+    for (var i = 0; i <= 30; ++i) {
+        var a = (from + (to - from) * i / 30) * Math.PI / 180;
+        points.push([radius * Math.cos(a), radius * Math.sin(a), 1.62]);
+    }
+    return points;
+}
+
+function whiteEdge(name) {
+    var place = WHITE_EDGE[name];
+    // The middle underneath is white too: it stays grey, so that there is one
+    // white to look for.
+    var scene = cube(3, place.notation, place.view, function (s) {
+        return (Cube.isCentre(s) && s.face !== "D") || Cube.at(s, place.at[0], place.at[1], place.at[2])
+            ? "colour" : "grey";
+    });
+    var points, heads = "end";
+    if (name === "whiteOnRight" || name === "whiteOnLeft") {
+        // Up off the front and on to the top.
+        var x = place.at[0];
+        points = curve([x, 0.5, 1.68], [x, 2.15, 2.15], [x, 1.68, 0.35]);
+    } else if (name === "whiteAtTop") {
+        points = onTheFront(1.2, 66, 8);
+    } else if (name === "whiteAtBottom") {
+        points = onTheFront(1.2, 246, 188);
+    } else {
+        // Twice round the front: from underneath to the top.
+        points = onTheFront(1.15, -62, 78);
+        heads = "twice";
+    }
+    scene.arrows.push({ points: points, width: 0.2, heads: heads });
+    scene.margin = 0.3;
+    return scene;
+}
+
+// A frame round a side's sticker and the middle it is next to, to say "look:
+// these two".
+function framed(scene, face, one, other) {
+    scene.frames = (scene.frames || []).concat([{ face: face, cells: [one, other] }]);
+    return scene;
+}
+
+// The white cross as it is seen from underneath, with the colours beside it that
+// have to match: they do, or (`notation` "D") they are one turn out.
+function crossFromBelow(notation) {
+    var scene = cube(3, notation, { yaw: -34, pitch: -46 }, function (s) {
+        return Cube.isCentre(s) || (Cube.isEdge(s) && s.pos[1] === -1) ? "colour" : "grey";
+    });
+    framed(scene, "F", [0, 0, 1], [0, -1, 1]);
+    framed(scene, "R", [1, 0, 0], [1, -1, 0]);
+    scene.margin = 0.2;
+    return scene;
+}
+
+// A petal turned until its side colour is above the middle of that colour, and
+// (with `turn`) the arrow for the two turns of that side that take it down.
+function linedUp(turn) {
+    var scene = cube(3, "F2", { yaw: -28, pitch: 31 }, function (s) {
+        return Cube.isCentre(s) || Cube.at(s, 0, 1, 1) ? "colour" : "grey";
+    });
+    if (turn)
+        scene.arrows.push({ points: onTheFront(1.2, 40, -170), width: 0.2, heads: "twice" });
+    else
+        framed(scene, "F", [0, 0, 1], [0, 1, 1]);
+    scene.margin = 0.3;
+    return scene;
 }
 
 // A curve through three points of the cube, as the points to draw it by.
@@ -251,6 +335,26 @@ function scene(name, size) {
     switch (name) {
     case "pieces":
         return { kind: "row", parts: [piece([0, 1, 0], true), piece([0, 1, 1], false), piece([1, 1, 1], false)] };
+    case "pieceCentre":
+        return piece([0, 1, 0], true);
+    case "pieceEdge":
+        return piece([0, 1, 1], false);
+    case "pieceCorner":
+        return piece([1, 1, 1], false, n);
+    case "whiteOnRight":
+    case "whiteOnLeft":
+    case "whiteAtTop":
+    case "whiteAtBottom":
+    case "whiteUnder":
+        return whiteEdge(name);
+    case "crossUnder":
+        return crossFromBelow("");
+    case "crossWrong":
+        return crossFromBelow("D");
+    case "lineUp":
+        return linedUp(false);
+    case "turnTwice":
+        return linedUp(true);
     case "daisy":
         return daisy();
     case "whiteCross":

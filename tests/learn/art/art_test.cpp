@@ -56,10 +56,12 @@ namespace {
 
 // Every name LessonArt.qml lists.
 constexpr std::array kDrawings = {
-    "pieces",    "daisy",      "whiteCross", "cornerAbove", "tGoesLeft",    "tGoesRight",
-    "yellowDot", "yellowL",    "yellowLine", "yellowPlus",  "matchingPair", "twistedCorner",
-    "lift",      "slideRight", "slideLeft",  "door",        "fish",         "chase",
-    "twist",     "lessonDone", "courseDone",
+    "pieces",       "daisy",       "whiteCross", "cornerAbove",   "tGoesLeft",    "tGoesRight",
+    "yellowDot",    "yellowL",     "yellowLine", "yellowPlus",    "matchingPair", "twistedCorner",
+    "lift",         "slideRight",  "slideLeft",  "door",          "fish",         "chase",
+    "twist",        "lessonDone",  "courseDone", "pieceCentre",   "pieceEdge",    "pieceCorner",
+    "whiteOnRight", "whiteOnLeft", "whiteAtTop", "whiteAtBottom", "whiteUnder",   "crossUnder",
+    "crossWrong",   "lineUp",      "turnTwice",
 };
 
 constexpr std::array kAnimals = {
@@ -343,8 +345,10 @@ const QColor kKeyColour(255, 0, 255);
 
 TEST_CASE("every sticker in a lesson drawing is where its moves put it", "[qml][learn][art]") {
     for (const char* drawing :
-         {"daisy", "whiteCross", "cornerAbove", "tGoesLeft", "tGoesRight", "yellowDot", "yellowL",
-          "yellowLine", "yellowPlus", "matchingPair", "twistedCorner"}) {
+         {"daisy",         "whiteCross",   "cornerAbove", "tGoesLeft",  "tGoesRight",
+          "yellowDot",     "yellowL",      "yellowLine",  "yellowPlus", "matchingPair",
+          "twistedCorner", "whiteOnRight", "whiteOnLeft", "whiteAtTop", "whiteAtBottom",
+          "whiteUnder",    "crossUnder",   "crossWrong",  "lineUp",     "turnTwice"}) {
         INFO(drawing);
         const QVariantMap scene = scene_of(drawing);
         const auto stickers = stickers_of(scene);
@@ -499,13 +503,98 @@ TEST_CASE("each lesson drawing shows the case its lesson describes", "[qml][lear
         CHECK(wrong == 6);
     }
 
+    SECTION(
+        "the five places a white sticker can be, and the lesson's turns bring each to the top") {
+        // learn.lesson.daisy.case*Do, in the notation: with the sticker facing
+        // the learner, or underneath at the front.
+        struct Case {
+            const char* drawing;
+            Face face;  // where the white sticker is
+            int row;
+            int col;
+            const char* turns;
+        };
+        for (const Case& c :
+             {Case{"whiteOnRight", Face::F, 1, 2, "R"}, Case{"whiteOnLeft", Face::F, 1, 0, "L'"},
+              Case{"whiteAtTop", Face::F, 0, 1, "F R"},
+              Case{"whiteAtBottom", Face::F, 2, 1, "F L'"},
+              Case{"whiteUnder", Face::D, 2, 1, "F2"}}) {
+            INFO(c.drawing);
+            const QVariantMap scene = scene_of(c.drawing);
+            const auto stickers = stickers_of(scene);
+            const Sticker& white = sticker_at(stickers, c.face, c.row, c.col);
+            CHECK(white.colour == Color::White);
+            CHECK(white.look == "colour");
+            // One edge is in colour, and the centres but the white one
+            // underneath: one white to look for, and nothing else.
+            Color other = Color::White;
+            for (const Sticker& s : stickers) {
+                const bool centre = std::ranges::count(s.pos, 0) == 2;
+                CHECK((s.look == "colour") ==
+                      ((centre && s.face != Face::D) || s.pos == white.pos));
+                if (!centre && s.pos == white.pos && s.colour != Color::White) {
+                    other = s.colour;
+                }
+            }
+            REQUIRE(other != Color::White);
+            REQUIRE(scene.value("arrows").toList().size() == 1);
+            // After the turns, that edge is a petal: white up, beside the colour
+            // it came with.
+            const Cube after = turned(turned(solved, scene.value("notation").toString()),
+                                      QString::fromLatin1(c.turns));
+            bool petal = false;
+            for (const auto& [index, side] : {std::pair{1, Face::B}, std::pair{3, Face::L},
+                                              std::pair{5, Face::R}, std::pair{7, Face::F}}) {
+                petal = petal ||
+                        (after.at(Face::U, index) == Color::White && after.at(side, 1) == other);
+            }
+            CHECK(petal);
+        }
+    }
+
+    SECTION("a petal above its colour, and the two turns that take it down") {
+        for (const char* drawing : {"lineUp", "turnTwice"}) {
+            INFO(drawing);
+            const Cube cube = turned(solved, scene_of(drawing).value("notation").toString());
+            CHECK(cube.at(Face::U, 7) == Color::White);
+            CHECK(cube.at(Face::F, 1) == cube.at(Face::F, 4));
+            CHECK(turned(cube, "F2") == solved);
+        }
+    }
+
+    SECTION("the white cross from underneath: its sides matching, and one turn out") {
+        for (const char* drawing : {"crossUnder", "crossWrong"}) {
+            INFO(drawing);
+            const QVariantMap scene = scene_of(drawing);
+            const Cube cube = turned(solved, scene.value("notation").toString());
+            const bool right = QString::fromLatin1(drawing) == "crossUnder";
+            // The cross is there either way...
+            for (const int index : {1, 3, 5, 7}) {
+                CHECK(cube.at(Face::D, index) == Color::White);
+            }
+            // ...and the frames are round pairs that match, or that do not.
+            const QVariantList frames = scene.value("frames").toList();
+            REQUIRE(frames.size() == 2);
+            for (const Face side : {Face::F, Face::R}) {
+                CHECK((cube.at(side, 7) == cube.at(side, 4)) == right);
+            }
+        }
+    }
+
     SECTION("the three kinds of piece: one colour, two and three") {
         const QVariantList parts = scene_of("pieces").value("parts").toList();
         REQUIRE(parts.size() == 3);
+        const std::array alone = {"pieceCentre", "pieceEdge", "pieceCorner"};
         for (int i = 0; i < 3; ++i) {
             const auto stickers = stickers_of(parts[i].toMap());
             CHECK(std::ranges::count_if(stickers, &Sticker::lifted) == i + 1);
+            const auto one = stickers_of(scene_of(alone.at(static_cast<std::size_t>(i))));
+            CHECK(std::ranges::count_if(one, &Sticker::lifted) == i + 1);
         }
+        // On a 2x2 the corner is a 2x2's.
+        const auto two = stickers_of(scene_of("pieceCorner", 2));
+        CHECK(std::ranges::count_if(two, &Sticker::lifted) == 3);
+        CHECK(two.size() == 27);
     }
 }
 
@@ -692,7 +781,7 @@ TEST_CASE("every drawing and picture paints, with nothing to say to the log", "[
         }
         // And what is drawn differently for a 2x2.
         for (const char* drawing :
-             {"cornerAbove", "twistedCorner", "lift", "chase", "courseDone"}) {
+             {"cornerAbove", "twistedCorner", "lift", "chase", "courseDone", "pieceCorner"}) {
             paints(drawing, 2);
         }
         for (int i = 0; i < static_cast<int>(kAnimals.size()); ++i) {
@@ -851,6 +940,18 @@ struct Named {
 };
 
 constexpr std::array kSituations = {
+    Named{"whiteOnRight", "White facing you, on the right"},
+    Named{"whiteOnLeft", "White facing you, on the left"},
+    Named{"whiteAtTop", "White facing you, at the top"},
+    Named{"whiteAtBottom", "White facing you, at the bottom"},
+    Named{"whiteUnder", "White underneath"},
+    Named{"lineUp", "A petal above its colour"},
+    Named{"turnTwice", "Turn that side twice"},
+    Named{"crossUnder", "The white cross, sides matching"},
+    Named{"crossWrong", "The white cross, sides not matching"},
+    Named{"pieceCentre", "A centre"},
+    Named{"pieceEdge", "An edge"},
+    Named{"pieceCorner", "A corner"},
     Named{"daisy", "The daisy"},
     Named{"whiteCross", "The white cross (seen from underneath, sides folded out)"},
     Named{"cornerAbove", "A corner above its space"},

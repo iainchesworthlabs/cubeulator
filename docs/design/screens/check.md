@@ -69,7 +69,7 @@ By lesson, and in the words of `learn.check.*`:
 |---|---|---|
 | Done | You did it! | What they made: "You made the white cross. Brilliant!" |
 | Nearly | Nearly there! | How much is left ("You need one more white corner."), and where to look. Or that a piece is in the wrong place: "Take it out. Then put it in again." |
-| Nearly, but the whole cube was turned (last lesson) | Nearly there! | "You turned your whole cube round. Only the top should turn." and "That's OK! Nothing is lost. Do you want help to fix it?" No count of corners: the lower layers look broken too |
+| Nearly, but the whole cube was turned (last lesson) | Nearly there! | "You turned your whole cube round. Only the top layer should turn." and "That's OK! Nothing is lost. Do you want help to fix it?" No count of corners: the lower layers look broken too |
 | Something earlier broke, one or two pieces | A bit came undone | What came undone, and "That's OK! It happens to everyone. Do you want help to fix it?" |
 | Something earlier broke, more than that | Not ready yet | That the cube needs some other steps first, and which lesson to start with |
 | Couldn't see | I couldn't see your cube | What to change ("Go somewhere bright."), and "Did you already do it? Press I've done it." |

@@ -633,7 +633,10 @@ Item {
                     Body {
                         width: parent.width
                         font.pixelSize: 15
-                        text: HelpWords.pattern !== "" ? LessonText.patternMoves(HelpWords.pattern) : ""
+                        // One turn to a line, numbered, as the lesson lists them.
+                        text: HelpWords.pattern === "" ? "" : LessonText.patternTurns(HelpWords.pattern)
+                            .map((turn, i) => HelpWords.digits(i + 1) + ". " + turn).join("
+")
                     }
                     Body {
                         width: parent.width

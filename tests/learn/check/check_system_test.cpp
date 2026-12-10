@@ -323,7 +323,7 @@ TEST_CASE("check my cube says the whole cube was turned round, and offers to fix
         lesson.expect(LessonCheck::Nearly);
         CHECK(lesson.text("check.heading") == QStringLiteral("Nearly there!"));
         CHECK(lesson.text("check.message") ==
-              QStringLiteral("You turned your whole cube round. Only the top should turn."));
+              QStringLiteral("You turned your whole cube round. Only the top layer should turn."));
         CHECK(lesson.text("check.more") ==
               QStringLiteral("That's OK! Nothing is lost. Do you want help to fix it?"));
         CHECK(lesson.shown("check.back"));

@@ -4,14 +4,15 @@ import QtQuick
 import Cubeulator
 
 // The cube on screen that the learner turns (TurnableCube), painted as
-// LessonDrill has it, with the layer to turn leaning the way it goes. It also
-// shows a turn the app makes for them, and hands it to LessonDrill once it has
-// been seen.
+// LessonDrill has it, with the turn to make shown as the first lesson shows it:
+// an arrow on the cube, and the layer leaning the way it goes. It also shows a
+// turn the app makes for them, and hands it to LessonDrill once it has been
+// seen.
 Item {
     id: root
 
-    // The turn to lean towards ("R1"), or "".
-    property string lean: ""
+    // The turn asked for ("R1"), or "".
+    property string asked: ""
     // A turn the app is showing: 1 to take it as the next, -1 to go back one.
     property int pending: 0
 
@@ -48,28 +49,14 @@ Item {
             LessonDrill.back();
     }
 
-    // The cube drops its lean when it is touched, and a new cube comes with
-    // none: it is put back once things are still.
-    onLeanChanged: leanSoon.restart()
-    Component.onCompleted: leanSoon.restart()
-    Timer {
-        id: leanSoon
-        interval: 0
-        onTriggered: cube.preview = root.lean
-    }
-    Connections {
-        target: LessonDrill
-        function onCubeChanged() { leanSoon.restart(); }
-    }
-
     TurnableCube {
         id: cube
         objectName: "drill.cube"
         anchors.fill: parent
         size: LessonDrill.cube.size ?? 3
         faceletColors: DrillWords.painted(LessonDrill.cube)
+        asked: root.asked
         onTurned: (face, turns) => LessonDrill.turned(face, turns)
         onMovePlayed: root.landed()
-        onGestureChanged: if (gesture === null) leanSoon.restart()
     }
 }
