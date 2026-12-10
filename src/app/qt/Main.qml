@@ -11,6 +11,8 @@ ApplicationWindow {
     visible: true
     title: qsTrId("app.name")
     color: Theme.paper
+    // VoiceOver's two-finger gestures (ScreenReader.hpp).
+    Component.onCompleted: ScreenReader.install(root)
 
     Loader {
         id: screens

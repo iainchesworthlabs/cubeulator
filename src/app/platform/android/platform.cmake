@@ -28,6 +28,7 @@ set(CUBEULATOR_PLATFORM_QT_ARCH_DIRS "")
 set(CUBEULATOR_PLATFORM_NOTICES_DIR ".")
 
 set(CUBEULATOR_PLATFORM_SOURCES
+    platform/detail/accessibility_none.cpp
     platform/android/camera_android.cpp
     platform/android/paths_android.cpp
     platform/android/platform_info_android.cpp

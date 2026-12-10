@@ -157,18 +157,17 @@ test.describe('settings an earlier visit left', () => {
   });
 });
 
-test.describe('known today', () => {
-  // EXPECTED TO CHANGE: a toggle's label does not answer a press, only its
-  // 20 px box does (SettingsScreen.qml, Toggle). Says what is true so that the
-  // fix shows up as a failure to update.
-  test('a toggle is its box, not its label', async ({ app }) => {
+test.describe('a toggle', () => {
+  // The whole line takes the press, not only the 20 px box: pressed here at the
+  // far end of it, well clear of the box and past the label.
+  test('answers a press anywhere on its line', async ({ app }) => {
     await openSettings(app);
     await app.reveal('settings.cubeAutoRotate');
+    expect((await app.singleton('SettingsState')).cubeAutoRotate).toBe(true);
     const item = await app.find('settings.cubeAutoRotate');
     const box = await app.canvasBox();
     await app.page.mouse.click(box.left + item.x + item.width - 8, box.top + item.y + item.height / 2);
-    await app.page.waitForTimeout(500);
-    expect((await app.singleton('SettingsState')).cubeAutoRotate).toBe(true);
+    await expect.poll(async () => (await app.singleton('SettingsState')).cubeAutoRotate).toBe(false);
   });
 });
 

@@ -81,7 +81,7 @@ Item {
             width: parent.width
             text: root.title
             wrapMode: Text.Wrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(15)
             color: Theme.ink
             Accessible.ignored: true
         }
@@ -92,7 +92,7 @@ Item {
             // An address or an identifier has no break in it; it must still
             // not run off the row.
             wrapMode: Text.WrapAnywhere
-            font.family: Theme.fontMono; font.pixelSize: 12
+            font.family: Theme.fontMono; font.pixelSize: Theme.px(12)
             color: Theme.inkMuted(0.6)
             // Latin letters and digits: Qt lays them out left to right in a
             // right-to-left screen, and the line sits at the row's start.

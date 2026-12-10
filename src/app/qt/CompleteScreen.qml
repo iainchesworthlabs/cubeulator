@@ -76,7 +76,7 @@ Rectangle {
         Column {
             topPadding: Theme.space2
             spacing: 4
-            Text { text: qsTrId("complete.title"); font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 44; color: Theme.ink; font.letterSpacing: -0.5; Accessible.role: Accessible.Heading; Accessible.name: text }
+            Text { text: qsTrId("complete.title"); font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(44); color: Theme.ink; font.letterSpacing: -0.5; Accessible.role: Accessible.Heading; Accessible.name: text }
             SweepUnderline { fullWidth: 120 }
         }
 
@@ -85,7 +85,7 @@ Rectangle {
         // an outline on the page, so it takes the page's colour.
         Rectangle {
             objectName: "complete.stats"
-            width: parent.width; height: 76
+            width: parent.width; height: Theme.px(76)
             color: "transparent"
             border.width: 2; border.color: Theme.divider
             anchors.topMargin: Theme.space6
@@ -94,20 +94,20 @@ Rectangle {
                 Column {
                     width: parent.width / 2; height: parent.height
                     padding: Theme.space3
-                    Text { text: qsTrId("complete.turns"); font.capitalization: Font.AllUppercase; font.pixelSize: 11; font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
-                    Text { text: Qt.locale(Qt.uiLanguage).toString(AppState.moveCount); font.family: Theme.fontMono; font.pixelSize: 30; color: Theme.ink }
+                    Text { text: qsTrId("complete.turns"); width: parent.width - 2 * parent.padding; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; font.capitalization: Font.AllUppercase; font.pixelSize: Theme.px(11); font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
+                    Text { text: Qt.locale(Qt.uiLanguage).toString(AppState.moveCount); font.family: Theme.fontMono; font.pixelSize: Theme.px(30); color: Theme.ink }
                 }
                 Rectangle { width: 2; height: parent.height; color: Theme.divider }
                 Column {
                     width: parent.width / 2 - 2; height: parent.height
                     padding: Theme.space3
-                    Text { text: qsTrId("complete.time"); font.capitalization: Font.AllUppercase; font.pixelSize: 11; font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
-                    Text { text: AppState.elapsedLabel(); font.family: Theme.fontMono; font.pixelSize: 30; color: Theme.ink }
+                    Text { text: qsTrId("complete.time"); width: parent.width - 2 * parent.padding; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; font.capitalization: Font.AllUppercase; font.pixelSize: Theme.px(11); font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
+                    Text { text: AppState.elapsedLabel(); font.family: Theme.fontMono; font.pixelSize: Theme.px(30); color: Theme.ink }
                 }
             }
         }
 
-        Item { width: 1; height: Math.max(20, root.height - 560) }
+        Item { width: 1; height: Math.max(20, root.height - Theme.px(560)) }
 
         Column {
             width: parent.width
@@ -141,22 +141,22 @@ Rectangle {
             height: parent.height
             padding: Theme.space8 + Theme.space2 - 4
 
-            Text { text: qsTrId("complete.eyebrow"); font.capitalization: Font.AllUppercase; color: Theme.accent; font.family: Theme.fontHeading; font.pixelSize: 11; font.letterSpacing: 1.6 }
+            Text { text: qsTrId("complete.eyebrow"); font.capitalization: Font.AllUppercase; color: Theme.accentOnPage; font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); font.letterSpacing: 1.6 }
             // The two gaps grow with the window up to a point and then stop, so
             // that a tall one (an iPad) never pushes the buttons off its foot;
             // past 800 the whole block is moved down to sit nearer the middle.
-            Item { width: 1; height: Math.max(20, Math.min(260, parent.height - 380)) + Math.max(0, parent.height - 800) / 2 }
+            Item { width: 1; height: Math.max(20, Math.min(260, parent.height - Theme.px(380))) + Math.max(0, parent.height - 800) / 2 }
 
             Column {
                 spacing: 6
-                Text { text: qsTrId("complete.title"); font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 64; color: Theme.ink; font.letterSpacing: -1; Accessible.role: Accessible.Heading; Accessible.name: text }
+                Text { text: qsTrId("complete.title"); font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(64); color: Theme.ink; font.letterSpacing: -1; Accessible.role: Accessible.Heading; Accessible.name: text }
                 SweepUnderline { fullWidth: 180; barHeight: 5 }
             }
 
             Rectangle {
                 objectName: "complete.stats"
                 width: parent.width - 88
-                height: 96
+                height: Theme.px(96)
                 color: "transparent"
                 border.width: 2; border.color: Theme.divider
                 anchors.topMargin: Theme.space8
@@ -164,21 +164,21 @@ Rectangle {
                     anchors.fill: parent
                     Column {
                         width: parent.width / 3; height: parent.height; padding: Theme.space4
-                        Text { text: qsTrId("complete.turns"); font.capitalization: Font.AllUppercase; font.pixelSize: 11; font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
-                        Text { text: Qt.locale(Qt.uiLanguage).toString(AppState.moveCount); font.family: Theme.fontMono; font.pixelSize: 40; color: Theme.ink }
+                        Text { text: qsTrId("complete.turns"); width: parent.width - 2 * parent.padding; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; font.capitalization: Font.AllUppercase; font.pixelSize: Theme.px(11); font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
+                        Text { text: Qt.locale(Qt.uiLanguage).toString(AppState.moveCount); font.family: Theme.fontMono; font.pixelSize: Theme.px(40); color: Theme.ink }
                     }
                     Rectangle { width: 2; height: parent.height; color: Theme.divider }
                     Column {
                         width: parent.width / 3; height: parent.height; padding: Theme.space4
-                        Text { text: qsTrId("complete.time"); font.capitalization: Font.AllUppercase; font.pixelSize: 11; font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
+                        Text { text: qsTrId("complete.time"); width: parent.width - 2 * parent.padding; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; font.capitalization: Font.AllUppercase; font.pixelSize: Theme.px(11); font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
                         // Smaller where a third of the box is narrower than the
                         // time at full size (an iPad mini held upright).
-                        Text { text: AppState.elapsedLabel(); width: parent.width - 2 * Theme.space4; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 20; font.family: Theme.fontMono; font.pixelSize: 40; color: Theme.ink }
+                        Text { text: AppState.elapsedLabel(); width: parent.width - 2 * Theme.space4; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 20; font.family: Theme.fontMono; font.pixelSize: Theme.px(40); color: Theme.ink }
                     }
                     Rectangle { width: 2; height: parent.height; color: Theme.divider }
                     Column {
                         width: parent.width / 3 - 4; height: parent.height; padding: Theme.space4
-                        Text { text: qsTrId("complete.method"); font.capitalization: Font.AllUppercase; font.pixelSize: 11; font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
+                        Text { text: qsTrId("complete.method"); width: parent.width - 2 * parent.padding; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9; font.capitalization: Font.AllUppercase; font.pixelSize: Theme.px(11); font.letterSpacing: 1; color: Theme.inkMuted(0.6); font.family: Theme.fontHeading }
                         // A name, not a number: in the label face, and wrapped
                         // inside the column - "Intermediate" is wider than the
                         // column in the mono face at this size.
@@ -189,14 +189,14 @@ Rectangle {
                             // A single word wider than the column ("Principiante"
                             // on an iPad mini) is set smaller instead.
                             fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11
-                            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
+                            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(15)
                             color: Theme.ink; topPadding: 14
                         }
                     }
                 }
             }
 
-            Item { width: 1; height: Math.max(20, Math.min(160, parent.height - 640)) }
+            Item { width: 1; height: Math.max(20, Math.min(160, parent.height - Theme.px(640))) }
 
             // A Flow, not a Row: two buttons whose labels run to 40% more in
             // another language do not fit side by side in this pane, and one

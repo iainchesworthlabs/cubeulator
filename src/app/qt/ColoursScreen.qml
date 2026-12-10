@@ -288,7 +288,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: root.fromScan ? qsTrId("review.title.check") : qsTrId("review.title.enter")
             wrapMode: Text.Wrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
@@ -357,7 +357,7 @@ Rectangle {
                 width: parent.width - 2 * Theme.space4
                 text: root.fromScan ? qsTrId("review.intro.check") : qsTrId("review.intro.enterN")
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 13
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                 color: Theme.inkMuted(0.7)
             }
             // What the camera could not say: which way up each side was held, and
@@ -369,7 +369,7 @@ Rectangle {
                 visible: root.fromScan && !ColourEntry.upright
                 text: qsTrId("review.notUpright")
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 13; font.weight: Font.DemiBold
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(13); font.weight: Font.DemiBold
                 color: Theme.warning
             }
             Text {
@@ -379,7 +379,7 @@ Rectangle {
                 visible: root.fromScan && ColourEntry.doubtCount > 0
                 text: qsTrId("review.doubt.note", ColourEntry.doubtCount)
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 13
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                 color: Theme.inkMuted(0.7)
             }
 
@@ -447,13 +447,13 @@ Rectangle {
                     objectName: "colours.edge.top"
                     anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.top
                     text: root.sideName(root.edges[root.side][0])
-                    font.family: Theme.fontHeading; font.pixelSize: 11; color: Theme.inkMuted(0.6)
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); color: Theme.inkMuted(0.6)
                 }
                 Text {   // bottom
                     objectName: "colours.edge.bottom"
                     anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom
                     text: root.sideName(root.edges[root.side][2])
-                    font.family: Theme.fontHeading; font.pixelSize: 11; color: Theme.inkMuted(0.6)
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); color: Theme.inkMuted(0.6)
                 }
                 Text {   // left
                     objectName: "colours.edge.left"
@@ -461,7 +461,7 @@ Rectangle {
                     y: (parent.height - height) / 2
                     rotation: -90
                     text: root.sideName(root.edges[root.side][3])
-                    font.family: Theme.fontHeading; font.pixelSize: 11; color: Theme.inkMuted(0.6)
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); color: Theme.inkMuted(0.6)
                 }
                 Text {   // right
                     objectName: "colours.edge.right"
@@ -469,7 +469,7 @@ Rectangle {
                     y: (parent.height - height) / 2
                     rotation: 90
                     text: root.sideName(root.edges[root.side][1])
-                    font.family: Theme.fontHeading; font.pixelSize: 11; color: Theme.inkMuted(0.6)
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); color: Theme.inkMuted(0.6)
                 }
 
                 Rectangle {
@@ -574,6 +574,10 @@ Rectangle {
                             Accessible.name: spoken
                             Accessible.onPressAction: root.paint(index)
 
+                            // The colour as a shape, where the device asks for it; a
+                            // doubted sticker has the "?" there instead.
+                            ColourMark { colour: parent.doubted ? "" : parent.colourOf }
+
                             // A "?" on a sticker the camera was unsure of: a mark, not a
                             // colour, so it shows to a person who cannot tell the colours
                             // apart. Never mirrored: it is a picture of the cube.
@@ -586,6 +590,8 @@ Rectangle {
                                 font.pixelSize: Math.max(10, parent.width * 0.55)
                                 color: parent.colourOf === "White" || parent.colourOf === "Yellow"
                                        ? "#201E1D" : "#F3F2F2"
+                                // The sticker's own name says it was doubted.
+                                Accessible.ignored: true
                             }
                         }
                     }
@@ -647,6 +653,8 @@ Rectangle {
                         border.color: root.brush === colourIndex ? Theme.accent : Theme.divider
                         Accessible.role: Accessible.RadioButton
                         Accessible.name: root.colourName(colourIndex)
+                        // Without this VoiceOver does not say which one is chosen.
+                        Accessible.checkable: true
                         Accessible.checked: root.brush === colourIndex
                         Accessible.focusable: true
                         Accessible.onPressAction: root.brush = colourIndex
@@ -657,6 +665,7 @@ Rectangle {
                                 event.accepted = true;
                             }
                         }
+                        ColourMark { colour: parent.colourIndex < 0 ? "" : root.palette[parent.colourIndex] }
                         FocusRing {}
                         Icon {
                             visible: parent.colourIndex < 0
@@ -688,7 +697,7 @@ Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.colourName(root.brush)
                         elide: Text.ElideRight
-                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 14
+                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(14)
                         color: Theme.ink
                     }
                 }
@@ -817,7 +826,7 @@ Rectangle {
                     width: parent.width
                     text: qsTrId("review.describe.help").arg(root.sideName(root.side))
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 13
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                     color: Theme.inkMuted(0.7)
                 }
                 Rectangle {
@@ -841,7 +850,7 @@ Rectangle {
                         color: Theme.ink
                         selectionColor: Theme.accent
                         selectedTextColor: Theme.paper
-                        font.family: Theme.fontMono; font.pixelSize: 15
+                        font.family: Theme.fontMono; font.pixelSize: Theme.px(15)
                         inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
                                           | Qt.ImhPreferUppercase
                         background: null
@@ -855,8 +864,8 @@ Rectangle {
                     visible: describeBox.problem !== null
                     text: describeBox.problem === null ? "" : root.describeProblemWords(describeBox.problem, letters.text)
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 13; font.weight: Font.DemiBold
-                    color: Theme.accent
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(13); font.weight: Font.DemiBold
+                    color: Theme.accentOnPage
                 }
                 Flow {
                     width: parent.width
@@ -889,10 +898,10 @@ Rectangle {
                     width: parent.width
                     text: root.headline
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
+                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(15)
                     color: root.status.state === "valid" ? Theme.detected
                            : (root.status.state === "miscount" || root.status.state === "impossible"
-                              ? Theme.accent : Theme.ink)
+                              ? Theme.accentOnPage : Theme.ink)
                 }
                 Text {
                     objectName: "colours.status.detail"
@@ -900,7 +909,7 @@ Rectangle {
                     visible: root.detail !== ""
                     text: root.detail
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 12
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                     color: Theme.inkMuted(0.75)
                 }
                 // A side held the wrong way up: say so, and offer to turn it. Turning is
@@ -916,7 +925,7 @@ Rectangle {
                         width: parent.width
                         text: qsTrId("review.fix.intro", root.fixSides)
                         wrapMode: Text.WordWrap
-                        font.family: Theme.fontHeading; font.weight: Font.DemiBold; font.pixelSize: 13
+                        font.family: Theme.fontHeading; font.weight: Font.DemiBold; font.pixelSize: Theme.px(13)
                         color: Theme.ink
                     }
                     Text {
@@ -925,7 +934,7 @@ Rectangle {
                         visible: root.fixes.length > 1 || root.status.moreTurnFixes === true
                         text: qsTrId("review.fix.several")
                         wrapMode: Text.WordWrap
-                        font.family: Theme.fontHeading; font.pixelSize: 12
+                        font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                         color: Theme.inkMuted(0.75)
                     }
                     Repeater {

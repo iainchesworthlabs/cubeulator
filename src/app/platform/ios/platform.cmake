@@ -42,6 +42,7 @@ if(NOT CMAKE_SCRIPT_MODE_FILE)
 endif()
 
 set(CUBEULATOR_PLATFORM_SOURCES
+    platform/ios/accessibility_ios.mm
     platform/ios/camera_ios.mm
     platform/ios/paths_ios.cpp
     platform/ios/platform_info_ios.cpp

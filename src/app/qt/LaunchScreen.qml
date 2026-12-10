@@ -35,9 +35,9 @@ Rectangle {
         Text {
             text: qsTrId("app.name")
             font.capitalization: Font.AllUppercase
-            color: Theme.accent
+            color: Theme.accentOnPage
             font.family: Theme.fontHeading
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
             font.letterSpacing: 1.6
             Accessible.role: Accessible.Heading
             Accessible.name: text
@@ -131,9 +131,9 @@ Rectangle {
                 anchors.margins: leftPane.pad
                 text: qsTrId("app.name")
                 font.capitalization: Font.AllUppercase
-                color: Theme.accent
+                color: Theme.accentOnPage
                 font.family: Theme.fontHeading
-                font.pixelSize: 11
+                font.pixelSize: Theme.px(11)
                 font.letterSpacing: 1.8
             }
 
@@ -158,7 +158,7 @@ Rectangle {
                     color: Theme.ink
                     font.family: Theme.fontHeading
                     font.weight: Font.ExtraBold
-                    font.pixelSize: 44
+                    font.pixelSize: Theme.px(44)
                     lineHeight: 0.98
                     lineHeightMode: Text.ProportionalHeight
                     // The line break is the author's; a longer line is not cut
@@ -172,7 +172,7 @@ Rectangle {
                     text: qsTrId("home.lede")
                     color: Theme.inkMuted(0.55)
                     font.family: Theme.fontHeading
-                    font.pixelSize: 15
+                    font.pixelSize: Theme.px(15)
                     // 340 where the pane has it; an iPad mini held upright does not.
                     width: Math.min(340, parent.width)
                     wrapMode: Text.WordWrap

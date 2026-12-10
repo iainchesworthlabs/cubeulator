@@ -127,8 +127,36 @@ Checked against `src/app/qt`, `tests/system/accessibility_test.cpp` and
   camera picture and the nine stickers of a side opt out of mirroring; the
   solution's arrow keys swap. The i18n screen tests check the mirroring.
 - **A "?" on a sticker the camera doubted**, on the colours screen, so that the
-  doubt does not depend on telling colours apart (it is a mark; the cube colours
-  themselves carry none).
+  doubt does not depend on telling colours apart.
+- **Text size, on iOS.** `Theme.textScale` is the device's body text size over
+  its default (`platform/ios/accessibility_ios.mm`), held between 0.85 and 1.35,
+  and every size of type goes through `Theme.px()`. 1.35 is iOS's largest
+  ordinary size; the five accessibility sizes above it are drawn at 1.35.
+  `tests/i18n/screen_test.cpp` ("larger text") holds every screen it holds in
+  other languages at 1.35, in English and German. The launch, scan and solve
+  screens of a phone have not been looked at on a device at that size.
+- **Increase Contrast.** `Theme.highContrast` darkens muted text and the
+  hairlines.
+- **Marks on the cube colours, where the device asks** (iOS: Differentiate
+  Without Colour; `Theme.colourMarks`, `ColourMark.qml`): on the colours
+  screen's stickers and palette and the swatch beside a turn on the solve and
+  solution screens; and the scan's dots are a ring while a side is only seen and
+  a disc while it counts. Not on the 3D cube, the scan chips (they are the
+  colours the camera measured, which have no names until the scan is complete)
+  or the history. The design has them on by default with a switch in Settings;
+  that is not built.
+- **Words and filled buttons in the tokens' reds, teal and amber**
+  (`accentText` as `Theme.accentOnPage`, `accentFill`, `onAccent` as
+  `Theme.accentInk`, `ok`, `caution`), and muted text no lighter than 0.7 of the
+  ink, which is 4.5:1 on the page.
+- **A press area of 44 points each way** on every control, past the edge of a
+  button that is drawn smaller; a switch is pressed anywhere on its line.
+- **A dialog hides what is under it from the screen reader**
+  (`ScreenReader.hideBehind`): without it VoiceOver reaches, and can press, what
+  the dialog covers.
+- **VoiceOver's gestures** (`platform/ios/accessibility_ios.mm`): the two-finger
+  scrub is Esc and the two-finger double tap is Space. And Smart Invert is told
+  to leave the app's pixels alone, so that the cube keeps its colours.
 
 ### Designed, not built
 
@@ -136,30 +164,22 @@ Checked against `src/app/qt`, `tests/system/accessibility_test.cpp` and
   Ctrl+Enter on the colours screen; P, H, Page Up and Page Down on the solve
   screen; Esc on Solve, Complete and Home (Solve has no "leave" to say it with:
   its only way out is the rescan button).
-- **Marks on the cube colours**, and the retuned swatches: `Theme.qml` still
-  draws the old six (orange and green 5.4 apart under protanopia), and the dots
-  on the scan screen are still yellow, then green. `settings.marks` is a string
-  with nothing behind it.
-- **Text size.** Sizes are pixels in the QML. Nothing reads the system's text
-  size, and Settings has no row for it; nothing tests a larger text size. Qt 6.12
-  has no cross-platform text scale to read (`QStyleHints` and
-  `QAccessibilityHints` give the colour scheme, the contrast preference and the
-  motion preference only), and nothing in the Windows plugin refers to the
-  "Text size" setting. What a phone's own scale does to `QGuiApplication::font()`
-  is not used either: every size in the screens is a pixel count that would have
-  to be multiplied (127 of them across the screens and widgets when this was written).
-- **The contrast gate on the screens.** `check_tokens.py` passes for
-  `tokens.json`, but `Theme.qml` is still the legacy palette (the brand red
-  `#EC3013` as text, `inkMuted(0.55)`), which the design says misses 4.5:1. The
-  figures in this page describe the tokens, not what the screens draw. A
-  switched-off button is the exception: it is drawn in the tokens' own colours
-  (see Built).
+- **Marks on by default, everywhere a cube is drawn, with a switch**, and the
+  retuned swatches: `Theme.qml` still draws the old six (orange and green 5.4
+  apart under protanopia). `settings.marks` is a string with nothing behind it.
+- **Text size off iOS, past 1.35, and the app's own setting.** Qt 6.12 has no
+  cross-platform text scale to read, so each platform needs its own
+  implementation of `interfaces/accessibility.hpp`; only iOS has one.
+- **The rest of the palette.** Words and filled buttons are in the tokens'
+  colours (see Built); hairlines, outlines, washes and the cube are not, and
+  nothing measures what the screens draw but the switched-off button's test.
 - **Describing the cube, reading turns aloud, durations spoken as durations**
   (the solved screen says "62 turns · 12:40"), **the chips read out as nine
   colours**, **a quarter-turn's direction by side** (the solve screen says
   clockwise or anticlockwise as the person looks at the side, not "to the
   left").
-- **Target sizes of 48 px** are not measured; many buttons are 30 to 44 high.
+- **Target sizes of 48 px.** The system tests hold 44 (Apple's minimum); many
+  buttons are drawn 30 to 44 high.
 
 ### Not tried
 

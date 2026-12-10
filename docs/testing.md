@@ -1205,13 +1205,14 @@ at once measured seven times slower each than one. `CUBEULATOR_WEB_WORKERS`
 raises it on a machine with cores to spare.
 
 **Known today.** A few cases say what is true now and are marked "EXPECTED TO
-CHANGE", as in `tests/system/known_today_test.cpp`: a toggle's label does not answer a press (only its box does), and a chosen
-language still shows English where its catalogue's entries are unfinished. They fail
-when the app is fixed, which is the prompt to update them. (The keyboard case was
-one until the controls became Tab stops: `input.spec.mjs` now says Tab reaches them in
-order and comes round, Enter presses one, and Escape goes back from Settings. The web
-contexts also say `reducedMotion: 'no-preference'`, for the reason in "Motion is pinned
-to full" above.)
+CHANGE", as in `tests/system/known_today_test.cpp`: a chosen language still shows
+English where its catalogue's entries are unfinished. They fail when the app is fixed,
+which is the prompt to update them. (The keyboard case was one until the controls
+became Tab stops: `input.spec.mjs` now says Tab reaches them in order and comes round,
+Enter presses one, and Escape goes back from Settings. The toggle case was one until
+the whole line took the press: `settings.spec.mjs` now says so. The web contexts also
+say `reducedMotion: 'no-preference'`, for the reason in "Motion is pinned to full"
+above.)
 
 `settings.spec.mjs` attaches a picture of the settings and launch screens in
 each of German, French and Spanish to its report. A passing test's attachments
@@ -1355,6 +1356,17 @@ switch in the real window (`tests/i18n/system/language_test.cpp`, tagged
 has, and are part of the app build, so a `CUBEULATOR_BUILD_APP=OFF` configure
 has none of them. What each one is for, and what to do when it fails, is in
 [Translations](i18n.md).
+
+The same layout checks run at the largest text size the app follows
+(`ctest -L larger-text`: every converted screen, in English and German), and the
+scan screen's guidance and the solve screen on a phone are held at both sizes.
+A screen added to the list of converted screens is held at both without more
+work. What a phone's own accessibility settings change - text size, a mark on
+each colour, a dialog that hides what is under it from a screen reader,
+VoiceOver's gestures, a press area of 44 points - is in
+`tests/system/accessibility_test.cpp`, which sets the properties of `Theme` that
+the iOS implementation would. The iOS implementation itself
+(`platform/ios/accessibility_ios.mm`) is compiled by CI and run by no test.
 
 ## Coverage gate
 

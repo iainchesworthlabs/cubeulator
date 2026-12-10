@@ -37,6 +37,9 @@ Item {
     // as wide as the label, as before. A block button is as wide as it is
     // given, and wraps the same way.
     property real maxWidth: -1
+    // How far the label follows the device's text size. As far as everything
+    // else does, unless the screen has a row that has to stay one row.
+    property real textScale: Theme.textScale
 
     readonly property bool hasTrailing: root.trailingIcon !== "" || root.trailingSlot
     readonly property real chrome: (root.leadingIcon ? 26 : 0) + (root.hasTrailing ? 26 : 0) + Theme.space6
@@ -104,7 +107,7 @@ Item {
         id: face
         anchors.fill: parent
         color: !root.enabled ? Theme.surface
-             : root.primary ? (mouse.pressed ? Theme.accent700 : (mouse.containsMouse ? Theme.accent600 : Theme.accent))
+             : root.primary ? (mouse.pressed ? Theme.accentFillPress : (mouse.containsMouse ? Theme.accentFillHover : Theme.accentFill))
              : root.plated ? Qt.rgba(0.08, 0.075, 0.07, mouse.containsMouse ? 0.9 : 0.78)
              : root.secondary ? (mouse.containsMouse ? Theme.inkMuted(0.07) : "transparent")
              : (mouse.containsMouse ? Qt.rgba(0.925, 0.188, 0.075, 0.10) : "transparent")
@@ -139,7 +142,7 @@ Item {
             name: root.leadingIcon
             width: 16; height: 16
             anchors.verticalCenter: parent.verticalCenter
-            color: !root.enabled ? Theme.inkDisabled : (root.ghost ? Theme.accent : root.plainInk)
+            color: !root.enabled ? Theme.inkDisabled : (root.ghost ? Theme.accentOnPage : root.plainInk)
         }
 
         Text {
@@ -150,10 +153,10 @@ Item {
             text: root.text
             font.family: Theme.fontHeading
             font.weight: Font.ExtraBold
-            font.pixelSize: 14
+            font.pixelSize: Math.round(14 * root.textScale)
             anchors.verticalCenter: parent.verticalCenter
             color: !root.enabled ? Theme.inkDisabled
-                 : root.primary ? Theme.paper : (root.ghost ? Theme.accent : root.plainInk)
+                 : root.primary ? Theme.accentInk : (root.ghost ? Theme.accentOnPage : root.plainInk)
             // As wide as it is, up to the room the button leaves it; past that
             // it wraps, at a word if it can and inside a word if it must, so
             // that nothing is ever wider than the box. (Before the button has
@@ -175,7 +178,7 @@ Item {
                 visible: root.trailingIcon !== ""
                 anchors.fill: parent
                 name: root.trailingIcon
-                color: !root.enabled ? Theme.inkDisabled : (root.primary ? Theme.paper : root.plainInk)
+                color: !root.enabled ? Theme.inkDisabled : (root.primary ? Theme.accentInk : root.plainInk)
             }
         }
     }
@@ -187,14 +190,22 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         anchors.right: parent.right
         anchors.rightMargin: Theme.space4
-        color: !root.enabled ? Theme.inkDisabled : (root.primary ? Theme.paper : root.plainInk)
+        color: !root.enabled ? Theme.inkDisabled : (root.primary ? Theme.accentInk : root.plainInk)
     }
 
     FocusRing { overCamera: root.overCamera }
 
+    // A finger needs 44 points each way to hit (Apple's minimum), and several
+    // buttons are drawn smaller than that where a screen has little room: what
+    // takes a press reaches past the edge of those, without changing how any of
+    // them looks.
     MouseArea {
         id: mouse
         anchors.fill: parent
+        anchors.topMargin: -Math.max(0, (44 - root.height) / 2)
+        anchors.bottomMargin: anchors.topMargin
+        anchors.leftMargin: -Math.max(0, (44 - root.width) / 2)
+        anchors.rightMargin: anchors.leftMargin
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()

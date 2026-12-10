@@ -76,6 +76,7 @@ platform's fragment. Every other CMake file reads what the fragment declared:
 | Keep awake, process identity, window traits (desktop shell) | `cube_platform_configure_desktop_shell()` adds `platform/<name>/desktop_shell_<name>.cpp` (`posix/desktop_shell_mobile.cpp` on a phone and in the browser), behind `interfaces/desktop_shell.hpp` | `src/app/CMakeLists.txt` (`cube_app_desktop`), `src/app/desktop/` |
 | The app as an installable program (file name, version resource or bundle, install rules, Qt deployment) | `cube_platform_configure_desktop_app()`, which includes `packaging/<name>/ConfigureApp.cmake` | `cmake/DesktopPackaging.cmake` |
 | Where the licence and notices install | `CUBEULATOR_PLATFORM_NOTICES_DIR` | `cmake/ThirdPartyNotices.cmake` |
+| What the device asks for so the app can be used, where Qt does not say, and the screen reader's gestures (`interfaces/accessibility.hpp`: `ios/accessibility_ios.mm`, `detail/accessibility_none.cpp` elsewhere) | the file named in `CUBEULATOR_PLATFORM_SOURCES` | `src/app/qt/SystemTheme.cpp`, `src/app/qt/ScreenReader.cpp` |
 
 The full contract is the header comment of `cmake/Platform.cmake`, and
 `cmake/PlatformContract.cmake` lists its variables and hooks; a fragment that

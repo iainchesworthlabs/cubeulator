@@ -24,6 +24,8 @@ Column {
     // Whether the cube is one that is reduced to a 3x3 first, so that the methods
     // are for the 3x3 it becomes ("Finish with").
     property bool core: false
+    // The most the three labels grow with the device's text size.
+    property real maxTextScale: Theme.maxTextScale
     signal selected(int method)
 
     width: parent ? parent.width : 0
@@ -51,7 +53,7 @@ Column {
         width: parent.width
         text: qsTrId("solve.method.finishWith")
         wrapMode: Text.WordWrap
-        font.family: Theme.fontHeading; font.pixelSize: 12
+        font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
         color: Theme.inkMuted(0.6)
     }
 
@@ -65,6 +67,7 @@ Column {
                 objectName: root.objectName !== "" ? root.objectName + "." + index : ""
                 height: 34
                 text: modelData
+                textScale: Math.min(Theme.textScale, root.maxTextScale)
                 enabled: root.choosable
                 variant: index === root.current ? "primary" : "secondary"
                 checkable: true
@@ -83,7 +86,7 @@ Column {
         width: parent.width
         text: root.notes[root.current] !== undefined ? root.notes[root.current] : ""
         wrapMode: Text.WordWrap
-        font.family: Theme.fontHeading; font.pixelSize: 12
+        font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
         color: Theme.inkMuted(0.6)
     }
 }
