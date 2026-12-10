@@ -155,14 +155,31 @@ TEST_CASE("a learner who is read to hears new words as they come", "[learn][spee
     settle();
     CHECK(Page::voice().said == QStringList{kWords, kMore});
     CHECK(page.label() == qtTrId("learn.speak.stop"));
+}
 
-    // And on coming back to a screen.
+TEST_CASE("words that are covered stop, and do not start over by themselves", "[learn][speech]") {
+    Page page;
+    page.press();
+    REQUIRE(Page::voice().speaking());
+
+    // A panel over the lesson, and closed again.
     page.speak().setVisible(false);
     settle();
     CHECK_FALSE(Page::voice().speaking());
     page.speak().setVisible(true);
     settle();
-    CHECK(Page::voice().said == QStringList{kWords, kMore, kMore});
+    CHECK(Page::voice().said == QStringList{kWords});
+    CHECK_FALSE(Page::voice().speaking());
+    CHECK(Page::speech().wanted());
+
+    // Words that changed while they were covered are new, and are read.
+    page.speak().setVisible(false);
+    page.speak().setProperty("words", kMore);
+    settle();
+    CHECK(Page::voice().said == QStringList{kWords});
+    page.speak().setVisible(true);
+    settle();
+    CHECK(Page::voice().said == QStringList{kWords, kMore});
 }
 
 TEST_CASE("a screen that is left stops being read", "[learn][speech]") {

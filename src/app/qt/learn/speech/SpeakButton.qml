@@ -9,10 +9,11 @@ import Cubeulator
 // is not.
 //
 // Nothing talks until someone presses one. From then on the learner has asked to
-// be read to (ReadAloud.wanted, kept on their card), and each of these reads its
-// words when they come up or change. Pressing one while it is reading stops it,
-// and the learner is no longer read to. Words that go off the screen stop being
-// read.
+// be read to (ReadAloud.wanted, kept on their card), and each of these reads
+// new words as they come up. Pressing one while it is reading stops it, and the
+// learner is no longer read to. Words that go off the screen stop being read,
+// and are not read again by themselves when they come back: a lesson would
+// start over every time its help was closed.
 Item {
     id: root
 
@@ -35,9 +36,10 @@ Item {
         if (reading)
             ReadAloud.stop();
     }
-    // Reads words that have just come up, to a learner who is read to.
+    // Reads words that have just come up, to a learner who is read to, unless
+    // this button has read them already.
     function offer() {
-        if (visible && ReadAloud.wanted && words !== "" && !reading)
+        if (visible && ReadAloud.wanted && words !== "" && words !== said)
             read();
     }
 
