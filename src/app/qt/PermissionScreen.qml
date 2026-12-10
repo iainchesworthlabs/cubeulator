@@ -18,8 +18,8 @@ Rectangle {
     // Entering the screen says what it is, and Esc is "Not now".
     focus: true
     Component.onCompleted: forceActiveFocus()
-    Keys.onEscapePressed: AppState.goLaunch()
-    Keys.onBackPressed: AppState.goLaunch()
+    Keys.onEscapePressed: AppState.declinePermission()
+    Keys.onBackPressed: AppState.declinePermission()
     Accessible.role: Accessible.Pane
     Accessible.name: root.titleWords
     // The answer to the system's prompt arrives while the person is looking at
@@ -116,7 +116,7 @@ Rectangle {
             AppButton {
                 width: parent.width; height: 40; variant: "ghost"
                 objectName: "permission.notNow"; text: qsTrId("permission.notNow")
-                onClicked: AppState.goLaunch()
+                onClicked: AppState.declinePermission()
             }
         }
     }
@@ -164,7 +164,7 @@ Rectangle {
                     onClicked: CameraPermission.request()
                 }
                 AppButton { visible: root.denied; height: 46; variant: "ghost"; objectName: "permission.openSettings"; text: qsTrId("common.openDeviceSettings"); onClicked: CameraPermission.openSettings() }
-                AppButton { height: 46; variant: "secondary"; objectName: "permission.notNow"; text: qsTrId("permission.notNow"); onClicked: AppState.goLaunch() }
+                AppButton { height: 46; variant: "secondary"; objectName: "permission.notNow"; text: qsTrId("permission.notNow"); onClicked: AppState.declinePermission() }
             }
         }
 

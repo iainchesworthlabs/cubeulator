@@ -587,3 +587,13 @@ if(CUBEULATOR_BUILD_APP AND TARGET cube_app_desktop)
     catch_discover_tests(cube_desktop_tests DISCOVERY_MODE PRE_TEST
         WORKING_DIRECTORY "$<TARGET_FILE_DIR:cube_desktop_tests>")
 endif()
+
+# --- Teaching mode (tests/learn, one folder per package) -------------------
+# Each folder's files.cmake adds its tests to the binaries above, so that the
+# packages of docs/design/teaching/plan.md add tests without editing this file.
+# After the system tests' directory, whose target it adds to.
+if(CUBEULATOR_BUILD_APP)
+    foreach(_part IN ITEMS common cards path art speech cube check help drill)
+        include("${CMAKE_CURRENT_SOURCE_DIR}/learn/${_part}/files.cmake")
+    endforeach()
+endif()

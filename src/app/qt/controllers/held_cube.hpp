@@ -119,6 +119,12 @@ public:
     [[nodiscard]] QString wrongSide() const;
     [[nodiscard]] bool moveHidden() const noexcept { return move_hidden_; }
 
+    // Whether this one acts on what the camera sees. There is one camera and two
+    // of these, the solve screen's and the lessons', and only the one whose
+    // screen has the camera may (AppControllers). On unless set off.
+    void setActive(bool active);
+    [[nodiscard]] bool active() const noexcept { return active_; }
+
     // The developer diagnostics channel (docs/diagnostics.md), or none. While
     // it is on, each change in what a frame says is written as a `held`
     // record; this replaces the CUBE_HELD_LOG file.
@@ -197,6 +203,7 @@ private:
     DirectScan& scan_;
     SolveController& solve_;
     Diagnostics* diagnostics_ = nullptr;
+    bool active_ = true;
 
     cube::solver::Hold hold_ = cube::solver::kStatedHold;
     bool seen_ = false;

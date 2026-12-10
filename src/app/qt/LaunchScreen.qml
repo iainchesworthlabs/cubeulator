@@ -44,8 +44,10 @@ Rectangle {
         }
 
         Item {
+            id: cubeRoom
             width: parent.width
-            height: root.height - 360
+            // What the name and the buttons under it leave.
+            height: root.height - 412
             // Only the layout that is on show has a cube: the other was built
             // and never drawn, and a cube costs more to make than the rest of
             // the screen put together.
@@ -53,7 +55,9 @@ Rectangle {
                 active: root.menuDrawn && !root.wide
                 anchors.centerIn: parent
                 sourceComponent: Cube3DView {
-                    width: 190; height: 190
+                    // Smaller where the window is short, so that it does not
+                    // sit over the buttons.
+                    width: Math.min(190, cubeRoom.height); height: width
                     shaderStyle: SettingsState.shaderStyleIndex
                     autoRotate: SettingsState.cubeAutoRotate
                     autoRotateSpeed: SettingsState.rotateSpeedValue
@@ -73,6 +77,12 @@ Rectangle {
                 variant: "primary"; block: true
                 objectName: "launch.startScan"; text: qsTrId("home.scan"); trailingIcon: "chevron-right"
                 onClicked: AppState.beginScan()
+            }
+            AppButton {
+                width: parent.width; height: 44
+                variant: "secondary"; block: true
+                objectName: "launch.learn"; text: qsTrId("learn.home"); trailingIcon: "chevron-right"
+                onClicked: AppState.openLearn()
             }
             AppButton {
                 width: parent.width; height: 44
@@ -186,6 +196,7 @@ Rectangle {
                         objectName: "launch.startScan"; text: qsTrId("home.scan"); trailingIcon: "chevron-right"
                         onClicked: AppState.beginScan()
                     }
+                    AppButton { objectName: "launch.learn"; height: 46; variant: "secondary"; text: qsTrId("learn.home"); onClicked: AppState.openLearn() }
                     AppButton { objectName: "launch.other"; height: 46; variant: "secondary"; text: qsTrId("home.other"); onClicked: AppState.openEntry() }
                     AppButton { objectName: "launch.solveHistory"; height: 46; variant: "secondary"; text: qsTrId("home.history"); onClicked: AppState.openHistory() }
                 }

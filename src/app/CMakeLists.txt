@@ -278,6 +278,18 @@ if(CUBEULATOR_BUILD_APP)
 endif()
 
 # ---------------------------------------------------------------------------
+# Teaching mode (docs/design/teaching/plan.md). Each folder under qt/learn/
+# belongs to one package of the plan and lists its own files in its own
+# files.cmake - C++ onto cube_app_controllers, QML onto cube_app_qml - so that a
+# package adds files without editing this one.
+# ---------------------------------------------------------------------------
+if(CUBEULATOR_BUILD_APP)
+    foreach(_part IN ITEMS common cards path art speech cube check help drill)
+        include("${CMAKE_CURRENT_SOURCE_DIR}/qt/learn/${_part}/files.cmake")
+    endforeach()
+endif()
+
+# ---------------------------------------------------------------------------
 # cube_app_i18n - the translations plumbing (E2b, docs/i18n.md). Own block,
 # appended: nothing above is touched.
 #

@@ -74,6 +74,16 @@ flowchart TD
     about --> licences[licences]
     about --> privacy[privacy]
     help --> firstrun
+
+    home -- Learn --> who{Whose device?}
+    who -- shared, several people --> learners[learners]
+    who -- otherwise --> learn[learn]
+    learners --> learn
+    learn --> lesson[lesson]
+    lesson -- Check my cube --> check[check]
+    lesson -- Help --> hint[hint]
+    lesson -- Practise this --> drill[drill]
+    lesson -- cube not far enough --> comeback[comeback]
 ```
 
 Settings and Help can also be opened from the scan screen's **More** sheet
@@ -319,6 +329,69 @@ Lane: experience. Spec: `screens/help.md`.
 | `help.cubes` | Which cubes work and which do not | Back |
 | `help.notation` | The letters, for anyone who has switched them on | Back |
 | `help.keys` | Keyboard keys. Desktop only | Back |
+
+### learners
+
+Teaching mode (`teaching/README.md`). Lane: experience. Spec: `screens/learners.md`.
+
+| id | when | leaves to |
+|---|---|---|
+| `learners.cards` | **Learn** on a device several people share, with more than one card | A card or **Carry on** > `learn.path`. Back > `home.*` |
+
+### learn
+
+Teaching mode. Lane: experience. Spec: `screens/learn.md`.
+
+| id | when | leaves to |
+|---|---|---|
+| `learn.path` | The lessons of a course in order, ticked, current and to do | A lesson > `lesson.default`. Back > `home.*` |
+
+### lesson
+
+Teaching mode. Lane: experience. Spec: `screens/lesson.md`.
+
+| id | when | leaves to |
+|---|---|---|
+| `lesson.default` | A lesson is open: its words, a picture and the cube | **Check my cube** > `check.looking`. **Help** > `hint.which-piece`. **Practise this** > `drill.on-screen`. A cube that is not far enough along > `comeback.offer`. Back > `learn.path` |
+
+### check
+
+Teaching mode, over a lesson. Lane: scan. Spec: `screens/check.md`.
+
+| id | when | leaves to |
+|---|---|---|
+| `check.looking` | The camera is reading the learner's cube | Becomes one of the four answers below. Back > `lesson.default` |
+| `check.done` | The cube has what the lesson makes | The next lesson, or `learn.path` |
+| `check.nearly` | Something of this lesson is still to do; that piece is lit | `lesson.default`, or **Help** > `hint.which-piece` |
+| `check.earlier-broke` | Something from an earlier lesson came undone, and is named | Help putting it back, or `lesson.default` |
+| `check.unseen` | The camera could not read the cube | Try again > `check.looking`. **I've done it** ticks the lesson |
+
+### hint
+
+Teaching mode, over a lesson. Lane: experience. Spec: `screens/hint.md`.
+
+| id | when | leaves to |
+|---|---|---|
+| `hint.which-piece` | **Help** once: the piece to work on is lit | **Help** again > `hint.idea`. Back > `lesson.default` |
+| `hint.idea` | **Help** twice: a sentence and a drawing | **Show me** > `hint.show-me`. Back > `lesson.default` |
+| `hint.show-me` | The exact turns, one at a time, with the camera following | Next turn. Back > `lesson.default` |
+
+### drill
+
+Teaching mode, over a lesson. Lane: experience. Spec: `screens/drill.md`.
+
+| id | when | leaves to |
+|---|---|---|
+| `drill.on-screen` | Practising one skill on the cube on screen | Solving it sets up another. Back > `lesson.default`, nothing lost |
+| `drill.real-cube` | The same on a real cube, after a few set-up turns from solved | The same |
+
+### comeback
+
+Teaching mode, over a lesson. Lane: experience. Spec: `screens/comeback.md`.
+
+| id | when | leaves to |
+|---|---|---|
+| `comeback.offer` | The lesson needs a cube further along than the one in hand | Warm up, be taken there, or use the cube on screen. Back > `learn.path` |
 
 ## Interruptions
 

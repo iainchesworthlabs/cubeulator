@@ -14,6 +14,27 @@
 
 namespace cube::systest {
 
+namespace {
+
+// What MoreReach has added. In functions, so that it exists whenever the first
+// file's MoreReach is made.
+std::vector<ScreenDef>& added_screens() {
+    static std::vector<ScreenDef> screens;
+    return screens;
+}
+
+std::vector<StateDef>& added_states() {
+    static std::vector<StateDef> states;
+    return states;
+}
+
+}  // namespace
+
+MoreReach::MoreReach(std::vector<ScreenDef> screens, std::vector<StateDef> states) {
+    added_screens().insert(added_screens().end(), screens.begin(), screens.end());
+    added_states().insert(added_states().end(), states.begin(), states.end());
+}
+
 // ---------------------------------------------------------------------------
 // The inventory. Screens are what Main.qml routes to; states are what a person
 // would tell apart on them. Each state is a predicate over properties the app
@@ -21,7 +42,7 @@ namespace cube::systest {
 // ---------------------------------------------------------------------------
 
 const std::vector<ScreenDef>& screen_inventory() {
-    static const std::vector<ScreenDef> screens = {
+    static const std::vector<ScreenDef> own = {
         {"launch", "LaunchScreen.qml", ""},
         {"permission", "PermissionScreen.qml",
          "no control leads here on a desktop: AppState.beginScan() skips it unless the platform is "
@@ -37,6 +58,11 @@ const std::vector<ScreenDef>& screen_inventory() {
         {"complete", "CompleteScreen.qml", ""},
         {"solution", "SolutionScreen.qml", ""},
     };
+    static const std::vector<ScreenDef> screens = []() {
+        std::vector<ScreenDef> all = own;
+        all.insert(all.end(), added_screens().begin(), added_screens().end());
+        return all;
+    }();
     return screens;
 }
 
@@ -93,7 +119,7 @@ namespace {
 }  // namespace
 
 const std::vector<StateDef>& state_inventory() {
-    static const std::vector<StateDef> states = {
+    static const std::vector<StateDef> own = {
         {"launch", "idle", [](App& a) { return a.screen() == "launch"; }, ""},
 
         {"permission", "asking", [](App& a) { return a.screen() == "permission"; }, ""},
@@ -236,6 +262,11 @@ const std::vector<StateDef>& state_inventory() {
         {"solution", "playing", [](App& a) { return solution_state(a) == "playing"; }, ""},
         {"solution", "end", [](App& a) { return solution_state(a) == "end"; }, ""},
     };
+    static const std::vector<StateDef> states = []() {
+        std::vector<StateDef> all = own;
+        all.insert(all.end(), added_states().begin(), added_states().end());
+        return all;
+    }();
     return states;
 }
 

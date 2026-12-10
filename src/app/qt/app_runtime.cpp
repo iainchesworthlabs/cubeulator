@@ -8,6 +8,7 @@
 
 #include <QCoreApplication>
 #include <QGuiApplication>
+#include <QLocale>
 #include <QQuickWindow>
 
 #include <utility>
@@ -31,7 +32,14 @@ void AppRuntime::wire() {
     // A GUI application exists by now: the controllers' timers and the engine
     // need one as well.
     CUBE_ZONE_SCOPED_N("app.i18n_install");
-    cube::i18n::install(*qobject_cast<QGuiApplication*>(QCoreApplication::instance()), engine_);
+    cube::i18n::LanguageManager* languages =
+        cube::i18n::install(*qobject_cast<QGuiApplication*>(QCoreApplication::instance()), engine_);
+    // Read aloud speaks the app's language, which is the default locale once the
+    // manager has switched to it.
+    QObject::connect(languages, &cube::i18n::LanguageManager::currentLanguageChanged,
+                     &controllers_.readAloud,
+                     [this]() { controllers_.readAloud.setLanguage(QLocale()); });
+    controllers_.readAloud.setLanguage(QLocale());
 }
 
 bool AppRuntime::load() {

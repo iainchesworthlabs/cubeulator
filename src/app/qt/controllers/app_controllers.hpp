@@ -10,6 +10,14 @@
 #include "controllers/held_cube.hpp"
 #include "controllers/platform_facts.hpp"
 #include "controllers/solve_history.hpp"
+#include "learn/cards/learner_store.hpp"
+#include "learn/check/lesson_check.hpp"
+#include "learn/common/lesson_camera.hpp"
+#include "learn/common/lesson_parts.hpp"
+#include "learn/drill/lesson_drill.hpp"
+#include "learn/help/lesson_help.hpp"
+#include "learn/path/learn_controller.hpp"
+#include "learn/speech/read_aloud.hpp"
 #include "solve_controller.hpp"
 
 #include <filesystem>
@@ -67,9 +75,31 @@ struct AppControllers {
     // hands a valid one to the solve controller.
     ColourEntry colours{solve, &directScan};
 
+    // ---- teaching mode (docs/design/teaching) ----------------------------
+    // The people learning on this device, and what the Learn screens are about.
+    LearnerStore learners;
+    LearnController learn{learners};
+    // The camera while a lesson has it.
+    LessonCamera lessonCamera{directScan};
+    // The lessons' own solve and hold, for showing turns and following them.
+    // Not the two above: a lesson would replace the person's solve with its own
+    // and write it into their history.
+    SolveController lessonSolve;
+    HeldCube lessonHeld{directScan, lessonSolve};
+    ReadAloud readAloud;
+    // Behind the lesson's panels.
+    LessonCheck lessonCheck{lessonParts()};
+    LessonHelp lessonHelp{lessonParts()};
+    LessonDrill lessonDrill{lessonParts()};
+
 private:
+    [[nodiscard]] LessonParts lessonParts() {
+        return {learn, lessonCamera, directScan, lessonSolve, lessonHeld};
+    }
     // What both constructors do once the members are there.
     void wire();
+    // Keeps the lessons' use of the camera apart from the solve screen's.
+    void wireLessons();
     // Connects the diagnostics channel to the controllers that write to it
     // and gathers their state for a snapshot.
     void wireDiagnostics();
