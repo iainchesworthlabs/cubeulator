@@ -486,7 +486,11 @@ Rectangle {
         // Every size has the preview: the cube in the hand, with a dot on each sticker of the
         // side the camera has found. (Only a 3x3 is followed from it, see cameraWords.)
         readonly property bool cameraOn: AppState.solveCamera
-        readonly property real insetWidth: root.wide ? 184 : 124
+        // Wide, the preview is 184, but gives way down to 124 where the stage
+        // is too narrow for it and the words beside it (an iPad mini held
+        // upright): squeezed, the words run to more lines than they are given.
+        readonly property real insetWidth: root.wide
+            ? Math.max(124, Math.min(184, width - labelMax - 3 * corner)) : 124
         readonly property real insetHeight: Math.round(insetWidth * 3 / 4)
         // The label's column, and the words wrap in it. Room is kept for
         // the words at three lines, the most there are of them at this
