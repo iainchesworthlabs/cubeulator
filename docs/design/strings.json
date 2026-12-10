@@ -783,6 +783,17 @@
   "learn.speak.button": ["Read aloud", "Button beside a lesson's words. The device's own voice reads them."],
 
   "learn.cube.title": ["Cube on screen", "What a screen reader calls the cube on screen that the learner can turn."],
+  "learn.cube.hint": ["Swipe a layer to turn it.", "Small line under the cube on screen. Swipe means to drag a finger (or the mouse) across part of the cube. A layer is one slice of the cube, such as the whole top row of pieces, which turns together. Keep it short: it shares the line with a button."],
+  "learn.cube.keys": ["Keys: U D L R F B. Shift: the other way.", "Small line under the cube on screen while a keyboard is on it. The six letters are the keys to press and are not translated. Keep it very short."],
+  "learn.cube.help": ["Swipe a layer to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube.", "What a screen reader says about the cube on screen: how to turn it. The six letters are keys and are not translated."],
+  "learn.cube.middle": ["The middle stays put. Swipe along an edge.", "Said under the cube on screen when someone swipes the middle layer, which does not turn: they should swipe one of the layers at an edge of the cube instead."],
+  "learn.cube.twice": ["%1 twice", "A turn made two times over. %1 is a turn as learn.say.* words it, such as 'top left'."],
+  "learn.cube.buttons": ["Buttons", "Button under the cube on screen. Shows a button for every turn, for someone who cannot swipe."],
+  "learn.cube.buttons.show": ["Show turn buttons", "What a screen reader calls learn.cube.buttons while the turn buttons are hidden."],
+  "learn.cube.buttons.hide": ["Hide turn buttons", "What a screen reader calls learn.cube.buttons while the turn buttons are on show."],
+  "learn.cube.buttons.title": ["Turn buttons", "Heading of the panel of buttons that turn the cube on screen, one for every turn."],
+  "learn.cube.say.backClockwise": ["back clockwise", "A turn of the side facing away, said like the phrases of learn.say.*. Clockwise as seen from the front, not from behind."],
+  "learn.cube.say.backAnticlockwise": ["back anticlockwise", "See learn.cube.say.backClockwise. US: 'counterclockwise'."],
 
   "learn.check.title": ["Check my cube", "Button on a lesson. The learner shows the camera their cube and the app says how they got on."],
   "learn.check.done.whiteCross": ["That's your white cross. Brilliant.", "What the app says when the check finds the lesson done. This one is for the white cross."],
