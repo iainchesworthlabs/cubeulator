@@ -38,6 +38,7 @@ set(CUBEULATOR_PLATFORM_QT_ARCH_DIRS gcc_64)
 set(CUBEULATOR_PLATFORM_NOTICES_DIR "share/doc/cubeulator")
 
 set(CUBEULATOR_PLATFORM_SOURCES
+    platform/detail/accessibility_none.cpp
     platform/linux/camera_linux.cpp
     platform/linux/graphics_probe_linux.cpp
     platform/linux/paths_linux.cpp

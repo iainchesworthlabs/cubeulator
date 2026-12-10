@@ -1356,6 +1356,17 @@ has, and are part of the app build, so a `CUBEULATOR_BUILD_APP=OFF` configure
 has none of them. What each one is for, and what to do when it fails, is in
 [Translations](i18n.md).
 
+The same layout checks run at the largest text size the app follows
+(`ctest -L larger-text`: every converted screen, in English and German), and the
+scan screen's guidance and the solve screen on a phone are held at both sizes.
+A screen added to the list of converted screens is held at both without more
+work. What a phone's own accessibility settings change - text size, a mark on
+each colour, a dialog that hides what is under it from a screen reader,
+VoiceOver's gestures, a press area of 44 points - is in
+`tests/system/accessibility_test.cpp`, which sets the properties of `Theme` that
+the iOS implementation would. The iOS implementation itself
+(`platform/ios/accessibility_ios.mm`) is compiled by CI and run by no test.
+
 ## Coverage gate
 
 CI's `Coverage (Linux, GCC)` job builds the `linux-gcc-coverage` preset (which

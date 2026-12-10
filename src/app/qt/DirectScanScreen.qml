@@ -173,8 +173,11 @@ Item {
                 width: Math.round(Math.max(8, 42 / root.size)); height: width; radius: width / 2
                 x: root.frameLeft + point.x * root.frameScale - width / 2
                 y: root.frameTop + point.y * root.frameScale - height / 2
-                color: DirectScan.reading ? root.good : "#FFD21F"
-                border.color: "#141312"; border.width: 2
+                // Where colour is not to be the only sign: a ring while the
+                // side is only seen, a disc while it counts.
+                readonly property bool hollow: Theme.colourMarks && !DirectScan.reading
+                color: hollow ? "transparent" : (DirectScan.reading ? root.good : "#FFD21F")
+                border.color: hollow ? "#FFD21F" : "#141312"; border.width: hollow ? 3 : 2
             }
         }
 
@@ -228,7 +231,7 @@ Item {
                 width: parent.width
                 wrapMode: Text.WordWrap
                 color: root.complete ? root.good : "#F3F2F2"
-                font.family: Theme.fontHeading; font.pixelSize: 24; font.weight: Font.DemiBold
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(24); font.weight: Font.DemiBold
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
                 Behavior on color { enabled: !Theme.reducedMotion; ColorAnimation { duration: 220 } }
@@ -239,7 +242,7 @@ Item {
                 text: root.guidance
                 wrapMode: Text.WordWrap
                 color: DirectScan.conflicted || DirectScan.cameraError !== "" ? "#FFB347" : "#D9D6D4"
-                font.family: Theme.fontHeading; font.pixelSize: 15
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
             }
         }
     }
@@ -267,7 +270,7 @@ Item {
             Text {
                 text: qsTrId("scan.dev.recording").arg(DirectScan.recordingRoot)
                 color: "#F3F2F2"
-                font.family: Theme.fontMono; font.pixelSize: 12
+                font.family: Theme.fontMono; font.pixelSize: Theme.px(12)
             }
         }
     }

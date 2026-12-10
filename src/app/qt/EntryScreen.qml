@@ -97,7 +97,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: qsTrId("entry.title")
                     wrapMode: Text.Wrap
-                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
                     color: Theme.ink
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
@@ -115,7 +115,7 @@ Rectangle {
                 Text {
                     text: qsTrId("entry.size.label")
                     font.capitalization: Font.AllUppercase
-                    font.family: Theme.fontHeading; font.pixelSize: 11; font.letterSpacing: 1.4
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); font.letterSpacing: 1.4
                     color: Theme.inkMuted(0.6)
                 }
                 Flow {
@@ -145,7 +145,7 @@ Rectangle {
                     width: parent.width
                     text: qsTrId("entry.size.camera")
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 13
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                     color: Theme.inkMuted(0.65)
                 }
             }
@@ -160,7 +160,7 @@ Rectangle {
                 Text {
                     text: qsTrId("entry.scramble.label")
                     font.capitalization: Font.AllUppercase
-                    font.family: Theme.fontHeading; font.pixelSize: 11; font.letterSpacing: 1.4
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); font.letterSpacing: 1.4
                     color: Theme.inkMuted(0.6)
                 }
 
@@ -186,7 +186,7 @@ Rectangle {
                         color: Theme.ink
                         selectionColor: Theme.accent
                         selectedTextColor: Theme.paper
-                        font.family: Theme.fontMono; font.pixelSize: 15
+                        font.family: Theme.fontMono; font.pixelSize: Theme.px(15)
                         // A letter is a move, not a word to be corrected.
                         inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
                                           | Qt.ImhPreferUppercase
@@ -218,8 +218,8 @@ Rectangle {
                     visible: root.problem !== null
                     text: root.problemWords
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 13; font.weight: Font.DemiBold
-                    color: Theme.accent
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(13); font.weight: Font.DemiBold
+                    color: Theme.accentOnPage
                 }
                 Text {
                     objectName: "entry.scramble.help"
@@ -227,7 +227,7 @@ Rectangle {
                     visible: root.problem === null
                     text: qsTrId("entry.scramble.help")
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 12
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                     color: Theme.inkMuted(0.6)
                 }
 

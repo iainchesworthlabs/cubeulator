@@ -30,6 +30,8 @@
 #include <cube/solver/solver.hpp>
 
 #include <QAccessible>
+#include <QFont>
+#include <QQmlApplicationEngine>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QRegularExpression>
@@ -161,6 +163,12 @@ void expect_every_control_is_named(App& app, const QString& where) {
     CHECK(pane->second.role == QAccessible::Pane);
     CHECK_FALSE(pane->second.name.trimmed().isEmpty());
 
+    // A dialog hides the screen under it from a reader, headings and controls
+    // alike, so that what is listed then is the dialog's own.
+    const QQuickItem* dialog =
+        where.contains("asking") ? app.find("history.deleteDialog") : nullptr;
+    CHECK((dialog != nullptr) == where.contains("asking"));
+
     // And it has a heading the reader can jump to.
     int headings = 0;
     for (const auto& [object, node] : tree) {
@@ -169,13 +177,19 @@ void expect_every_control_is_named(App& app, const QString& where) {
             ++headings;
         }
     }
-    CHECK(headings >= 1);
+    if (dialog == nullptr) {
+        CHECK(headings >= 1);
+    }
 
     int controls = 0;
     for (QQuickItem* control : app.visible_controls()) {
         const QString key = app.control_key(control);
         INFO("the control " << key.toStdString());
         const Stand stand = stand_for(tree, control);
+        if (dialog != nullptr && !dialog->isAncestorOf(control)) {
+            CHECK((stand.node == nullptr || !is_operable(stand.node->role)));
+            continue;
+        }
         if (is_decorative(key)) {
             // Not an operable thing to a reader: a picture that happens to move.
             CHECK((stand.node == nullptr || !is_operable(stand.node->role)));
@@ -1250,6 +1264,196 @@ TEST_CASE("less motion stops what loops on the finished screen",
     set_motion(app, "full");
     CHECK(looping() > 0);
     app.go("launch");
+}
+
+// ---- what a phone's own settings and gestures ask for ----------------------------
+
+namespace {
+
+// A property of Theme set as the device's settings would set it, and put back.
+class ThemeSet {
+public:
+    ThemeSet(App& app, const char* name, const QVariant& value)
+        : theme_(app.theme()), name_(name), before_(theme_.property(name)) {
+        REQUIRE(theme_.setProperty(name_, value));
+    }
+    ~ThemeSet() { theme_.setProperty(name_, before_); }
+    ThemeSet(const ThemeSet&) = delete;
+    ThemeSet& operator=(const ThemeSet&) = delete;
+    ThemeSet(ThemeSet&&) = delete;
+    ThemeSet& operator=(ThemeSet&&) = delete;
+
+private:
+    QObject& theme_;
+    const char* name_;
+    QVariant before_;
+};
+
+// How many items of the QML type `type` are on show under `from`.
+[[nodiscard]] int shown(const QQuickItem* from, const char* type) {
+    int count = 0;
+    for (const QQuickItem* child : from->childItems()) {
+        if (child->isVisible() && QByteArray(child->metaObject()->className()).startsWith(type)) {
+            ++count;
+        }
+        count += shown(child, type);
+    }
+    return count;
+}
+
+// What takes a press for `control`: itself, or the pointer area it holds.
+[[nodiscard]] const QQuickItem* press_area(const QQuickItem* control) {
+    if (control->inherits("QQuickMouseArea")) {
+        return control;
+    }
+    for (const QQuickItem* child : control->childItems()) {
+        if (child->inherits("QQuickMouseArea")) {
+            return child;
+        }
+    }
+    return nullptr;
+}
+
+// The first Text under `from`, or nullptr.
+[[nodiscard]] const QQuickItem* first_text(const QQuickItem* from) {
+    for (const QQuickItem* child : from->childItems()) {
+        if (child->inherits("QQuickText")) {
+            return child;
+        }
+        if (const QQuickItem* found = first_text(child); found != nullptr) {
+            return found;
+        }
+    }
+    return nullptr;
+}
+
+}  // namespace
+
+TEST_CASE("every control takes a press 44 points each way", "[system][accessibility]") {
+    const Layout layout = GENERATE(Layout::wide, Layout::narrow);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = App::fresh();
+        app.resize(size_for(layout));
+        int checked = 0;
+        each_screen(app, [&](const QString& where) {
+            for (QQuickItem* control : app.visible_controls()) {
+                const QQuickItem* area = press_area(control);
+                if (area == nullptr) {
+                    continue;  // a cube, which is dragged and not pressed
+                }
+                INFO(app.control_key(control).toStdString() << " on " << where.toStdString());
+                CHECK(area->height() >= 43.5);
+                CHECK(area->width() >= 43.5);
+                ++checked;
+            }
+        });
+        CHECK(checked > 30);
+    }
+}
+
+TEST_CASE("a dialog takes the screen under it away from a screen reader, and gives it back",
+          "[system][accessibility]") {
+    App& app = App::fresh();
+    keep_a_finished_solve(app, 41);
+    app.click("launch.solveHistory");
+    wait_for_screen(app, "history");
+    const auto listed = [&](const char* name) {
+        QQuickItem* item = app.find(name);
+        INFO(name);
+        REQUIRE(item != nullptr);
+        return accessibility_tree(app).count(item) > 0;
+    };
+    // Twice, so that what was given back can be taken again.
+    for (int round = 0; round < 2; ++round) {
+        CHECK(listed("history.back"));
+        CHECK(listed("history.row1"));
+        app.click("history.delete1");
+        app.pump(120);
+        CHECK(listed("history.deleteDialog.keep"));
+        CHECK(listed("history.deleteDialog.confirm"));
+        CHECK_FALSE(listed("history.back"));
+        CHECK_FALSE(listed("history.row1"));
+        CHECK_FALSE(listed("history.delete1"));
+        CHECK_FALSE(listed("history.clear"));
+        app.click("history.deleteDialog.keep");
+        app.pump(120);
+    }
+    CHECK(listed("history.back"));
+    CHECK(listed("history.delete1"));
+    app.go("launch");
+}
+
+TEST_CASE("VoiceOver's two-finger gestures go back, and make the next turn",
+          "[system][accessibility]") {
+    App& app = App::fresh();
+    QObject* reader =
+        app.runtime().engine().singletonInstance<QObject*>("Cubeulator", "ScreenReader");
+    REQUIRE(reader != nullptr);
+    const auto gesture = [&](const char* name) {
+        bool answered = false;
+        REQUIRE(QMetaObject::invokeMethod(reader, name, Q_RETURN_ARG(bool, answered)));
+        app.pump(80);
+        return answered;
+    };
+
+    app.click("launch.settings");
+    wait_for_screen(app, "settings");
+    CHECK(gesture("back"));
+    wait_for_screen(app, "launch");
+    // There is nowhere to go back to from here, and it says so.
+    CHECK_FALSE(gesture("back"));
+    CHECK(app.screen() == "launch");
+
+    auto& solve = app.runtime().solve();
+    solve.solveCube(cube::systest::scramble(17));
+    REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+    app.go("solve");
+    app.settle();
+    CHECK(gesture("primaryAction"));
+    CHECK(app.wait_for([&]() { return solve.moveIndex() == 1; }, 15'000));
+    CHECK(gesture("back"));
+    wait_for_screen(app, "launch");
+}
+
+TEST_CASE("asked not to rely on colour, the drawn stickers carry a mark",
+          "[system][accessibility]") {
+    App& app = App::fresh();
+    app.click("launch.other");
+    wait_for_screen(app, "entry");
+    app.click("entry.size.3");
+    app.click("entry.colours");
+    wait_for_screen(app, "colours");
+    QQuickItem* screen = app.screen_item();
+    REQUIRE(screen != nullptr);
+    CHECK(shown(screen, "ColourMark") == 0);
+
+    const ThemeSet marks(app, "colourMarks", true);
+    app.pump(40);
+    // The palette: white is plain, and each of the other five has its shape.
+    CHECK(shown(screen, "ColourMark") == 5);
+    // And a sticker painted red carries one too.
+    REQUIRE(screen->setProperty("brush", 5));
+    REQUIRE(QMetaObject::invokeMethod(screen, "paint", Q_ARG(QVariant, QVariant(0))));
+    app.pump(40);
+    CHECK(shown(screen, "ColourMark") == 6);
+    app.go("launch");
+}
+
+TEST_CASE("the words follow the device's text size, as far as the screens hold them",
+          "[system][accessibility]") {
+    App& app = App::fresh();
+    const auto size_of_settings_label = [&]() {
+        QQuickItem* button = app.find("launch.settings");
+        REQUIRE(button != nullptr);
+        const QQuickItem* label = first_text(button);
+        REQUIRE(label != nullptr);
+        return label->property("font").value<QFont>().pixelSize();
+    };
+    CHECK(size_of_settings_label() == 14);
+    const double largest = app.theme().property("maxTextScale").toDouble();
+    const ThemeSet larger(app, "textScale", largest);
+    app.pump(40);
+    CHECK(size_of_settings_label() == qRound(14 * largest));
 }
 
 // ---- for a person to look at -----------------------------------------------------

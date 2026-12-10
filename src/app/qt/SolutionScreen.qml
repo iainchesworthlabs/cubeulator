@@ -67,8 +67,10 @@ Rectangle {
     property var rows: []
     // Where each turn is in `rows`.
     property var rowOfTurn: []
-    // Side letter -> the colour of its centre, which never moves.
+    // Side letter -> the colour of its centre, which never moves, and the
+    // colour's name, for the mark on it (ColourMark).
     property var centres: ({})
+    property var centreNames: ({})
     // Counts the solutions that have landed, so that what is painted from
     // stickersAt() is painted again when one has.
     property int revision: 0
@@ -143,15 +145,18 @@ Rectangle {
         // A side is named by the colour of its centre, which never moves; a cube
         // with no centre sticker (an even size) is named by what its corners say.
         var found = {};
+        var names = {};
         if (threeByThree) {
             var start = source.stickersAt(0);
             for (var side in start)
-                found[side] = colorHex(start[side][4]);
+                names[side] = start[side][4];
         } else {
             var named = source.sideColours;
             for (var letter in named)
-                found[letter] = colorHex(named[letter]);
+                names[letter] = named[letter];
         }
+        for (var face in names)
+            found[face] = colorHex(names[face]);
 
         turnList = list;
         total = list.length;
@@ -159,6 +164,7 @@ Rectangle {
         rows = items;
         rowOfTurn = places;
         centres = found;
+        centreNames = names;
         playing = false;
         pendingStep = 0;
         position = 0;
@@ -517,7 +523,7 @@ Rectangle {
                 width: parent.width
                 text: qsTrId("solution.title")
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -528,7 +534,7 @@ Rectangle {
                 width: parent.width
                 text: root.subtitle
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 13
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                 color: Theme.inkMuted(0.75)
             }
         }
@@ -562,7 +568,7 @@ Rectangle {
                 width: parent.width
                 text: qsTrId("solution.summary", root.total).arg(root.number(root.stageCount))
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 16
+                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(16)
                 color: Theme.ink
             }
             Text {
@@ -570,7 +576,7 @@ Rectangle {
                 width: parent.width
                 text: root.methodWords
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                 color: Theme.inkMuted(0.75)
             }
         }
@@ -655,7 +661,7 @@ Rectangle {
             text: root.caption
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignHCenter
-            font.family: Theme.fontMono; font.weight: Font.Medium; font.pixelSize: 16
+            font.family: Theme.fontMono; font.weight: Font.Medium; font.pixelSize: Theme.px(16)
             color: Theme.inkMuted(0.75)
         }
 
@@ -733,21 +739,25 @@ Rectangle {
             height: headingColumn.implicitHeight + 2 * Theme.space3
             color: Theme.surface
 
+            // One thing to a screen reader, with all it says: the words inside
+            // are not listed again on their own.
             Accessible.role: Accessible.StaticText
             Accessible.name: words.title
-            Accessible.description: words.what
+            Accessible.description: [qsTrId("solution.stageTurns", heading.count), words.what, words.why]
+                .filter(function (part) { return part !== ""; }).join(". ")
 
             Rectangle {
                 id: numberBox
                 anchors.left: parent.left; anchors.leftMargin: Theme.space3
                 y: Theme.space3
                 width: 32; height: 32
-                color: Theme.accent
+                color: Theme.accentFill
                 Text {
                     anchors.centerIn: parent
                     text: root.number(heading.info.position)
-                    font.family: Theme.fontMono; font.pixelSize: 15
-                    color: Theme.paper
+                    font.family: Theme.fontMono; font.pixelSize: Theme.px(15)
+                    color: Theme.accentInk
+                    Accessible.ignored: true
                 }
             }
             Column {
@@ -766,31 +776,35 @@ Rectangle {
                         width: Math.min(implicitWidth, headingColumn.width)
                         text: heading.words.title
                         wrapMode: Text.WordWrap
-                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 16
+                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(16)
                         color: Theme.ink
+                        Accessible.ignored: true
                     }
                     Text {
                         width: Math.min(implicitWidth, headingColumn.width)
                         text: qsTrId("solution.stageTurns", heading.count)
                         wrapMode: Text.WordWrap
-                        font.family: Theme.fontHeading; font.pixelSize: 14
+                        font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                         color: Theme.inkMuted(0.75)
+                        Accessible.ignored: true
                     }
                 }
                 Text {
                     width: parent.width
                     text: heading.words.what
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 14
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                     color: Theme.ink
+                    Accessible.ignored: true
                 }
                 Text {
                     visible: heading.words.why !== ""
                     width: parent.width
                     text: heading.words.why
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 14
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                     color: Theme.inkMuted(0.75)
+                    Accessible.ignored: true
                 }
                 // The stage's turns as letters, left to right whatever the
                 // language: the way an algorithm is written.
@@ -802,7 +816,7 @@ Rectangle {
                               .map(function (move) { return move.notation; }).join(" ")
                     wrapMode: Text.WordWrap
                     horizontalAlignment: Text.AlignLeft
-                    font.family: Theme.fontMono; font.pixelSize: 14
+                    font.family: Theme.fontMono; font.pixelSize: Theme.px(14)
                     color: Theme.ink
                     LayoutMirroring.enabled: false
                 }
@@ -823,9 +837,13 @@ Rectangle {
             height: Math.max(48, rowText.implicitHeight + 2 * Theme.space2)
             color: selected ? Theme.accent100 : "transparent"
 
-            Accessible.role: Accessible.ListItem
+            // A button, since pressing it goes to the turn: VoiceOver says
+            // nothing of a list item that can be pressed.
+            Accessible.role: Accessible.Button
             Accessible.name: qsTrId("solution.a11y.turn").arg(root.number(info.number))
                                  .arg(root.turnSpeech(info))
+            Accessible.description: backNote.visible ? backNote.text : ""
+            Accessible.focusable: true
             Accessible.selectable: true
             Accessible.selected: selected
             // Pressing the row, for a reader that can, goes to the turn.
@@ -843,9 +861,10 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 36
                 text: root.number(turn.info.number)
-                font.family: Theme.fontMono; font.pixelSize: 14
+                font.family: Theme.fontMono; font.pixelSize: Theme.px(14)
                 font.weight: turn.selected ? Font.Bold : Font.Normal
                 color: Theme.inkMuted(0.75)
+                Accessible.ignored: true
             }
             // The colour of the side's centre, which says which side without
             // naming it twice.
@@ -856,6 +875,9 @@ Rectangle {
                 width: 16; height: 16
                 color: root.centres[turn.info.face] !== undefined ? root.centres[turn.info.face] : Theme.paper
                 border.width: 1; border.color: Theme.divider
+                ColourMark {
+                    colour: root.centreNames[turn.info.face] !== undefined ? root.centreNames[turn.info.face] : ""
+                }
             }
             TurnArrow {
                 id: arrow
@@ -874,18 +896,21 @@ Rectangle {
                     width: parent.width
                     text: root.turnLine(turn.info)
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 14
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                     font.weight: turn.selected ? Font.Bold : Font.Normal
                     color: Theme.ink
+                    Accessible.ignored: true
                 }
                 // The back side cannot be seen from the front: say which way
                 // round the clockwise is.
                 Text {
+                    id: backNote
+                    Accessible.ignored: true
                     visible: turn.info.face === "B" && turn.info.turns !== 2
                     width: parent.width
                     text: qsTrId("dir.seenFromFront")
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 12
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                     color: Theme.inkMuted(0.75)
                 }
             }

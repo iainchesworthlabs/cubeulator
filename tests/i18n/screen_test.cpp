@@ -16,6 +16,7 @@
 #include "screen_app.hpp"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <cube/nxn/cube.hpp>
 #include <cube/nxn/strategy.hpp>
@@ -43,6 +44,7 @@
 #include <functional>
 #include <initializer_list>
 #include <memory>
+#include <optional>
 #include <string_view>
 #include <vector>
 
@@ -793,6 +795,44 @@ TEST_CASE("every converted screen holds English, the words the layout was made f
 
 namespace {
 
+// Every size of type as large as the app follows the device's text size to
+// (Theme.maxTextScale: iOS's largest ordinary setting), for as long as this is
+// in scope.
+class LargestText {
+public:
+    LargestText() : theme_(t::engine().singletonInstance<QObject*>("Cubeulator", "Theme")) {
+        REQUIRE(theme_ != nullptr);
+        const double largest = theme_->property("maxTextScale").toDouble();
+        REQUIRE(largest > 1.3);
+        REQUIRE(theme_->setProperty("textScale", largest));
+    }
+    ~LargestText() { theme_->setProperty("textScale", 1.0); }
+    LargestText(const LargestText&) = delete;
+    LargestText& operator=(const LargestText&) = delete;
+    LargestText(LargestText&&) = delete;
+    LargestText& operator=(LargestText&&) = delete;
+
+private:
+    QObject* theme_;
+};
+
+}  // namespace
+
+TEST_CASE("every converted screen holds English at the largest text the app follows",
+          "[i18n][screen][larger-text]") {
+    const LargestText largest;
+    holds_the_layout_in("en");
+}
+
+TEST_CASE("every converted screen holds German at the largest text the app follows",
+          "[i18n][screen][larger-text]") {
+    // The longest words at the largest size.
+    const LargestText largest;
+    holds_the_layout_in("de");
+}
+
+namespace {
+
 // The texts that are direct children of `parent`, visible or not, in the order they were made.
 [[nodiscard]] QList<QQuickItem*> texts_in(const QQuickItem* parent) {
     QList<QQuickItem*> found;
@@ -913,7 +953,19 @@ constexpr std::initializer_list<const char*> kEveryLanguage = {"en", "xx",    "d
 // them are wider than a phone. The nine real languages and English are held on the whole screen.
 TEST_CASE("the scan screen holds every headline and every line of guidance it has",
           "[i18n][screen][scan]") {
+    // At the usual text size in every language, and at the largest in the one
+    // the words were written in and the longest of the others.
+    const bool largest_text = GENERATE(false, true);
+    std::optional<LargestText> largest;
+    if (largest_text) {
+        largest.emplace();
+    }
+    CAPTURE(largest_text);
     for (const char* language : kEveryLanguage) {
+        const std::string_view code(language);
+        if (largest_text && code != "en" && code != "de") {
+            continue;
+        }
         const bool pseudo = std::string_view(language) == "xx";
         const auto say = [&](const QString& headline, const QString& guidance) {
             holds_the_layout_of(language, {"DirectScanScreen"}, [&](Screen& screen) {
@@ -1015,6 +1067,12 @@ TEST_CASE("the solve screen holds the words only a state of it has",
 // cube, and the cube is not made smaller than it can be followed at to make room.
 TEST_CASE("the solve screen holds its panel at the sizes of phones for a 3x3 and a 5x5",
           "[i18n][screen][solve-panel]") {
+    const bool largest_text = GENERATE(false, true);
+    std::optional<LargestText> largest;
+    if (largest_text) {
+        largest.emplace();
+    }
+    CAPTURE(largest_text);
     struct Size {
         int w;
         int h;
@@ -1037,6 +1095,10 @@ TEST_CASE("the solve screen holds its panel at the sizes of phones for a 3x3 and
             }
             for (const char* language :
                  {"en", "xx", "he", "ar", "yi", "de", "fr", "es", "ja", "zh_CN"}) {
+                const std::string_view code(language);
+                if (largest_text && code != "en" && code != "de") {
+                    continue;
+                }
                 in_language(language);
                 for (const Size& size : phones) {
                     Screen screen("SolveScreen", size.w, size.h);
@@ -1512,6 +1574,18 @@ TEST_CASE("a picture of a screen in a language", "[.shots]") {
         have_a_wide_solution();
     } else if (qEnvironmentVariable("CUBE_I18N_SHOT_CUBE") == QLatin1String("history")) {
         have_a_history();
+    }
+
+    // At the largest text the app follows (CUBE_I18N_SHOT_LARGEST_TEXT=1), and
+    // with a mark on each colour (CUBE_I18N_SHOT_MARKS=1).
+    std::optional<LargestText> largest;
+    if (qEnvironmentVariableIntValue("CUBE_I18N_SHOT_LARGEST_TEXT") == 1) {
+        largest.emplace();
+    }
+    if (qEnvironmentVariableIntValue("CUBE_I18N_SHOT_MARKS") == 1) {
+        auto* theme = t::engine().singletonInstance<QObject*>("Cubeulator", "Theme");
+        REQUIRE(theme != nullptr);
+        REQUIRE(theme->setProperty("colourMarks", true));
     }
 
     Screen screen(type, size.at(0).toInt(), size.at(1).toInt());

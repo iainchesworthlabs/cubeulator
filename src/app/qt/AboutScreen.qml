@@ -58,7 +58,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTrId("about.title")
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -92,7 +92,7 @@ Rectangle {
                         width: parent.width
                         text: qsTrId("app.name")
                         wrapMode: Text.Wrap
-                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 32
+                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(32)
                         color: Theme.ink
                         Accessible.role: Accessible.Heading
                         Accessible.name: text
@@ -107,7 +107,7 @@ Rectangle {
                         // turn the number's parts round its hyphen.
                         text: qsTrId("about.version").arg(AboutInfo.displayVersion)
                         wrapMode: TextEdit.Wrap
-                        font.family: Theme.fontMono; font.pixelSize: 14
+                        font.family: Theme.fontMono; font.pixelSize: Theme.px(14)
                         color: Theme.inkMuted(0.7)
                         selectionColor: Theme.accent
                         Accessible.role: Accessible.StaticText
@@ -120,7 +120,7 @@ Rectangle {
                     width: parent.width
                     text: qsTrId("about.what")
                     wrapMode: Text.Wrap
-                    font.family: Theme.fontHeading; font.pixelSize: 15
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
                     color: Theme.ink
                 }
                 Text {
@@ -128,7 +128,7 @@ Rectangle {
                     width: parent.width
                     text: qsTrId("about.author").arg(AboutInfo.publisher)
                     wrapMode: Text.Wrap
-                    font.family: Theme.fontHeading; font.pixelSize: 15
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
                     color: Theme.ink
                 }
                 Text {
@@ -136,7 +136,7 @@ Rectangle {
                     width: parent.width
                     text: qsTrId("about.licence.binary")
                     wrapMode: Text.Wrap
-                    font.family: Theme.fontHeading; font.pixelSize: 15
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
                     color: Theme.inkMuted(0.7)
                 }
 
@@ -177,7 +177,7 @@ Rectangle {
                     width: parent.width
                     text: qsTrId("about.trademark")
                     wrapMode: Text.Wrap
-                    font.family: Theme.fontHeading; font.pixelSize: 12
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                     color: Theme.inkMuted(0.6)
                 }
             }

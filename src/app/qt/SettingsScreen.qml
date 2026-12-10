@@ -10,12 +10,12 @@ Rectangle {
 
     component SectionLabel: Text {
         font.family: Theme.fontHeading
-        font.pixelSize: 11
+        font.pixelSize: Theme.px(11)
         font.letterSpacing: 1.4
         // Small-capital labels are written in sentence case in the catalogue
         // and capitalised here, which is locale-aware (content.md).
         font.capitalization: Font.AllUppercase
-        color: Theme.accent
+        color: Theme.accentOnPage
         Accessible.role: Accessible.Heading
         Accessible.name: text
     }
@@ -71,12 +71,16 @@ Rectangle {
 
     // A switch: a check box and its label. Tab reaches it, Space and Enter turn
     // it, and a screen reader says what it is, whether it is on, and turns it.
-    component Toggle: Row {
+    // The whole line takes the press, and is 44 points high at least: the box
+    // alone is too small a thing to hit.
+    component Toggle: Item {
         id: toggleRoot
         property bool checked: false
         property string label: ""
         signal toggled()
-        spacing: Theme.space2
+        width: parent ? parent.width : implicitWidth
+        implicitWidth: toggleBox.width + Theme.space2 + toggleLabel.implicitWidth
+        implicitHeight: Math.max(44, toggleLabel.height)
 
         activeFocusOnTab: true
         Accessible.role: Accessible.CheckBox
@@ -95,21 +99,27 @@ Rectangle {
         }
 
         Rectangle {
-            width: 20; height: 20; anchors.verticalCenter: parent.verticalCenter
+            id: toggleBox
+            width: 20; height: 20
+            anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
             color: "transparent"
             border.width: 1.5; border.color: Theme.divider
-            Icon { anchors.centerIn: parent; visible: parent.parent.checked; name: "check"; color: Theme.accent; width: 14; height: 14; strokeWidth: 3 }
+            Icon { anchors.centerIn: parent; visible: toggleRoot.checked; name: "check"; color: Theme.accent; width: 14; height: 14; strokeWidth: 3 }
             // The ring goes round the box, on its edge: the row has no room of
             // its own, and the list it is in clips what is outside it.
             FocusRing { active: toggleRoot.activeFocus }
-            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: parent.parent.toggled() }
         }
         Text {
-            text: parent.label
+            id: toggleLabel
+            text: toggleRoot.label
+            anchors.left: toggleBox.right; anchors.leftMargin: Theme.space2
             anchors.verticalCenter: parent.verticalCenter
-            font.family: Theme.fontHeading; font.pixelSize: 13; color: Theme.ink
+            width: Math.min(implicitWidth, toggleRoot.width - toggleBox.width - Theme.space2)
+            wrapMode: Text.Wrap
+            font.family: Theme.fontHeading; font.pixelSize: Theme.px(13); color: Theme.ink
             Accessible.ignored: true
         }
+        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: toggleRoot.toggled() }
     }
 
     component SettingsBody: Column {
@@ -138,7 +148,7 @@ Rectangle {
                         : CameraController.devices.length > 0
                             ? qsTrId("settings.camera.choose")
                             : qsTrId("settings.camera.none")
-                    font.family: Theme.fontHeading; font.pixelSize: 12
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                     color: Theme.inkMuted(0.6)
                     width: parent.width; wrapMode: Text.WordWrap
                 }
@@ -172,7 +182,7 @@ Rectangle {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: AppState.cameraGranted ? qsTrId("settings.camera.allowed") : qsTrId("settings.camera.refused")
-                        font.family: Theme.fontHeading; font.pixelSize: 13; color: Theme.ink
+                        font.family: Theme.fontHeading; font.pixelSize: Theme.px(13); color: Theme.ink
                     }
                 }
                 AppButton {
@@ -212,7 +222,7 @@ Rectangle {
             // as before. Applies at once, and says so by doing it.
             Text {
                 text: qsTrId("settings.motion")
-                font.family: Theme.fontHeading; font.pixelSize: 12
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                 color: Theme.inkMuted(0.6)
                 width: parent.width; wrapMode: Text.WordWrap
                 topPadding: Theme.space2
@@ -272,7 +282,7 @@ Rectangle {
             }
             Text {
                 text: qsTrId("settings.history.note")
-                font.family: Theme.fontHeading; font.pixelSize: 12
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                 color: Theme.inkMuted(0.6)
                 width: parent.width; wrapMode: Text.WordWrap
             }
@@ -292,7 +302,7 @@ Rectangle {
             SectionLabel { text: qsTrId("settings.dev.cubeStyle") }
             Text {
                 text: qsTrId("settings.dev.cubeStyle.note")
-                font.family: Theme.fontHeading; font.pixelSize: 12
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                 color: Theme.inkMuted(0.6)
                 width: parent.width; wrapMode: Text.WordWrap
             }
@@ -338,7 +348,7 @@ Rectangle {
                 && SettingsState.graphicsBackendKeyNames[SettingsState.graphicsBackend] !== currentBackendName
             Text {
                 text: qsTrId("settings.dev.backend").arg(parent.currentBackendName)
-                font.family: Theme.fontHeading; font.pixelSize: 12
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                 color: Theme.inkMuted(0.6)
                 width: parent.width; wrapMode: Text.WordWrap
             }
@@ -352,7 +362,7 @@ Rectangle {
             Text {
                 visible: parent.pendingRestart
                 text: qsTrId("settings.dev.restart")
-                font.family: Theme.fontHeading; font.pixelSize: 12
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                 color: Theme.warning
                 width: parent.width; wrapMode: Text.WordWrap
             }
@@ -416,7 +426,7 @@ Rectangle {
                 objectName: "settings.diagnosticsPath"
                 visible: Diagnostics.available
                 text: Diagnostics.enabled ? Diagnostics.path : Diagnostics.directory
-                font.family: Theme.fontMono; font.pixelSize: 11
+                font.family: Theme.fontMono; font.pixelSize: Theme.px(11)
                 color: Theme.inkMuted(0.6)
                 width: parent.width; wrapMode: Text.WrapAnywhere
             }
@@ -424,7 +434,7 @@ Rectangle {
                 objectName: "settings.diagnosticsError"
                 visible: Diagnostics.error !== ""
                 text: Diagnostics.error
-                font.family: Theme.fontHeading; font.pixelSize: 12
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                 color: Theme.warning
                 width: parent.width; wrapMode: Text.WordWrap
             }
@@ -443,7 +453,7 @@ Rectangle {
             spacing: Theme.space2
             AppButton { variant: "ghost"; objectName: "settings.back"; leadingIcon: "chevron-left"; text: qsTrId("common.back"); onClicked: AppState.closeSettings() }
         }
-        Text { text: qsTrId("common.settings"); font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 28; color: Theme.ink; Accessible.role: Accessible.Heading; Accessible.name: text }
+        Text { text: qsTrId("common.settings"); font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(28); color: Theme.ink; Accessible.role: Accessible.Heading; Accessible.name: text }
 
         Flickable {
             width: parent.width
@@ -466,7 +476,7 @@ Rectangle {
             spacing: Theme.space4
 
             AppButton { variant: "ghost"; objectName: "settings.back"; leadingIcon: "chevron-left"; text: qsTrId("common.back"); onClicked: AppState.closeSettings() }
-            Text { text: qsTrId("common.settings"); font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 36; color: Theme.ink; Accessible.role: Accessible.Heading; Accessible.name: text }
+            Text { text: qsTrId("common.settings"); width: parent.width - 2 * parent.padding; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 24; font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(36); color: Theme.ink; Accessible.role: Accessible.Heading; Accessible.name: text }
 
             Flickable {
                 width: parent.width - (Theme.space8 + Theme.space2) * 2

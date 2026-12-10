@@ -14,6 +14,7 @@
 # selected once in cmake/Platform.cmake. Nothing in this file tests the OS.
 # ---------------------------------------------------------------------------
 add_library(cube_platform
+    interfaces/accessibility.hpp
     interfaces/camera.hpp
     interfaces/crash_handler.hpp
     interfaces/paths.hpp
@@ -186,11 +187,14 @@ if(CUBEULATOR_BUILD_APP)
             qt/TurnArrow.qml
             qt/FocusRing.qml
             qt/Announcer.qml
+            qt/ColourMark.qml
         SOURCES
             qt/CameraPermission.hpp
             qt/CameraPermission.cpp
             qt/SystemTheme.hpp
             qt/SystemTheme.cpp
+            qt/ScreenReader.hpp
+            qt/ScreenReader.cpp
             qt/CubeNModel.hpp
             qt/CubeNModel.cpp
             qt/CubeNGeometry.hpp
