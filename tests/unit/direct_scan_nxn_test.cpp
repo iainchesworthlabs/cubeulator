@@ -501,7 +501,7 @@ TEST_CASE("an even size is read, named from its corners, and put together", "[vi
         if (made.has_value()) {
             CHECK(is_cube(made->cube, cube));
         } else {
-            // Six flat sides of a 2x2 make more than one cube one time in four.
+            // Six flat sides of a 2x2 now and then make two different real cubes.
             CHECK(size == 2);
             CHECK(made.error() == cube::CubeError::ambiguous_scan);
         }
@@ -676,9 +676,9 @@ TEST_CASE("a scan whose naming already makes a standard scheme is not renamed", 
 
 TEST_CASE("the cubes a 2x2's six sides could be are listed, mirror images left out",
           "[vision][nxn][candidates]") {
-    // A solved 2x2 fits its six sides several ways, turned about the first one shown, and no
-    // view can ever tell those apart: the scan never finishes. What it can say is that every
-    // cube it could be is the solved one.
+    // A solved 2x2 fits its six sides many ways: as mirror images, with other colours
+    // opposite one another, and as itself turned about the first side shown. Only the last
+    // are cubes, and they are all one cube.
     const auto made_solved = NCube::solved(2);
     REQUIRE(made_solved.has_value());
     const NCube& solved = *made_solved;
@@ -687,8 +687,8 @@ TEST_CASE("the cubes a 2x2's six sides could be are listed, mirror images left o
     show_cube(scan, solved, 1U, even_light(), 0.6F);
     REQUIRE(scan.sides().size() == 6);
     const auto before = scan.scanned_n();
-    REQUIRE_FALSE(before.has_value());
-    CHECK(before.error() == cube::CubeError::ambiguous_scan);
+    REQUIRE(before.has_value());
+    CHECK(is_cube(before->cube, solved));
 
     const std::vector<NCube> cubes = scan.candidates();
     CHECK(cubes.size() > 1);
@@ -698,8 +698,180 @@ TEST_CASE("the cubes a 2x2's six sides could be are listed, mirror images left o
     }
     // Asking changes nothing about the scan.
     const auto after = scan.scanned_n();
-    REQUIRE_FALSE(after.has_value());
-    CHECK(after.error() == cube::CubeError::ambiguous_scan);
+    REQUIRE(after.has_value());
+    CHECK(after->cube == before->cube);
+}
+
+namespace {
+
+// The six sides of a 2x2 as the camera is shown them: in an order and each a quarter-turn
+// of `seed`'s choosing.
+using HeldUp = std::array<std::vector<Color>, 6>;
+
+HeldUp sides_held_up(const NCube& cube, unsigned seed) {
+    std::mt19937 rng(seed);
+    std::array<std::size_t, 6> order = {0, 1, 2, 3, 4, 5};
+    for (std::size_t i = order.size() - 1; i > 0; --i) {
+        std::swap(order.at(i), order.at(static_cast<std::size_t>(rng() >> 16U) % (i + 1)));
+    }
+    HeldUp held;
+    for (std::size_t i = 0; i < held.size(); ++i) {
+        held.at(i) = cube::nxn::outside_view(cube, cube::solver::kAllFaces.at(order.at(i)));
+        for (auto turns = static_cast<std::uint32_t>(rng() >> 30U); turns > 0; --turns) {
+            held.at(i) = cube::test::turned_clockwise(held.at(i));
+        }
+    }
+    return held;
+}
+
+// What the reader would measure of each of those stickers in the light of `drawing`.
+using Measured = std::array<std::vector<cv::Vec3f>, 6>;
+
+Measured measured_in(const HeldUp& held, const Drawing& drawing) {
+    Measured measured;
+    for (std::size_t side = 0; side < held.size(); ++side) {
+        for (const Color colour : held.at(side)) {
+            measured.at(side).push_back(lab_of(drawing.paint(colour)));
+        }
+    }
+    return measured;
+}
+
+// A scan of those six sides, handed the reads themselves: no pictures to draw, so that
+// hundreds of cubes can be scanned.
+SideScan scan_of(const Measured& measured) {
+    SideScan scan(2);
+    for (const std::vector<cv::Vec3f>& lab : measured) {
+        SideRead read;
+        read.size = 2;
+        read.centres = {{300.0F, 160.0F}, {340.0F, 160.0F}, {300.0F, 200.0F}, {340.0F, 200.0F}};
+        read.lab = lab;
+        read.pitch = 40.0F;
+        read.stickers_found = 4;
+        read.found.assign(4, true);
+        // The first frame only says where the side is; eight more count it.
+        for (int frame = 0; frame < 10; ++frame) {
+            scan.add(read, 33.0F);
+        }
+        scan.add(std::nullopt);
+    }
+    return scan;
+}
+
+// Whether every one of `cubes` is the first of them, held some way up.
+bool all_one_cube(const std::vector<NCube>& cubes) {
+    return !cubes.empty() && std::ranges::all_of(cubes, [&](const NCube& each) {
+        return is_cube(each, cubes.front());
+    });
+}
+
+// How many arrangements of the sides the scan's names make, mirror images and turned
+// copies and all: more than one is what used to leave a 2x2 asking for more.
+std::size_t arrangements_of(const SideScan& scan) {
+    const cube::vision::ScanDiagnosis diagnosis = scan.diagnose();
+    return cube::test::must_have(diagnosis.assembly).candidates;
+}
+
+NCube scrambled_2x2(unsigned seed) {
+    // Every third one only a few turns from solved, where sides look alike and the
+    // sides fit the most ways.
+    return cube::nxn::random_scramble(
+        {.size = 2, .seed = seed, .moves = seed % 3 == 0 ? 1 + static_cast<int>(seed % 5) : 30});
+}
+
+}  // namespace
+
+TEST_CASE("a 2x2 whose sides fit only one real cube is read, and read right",
+          "[vision][nxn][mirrors]") {
+    std::size_t scanned = 0;
+    std::size_t settled = 0;
+    for (const Drawing& drawing : {even_light(), cube::test::warm_lamp_drawing(),
+                                   evening_lamp_drawing({1.0F, 1.0F, 1.0F})}) {
+        for (unsigned seed = 1; seed <= 60; ++seed) {
+            CAPTURE(seed);
+            const NCube cube = scrambled_2x2(seed);
+            const SideScan scan = scan_of(measured_in(sides_held_up(cube, seed), drawing));
+            if (scan.sides().size() < 6) {
+                continue;  // two sides that look alike are taken for one
+            }
+            ++scanned;
+            const auto made = scan.scanned_n();
+            if (made.has_value()) {
+                CHECK(is_cube(made->cube, cube));
+                settled += arrangements_of(scan) > 1 ? 1U : 0U;
+            } else {
+                // Still asking only where the sides really do fit two different cubes.
+                CHECK(made.error() == cube::CubeError::ambiguous_scan);
+                CHECK_FALSE(all_one_cube(scan.candidates()));
+            }
+        }
+    }
+    // Cubes that were left asking for more when mirror images counted.
+    WARN("settled " << settled << " of " << scanned);
+    CHECK(settled > scanned / 10);
+}
+
+TEST_CASE("a lamp that trades red and orange does not make a 2x2's mirror image its cube",
+          "[vision][nxn][mirrors]") {
+    // With less green in the evening lamp, the naming now and then calls the orange red
+    // and the red orange. Under those names the cube in the hand is a mirror image, and
+    // where its sides also make a real cube, that one is not it. Leaving the mirror images
+    // out regardless would answer with it; the scan has to go on asking.
+    const Drawing lamp = evening_lamp_drawing({1.0F, 0.65F, 1.0F});
+    std::size_t would_have_been_wrong = 0;
+    for (unsigned seed = 1; seed <= 300; ++seed) {
+        CAPTURE(seed);
+        const NCube cube = scrambled_2x2(seed);
+        const SideScan scan = scan_of(measured_in(sides_held_up(cube, seed), lamp));
+        const auto made = scan.scanned_n();
+        if (made.has_value()) {
+            CHECK(is_cube(made->cube, cube));
+            continue;
+        }
+        const std::vector<NCube> real = scan.candidates();
+        if (all_one_cube(real) && !is_cube(real.front(), cube)) {
+            ++would_have_been_wrong;
+            CHECK(made.error() == cube::CubeError::ambiguous_scan);
+        }
+    }
+    // The case means what it says only if the lamp did set that trap.
+    WARN("traps " << would_have_been_wrong);
+    CHECK(would_have_been_wrong > 0);
+}
+
+TEST_CASE("a 2x2 with a sticker that could be either of two colours goes on asking",
+          "[vision][nxn][mirrors]") {
+    // A cube read in even light that only leaving its mirror images out settles...
+    const Drawing light = even_light();
+    std::optional<unsigned> found;
+    for (unsigned seed = 1; seed <= 60 && !found.has_value(); ++seed) {
+        const SideScan scan = scan_of(measured_in(sides_held_up(scrambled_2x2(seed), seed), light));
+        if (scan.sides().size() == 6 && scan.scanned_n().has_value() && arrangements_of(scan) > 1) {
+            found = seed;
+        }
+    }
+    const unsigned seed = cube::test::must_have(found);
+
+    // ...and the same with one red sticker part of the way to orange. It is still called
+    // red, but it might not be, and then neither might a mirror image be one.
+    const HeldUp held = sides_held_up(scrambled_2x2(seed), seed);
+    Measured measured = measured_in(held, light);
+    const cv::Vec3f red = lab_of(light.paint(Color::Red));
+    const cv::Vec3f orange = lab_of(light.paint(Color::Orange));
+    bool moved = false;
+    for (std::size_t side = 0; side < held.size() && !moved; ++side) {
+        for (std::size_t cell = 0; cell < held.at(side).size() && !moved; ++cell) {
+            if (held.at(side).at(cell) == Color::Red) {
+                measured.at(side).at(cell) = (red * 0.6F) + (orange * 0.4F);
+                moved = true;
+            }
+        }
+    }
+    REQUIRE(moved);
+    const SideScan scan = scan_of(measured);
+    const auto made = scan.scanned_n();
+    REQUIRE_FALSE(made.has_value());
+    CHECK(made.error() == cube::CubeError::ambiguous_scan);
 }
 
 TEST_CASE("a scrambled 2x2 that six sides leave open is among the cubes listed",
@@ -715,12 +887,12 @@ TEST_CASE("a scrambled 2x2 that six sides leave open is among the cubes listed",
             continue;
         }
         ++open;
-        // Often just the one: what kept the scan open was a mirror image of it.
         const std::vector<NCube> cubes = scan.candidates();
         CHECK(
             std::ranges::any_of(cubes, [&](const NCube& listed) { return is_cube(listed, cube); }));
     }
-    // One 2x2 in four or so is left open by six flat sides.
+    // One 2x2 in sixteen or so is left open by six flat sides, in a light that lets the
+    // scan leave out the mirror images.
     CHECK(open > 0);
 }
 

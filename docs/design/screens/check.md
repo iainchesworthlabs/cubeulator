@@ -41,12 +41,13 @@ in a column, with a large cube beside them. **Couldn't see** has no cube.
 
 ## What it looks for
 
-Every check is a full six-side scan, which needs no taps. A solved 2x2, and some
-others, show six sides that fit more than one cube, so their scan never
-finishes. The check answers as soon as every cube the sides could be gets the
-same verdict. Where those cubes differ by more than which way they are held,
-there is no one cube to show: the answer stands, and the picture is of what the
-lesson makes.
+Every check is a full six-side scan, which needs no taps. Some 2x2 cubes show six
+sides that fit more than one cube, so their scan does not finish on its own.
+Where the light leaves the scan unsure which colour is which there are more of
+them, a solved cube among them. The check answers as soon as every cube the sides
+could be gets the same verdict. Where those cubes differ by more than which way
+they are held, there is no one cube to show: the answer stands, and the picture
+is of what the lesson makes.
 
 The check says it could not see after half a minute without a side read, or 45
 seconds without getting any further. Pieces of what it says are asked for by

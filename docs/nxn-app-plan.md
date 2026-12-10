@@ -472,4 +472,6 @@ For Iain, none of which block P0 (all four are now answered):
    solver is a different algorithm, and it is the hardest to scan; it is
    cheapest as "enter by hand" in 0.2.0-beta.1. *(Answered: it is in, with a
    camera scan too; the 2x2's six flat sides fit more than one cube about one time
-   in five, so it may ask for a corner view or for the colours to be checked.)*
+   in five, so it may ask for a corner view or for the colours to be checked.
+   Since 2026-12-10 mirror images are left out where the scan is sure of the
+   colours, and it then asks about one time in sixteen.)*

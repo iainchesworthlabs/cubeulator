@@ -184,6 +184,39 @@ For package P8:
 The design page's "Check my cube" still describes the partial check, with the
 full scan as the fallback. The fallback is the thing to build.
 
+### Since: the solve scan leaves mirror images out
+
+*2026-12-10.* The solve scan now drops the mirror images of a 2x2 too, and counts
+a cube the sides fit several ways up as one, so a solved 2x2 is read. It does
+this only where it is sure of the colour names: the orange measures lighter and
+yellower than the red, the yellow yellower than the orange and stronger than the
+white, the green yellower than the blue, and no sticker sits near a second
+colour. Otherwise it asks, as before.
+
+The test is needed. A 2x2 whose red and orange are named the wrong way round is
+a mirror image under those names, and where its sides also make a real cube,
+that cube is not the one in the hand. Six sides of made-up reads through
+`SideScan`, 4,000 cubes to a row (half scrambled, half 0 to 6 turns from
+solved), counting a cube read and a **wrong** cube read:
+
+| light and reads | before | always dropping mirrors | as built |
+| --- | ---: | ---: | ---: |
+| exact colours, even light | 1,919, none wrong | 2,703, none wrong | 2,703, none wrong |
+| exact colours, warm lamp | 1,907, none wrong | 2,722, none wrong | 2,722, none wrong |
+| noise on every sticker, warm lamp | 1,908, 8 wrong | 2,579, **25** wrong | 2,135, 8 wrong |
+| a lamp that trades red and orange | 2,113, none wrong | 2,707, **45** wrong | 2,408, none wrong |
+| one sticker read as another colour | 1,582, 81 wrong | 2,223, **87** wrong | 1,583, 81 wrong |
+| two stickers, each read as the other's colour | 411, 376 wrong | 430, 392 wrong | 429, **392** wrong |
+
+The last row is the limit: two stickers that each look exactly like the other's
+colour are, to the camera, a good read of another cube. A scan like that mostly
+came out wrong before; a few that used to ask now come out wrong too (376 of 411
+read before, 392 of 429 now).
+
+On the 43 recorded scans of a real 2x2, which have no truth to score against, a
+cube came out of 13 instead of 12, the 12 unchanged, and three more were left
+choosing between 2 cubes instead of 5.
+
 ## Not measured
 
 - A check a few minutes after the scan with the camera left open.
