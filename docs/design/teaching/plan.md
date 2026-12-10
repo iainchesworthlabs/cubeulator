@@ -134,6 +134,7 @@ struct Report {
     int pieces_left;
     std::vector<std::size_t> facelets;  // to light up
     bool misplaced;                     // a piece has to come out before it goes back
+    bool turned_whole_cube;             // the Twist lesson's slip; the verdict is Nearly
 };
 Result<Report> check(const nxn::NCube& cube, LessonId lesson);
 
@@ -145,6 +146,7 @@ struct Step {
     solver::Face up;                    // the side held on top: often not U on a 2x2
     LessonId lesson;                    // whose method and words this step is
     bool takes_out;                     // this step takes a stuck piece out
+    bool turned_whole_cube;             // hold as `up`, `front` say; Twist turns.size() / 4 times
 };
 Result<Step> next_step(const nxn::NCube& cube, LessonId lesson);
 
