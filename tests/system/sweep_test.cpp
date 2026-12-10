@@ -121,7 +121,9 @@ TEST_CASE("every control on the solve screen can be pressed", "[system][sweep]")
         };
         const QStringList pressed = press_every_control(app, "solve", options);
         INFO("pressed " << pressed.join(", ").toStdString());
-        // Next, Previous (enabled by Next), the three methods, Rescan and the cube.
+        // Leave, Next, Previous (enabled by Next), the three methods, Rescan and
+        // the cube.
+        CHECK(pressed.contains("solve.leave"));
         CHECK(pressed.contains("solve.next"));
         CHECK(pressed.contains("solve.previous"));
         CHECK(pressed.contains("solve.method.0"));
