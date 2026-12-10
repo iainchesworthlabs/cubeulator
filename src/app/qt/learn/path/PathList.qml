@@ -38,11 +38,10 @@ ListView {
 
     function digits(n) { return Qt.locale(Qt.uiLanguage).toString(n); }
 
-    // From the top, and then on as far as it takes to see the step the learner
-    // is on.
+    // Scrolls as little as it takes to see the step the learner is on: choosing
+    // one that is in view moves nothing.
     function showHere() {
         list.forceLayout();
-        list.positionViewAtBeginning();
         for (var i = 0; i < Learn.lessons.length; ++i) {
             if (Learn.lessons[i].lesson === list.hereLesson) {
                 list.positionViewAtIndex(i, ListView.Contain);
@@ -50,16 +49,22 @@ ListView {
             }
         }
     }
+    // A path newly on show starts from the top, with what is said above it.
+    function showFromTop() {
+        list.forceLayout();
+        list.positionViewAtBeginning();
+        list.showHere();
+    }
     onHereLessonChanged: Qt.callLater(list.showHere)
-    onCountChanged: Qt.callLater(list.showHere)
-    Component.onCompleted: Qt.callLater(list.showHere)
+    onCountChanged: Qt.callLater(list.showFromTop)
+    Component.onCompleted: Qt.callLater(list.showFromTop)
 
     header: Item {
         width: list.width
         height: list.intro !== "" ? introText.implicitHeight + Theme.space4 : 0
         // The words wrap once the width is known, and the header grows upwards,
         // out of view.
-        onHeightChanged: Qt.callLater(list.showHere)
+        onHeightChanged: Qt.callLater(list.showFromTop)
         Text {
             id: introText
             visible: list.intro !== ""

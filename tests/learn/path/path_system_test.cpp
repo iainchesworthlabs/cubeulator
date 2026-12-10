@@ -435,6 +435,16 @@ TEST_CASE("when wide, the path stays beside a lesson and opens another", "[syste
     wait_for_lesson(app, LearnController::WhiteCorners);
     CHECK(text_of(app, "lesson.title") == qtTrId("learn.lesson.whiteCorners.title"));
 
+    // A path that has been scrolled stays where it is when a step in view is
+    // chosen.
+    QQuickItem* path = app.find("lesson.path");
+    REQUIRE(path != nullptr);
+    path->setProperty("contentY", 100.0);
+    app.pump(80);
+    app.click("lesson.row5");
+    wait_for_lesson(app, LearnController::MiddleLayer);
+    CHECK(path->property("contentY").toDouble() == 100.0);
+
     app.resize(cube::systest::kPhone);
     app.pump(150);
     CHECK(app.find("lesson.path") == nullptr);
