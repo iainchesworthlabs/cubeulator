@@ -25,7 +25,8 @@ in the words and whatever is open.
 **Narrow** (under 720 wide). Top to bottom: the cube, a third of the height
 (150 to 360), with its caption; the words, which scroll; and the buttons, which
 do not. **Practise this** and **I've done it**, and under them, at the very
-bottom and under the thumbs, **Help** and **Check my cube**.
+bottom and under the thumbs, **Help** and **Check my cube**. The trailing one
+of each pair is the wider.
 
 **Wide, with room across** (the space beside the path is at least 560 wide and
 wider than it is tall: an iPad on its side, a computer window). The path down

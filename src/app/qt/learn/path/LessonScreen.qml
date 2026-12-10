@@ -180,7 +180,7 @@ Rectangle {
             // above them where there is not.
             readonly property bool beside: root.wide && width >= 560 && width > height
             // At least wide enough that two buttons side by side each keep their
-            // words on one line.
+            // words on one line (in English).
             readonly property real wordsWidth: beside
                 ? Math.round(Math.min(480, Math.max(350, width * 0.46))) : width
             readonly property real stageHeight: beside ? height
@@ -289,7 +289,10 @@ Rectangle {
                     y: Theme.space3
                     spacing: Theme.space2
 
-                    readonly property real half: Math.floor((width - Theme.space2) / 2)
+                    // The trailing buttons are the ones that finish the lesson,
+                    // and their words are the longer: they get more of the row.
+                    readonly property real lesser: Math.floor((width - Theme.space2) * 0.43)
+                    readonly property real greater: width - Theme.space2 - lesser
 
                     Row {
                         spacing: Theme.space2
@@ -297,7 +300,7 @@ Rectangle {
                             id: drill
                             objectName: "lesson.drill"
                             visible: !root.meeting
-                            width: buttons.half; height: Math.max(48, implicitHeight, done.implicitHeight)
+                            width: buttons.lesser; height: Math.max(48, implicitHeight, done.implicitHeight)
                             variant: "ghost"
                             text: qsTrId("learn.drill.title")
                             onClicked: root.openPanel("drill")
@@ -306,7 +309,7 @@ Rectangle {
                             id: done
                             objectName: "lesson.done"
                             visible: !Learn.lessonTicked
-                            width: root.meeting ? buttons.width : buttons.half
+                            width: root.meeting ? buttons.width : buttons.greater
                             height: Math.max(48, implicitHeight)
                             variant: root.meeting ? "primary" : "secondary"
                             leadingIcon: "check"
@@ -316,7 +319,7 @@ Rectangle {
                         AppButton {
                             objectName: "lesson.next"
                             visible: Learn.lessonTicked && Learn.nextLesson >= 0
-                            width: root.meeting ? buttons.width : buttons.half
+                            width: root.meeting ? buttons.width : buttons.greater
                             height: Math.max(48, implicitHeight)
                             variant: root.meeting ? "primary" : "secondary"
                             trailingIcon: "chevron-right"
@@ -329,7 +332,7 @@ Rectangle {
                         spacing: Theme.space2
                         AppButton {
                             objectName: "lesson.help"
-                            width: buttons.half; height: Math.max(56, implicitHeight, check.implicitHeight)
+                            width: buttons.lesser; height: Math.max(56, implicitHeight, check.implicitHeight)
                             variant: "secondary"
                             leadingIcon: "help-circle"
                             text: qsTrId("common.help")
@@ -338,7 +341,7 @@ Rectangle {
                         AppButton {
                             id: check
                             objectName: "lesson.check"
-                            width: buttons.half; height: Math.max(56, implicitHeight)
+                            width: buttons.greater; height: Math.max(56, implicitHeight)
                             variant: "primary"
                             leadingIcon: "camera"
                             text: qsTrId("learn.check.title")

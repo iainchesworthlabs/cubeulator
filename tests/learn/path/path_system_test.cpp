@@ -509,6 +509,7 @@ TEST_CASE("a lesson lays itself out for the room there is", "[system][learn][lay
         {"an iPad held upright", {834, 1210}, true, false},
         {"an iPad on its side", {1210, 834}, true, true},
         {"a desktop window", {900, 640}, true, true},
+        {"the smallest window", {360, 560}, false, false},
         {"a phone again", {390, 844}, false, false},
     };
     for (const auto& room : rooms) {
@@ -531,9 +532,15 @@ TEST_CASE("a lesson lays itself out for the room there is", "[system][learn][lay
         CHECK(check.bottom() >= room.size.height() - 20);
         CHECK(check.bottom() <= room.size.height());
         CHECK(box_of(app, "lesson.help").top() == check.top());
-        // Their words on one line: a button that wraps them grows taller.
-        CHECK(check.height() == 56);
-        CHECK(box_of(app, "lesson.done").height() == 48);
+        // And each button's words on one line.
+        for (const char* name : {"lesson.drill", "lesson.done", "lesson.help", "lesson.check"}) {
+            INFO(name);
+            QQuickItem* button = app.find(name);
+            REQUIRE(button != nullptr);
+            const QQuickItem* label = first_of(button, "QQuickText");
+            REQUIRE(label != nullptr);
+            CHECK(label->property("lineCount").toInt() == 1);
+        }
         // The same cube, moved: turning an iPad does not make it again.
         CHECK(app.find("lesson.cube") == cube);
     }
