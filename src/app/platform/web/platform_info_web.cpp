@@ -28,6 +28,9 @@ PlatformInfo current() {
         .software_graphics_api = {},
         .japanese_faces = {"Noto Sans JP"},
         .chinese_faces = {"Noto Sans SC"},
+        // Anyone may open a page, on a phone or a computer.
+        .device_kind = DeviceKind::visitor,
+        .files_survive_restart = false,
     };
 }
 
