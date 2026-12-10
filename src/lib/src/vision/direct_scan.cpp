@@ -2893,6 +2893,35 @@ ScanDiagnosis SideScan::judge(const std::array<CapturedFace, 6>& faces) const {
     return judged;
 }
 
+std::vector<nxn::NCube> SideScan::candidates() const {
+    CUBE_ZONE_SCOPED_N("vision.direct_scan.candidates");
+    const ScanDiagnosis diagnosis = diagnose();
+    if (!diagnosis.naming.has_value()) {
+        return {};
+    }
+    std::vector<nxn::NCube> cubes;
+    if (size_ == 3) {
+        // The 3x3's own assembly, as assemble_three makes them.
+        for (const solver::Cube& cube : solver::assemble_all_scanned_faces(
+                 as_three(diagnosis.naming->faces), kMaxCandidates + 1)) {
+            cubes.push_back(nxn::NCube::from_cube3(cube));
+        }
+    } else if (const auto sides = colours_of_names(diagnosis.naming->faces); sides.has_value()) {
+        cubes = nxn::assemble_all_scanned_sides(size_, *sides, kMaxCandidates + 1);
+    }
+    // One more than is listed was asked for, to know that there are more: then
+    // the cube in the hand may be one of those not here.
+    if (cubes.size() > kMaxCandidates) {
+        return {};
+    }
+    // Only a cube that wears a standard scheme under the names it has is one a
+    // person could be holding (see SchemeRepair).
+    std::erase_if(cubes, [](const nxn::NCube& cube) {
+        return std::ranges::none_of(nxn::standard_renamings(cube), keeps_names);
+    });
+    return cubes;
+}
+
 ScanDiagnosis SideScan::diagnose() const {
     CUBE_ZONE_SCOPED_N("vision.direct_scan.diagnose");
     const std::vector<std::size_t> captured = captured_by_support();

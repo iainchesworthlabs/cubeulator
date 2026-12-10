@@ -61,4 +61,12 @@ void LessonCamera::takeScan() {
     emit cubeScanned();
 }
 
+void LessonCamera::keepCube(std::optional<cube::nxn::NCube> cube) {
+    if (cube == cube_) {
+        return;
+    }
+    cube_ = std::move(cube);
+    emit cubeChanged();
+}
+
 }  // namespace cube::app

@@ -443,6 +443,17 @@ public:
     // costs plus copying the answer out, and nothing in the app calls it
     // unless a developer has asked (docs/diagnostics.md).
     [[nodiscard]] ScanDiagnosis diagnose() const;
+    // Every cube the six sides could be, as their colours are named now: one
+    // when the scan has it, several while it is ambiguous_scan. For a caller
+    // that can answer without knowing which, as a lesson's check can when all
+    // of them get the same answer; the scan itself needs one, and does not use
+    // this. A 2x2 has no centres, so its sides also fit as mirror images of
+    // cubes, which no real cube is: those are left out.
+    //
+    // Empty when there is nothing sound to say: fewer than six sides, a naming
+    // that makes no cube (the scan's own repairs are left to the scan), or more
+    // cubes than can all be listed. It costs a diagnose() and one more assembly.
+    [[nodiscard]] std::vector<nxn::NCube> candidates() const;
 
 private:
     struct Group {
