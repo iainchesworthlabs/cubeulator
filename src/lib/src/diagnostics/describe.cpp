@@ -163,6 +163,8 @@ std::string_view code_of(CubeError error) noexcept {
             return "inference_failed";
         case CubeError::locale_resource_not_found:
             return "locale_resource_not_found";
+        case CubeError::invalid_learner_records:
+            return "invalid_learner_records";
     }
     return "unknown";
 }

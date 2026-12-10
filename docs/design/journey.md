@@ -336,7 +336,14 @@ Teaching mode (`teaching/README.md`). Lane: experience. Spec: `screens/learners.
 
 | id | when | leaves to |
 |---|---|---|
-| `learners.cards` | **Learn** on a device several people share, with more than one card | A card or **Carry on** > `learn.path`. Back > `home.*` |
+| `learners.cards` | **Learn** on a device several people share, with more than one card | A card > `learn.path`. **Someone new** > `learners.picking`. Back > `home.*` |
+| `learners.one` | The same, with one card | The card or **Carry on** > `learn.path`. **Not me** > `learners.picking`. Back > `home.*` |
+| `learners.welcome-back` | **Learn** on the web, coming back, before anyone has added a person | **Carry on** > `lesson.default`. **Start fresh** > `learners.start-fresh`. Back > `home.*` |
+| `learners.picking` | **Pick a picture** on the path after the first tick, **Add a person** or **Change my picture** in its menu, **Someone new** or **Not me** | **Done** > `learn.path`. **Cancel** or Back > where it was asked for |
+| `learners.remove` | **Remove** under a card | **Keep it** > the cards. **Remove** > the cards, or `learn.path` after the last |
+| `learners.start-fresh` | **Start fresh** | **Keep them** > `learners.welcome-back`. **Start fresh** > `lesson.default` |
+| `learners.menu` | The button in the path's top bar | An item > its screen. **Close**, a press outside, Esc or Back > `learn.path` |
+| `learners.start-again` | **Start again** in the menu | **Keep my ticks** or **Start again** > `learn.path` |
 
 ### learn
 
