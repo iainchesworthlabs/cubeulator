@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-701 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+705 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -1004,11 +1004,15 @@ Review the solution.
 | `learn.lesson.whiteSide2.step3` | Spin the top until that corner is above the space where the colours will match. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
 | `learn.lesson.whiteSide2.step4` | Hold the space at the front right. Do the Lift until the corner drops in. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
 | `learn.lesson.whiteSide2.step5` | Do all the corners. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
+| `learn.lesson.whiteSide2.hintPiece` | This corner goes next. It belongs where its colours match the corners already there. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.whiteSide2.hintIdea` | Put it above its space, then do the Lift until it drops in. | Help, second press: the idea, without the exact turns. |
 | `learn.lesson.placeCorners2.title` | Corners in their places | Title of a lesson. A 2x2 lesson: moving the top corners to where they belong. |
 | `learn.lesson.placeCorners2.step1` | Spin the top until exactly one corner is in the right place: its side colours match the ones underneath. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
 | `learn.lesson.placeCorners2.step2` | Hold it at the front right. Do the Chase until the rest are home. | One numbered instruction of a lesson. Plain words, for a reader of about eight. |
 | `learn.lesson.placeCorners2.stuckTitle` | Can't get exactly one? | A question heading a short note about getting unstuck. |
 | `learn.lesson.placeCorners2.stuck` | Do the Chase once, then try again. | What to do, under the question before it. |
+| `learn.lesson.placeCorners2.hintPiece` | This is the only corner in the right place. Keep it at the front right. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.placeCorners2.hintIdea` | The Chase leaves that corner alone and moves the other three. | Help, second press: the idea, without the exact turns. |
 | `learn.lesson.twistCorners2.title` | Twist the corners | Title of a lesson. The last 2x2 lesson; its steps are those of learn.lesson.twistCorners3. |
 | `learn.speak.button` | Read aloud | Button beside a lesson's words. The device's own voice reads them. |
 | `learn.cube.title` | Cube on screen | What a screen reader calls the cube on screen that the learner can turn. |

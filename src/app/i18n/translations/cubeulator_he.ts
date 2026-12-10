@@ -3505,6 +3505,16 @@ F1 פותח את העזרה.</translation>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
         <translation type="unfinished"></translation>
     </message>
+    <message id="learn.lesson.whiteSide2.hintPiece">
+        <source>This corner goes next. It belongs where its colours match the corners already there.</source>
+        <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.whiteSide2.hintIdea">
+        <source>Put it above its space, then do the Lift until it drops in.</source>
+        <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="learn.lesson.placeCorners2.title">
         <source>Corners in their places</source>
         <extracomment>Title of a lesson. A 2x2 lesson: moving the top corners to where they belong.</extracomment>
@@ -3528,6 +3538,16 @@ F1 פותח את העזרה.</translation>
     <message id="learn.lesson.placeCorners2.stuck">
         <source>Do the Chase once, then try again.</source>
         <extracomment>What to do, under the question before it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.placeCorners2.hintPiece">
+        <source>This is the only corner in the right place. Keep it at the front right.</source>
+        <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.lesson.placeCorners2.hintIdea">
+        <source>The Chase leaves that corner alone and moves the other three.</source>
+        <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners2.title">

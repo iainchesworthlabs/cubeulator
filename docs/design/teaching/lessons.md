@@ -274,6 +274,12 @@ decides where every colour goes.
 4. Hold the space at the front right. Do the Lift until the corner drops in.
 5. Do all the corners.
 
+| hint | words |
+|---|---|
+| Which piece | This corner goes next. It belongs where its colours match the corners already there. |
+| The idea | Put it above its space, then do the Lift until it drops in. |
+| Show me | The exact turns, one at a time. |
+
 ### 2. Corners in their places
 
 1. Spin the top until **exactly one** corner is in the right place: its side
@@ -282,9 +288,15 @@ decides where every colour goes.
 
 **Can't get exactly one?** Do the Chase once, then try again.
 
+| hint | words |
+|---|---|
+| Which piece | This is the only corner in the right place. Keep it at the front right. |
+| The idea | The Chase leaves that corner alone and moves the other three. |
+| Show me | The exact turns, one at a time. |
+
 ### 3. Twist the corners
 
-The same as lesson 8 of the 3x3 course.
+The same as lesson 8 of the 3x3 course, hints and all.
 
 ## What the app says when it checks
 

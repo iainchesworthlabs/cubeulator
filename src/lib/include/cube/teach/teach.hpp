@@ -83,4 +83,13 @@ struct Drill {
 };
 [[nodiscard]] Result<Drill> make_drill(LessonId lesson, std::uint32_t seed);
 
+// What a lesson makes, to be shown before it is tried: a cube that has it, and
+// the stickers that matter on it. The rest are shown grey. A lesson that makes
+// nothing (the two "Meet" lessons) matters in every sticker.
+struct Goal {
+    nxn::NCube cube;
+    std::vector<std::size_t> facelets{};  // numbered as nxn::NCube numbers them
+};
+[[nodiscard]] Goal goal(LessonId lesson);
+
 }  // namespace cube::teach

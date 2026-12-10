@@ -8,4 +8,5 @@ target_sources(cube_lib
         src/teach/lessons.cpp
         src/teach/check.cpp
         src/teach/next_step.cpp
-        src/teach/drill.cpp)
+        src/teach/drill.cpp
+        src/teach/goal.cpp)

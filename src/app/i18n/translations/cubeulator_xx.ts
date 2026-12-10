@@ -3505,6 +3505,16 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight.</extracomment>
         <translation>[Dõ àll thé cõrnérs. ~~~~~ ~~~]</translation>
     </message>
+    <message id="learn.lesson.whiteSide2.hintPiece">
+        <source>This corner goes next. It belongs where its colours match the corners already there.</source>
+        <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
+        <translation>[Thîs cõrnér gõés néxt. Ît bélõngs whéré îts cõlõûrs màtch thé cõrnérs àlréàdy théré. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.lesson.whiteSide2.hintIdea">
+        <source>Put it above its space, then do the Lift until it drops in.</source>
+        <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
+        <translation>[Pût ît àbõvé îts spàcé, thén dõ thé Lîft ûntîl ît drõps în. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
     <message id="learn.lesson.placeCorners2.title">
         <source>Corners in their places</source>
         <extracomment>Title of a lesson. A 2x2 lesson: moving the top corners to where they belong.</extracomment>
@@ -3529,6 +3539,16 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <source>Do the Chase once, then try again.</source>
         <extracomment>What to do, under the question before it.</extracomment>
         <translation>[Dõ thé Chàsé õncé, thén try àgàîn. ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.lesson.placeCorners2.hintPiece">
+        <source>This is the only corner in the right place. Keep it at the front right.</source>
+        <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
+        <translation>[Thîs îs thé õnly cõrnér în thé rîght plàcé. Kéép ît àt thé frõnt rîght. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.lesson.placeCorners2.hintIdea">
+        <source>The Chase leaves that corner alone and moves the other three.</source>
+        <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
+        <translation>[Thé Chàsé léàvés thàt cõrnér àlõné ànd mõvés thé õthér thréé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.twistCorners2.title">
         <source>Twist the corners</source>

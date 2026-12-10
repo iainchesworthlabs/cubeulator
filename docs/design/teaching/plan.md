@@ -22,7 +22,8 @@ when everything is in:  feature/teaching-mode ──one push, one PR──> deve
   `C:\Repos\wt\Cubeulator-teach`, started from `develop` at `5bb9ba5`.
 - **Coordinator:** one session. It alone writes to the integration branch.
 - **Package:** branch `agent/teach-<id>-<slug>` from the integration branch, in
-  its own worktree `C:\Repos\wt\Cubeulator-teach-<id>`, building on `D:`.
+  its own worktree `C:\Repos\wt\Cubeulator-teach-<id>`, with its own build tree
+  ([sharing the machine](#checks)).
 - **At most four packages at once.**
 - **Nothing is pushed** until the end.
 
@@ -137,6 +138,12 @@ struct Drill {
 };
 Result<Drill> make_drill(LessonId lesson, std::uint32_t seed);
 
+struct Goal {                           // what "done" looks like
+    nxn::NCube cube;
+    std::vector<std::size_t> facelets;  // the stickers that matter; the rest grey
+};
+Goal goal(LessonId lesson);
+
 // cube/learner/learner.hpp
 inline constexpr std::uint8_t kPictureCount = 12;
 inline constexpr std::size_t kNameLimit = 20;
@@ -214,7 +221,7 @@ it, and each has a `files.cmake` listing its files: **add a new file there**.
 | package | owns | what is in it now |
 |---|---|---|
 | **P1** | `src/lib/include/cube/teach/` | `teach.hpp` (the interface above) |
-| | `src/lib/src/teach/` | `files.cmake`, `lessons.cpp` (written), `check.cpp`, `next_step.cpp`, `drill.cpp` (stubs) |
+| | `src/lib/src/teach/` | `files.cmake`, `lessons.cpp` (written), `check.cpp`, `next_step.cpp`, `drill.cpp`, `goal.cpp` (stubs) |
 | | `tests/unit/teach/` | `files.cmake`, `teach_test.cpp` |
 | **P2** | `src/lib/include/cube/learner/` | `learner.hpp` |
 | | `src/lib/src/learner/` | `files.cmake`, `learner.cpp` (stub) |
@@ -260,6 +267,10 @@ Where wave 1 packages meet, and the coordinator settles it at the merge:
 - **P3 and P6:** `Cube3DView.qml` is P6's. P3 greys pieces through
   `faceletColors`, which needs no change to it.
 - **P1 and P2:** either may need a value in `cube/error.hpp`.
+- **P2 and P4:** the twelve card pictures, by number, are: 0 fox, 1 frog,
+  2 owl, 3 cat, 4 dog, 5 rabbit, 6 lion, 7 penguin, 8 turtle, 9 whale, 10 bee,
+  11 octopus. P4 draws them in that order; P2 names them for screen readers
+  (`learn.cards.picture.fox` and so on).
 
 ### Wave 2
 
@@ -331,7 +342,7 @@ Each package, once per shell (`$id` is the package). The first line prints
 ```powershell
 & "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
 $id = 'p1'
-$bd = "D:/cubeulator-build/teach-$id"
+$bd = "D:/cubeulator-build/teach-$id"          # P2 and P3: C:/cubeulator-build/teach-$id
 $qt = 'C:/Repos/common/qt/6.12.0/msvc2022_64'
 $env:PATH = "$env:APPDATA\Python\Python314\Scripts;$env:PATH"
 $env:ICL_COMMON_INFRA = 'C:\Repos\icl-common-infra'
@@ -352,8 +363,8 @@ cmake --build $bd --parallel 8
 ctest --test-dir $bd -LE system -j 8 -E "the layer about to move is in view" --output-on-failure
 $env:CUBEULATOR_DATA_DIR = $appdata
 ctest --test-dir $bd -R "the layer about to move is in view" --output-on-failure
-ctest --test-dir $bd -L system --output-on-failure
 Remove-Item Env:CUBEULATOR_DATA_DIR
+D:\cubeulator-build\run-system-tests.ps1 -BuildDir $bd -DataDir $appdata
 ./tools/checks/check_platform_isolation.ps1 -Root $PWD
 python docs/design/tools/check_design.py
 python tools/ci/precheck.py --base origin/develop
@@ -389,9 +400,14 @@ AddressSanitizer.
 Sharing the machine:
 
 - Configure one build first, to warm the vcpkg cache.
-- `C:` has about 35 GB free: build trees (2 to 3 GB each) stay on `D:`.
+- `C:` is the only solid-state drive, with about 29 GB free. P2 and P3 build in
+  `C:\cubeulator-build\`, the rest in `D:\cubeulator-build\`. A build tree is
+  about 3 GB: delete it once its package is merged, and stop and say so if `C:`
+  has less than 8 GB free.
 - Each worktree has its own `TEMP`; some tests use fixed file names there.
 - **One system-test run at a time** on the whole machine.
+  `D:\cubeulator-build\run-system-tests.ps1` waits its turn, so run the system
+  tests only through it. It can wait a long while: run it in the background.
 
 ## What cannot be checked here
 
@@ -399,8 +415,20 @@ Sharing the machine:
 |---|---|
 | macOS, iPhone, iPad | Nothing Apple is compiled until the pull request. Read aloud and the iPad layout on a device are unproven until then |
 | Linux build, 80% coverage, clang-tidy, fuzzing under UBSan | First seen on the pull request; plan for a round of fixes |
-| Browser build | Needs Emscripten **5.0.5** installed beside the 6.0.6 that is here. With it, the web version can be built and tried locally |
 | Dependency review, CodeQL | GitHub only |
+
+The browser build **can** be checked here (Emscripten 5.0.5, built and loaded on
+2026-12-10). In a shell that has run the first line of [Checks](#checks):
+
+```powershell
+. C:\Repos\common\emsdk-5.0.5\emsdk_env.ps1
+$env:QT_ROOT_DIR = 'C:/Repos/common/qt/6.12.0/wasm_multithread'
+$host_qt = 'C:/Repos/common/qt/6.12.0/msvc2022_64'
+cmake --preset web-emscripten-release -B D:/cubeulator-build/teach-web-$id "-DQT_HOST_PATH=$host_qt" "-DQT_HOST_PATH_CMAKE_DIR=$host_qt/lib/cmake"
+cmake --build D:/cubeulator-build/teach-web-$id --parallel 8
+```
+
+Serve its `bin` folder with `python -m http.server` and open it on `localhost`.
 
 ## The one trip to GitHub
 

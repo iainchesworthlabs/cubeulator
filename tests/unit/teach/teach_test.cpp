@@ -26,3 +26,13 @@ TEST_CASE("each course is about its own cube", "[teach]") {
     CHECK(cube::teach::cube_size(CourseId::Cube3) == 3);
     CHECK(cube::teach::cube_size(CourseId::Cube2) == 2);
 }
+
+TEST_CASE("each lesson's goal is shown on its course's cube", "[teach]") {
+    for (const CourseId course : {CourseId::Cube3, CourseId::Cube2}) {
+        for (const LessonId lesson : cube::teach::lessons_of(course)) {
+            const cube::teach::Goal goal = cube::teach::goal(lesson);
+            CHECK(goal.cube.size() == cube::teach::cube_size(course));
+            CHECK_FALSE(goal.facelets.empty());
+        }
+    }
+}
