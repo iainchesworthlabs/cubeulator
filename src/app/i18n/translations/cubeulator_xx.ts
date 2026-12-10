@@ -3351,14 +3351,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Dõ thîs ûntîl yõû hàvé fõûr pétàls. ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.daisy.hintPiece">
-        <source>Look at this edge. It has white on it and it isn't a petal yet.</source>
+        <source>This edge piece has white on it. It isn't a petal yet.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Lõõk àt thîs édgé. Ît hàs whîté õn ît ànd ît îsn't à pétàl yét. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+        <translation>[Thîs édgé pîécé hàs whîté õn ît. Ît îsn't à pétàl yét. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
     </message>
     <message id="learn.lesson.daisy.hintIdea">
-        <source>Bring it up to the top. Move any petal that is in the way first.</source>
+        <source>Turn its side until the white comes to the top. If a petal is in the way, turn the top layer first.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Brîng ît ûp tõ thé tõp. Mõvé àny pétàl thàt îs în thé wày fîrst. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+        <translation>[Tûrn îts sîdé ûntîl thé whîté cõmés tõ thé tõp. Îf à pétàl îs în thé wày, tûrn thé tõp làyér fîrst. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="learn.lesson.daisy.slip">
         <source>A white corner is not a petal. Petals are edges: two colours, not three.</source>
@@ -3401,14 +3401,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Dõ àll fõûr pétàls. ~~~~~ ~~~]</translation>
     </message>
     <message id="learn.lesson.whiteCross.hintPiece">
-        <source>Start with this petal. Its other colour is the one to match.</source>
+        <source>This is a petal. Look at its other colour, the one that isn't white.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Stàrt wîth thîs pétàl. Îts õthér cõlõûr îs thé õné tõ màtch. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+        <translation>[Thîs îs à pétàl. Lõõk àt îts õthér cõlõûr, thé õné thàt îsn't whîté. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
     </message>
     <message id="learn.lesson.whiteCross.hintIdea">
-        <source>Line the colour up with its centre, then turn that side twice.</source>
+        <source>Turn the top layer until that colour is above the same colour. Then turn that side two times.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Lîné thé cõlõûr ûp wîth îts céntré, thén tûrn thàt sîdé twîcé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+        <translation>[Tûrn thé tõp làyér ûntîl thàt cõlõûr îs àbõvé thé sàmé cõlõûr. Thén tûrn thàt sîdé twõ tîmés. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
     </message>
     <message id="learn.lesson.whiteCross.slip">
         <source>Dropping a petal before its colour is lined up. Turn that side twice again to bring it back.</source>
@@ -3466,14 +3466,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Îf à whîté cõrnér îs dõwn théré în thé wrõng plàcé, õr twîstéd, hõld ît àt thé frõnt rîght ànd dõ thé Lîft õncé. Ît põps ûp tõ thé tõp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.whiteCorners.hintPiece">
-        <source>This corner is ready to go in. It belongs between these two centres.</source>
+        <source>This corner goes next. It belongs between these two colours.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Thîs cõrnér îs réàdy tõ gõ în. Ît bélõngs bétwéén thésé twõ céntrés. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+        <translation>[Thîs cõrnér gõés néxt. Ît bélõngs bétwéén thésé twõ cõlõûrs. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.whiteCorners.hintIdea">
-        <source>Put it above its space, then do the Lift until it drops in.</source>
+        <source>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Pût ît àbõvé îts spàcé, thén dõ thé Lîft ûntîl ît drõps în. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+        <translation>[Tûrn thé tõp làyér ûntîl thé cõrnér îs àbõvé îts spàcé. Thén dõ thé Lîft ûntîl ît drõps în. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="learn.lesson.middleLayer.title">
         <source>The middle layer</source>
@@ -3526,14 +3526,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Îf àn édgé îs în thé mîddlé làyér bût wrõng, hõld ît àt thé frõnt rîght ànd dõ thé Slîdé tõ thé rîght õncé. Ît cõmés õût õn tõp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="learn.lesson.middleLayer.hintPiece">
-        <source>This edge has no yellow, so it belongs in the middle.</source>
+        <source>This edge piece has no yellow. So it belongs in the middle layer.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Thîs édgé hàs nõ yéllõw, sõ ît bélõngs în thé mîddlé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+        <translation>[Thîs édgé pîécé hàs nõ yéllõw. Sõ ît bélõngs în thé mîddlé làyér. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="learn.lesson.middleLayer.hintIdea">
-        <source>Make the upside-down T, then slide it towards its other colour.</source>
+        <source>Turn the top layer until its front colour matches below. Then do the Slide towards its other colour.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Màké thé ûpsîdé-dõwn T, thén slîdé ît tõwàrds îts õthér cõlõûr. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+        <translation>[Tûrn thé tõp làyér ûntîl îts frõnt cõlõûr màtchés bélõw. Thén dõ thé Slîdé tõwàrds îts õthér cõlõûr. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="learn.lesson.yellowCross.title">
         <source>Yellow cross</source>
@@ -3601,14 +3601,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Yõû wîll névér nééd thé Dõõr mõré thàn thréé tîmés. ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="learn.lesson.yellowCross.hintPiece">
-        <source>Look at the yellow edges on top. This is the shape you have.</source>
+        <source>Look at the yellow on top. It makes this shape.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Lõõk àt thé yéllõw édgés õn tõp. Thîs îs thé shàpé yõû hàvé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+        <translation>[Lõõk àt thé yéllõw õn tõp. Ît màkés thîs shàpé. ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.yellowCross.hintIdea">
-        <source>Hold the shape the right way round, then do the Door.</source>
+        <source>Turn the top layer until your shape looks like the picture. Then do the Door.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Hõld thé shàpé thé rîght wày rõûnd, thén dõ thé Dõõr. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+        <translation>[Tûrn thé tõp làyér ûntîl yõûr shàpé lõõks lîké thé pîctûré. Thén dõ thé Dõõr. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="learn.lesson.matchEdges.title">
         <source>Match the edges</source>
@@ -3646,14 +3646,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Twõ õppõsîté éàch õthér màtch? Dõ thé Fîsh frõm àny sîdé, thén gõ bàck tõ stép 1. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
     </message>
     <message id="learn.lesson.matchEdges.hintPiece">
-        <source>These two already match.</source>
+        <source>These two edge pieces already match the colours below them.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Thésé twõ àlréàdy màtch. ~~~~~ ~~~~~]</translation>
+        <translation>[Thésé twõ édgé pîécés àlréàdy màtch thé cõlõûrs bélõw thém. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.matchEdges.hintIdea">
-        <source>Hold the matching pair at the back and right, then do the Fish.</source>
+        <source>Hold them at the back and on the right. Then do the Fish.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Hõld thé màtchîng pàîr àt thé bàck ànd rîght, thén dõ thé Fîsh. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+        <translation>[Hõld thém àt thé bàck ànd õn thé rîght. Thén dõ thé Fîsh. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
     </message>
     <message id="learn.lesson.placeCorners3.title">
         <source>Corners in their places</source>
@@ -3701,14 +3701,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Dõ thé Chàsé õncé frõm àny sîdé, thén lõõk àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="learn.lesson.placeCorners3.hintPiece">
-        <source>This corner is already home. Keep it at the front right.</source>
+        <source>This corner is already in the right place. Keep it at the front, on your right.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Thîs cõrnér îs àlréàdy hõmé. Kéép ît àt thé frõnt rîght. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+        <translation>[Thîs cõrnér îs àlréàdy în thé rîght plàcé. Kéép ît àt thé frõnt, õn yõûr rîght. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
     </message>
     <message id="learn.lesson.placeCorners3.hintIdea">
-        <source>The Chase leaves that corner alone and moves the other three.</source>
+        <source>Do the Chase. This corner stays put and the other three move.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Thé Chàsé léàvés thàt cõrnér àlõné ànd mõvés thé õthér thréé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+        <translation>[Dõ thé Chàsé. Thîs cõrnér stàys pût ànd thé õthér thréé mõvé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.twistCorners3.title">
         <source>Twist the corners</source>
@@ -3751,14 +3751,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Spîn thé tõp tõ fînîsh. ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.twistCorners3.hintPiece">
-        <source>This corner is twisted. Keep it at the front right.</source>
+        <source>This corner is turned the wrong way. Keep it at the front, on your right.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Thîs cõrnér îs twîstéd. Kéép ît àt thé frõnt rîght. ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+        <translation>[Thîs cõrnér îs tûrnéd thé wrõng wày. Kéép ît àt thé frõnt, õn yõûr rîght. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.twistCorners3.hintIdea">
-        <source>Twist until yellow is on top, then spin only the top to fetch the next one.</source>
+        <source>Do the Twist until yellow is on top. Then turn only the top layer to bring the next one.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Twîst ûntîl yéllõw îs õn tõp, thén spîn õnly thé tõp tõ fétch thé néxt õné. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+        <translation>[Dõ thé Twîst ûntîl yéllõw îs õn tõp. Thén tûrn õnly thé tõp làyér tõ brîng thé néxt õné. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="learn.lesson.twistCorners3.slip">
         <source>Turning the whole cube to reach the next corner. Only the top moves.</source>
@@ -3811,14 +3811,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Dõ àll thé cõrnérs. ~~~~~ ~~~]</translation>
     </message>
     <message id="learn.lesson.whiteSide2.hintPiece">
-        <source>This corner goes next. It belongs where its colours match the corners already there.</source>
+        <source>This corner goes next. Its colours match the pieces already at the bottom.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Thîs cõrnér gõés néxt. Ît bélõngs whéré îts cõlõûrs màtch thé cõrnérs àlréàdy théré. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+        <translation>[Thîs cõrnér gõés néxt. Îts cõlõûrs màtch thé pîécés àlréàdy àt thé bõttõm. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="learn.lesson.whiteSide2.hintIdea">
-        <source>Put it above its space, then do the Lift until it drops in.</source>
+        <source>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Pût ît àbõvé îts spàcé, thén dõ thé Lîft ûntîl ît drõps în. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+        <translation>[Tûrn thé tõp làyér ûntîl thé cõrnér îs àbõvé îts spàcé. Thén dõ thé Lîft ûntîl ît drõps în. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="learn.lesson.placeCorners2.title">
         <source>Corners in their places</source>
@@ -3846,14 +3846,14 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <translation>[Dõ thé Chàsé õncé, thén try àgàîn. ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.placeCorners2.hintPiece">
-        <source>This is the only corner in the right place. Keep it at the front right.</source>
+        <source>Only this corner is in the right place. Keep it at the front, on your right.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>[Thîs îs thé õnly cõrnér în thé rîght plàcé. Kéép ît àt thé frõnt rîght. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+        <translation>[Õnly thîs cõrnér îs în thé rîght plàcé. Kéép ît àt thé frõnt, õn yõûr rîght. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="learn.lesson.placeCorners2.hintIdea">
-        <source>The Chase leaves that corner alone and moves the other three.</source>
+        <source>Do the Chase. This corner stays put and the other three move.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>[Thé Chàsé léàvés thàt cõrnér àlõné ànd mõvés thé õthér thréé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+        <translation>[Dõ thé Chàsé. Thîs cõrnér stàys pût ànd thé õthér thréé mõvé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="learn.lesson.twistCorners2.title">
         <source>Twist the corners</source>
@@ -4364,6 +4364,501 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <source>The exact turns, one at a time.</source>
         <extracomment>What learn.help.showMe does, in a few words.</extracomment>
         <translation>[Thé éxàct tûrns, õné àt à tîmé. ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.whichPiece">
+        <source>Which piece</source>
+        <extracomment>Help, first press: the app lights up the piece of the cube to work on. Short: it is one of three steps listed in a row.</extracomment>
+        <translation>[Whîch pîécé ~~~~]</translation>
+    </message>
+    <message id="learn.help.idea">
+        <source>How to do it</source>
+        <extracomment>Help, second press: a sentence and a drawing of what to do with the piece. Also the button that goes to it. Short: it is one of three steps listed in a row.</extracomment>
+        <translation>[Hõw tõ dõ ît ~~~~~]</translation>
+    </message>
+    <message id="learn.help.cube.yours">
+        <source>Use the cube in your hand</source>
+        <extracomment>Banner at the top of Help when it is about the learner's own real cube. It has to be plain which cube is meant: the real one they hold, not the picture on the screen.</extracomment>
+        <translation>[Ûsé thé cûbé în yõûr hànd ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.cube.screen">
+        <source>Use the cube on the screen</source>
+        <extracomment>Banner at the top of Help when it is about the cube drawn on the screen, which the learner turns by swiping, and not a real one.</extracomment>
+        <translation>[Ûsé thé cûbé õn thé scréén ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.close">
+        <source>Back to the lesson</source>
+        <extracomment>Button at the top of Help, always there. Closes Help.</extracomment>
+        <translation>[Bàck tõ thé léssõn ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.need.title">
+        <source>Which cube shall we use?</source>
+        <extracomment>Heading in Help when the app does not know what the learner's cube looks like. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
+        <translation>[Whîch cûbé shàll wé ûsé? ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.need.body">
+        <source>I can help with your own cube. First the camera needs to see it. Or you can use a cube on the screen.</source>
+        <extracomment>Under learn.help.need.title. 'I' is the app speaking. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
+        <translation>[Î càn hélp wîth yõûr õwn cûbé. Fîrst thé càmérà nééds tõ séé ît. Õr yõû càn ûsé à cûbé õn thé scréén. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.need.scan">
+        <source>Show my cube to the camera</source>
+        <extracomment>Button in Help. Opens the camera to read the colours on the learner's own cube.</extracomment>
+        <translation>[Shõw my cûbé tõ thé càmérà ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.need.screen">
+        <source>Use a cube on the screen</source>
+        <extracomment>Button in Help. Gives the learner a cube drawn on the screen to try this step on, instead of their own.</extracomment>
+        <translation>[Ûsé à cûbé õn thé scréén ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.need.noCamera">
+        <source>I can't use the camera. You can still use a cube on the screen.</source>
+        <extracomment>Said in Help after the person has refused the camera.</extracomment>
+        <translation>[Î càn't ûsé thé càmérà. Yõû càn stîll ûsé à cûbé õn thé scréén. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.unreadable">
+        <source>I can't make sense of that cube. A piece may be twisted or put in wrong. Show it to me again.</source>
+        <extracomment>Said in Help when the colours read make a cube that cannot be solved.</extracomment>
+        <translation>[Î càn't màké sénsé õf thàt cûbé. À pîécé mày bé twîstéd õr pût în wrõng. Shõw ît tõ mé àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.scan.title">
+        <source>Show me your cube</source>
+        <extracomment>Heading in Help while the camera reads the learner's own cube.</extracomment>
+        <translation>[Shõw mé yõûr cûbé ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.scan.starting">
+        <source>Wait. The camera is starting.</source>
+        <extracomment>In Help, while the camera opens.</extracomment>
+        <translation>[Wàît. Thé càmérà îs stàrtîng. ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.scan.first">
+        <source>Hold your cube up to the camera. Show it one flat side.</source>
+        <extracomment>In Help, before the camera has read any side. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
+        <translation>[Hõld yõûr cûbé ûp tõ thé càmérà. Shõw ît õné flàt sîdé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.scan.still">
+        <source>Good. Hold it still.</source>
+        <extracomment>In Help, while the camera is reading a side.</extracomment>
+        <translation>[Gõõd. Hõld ît stîll. ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.scan.next">
+        <source>Got it! Now turn your cube. Show a different side.</source>
+        <extracomment>In Help, after a side has been read and before all six have.</extracomment>
+        <translation>[Gõt ît! Nõw tûrn yõûr cûbé. Shõw à dîfférént sîdé. ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.scan.corner">
+        <source>Nearly done! Show the camera the corner that is %1, %2 and %3.</source>
+        <extracomment>In Help, when the camera needs to see one corner of the cube, three sides at once. %1, %2 and %3 are colour words (colour.word.*).</extracomment>
+        <translation>[Néàrly dõné! Shõw thé càmérà thé cõrnér thàt îs %1, %2 ànd %3. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.scan.twoSides">
+        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <extracomment>In Help, when the camera needs to see two sides in one picture.</extracomment>
+        <translation>[Néàrly dõné! Tîp yõûr cûbé sõ thé càmérà càn séé twõ sîdés. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.scan.again">
+        <source>Something looked wrong. Show me all the sides again.</source>
+        <extracomment>In Help, when the six sides read do not make a cube.</extracomment>
+        <translation>[Sõméthîng lõõkéd wrõng. Shõw mé àll thé sîdés àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.scan.count">
+        <source>Sides seen: %1 of 6</source>
+        <extracomment>In Help while the camera reads the cube. %1 is 0 to 6.</extracomment>
+        <translation>[Sîdés séén: %1 õf 6 ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.scan.failed">
+        <source>The camera isn't working. Try again, or use a cube on the screen.</source>
+        <extracomment>In Help when the camera would not start.</extracomment>
+        <translation>[Thé càmérà îsn't wõrkîng. Try àgàîn, õr ûsé à cûbé õn thé scréén. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.notReady.title">
+        <source>Your cube needs a few steps first</source>
+        <extracomment>Heading in Help when the learner's own cube has not got as far as the lesson they asked about.</extracomment>
+        <translation>[Yõûr cûbé nééds à féw stéps fîrst ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.notReady.body">
+        <source>Before this lesson comes “%1”. I can help you do it now, one turn at a time.</source>
+        <extracomment>Under learn.help.notReady.title. %1 is the title of the earlier lesson.</extracomment>
+        <translation>[Béfõré thîs léssõn cõmés “%1”. Î càn hélp yõû dõ ît nõw, õné tûrn àt à tîmé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.notReady.fromHere">
+        <source>Yes, help me</source>
+        <extracomment>Button under learn.help.notReady.body: the app shows the turns from where the cube is.</extracomment>
+        <translation>[Yés, hélp mé ~~~~~]</translation>
+    </message>
+    <message id="learn.help.find.yours">
+        <source>Find the bright piece on your cube.</source>
+        <extracomment>In Help, under the sentence about which piece, when helping with the learner's own cube. 'It' is the piece.</extracomment>
+        <translation>[Fînd thé brîght pîécé õn yõûr cûbé. ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.find.screen">
+        <source>It is the bright piece on the screen.</source>
+        <extracomment>As learn.help.find.yours, when helping with the cube drawn on the screen.</extracomment>
+        <translation>[Ît îs thé brîght pîécé õn thé scréén. ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.notLikeThis">
+        <source>Does your cube look different? Press Show my cube again.</source>
+        <extracomment>In Help, in case the learner's real cube is not as the picture shows it. 'Show my cube again' is learn.help.scanAgain.</extracomment>
+        <translation>[Dõés yõûr cûbé lõõk dîfférént? Préss Shõw my cûbé àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.earlier">
+        <source>Something came apart. Let's fix this first: “%1”.</source>
+        <extracomment>In Help, when something the learner made earlier has come undone and is put right before going on. %1 is the title of that lesson.</extracomment>
+        <translation>[Sõméthîng càmé àpàrt. Lét's fîx thîs fîrst: “%1”. ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.hold">
+        <source>Hold your cube with %1 on top and %2 facing you.</source>
+        <extracomment>In Help: how to hold the learner's own 3x3. %1 and %2 are colour words (colour.word.*), of the middle square of each side.</extracomment>
+        <translation>[Hõld yõûr cûbé wîth %1 õn tõp ànd %2 fàcîng yõû. ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.holdPicture">
+        <source>Hold your cube so it looks like the picture.</source>
+        <extracomment>In Help: how to hold the learner's own 2x2, whose sides have no middle square to name them by.</extracomment>
+        <translation>[Hõld yõûr cûbé sõ ît lõõks lîké thé pîctûré. ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.turnRound">
+        <source>Turn your whole cube round, so %1 faces you.</source>
+        <extracomment>In Help between two steps, when the whole real cube has to be turned in the hands. %1 is a colour word (colour.word.*).</extracomment>
+        <translation>[Tûrn yõûr whõlé cûbé rõûnd, sõ %1 fàcés yõû. ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.turnRoundPicture">
+        <source>Turn your whole cube round, so it looks like the picture.</source>
+        <extracomment>As learn.help.turnRound, for a 2x2.</extracomment>
+        <translation>[Tûrn yõûr whõlé cûbé rõûnd, sõ ît lõõks lîké thé pîctûré. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.screenTurned">
+        <source>I turned the cube round for you.</source>
+        <extracomment>In Help between two steps, when the cube drawn on the screen has been turned as a whole to show another side. 'I' is the app.</extracomment>
+        <translation>[Î tûrnéd thé cûbé rõûnd fõr yõû. ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.takeOut.petal">
+        <source>This white petal is in the wrong place.</source>
+        <extracomment>Help in the white cross lesson. A petal is one of the white pieces round the yellow middle; here it was turned down to the wrong place.</extracomment>
+        <translation>[Thîs whîté pétàl îs în thé wrõng plàcé. ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.takeOut.petal.idea">
+        <source>Turn its side two times. The petal comes back to the top.</source>
+        <extracomment>What to do about learn.help.takeOut.petal.</extracomment>
+        <translation>[Tûrn îts sîdé twõ tîmés. Thé pétàl cõmés bàck tõ thé tõp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.takeOut.corner">
+        <source>This white corner is stuck in the wrong place.</source>
+        <extracomment>Help in the white corners lesson.</extracomment>
+        <translation>[Thîs whîté cõrnér îs stûck în thé wrõng plàcé. ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.takeOut.corner.idea">
+        <source>Hold it at the front, on your right. Do the Lift once. The corner pops up to the top.</source>
+        <extracomment>What to do about learn.help.takeOut.corner. 'The Lift' is learn.pattern.lift.name.</extracomment>
+        <translation>[Hõld ît àt thé frõnt, õn yõûr rîght. Dõ thé Lîft õncé. Thé cõrnér põps ûp tõ thé tõp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.takeOut.edge">
+        <source>This edge piece is stuck in the middle layer, the wrong way.</source>
+        <extracomment>Help in the middle layer lesson.</extracomment>
+        <translation>[Thîs édgé pîécé îs stûck în thé mîddlé làyér, thé wrõng wày. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.takeOut.edge.idea">
+        <source>Hold it at the front, on your right. Do the Slide to the right once. The piece comes out on top.</source>
+        <extracomment>What to do about learn.help.takeOut.edge. 'The Slide to the right' is learn.pattern.slideRight.name.</extracomment>
+        <translation>[Hõld ît àt thé frõnt, õn yõûr rîght. Dõ thé Slîdé tõ thé rîght õncé. Thé pîécé cõmés õût õn tõp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.opposite">
+        <source>These two edge pieces match. But they are across from each other.</source>
+        <extracomment>Help in the lesson that matches the top pieces to the middle squares: the two that match are on opposite sides.</extracomment>
+        <translation>[Thésé twõ édgé pîécés màtch. Bût théy àré àcrõss frõm éàch õthér. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.opposite.idea">
+        <source>Do the Fish once. Then look again.</source>
+        <extracomment>What to do about learn.help.opposite. 'The Fish' is learn.pattern.fish.name.</extracomment>
+        <translation>[Dõ thé Fîsh õncé. Thén lõõk àgàîn. ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.allMatch">
+        <source>All four of these edge pieces can match.</source>
+        <extracomment>Help when one turn of the top will line all four top pieces up with their colours.</extracomment>
+        <translation>[Àll fõûr õf thésé édgé pîécés càn màtch. ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.allMatch.idea">
+        <source>Turn the top layer until each one matches the colour below it.</source>
+        <extracomment>What to do about learn.help.allMatch.</extracomment>
+        <translation>[Tûrn thé tõp làyér ûntîl éàch õné màtchés thé cõlõûr bélõw ît. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.noneHome">
+        <source>No corner is in the right place yet.</source>
+        <extracomment>Help in the lesson that puts the top corners in their places.</extracomment>
+        <translation>[Nõ cõrnér îs în thé rîght plàcé yét. ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.noneHome.idea">
+        <source>That's OK. Do the Chase once. Then look again.</source>
+        <extracomment>What to do about learn.help.noneHome. 'The Chase' is learn.pattern.chase.name.</extracomment>
+        <translation>[Thàt's ÕK. Dõ thé Chàsé õncé. Thén lõõk àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.allHome">
+        <source>All four corners can go to the right place.</source>
+        <extracomment>Help in the 2x2 when one turn of the top will put all four corners in their places.</extracomment>
+        <translation>[Àll fõûr cõrnérs càn gõ tõ thé rîght plàcé. ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.allHome.idea">
+        <source>Turn the top layer until each corner matches the colours below it.</source>
+        <extracomment>What to do about learn.help.allHome.</extracomment>
+        <translation>[Tûrn thé tõp làyér ûntîl éàch cõrnér màtchés thé cõlõûrs bélõw ît. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.nextTwisted">
+        <source>This corner is next. It is still turned the wrong way.</source>
+        <extracomment>Help in the last lesson. The corner is in the right place but turned, so its colours face the wrong way.</extracomment>
+        <translation>[Thîs cõrnér îs néxt. Ît îs stîll tûrnéd thé wrõng wày. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.nextTwisted.idea">
+        <source>Turn only the top layer, until this corner is at the front, on your right. Don't turn the whole cube.</source>
+        <extracomment>What to do about learn.help.nextTwisted.</extracomment>
+        <translation>[Tûrn õnly thé tõp làyér, ûntîl thîs cõrnér îs àt thé frõnt, õn yõûr rîght. Dõn't tûrn thé whõlé cûbé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.finish">
+        <source>All the corners are the right way up!</source>
+        <extracomment>Help at the very end of the last lesson.</extracomment>
+        <translation>[Àll thé cõrnérs àré thé rîght wày ûp! ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.finish.idea">
+        <source>Turn the top layer to finish.</source>
+        <extracomment>What to do about learn.help.finish.</extracomment>
+        <translation>[Tûrn thé tõp làyér tõ fînîsh. ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.wholeCube">
+        <source>You turned your whole cube round. Only the top layer should turn.</source>
+        <extracomment>Help in the last lesson, when the learner has turned the whole cube in their hands to reach the next corner instead of turning only its top layer.</extracomment>
+        <translation>[Yõû tûrnéd yõûr whõlé cûbé rõûnd. Õnly thé tõp làyér shõûld tûrn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.wholeCube.find">
+        <source>That's OK. We can fix it.</source>
+        <extracomment>Under learn.help.wholeCube.</extracomment>
+        <translation>[Thàt's ÕK. Wé càn fîx ît. ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.wholeCube.idea">
+        <source>Do the Twist this many times: %1. Don't turn the whole cube.</source>
+        <extracomment>How to put learn.help.wholeCube right. %1 is a number, from 2 to 5 or so. 'The Twist' is learn.pattern.twist.name. Written so that no plural is needed.</extracomment>
+        <translation>[Dõ thé Twîst thîs màny tîmés: %1. Dõn't tûrn thé whõlé cûbé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.turn.topLeft">
+        <source>Turn the top layer to the left</source>
+        <extracomment>A turn, as a whole instruction. The top layer moves the way its front edge goes: to the left.</extracomment>
+        <translation>[Tûrn thé tõp làyér tõ thé léft ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.turn.topRight">
+        <source>Turn the top layer to the right</source>
+        <extracomment>A turn, as a whole instruction, like learn.help.turn.topLeft.</extracomment>
+        <translation>[Tûrn thé tõp làyér tõ thé rîght ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.turn.rightUp">
+        <source>Turn the right side up</source>
+        <extracomment>A turn, as a whole instruction. The right side's front edge goes up.</extracomment>
+        <translation>[Tûrn thé rîght sîdé ûp ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.turn.rightDown">
+        <source>Turn the right side down</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation>[Tûrn thé rîght sîdé dõwn ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.turn.leftUp">
+        <source>Turn the left side up</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation>[Tûrn thé léft sîdé ûp ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.turn.leftDown">
+        <source>Turn the left side down</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation>[Tûrn thé léft sîdé dõwn ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.turn.bottomLeft">
+        <source>Turn the bottom layer to the left</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation>[Tûrn thé bõttõm làyér tõ thé léft ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.turn.bottomRight">
+        <source>Turn the bottom layer to the right</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation>[Tûrn thé bõttõm làyér tõ thé rîght ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.turn.frontClockwise">
+        <source>Turn the front the way a clock goes</source>
+        <extracomment>A turn of the side facing the person, clockwise. Said without the word 'clockwise', which a young child may not know.</extracomment>
+        <translation>[Tûrn thé frõnt thé wày à clõck gõés ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.turn.frontAnticlockwise">
+        <source>Turn the front against the clock</source>
+        <extracomment>A turn of the side facing the person, anticlockwise.</extracomment>
+        <translation>[Tûrn thé frõnt àgàînst thé clõck ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.turn.backClockwise">
+        <source>Turn the back the way a clock goes</source>
+        <extracomment>A turn of the side facing away, clockwise as seen from the front.</extracomment>
+        <translation>[Tûrn thé bàck thé wày à clõck gõés ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.turn.backAnticlockwise">
+        <source>Turn the back against the clock</source>
+        <extracomment>A turn of the side facing away, anticlockwise as seen from the front.</extracomment>
+        <translation>[Tûrn thé bàck àgàînst thé clõck ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.turn.topTwice">
+        <source>Turn the top layer two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation>[Tûrn thé tõp làyér twõ tîmés ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.turn.bottomTwice">
+        <source>Turn the bottom layer two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation>[Tûrn thé bõttõm làyér twõ tîmés ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.turn.leftTwice">
+        <source>Turn the left side two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation>[Tûrn thé léft sîdé twõ tîmés ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.turn.rightTwice">
+        <source>Turn the right side two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation>[Tûrn thé rîght sîdé twõ tîmés ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.turn.frontTwice">
+        <source>Turn the front two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation>[Tûrn thé frõnt twõ tîmés ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.turn.backTwice">
+        <source>Turn the back two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation>[Tûrn thé bàck twõ tîmés ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.onYourCube">
+        <source>On your cube</source>
+        <extracomment>Small heading over the turn to make, when it is to be made on the learner's own real cube.</extracomment>
+        <translation>[Õn yõûr cûbé ~~~~~]</translation>
+    </message>
+    <message id="learn.help.onTheScreen">
+        <source>On the screen</source>
+        <extracomment>Small heading over the turn to make, when it is to be made on the cube drawn on the screen.</extracomment>
+        <translation>[Õn thé scréén ~~~~~]</translation>
+    </message>
+    <message id="learn.help.copyThis">
+        <source>Copy this turn</source>
+        <extracomment>Label on the picture of the cube that shows the turn, beside the camera's view of the learner's own cube.</extracomment>
+        <translation>[Cõpy thîs tûrn ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.help.yourCube">
+        <source>Your cube</source>
+        <extracomment>Label on the camera's view, which shows the learner's own cube.</extracomment>
+        <translation>[Yõûr cûbé ~~~~]</translation>
+    </message>
+    <message id="learn.help.picture">
+        <source>Picture of your cube</source>
+        <extracomment>Label under the drawing of the learner's own cube, so that it is not mistaken for something to turn.</extracomment>
+        <translation>[Pîctûré õf yõûr cûbé ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.next">
+        <source>Next turn</source>
+        <extracomment>Button in Help's Show me. The learner has made the turn shown; show the one after.</extracomment>
+        <translation>[Néxt tûrn ~~~~]</translation>
+    </message>
+    <message id="learn.help.back">
+        <source>Go back one</source>
+        <extracomment>Button in Help's Show me. Goes back one turn.</extracomment>
+        <translation>[Gõ bàck õné ~~~~]</translation>
+    </message>
+    <message id="learn.help.scanAgain">
+        <source>Show my cube again</source>
+        <extracomment>Button in Help. Reads the learner's own cube with the camera again, when it has changed or something went wrong.</extracomment>
+        <translation>[Shõw my cûbé àgàîn ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.turnOf">
+        <source>Turn %1 of %2</source>
+        <extracomment>In Help's Show me: which turn this is of those for this piece. %1 and %2 are numbers.</extracomment>
+        <translation>[Tûrn %1 õf %2 ~~~~~]</translation>
+    </message>
+    <message id="learn.help.patternRound">
+        <source>%1, time %2 of %3</source>
+        <extracomment>In Help's Show me, when a memorised run of turns is done several times in a row. %1 is its name (learn.pattern.*.name), %2 which time this is and %3 how many there are, as in 'The Lift, time 2 of 3'.</extracomment>
+        <translation>[%1, tîmé %2 õf %3 ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.nextPiece">
+        <source>Great! Now the next piece.</source>
+        <extracomment>In Help's Show me, when the turns for one piece are all made and the turns for the next piece start.</extracomment>
+        <translation>[Gréàt! Nõw thé néxt pîécé. ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.onceMore">
+        <source>Good. Now turn it one more time.</source>
+        <extracomment>In Help, on the cube on screen: a turn that has to be made twice has been made once.</extracomment>
+        <translation>[Gõõd. Nõw tûrn ît õné mõré tîmé. ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.strayed">
+        <source>Oops, that was a different turn. Turn it back. The cube shows you how.</source>
+        <extracomment>In Help, on the cube on screen: the learner made another turn than the one asked for. The cube now shows how to undo it.</extracomment>
+        <translation>[Õõps, thàt wàs à dîfférént tûrn. Tûrn ît bàck. Thé cûbé shõws yõû hõw. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.screenTurn">
+        <source>Swipe the cube to turn it, or press Next turn.</source>
+        <extracomment>In Help's Show me with the cube on screen. 'Next turn' is learn.help.next.</extracomment>
+        <translation>[Swîpé thé cûbé tõ tûrn ît, õr préss Néxt tûrn. ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.camera.show">
+        <source>Hold your cube up to the camera.</source>
+        <extracomment>In Help's Show me, before the camera has found the cube.</extracomment>
+        <translation>[Hõld yõûr cûbé ûp tõ thé càmérà. ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="learn.help.camera.following">
+        <source>I can see your cube. Make the turn.</source>
+        <extracomment>In Help's Show me, when the camera sees the cube and will notice the turn.</extracomment>
+        <translation>[Î càn séé yõûr cûbé. Màké thé tûrn. ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.camera.hidden">
+        <source>I can't see this turn. Do it, then press Next turn.</source>
+        <extracomment>In Help's Show me: the camera cannot see the side this turn is on. 'Next turn' is learn.help.next.</extracomment>
+        <translation>[Î càn't séé thîs tûrn. Dõ ît, thén préss Néxt tûrn. ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.camera.unsure">
+        <source>Show me a different side of your cube.</source>
+        <extracomment>In Help's Show me, when the side in view could be held more than one way.</extracomment>
+        <translation>[Shõw mé à dîfférént sîdé õf yõûr cûbé. ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.camera.off">
+        <source>Do the turn, then press Next turn.</source>
+        <extracomment>In Help's Show me, when the camera is not watching the turns. 'Next turn' is learn.help.next.</extracomment>
+        <translation>[Dõ thé tûrn, thén préss Néxt tûrn. ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.camera.offer">
+        <source>Do you want me to watch? Press Show my cube again.</source>
+        <extracomment>In Help's Show me, under learn.help.camera.off: the camera can watch the turns once it has read the cube again. 'Show my cube again' is learn.help.scanAgain.</extracomment>
+        <translation>[Dõ yõû wànt mé tõ wàtch? Préss Shõw my cûbé àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.camera.staysOn">
+        <source>The camera stays on, ready to watch your turns.</source>
+        <extracomment>In Help, before Show me, after the camera has read the cube: says why the camera is still on.</extracomment>
+        <translation>[Thé càmérà stàys õn, réàdy tõ wàtch yõûr tûrns. ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.help.camera.wrongWay">
+        <source>Oops, wrong way! Turn it back.</source>
+        <extracomment>In Help's Show me: the camera saw the right side of the cube turned the wrong way.</extracomment>
+        <translation>[Õõps, wrõng wày! Tûrn ît bàck. ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.camera.wrongSide">
+        <source>Oops! You turned the %1. Turn it back.</source>
+        <extracomment>In Help's Show me: the camera saw a different side turned. %1 is where that side is (solve.mistake.place.*): 'top', 'left side' and so on.</extracomment>
+        <translation>[Õõps! Yõû tûrnéd thé %1. Tûrn ît bàck. ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.help.camera.mismatch">
+        <source>Your cube looks different now. Press Show my cube again.</source>
+        <extracomment>In Help's Show me: the camera sees a side that is not on the cube as the app knows it. 'Show my cube again' is learn.help.scanAgain.</extracomment>
+        <translation>[Yõûr cûbé lõõks dîfférént nõw. Préss Shõw my cûbé àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.done.title">
+        <source>You did it!</source>
+        <extracomment>Heading in Help when the cube has what the lesson makes.</extracomment>
+        <translation>[Yõû dîd ît! ~~~~]</translation>
+    </message>
+    <message id="learn.help.done.body">
+        <source>You finished “%1”.</source>
+        <extracomment>Under learn.help.done.title. %1 is the lesson's title.</extracomment>
+        <translation>[Yõû fînîshéd “%1”. ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.help.done.another">
+        <source>Try another one</source>
+        <extracomment>Button in Help after finishing on the cube on screen: sets up another cube to try the same step.</extracomment>
+        <translation>[Try ànõthér õné ~~~~~ ~]</translation>
     </message>
     <message id="learn.drill.title">
         <source>Practise this</source>

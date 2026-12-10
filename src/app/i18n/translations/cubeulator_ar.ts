@@ -3387,12 +3387,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.hintPiece">
-        <source>Look at this edge. It has white on it and it isn't a petal yet.</source>
+        <source>This edge piece has white on it. It isn't a petal yet.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.hintIdea">
-        <source>Bring it up to the top. Move any petal that is in the way first.</source>
+        <source>Turn its side until the white comes to the top. If a petal is in the way, turn the top layer first.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3437,12 +3437,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.hintPiece">
-        <source>Start with this petal. Its other colour is the one to match.</source>
+        <source>This is a petal. Look at its other colour, the one that isn't white.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.hintIdea">
-        <source>Line the colour up with its centre, then turn that side twice.</source>
+        <source>Turn the top layer until that colour is above the same colour. Then turn that side two times.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3502,12 +3502,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.hintPiece">
-        <source>This corner is ready to go in. It belongs between these two centres.</source>
+        <source>This corner goes next. It belongs between these two colours.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.hintIdea">
-        <source>Put it above its space, then do the Lift until it drops in.</source>
+        <source>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3562,12 +3562,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.hintPiece">
-        <source>This edge has no yellow, so it belongs in the middle.</source>
+        <source>This edge piece has no yellow. So it belongs in the middle layer.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.hintIdea">
-        <source>Make the upside-down T, then slide it towards its other colour.</source>
+        <source>Turn the top layer until its front colour matches below. Then do the Slide towards its other colour.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3637,12 +3637,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.hintPiece">
-        <source>Look at the yellow edges on top. This is the shape you have.</source>
+        <source>Look at the yellow on top. It makes this shape.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.hintIdea">
-        <source>Hold the shape the right way round, then do the Door.</source>
+        <source>Turn the top layer until your shape looks like the picture. Then do the Door.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3682,12 +3682,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.hintPiece">
-        <source>These two already match.</source>
+        <source>These two edge pieces already match the colours below them.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.hintIdea">
-        <source>Hold the matching pair at the back and right, then do the Fish.</source>
+        <source>Hold them at the back and on the right. Then do the Fish.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3737,12 +3737,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.hintPiece">
-        <source>This corner is already home. Keep it at the front right.</source>
+        <source>This corner is already in the right place. Keep it at the front, on your right.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.hintIdea">
-        <source>The Chase leaves that corner alone and moves the other three.</source>
+        <source>Do the Chase. This corner stays put and the other three move.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3787,12 +3787,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.hintPiece">
-        <source>This corner is twisted. Keep it at the front right.</source>
+        <source>This corner is turned the wrong way. Keep it at the front, on your right.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.hintIdea">
-        <source>Twist until yellow is on top, then spin only the top to fetch the next one.</source>
+        <source>Do the Twist until yellow is on top. Then turn only the top layer to bring the next one.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3847,12 +3847,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.hintPiece">
-        <source>This corner goes next. It belongs where its colours match the corners already there.</source>
+        <source>This corner goes next. Its colours match the pieces already at the bottom.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.hintIdea">
-        <source>Put it above its space, then do the Lift until it drops in.</source>
+        <source>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3882,12 +3882,12 @@ F1 opens Help.</source>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.hintPiece">
-        <source>This is the only corner in the right place. Keep it at the front right.</source>
+        <source>Only this corner is in the right place. Keep it at the front, on your right.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.hintIdea">
-        <source>The Chase leaves that corner alone and moves the other three.</source>
+        <source>Do the Chase. This corner stays put and the other three move.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4399,6 +4399,501 @@ F1 opens Help.</source>
     <message id="learn.help.showMe.body">
         <source>The exact turns, one at a time.</source>
         <extracomment>What learn.help.showMe does, in a few words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.whichPiece">
+        <source>Which piece</source>
+        <extracomment>Help, first press: the app lights up the piece of the cube to work on. Short: it is one of three steps listed in a row.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.idea">
+        <source>How to do it</source>
+        <extracomment>Help, second press: a sentence and a drawing of what to do with the piece. Also the button that goes to it. Short: it is one of three steps listed in a row.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.cube.yours">
+        <source>Use the cube in your hand</source>
+        <extracomment>Banner at the top of Help when it is about the learner's own real cube. It has to be plain which cube is meant: the real one they hold, not the picture on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.cube.screen">
+        <source>Use the cube on the screen</source>
+        <extracomment>Banner at the top of Help when it is about the cube drawn on the screen, which the learner turns by swiping, and not a real one.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.close">
+        <source>Back to the lesson</source>
+        <extracomment>Button at the top of Help, always there. Closes Help.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.need.title">
+        <source>Which cube shall we use?</source>
+        <extracomment>Heading in Help when the app does not know what the learner's cube looks like. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.need.body">
+        <source>I can help with your own cube. First the camera needs to see it. Or you can use a cube on the screen.</source>
+        <extracomment>Under learn.help.need.title. 'I' is the app speaking. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.need.scan">
+        <source>Show my cube to the camera</source>
+        <extracomment>Button in Help. Opens the camera to read the colours on the learner's own cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.need.screen">
+        <source>Use a cube on the screen</source>
+        <extracomment>Button in Help. Gives the learner a cube drawn on the screen to try this step on, instead of their own.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.need.noCamera">
+        <source>I can't use the camera. You can still use a cube on the screen.</source>
+        <extracomment>Said in Help after the person has refused the camera.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.unreadable">
+        <source>I can't make sense of that cube. A piece may be twisted or put in wrong. Show it to me again.</source>
+        <extracomment>Said in Help when the colours read make a cube that cannot be solved.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.title">
+        <source>Show me your cube</source>
+        <extracomment>Heading in Help while the camera reads the learner's own cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.starting">
+        <source>Wait. The camera is starting.</source>
+        <extracomment>In Help, while the camera opens.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.first">
+        <source>Hold your cube up to the camera. Show it one flat side.</source>
+        <extracomment>In Help, before the camera has read any side. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.still">
+        <source>Good. Hold it still.</source>
+        <extracomment>In Help, while the camera is reading a side.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.next">
+        <source>Got it! Now turn your cube. Show a different side.</source>
+        <extracomment>In Help, after a side has been read and before all six have.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.corner">
+        <source>Nearly done! Show the camera the corner that is %1, %2 and %3.</source>
+        <extracomment>In Help, when the camera needs to see one corner of the cube, three sides at once. %1, %2 and %3 are colour words (colour.word.*).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.twoSides">
+        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <extracomment>In Help, when the camera needs to see two sides in one picture.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.again">
+        <source>Something looked wrong. Show me all the sides again.</source>
+        <extracomment>In Help, when the six sides read do not make a cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.count">
+        <source>Sides seen: %1 of 6</source>
+        <extracomment>In Help while the camera reads the cube. %1 is 0 to 6.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scan.failed">
+        <source>The camera isn't working. Try again, or use a cube on the screen.</source>
+        <extracomment>In Help when the camera would not start.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.notReady.title">
+        <source>Your cube needs a few steps first</source>
+        <extracomment>Heading in Help when the learner's own cube has not got as far as the lesson they asked about.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.notReady.body">
+        <source>Before this lesson comes “%1”. I can help you do it now, one turn at a time.</source>
+        <extracomment>Under learn.help.notReady.title. %1 is the title of the earlier lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.notReady.fromHere">
+        <source>Yes, help me</source>
+        <extracomment>Button under learn.help.notReady.body: the app shows the turns from where the cube is.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.find.yours">
+        <source>Find the bright piece on your cube.</source>
+        <extracomment>In Help, under the sentence about which piece, when helping with the learner's own cube. 'It' is the piece.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.find.screen">
+        <source>It is the bright piece on the screen.</source>
+        <extracomment>As learn.help.find.yours, when helping with the cube drawn on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.notLikeThis">
+        <source>Does your cube look different? Press Show my cube again.</source>
+        <extracomment>In Help, in case the learner's real cube is not as the picture shows it. 'Show my cube again' is learn.help.scanAgain.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.earlier">
+        <source>Something came apart. Let's fix this first: “%1”.</source>
+        <extracomment>In Help, when something the learner made earlier has come undone and is put right before going on. %1 is the title of that lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.hold">
+        <source>Hold your cube with %1 on top and %2 facing you.</source>
+        <extracomment>In Help: how to hold the learner's own 3x3. %1 and %2 are colour words (colour.word.*), of the middle square of each side.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.holdPicture">
+        <source>Hold your cube so it looks like the picture.</source>
+        <extracomment>In Help: how to hold the learner's own 2x2, whose sides have no middle square to name them by.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turnRound">
+        <source>Turn your whole cube round, so %1 faces you.</source>
+        <extracomment>In Help between two steps, when the whole real cube has to be turned in the hands. %1 is a colour word (colour.word.*).</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turnRoundPicture">
+        <source>Turn your whole cube round, so it looks like the picture.</source>
+        <extracomment>As learn.help.turnRound, for a 2x2.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.screenTurned">
+        <source>I turned the cube round for you.</source>
+        <extracomment>In Help between two steps, when the cube drawn on the screen has been turned as a whole to show another side. 'I' is the app.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.takeOut.petal">
+        <source>This white petal is in the wrong place.</source>
+        <extracomment>Help in the white cross lesson. A petal is one of the white pieces round the yellow middle; here it was turned down to the wrong place.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.takeOut.petal.idea">
+        <source>Turn its side two times. The petal comes back to the top.</source>
+        <extracomment>What to do about learn.help.takeOut.petal.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.takeOut.corner">
+        <source>This white corner is stuck in the wrong place.</source>
+        <extracomment>Help in the white corners lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.takeOut.corner.idea">
+        <source>Hold it at the front, on your right. Do the Lift once. The corner pops up to the top.</source>
+        <extracomment>What to do about learn.help.takeOut.corner. 'The Lift' is learn.pattern.lift.name.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.takeOut.edge">
+        <source>This edge piece is stuck in the middle layer, the wrong way.</source>
+        <extracomment>Help in the middle layer lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.takeOut.edge.idea">
+        <source>Hold it at the front, on your right. Do the Slide to the right once. The piece comes out on top.</source>
+        <extracomment>What to do about learn.help.takeOut.edge. 'The Slide to the right' is learn.pattern.slideRight.name.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.opposite">
+        <source>These two edge pieces match. But they are across from each other.</source>
+        <extracomment>Help in the lesson that matches the top pieces to the middle squares: the two that match are on opposite sides.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.opposite.idea">
+        <source>Do the Fish once. Then look again.</source>
+        <extracomment>What to do about learn.help.opposite. 'The Fish' is learn.pattern.fish.name.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.allMatch">
+        <source>All four of these edge pieces can match.</source>
+        <extracomment>Help when one turn of the top will line all four top pieces up with their colours.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.allMatch.idea">
+        <source>Turn the top layer until each one matches the colour below it.</source>
+        <extracomment>What to do about learn.help.allMatch.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.noneHome">
+        <source>No corner is in the right place yet.</source>
+        <extracomment>Help in the lesson that puts the top corners in their places.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.noneHome.idea">
+        <source>That's OK. Do the Chase once. Then look again.</source>
+        <extracomment>What to do about learn.help.noneHome. 'The Chase' is learn.pattern.chase.name.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.allHome">
+        <source>All four corners can go to the right place.</source>
+        <extracomment>Help in the 2x2 when one turn of the top will put all four corners in their places.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.allHome.idea">
+        <source>Turn the top layer until each corner matches the colours below it.</source>
+        <extracomment>What to do about learn.help.allHome.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.nextTwisted">
+        <source>This corner is next. It is still turned the wrong way.</source>
+        <extracomment>Help in the last lesson. The corner is in the right place but turned, so its colours face the wrong way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.nextTwisted.idea">
+        <source>Turn only the top layer, until this corner is at the front, on your right. Don't turn the whole cube.</source>
+        <extracomment>What to do about learn.help.nextTwisted.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.finish">
+        <source>All the corners are the right way up!</source>
+        <extracomment>Help at the very end of the last lesson.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.finish.idea">
+        <source>Turn the top layer to finish.</source>
+        <extracomment>What to do about learn.help.finish.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.wholeCube">
+        <source>You turned your whole cube round. Only the top layer should turn.</source>
+        <extracomment>Help in the last lesson, when the learner has turned the whole cube in their hands to reach the next corner instead of turning only its top layer.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.wholeCube.find">
+        <source>That's OK. We can fix it.</source>
+        <extracomment>Under learn.help.wholeCube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.wholeCube.idea">
+        <source>Do the Twist this many times: %1. Don't turn the whole cube.</source>
+        <extracomment>How to put learn.help.wholeCube right. %1 is a number, from 2 to 5 or so. 'The Twist' is learn.pattern.twist.name. Written so that no plural is needed.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.topLeft">
+        <source>Turn the top layer to the left</source>
+        <extracomment>A turn, as a whole instruction. The top layer moves the way its front edge goes: to the left.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.topRight">
+        <source>Turn the top layer to the right</source>
+        <extracomment>A turn, as a whole instruction, like learn.help.turn.topLeft.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.rightUp">
+        <source>Turn the right side up</source>
+        <extracomment>A turn, as a whole instruction. The right side's front edge goes up.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.rightDown">
+        <source>Turn the right side down</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.leftUp">
+        <source>Turn the left side up</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.leftDown">
+        <source>Turn the left side down</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.bottomLeft">
+        <source>Turn the bottom layer to the left</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.bottomRight">
+        <source>Turn the bottom layer to the right</source>
+        <extracomment>A turn, as a whole instruction.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.frontClockwise">
+        <source>Turn the front the way a clock goes</source>
+        <extracomment>A turn of the side facing the person, clockwise. Said without the word 'clockwise', which a young child may not know.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.frontAnticlockwise">
+        <source>Turn the front against the clock</source>
+        <extracomment>A turn of the side facing the person, anticlockwise.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.backClockwise">
+        <source>Turn the back the way a clock goes</source>
+        <extracomment>A turn of the side facing away, clockwise as seen from the front.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.backAnticlockwise">
+        <source>Turn the back against the clock</source>
+        <extracomment>A turn of the side facing away, anticlockwise as seen from the front.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.topTwice">
+        <source>Turn the top layer two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.bottomTwice">
+        <source>Turn the bottom layer two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.leftTwice">
+        <source>Turn the left side two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.rightTwice">
+        <source>Turn the right side two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.frontTwice">
+        <source>Turn the front two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turn.backTwice">
+        <source>Turn the back two times</source>
+        <extracomment>A turn made twice, either way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.onYourCube">
+        <source>On your cube</source>
+        <extracomment>Small heading over the turn to make, when it is to be made on the learner's own real cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.onTheScreen">
+        <source>On the screen</source>
+        <extracomment>Small heading over the turn to make, when it is to be made on the cube drawn on the screen.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.copyThis">
+        <source>Copy this turn</source>
+        <extracomment>Label on the picture of the cube that shows the turn, beside the camera's view of the learner's own cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.yourCube">
+        <source>Your cube</source>
+        <extracomment>Label on the camera's view, which shows the learner's own cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.picture">
+        <source>Picture of your cube</source>
+        <extracomment>Label under the drawing of the learner's own cube, so that it is not mistaken for something to turn.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.next">
+        <source>Next turn</source>
+        <extracomment>Button in Help's Show me. The learner has made the turn shown; show the one after.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.back">
+        <source>Go back one</source>
+        <extracomment>Button in Help's Show me. Goes back one turn.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.scanAgain">
+        <source>Show my cube again</source>
+        <extracomment>Button in Help. Reads the learner's own cube with the camera again, when it has changed or something went wrong.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.turnOf">
+        <source>Turn %1 of %2</source>
+        <extracomment>In Help's Show me: which turn this is of those for this piece. %1 and %2 are numbers.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.patternRound">
+        <source>%1, time %2 of %3</source>
+        <extracomment>In Help's Show me, when a memorised run of turns is done several times in a row. %1 is its name (learn.pattern.*.name), %2 which time this is and %3 how many there are, as in 'The Lift, time 2 of 3'.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.nextPiece">
+        <source>Great! Now the next piece.</source>
+        <extracomment>In Help's Show me, when the turns for one piece are all made and the turns for the next piece start.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.onceMore">
+        <source>Good. Now turn it one more time.</source>
+        <extracomment>In Help, on the cube on screen: a turn that has to be made twice has been made once.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.strayed">
+        <source>Oops, that was a different turn. Turn it back. The cube shows you how.</source>
+        <extracomment>In Help, on the cube on screen: the learner made another turn than the one asked for. The cube now shows how to undo it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.screenTurn">
+        <source>Swipe the cube to turn it, or press Next turn.</source>
+        <extracomment>In Help's Show me with the cube on screen. 'Next turn' is learn.help.next.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.show">
+        <source>Hold your cube up to the camera.</source>
+        <extracomment>In Help's Show me, before the camera has found the cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.following">
+        <source>I can see your cube. Make the turn.</source>
+        <extracomment>In Help's Show me, when the camera sees the cube and will notice the turn.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.hidden">
+        <source>I can't see this turn. Do it, then press Next turn.</source>
+        <extracomment>In Help's Show me: the camera cannot see the side this turn is on. 'Next turn' is learn.help.next.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.unsure">
+        <source>Show me a different side of your cube.</source>
+        <extracomment>In Help's Show me, when the side in view could be held more than one way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.off">
+        <source>Do the turn, then press Next turn.</source>
+        <extracomment>In Help's Show me, when the camera is not watching the turns. 'Next turn' is learn.help.next.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.offer">
+        <source>Do you want me to watch? Press Show my cube again.</source>
+        <extracomment>In Help's Show me, under learn.help.camera.off: the camera can watch the turns once it has read the cube again. 'Show my cube again' is learn.help.scanAgain.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.staysOn">
+        <source>The camera stays on, ready to watch your turns.</source>
+        <extracomment>In Help, before Show me, after the camera has read the cube: says why the camera is still on.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.wrongWay">
+        <source>Oops, wrong way! Turn it back.</source>
+        <extracomment>In Help's Show me: the camera saw the right side of the cube turned the wrong way.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.wrongSide">
+        <source>Oops! You turned the %1. Turn it back.</source>
+        <extracomment>In Help's Show me: the camera saw a different side turned. %1 is where that side is (solve.mistake.place.*): 'top', 'left side' and so on.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.camera.mismatch">
+        <source>Your cube looks different now. Press Show my cube again.</source>
+        <extracomment>In Help's Show me: the camera sees a side that is not on the cube as the app knows it. 'Show my cube again' is learn.help.scanAgain.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.done.title">
+        <source>You did it!</source>
+        <extracomment>Heading in Help when the cube has what the lesson makes.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.done.body">
+        <source>You finished “%1”.</source>
+        <extracomment>Under learn.help.done.title. %1 is the lesson's title.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="learn.help.done.another">
+        <source>Try another one</source>
+        <extracomment>Button in Help after finishing on the cube on screen: sets up another cube to try the same step.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.title">
