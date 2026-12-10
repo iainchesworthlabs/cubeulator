@@ -442,20 +442,43 @@ TEST_CASE("two turns on the cube finish Meet your cube", "[system][learn]") {
         CHECK(app.find("lesson.help") == nullptr);
         CHECK(app.find("lesson.drill") == nullptr);
         CHECK(app.find("lesson.done") != nullptr);
-        QQuickItem* cube = app.find("lesson.turnable");
-        REQUIRE(cube != nullptr);
+        QQuickItem* turnable = app.find("lesson.turnable");
+        REQUIRE(turnable != nullptr);
+        // On a phone the cube takes the whole width, to be swiped.
+        if (layout == Layout::narrow) {
+            CHECK(box_of(app, "learn.cube.area").width() >= cube::systest::kPhone.width() - 8);
+        }
 
-        // What the cube says when a side of it is turned (TurnableCube.turned).
-        const auto turn = [&](const char* face, int turns) {
-            REQUIRE(
-                QMetaObject::invokeMethod(cube, "turned", Q_ARG(QString, face), Q_ARG(int, turns)));
+        // The cube's keys work with the keyboard on the lesson, not only once
+        // Tab has reached the cube.
+        const auto turning = [&]() { return turnable->property("turning").toBool(); };
+        const auto turn = [&](Qt::Key key, Qt::KeyboardModifiers modifiers = Qt::NoModifier) {
+            app.key(key, modifiers);
+            REQUIRE(app.wait_for([&]() { return !turning(); }));
             app.pump(60);
         };
-        turn("R", 3);  // right down, which is not asked for
-        turn("U", 1);
+        turn(Qt::Key_R, Qt::ShiftModifier);  // right down, which is not asked for
+        turn(Qt::Key_U);
         CHECK_FALSE(is_ticked(app, LearnController::Meet3));
-        turn("R", 1);
-        CHECK(is_ticked(app, LearnController::Meet3));
+
+        // The arrow keys still scroll the words.
+        QQuickItem* words = app.find("lesson.words");
+        REQUIRE(words != nullptr);
+        REQUIRE(words->property("contentHeight").toDouble() > words->height());
+        app.key(Qt::Key_Down);
+        CHECK(words->property("contentY").toDouble() > 0);
+
+        // From a button as well; a shortcut is not a turn.
+        for (int i = 0; i < 30 && app.focus_name() != "lesson.done"; ++i) {
+            app.key(Qt::Key_Tab);
+        }
+        REQUIRE(app.focus_name() == "lesson.done");
+        app.key(Qt::Key_R, Qt::ControlModifier);
+        CHECK_FALSE(turning());
+        CHECK_FALSE(is_ticked(app, LearnController::Meet3));
+        // The second turn the lesson asks for: right up.
+        app.key(Qt::Key_R);
+        REQUIRE(app.wait_for([&]() { return is_ticked(app, LearnController::Meet3); }));
         wait_for_control(app, "lesson.celebrate.next");
         app.click("lesson.celebrate.next");
         wait_for_lesson(app, LearnController::Daisy);

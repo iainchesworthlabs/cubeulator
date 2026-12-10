@@ -44,8 +44,8 @@ Rectangle {
         words.contentY = 0;
     }
 
-    // A turn made on the cube on screen: shown, and counted. "Top left" is the
-    // top a quarter turn clockwise, and "right up" the right side the same.
+    // A turn the learner has made on the cube on screen, counted. "Top left" is
+    // the top a quarter turn clockwise, and "right up" the right side the same.
     function sawTurn(face, turns) {
         if (face === "U" && turns === 1)
             turnedTop = true;
@@ -92,6 +92,24 @@ Rectangle {
     Keys.onBackPressed: root.goBack()
     Keys.onUpPressed: root.scrollWords(-60)
     Keys.onDownPressed: root.scrollWords(60)
+    // The turning cube's letters, from wherever the keyboard is on the lesson:
+    // U, D, L, R, F and B, with Shift for the other way. Not Keys.forwardTo,
+    // which would give the cube the arrow keys that scroll the words as well.
+    Keys.onPressed: (event) => {
+        const cube = turner.item;
+        if (!cube || !body.visible
+                || (event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)))
+            return;
+        const side = event.key === Qt.Key_U ? "U" : event.key === Qt.Key_D ? "D"
+                   : event.key === Qt.Key_L ? "L" : event.key === Qt.Key_R ? "R"
+                   : event.key === Qt.Key_F ? "F" : event.key === Qt.Key_B ? "B" : "";
+        if (side === "")
+            return;
+        event.accepted = true;
+        // Held down it does not turn again and again.
+        if (!event.isAutoRepeat)
+            cube.chooseTurn(side + ((event.modifiers & Qt.ShiftModifier) ? 3 : 1));
+    }
     Accessible.role: Accessible.Pane
     Accessible.name: root.titleWords
 
@@ -181,9 +199,15 @@ Rectangle {
             // words on one line (in English).
             readonly property real wordsWidth: beside
                 ? Math.round(Math.min(480, Math.max(350, width * 0.46))) : width
+            // A cube to be turned wants more than one to be looked at: on a
+            // phone all the width, with its line of words under it, so long as
+            // some of the lesson's words still show beneath.
             readonly property real stageHeight: beside ? height
-                : Math.round(root.wide ? Math.min(width * 0.8, height * 0.48)
-                                       : Math.min(360, Math.max(150, height * 0.33)))
+                : Math.round(root.turnsToTry
+                    ? (root.wide ? Math.min(width * 0.8, height * 0.56)
+                                 : Math.max(200, Math.min(width + 52, height - actions.height - 150)))
+                    : (root.wide ? Math.min(width * 0.8, height * 0.48)
+                                 : Math.min(360, Math.max(150, height * 0.33))))
 
             Rectangle {
                 id: stage
@@ -198,13 +222,11 @@ Rectangle {
                 readonly property real cubeSide:
                     Math.max(0, Math.min(560, width - 2 * pad, height - captionRoom - 2 * pad))
 
+                // What done looks like.
                 Item {
-                    id: cubeBox
                     width: stage.cubeSide; height: stage.cubeSide
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: Math.round((stage.height - stage.captionRoom - height) / 2)
-
-                    // What done looks like.
                     Loader {
                         id: goal
                         anchors.fill: parent
@@ -215,19 +237,22 @@ Rectangle {
                             interactive: true
                         }
                     }
-                    // The first lesson's cube is a solved one the learner turns.
-                    Loader {
-                        anchors.fill: parent
-                        active: root.turnsToTry
-                        sourceComponent: TurnableCube {
-                            id: turnable
-                            objectName: "lesson.turnable"
-                            size: 3
-                            onTurned: (face, turns) => {
-                                turnable.playMove(face, turns);
-                                root.sawTurn(face, turns);
-                            }
-                        }
+                }
+                // The first lesson's cube is a solved one the learner turns. It
+                // takes all of the width it can and puts its own words and
+                // buttons under itself.
+                Loader {
+                    id: turner
+                    readonly property real edge: root.wide ? stage.pad : 0
+                    active: root.turnsToTry
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: edge
+                    width: Math.min(560, stage.width - 2 * edge)
+                    height: stage.height - 2 * edge
+                    sourceComponent: TurnableCube {
+                        objectName: "lesson.turnable"
+                        size: 3
+                        onTurned: (face, turns) => root.sawTurn(face, turns)
                     }
                 }
                 Text {

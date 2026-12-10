@@ -2,8 +2,7 @@
 
 > [!NOTE]
 > **Teaching mode, being built:** the lesson is built (`LessonScreen.qml`). What
-> it leans on is not all there yet: there is no voice for read aloud, the cube in
-> the first lesson cannot be turned (**I've done it** finishes it), and Check,
+> it leans on is not all there yet: there is no voice for read aloud, and Check,
 > Help and Practise open empty panels. The design is in
 > [the teaching mode design](../teaching/README.md), and the packages that build
 > it in [its plan](../teaching/plan.md).
@@ -56,9 +55,12 @@ is seen from where that shows: from underneath for the white cross, the white
 corners and the 2x2's white side, and the caption says so. Drag it to look
 round; let go and it comes back. Once Tab has reached it, the arrow keys turn it.
 
-In **Meet your cube** it is a cube the learner turns, and turning the top left
-and the right side up finishes the lesson. Neither first lesson makes anything,
-so neither has a caption, Check, Help or Practise.
+In **Meet your cube** it is a cube the learner turns (`TurnableCube`: by
+swiping, with its own buttons, or by the keys U D L R F B, which work from
+anywhere on the lesson, Shift for the other way), and turning the top left and
+the right side up finishes the lesson. It gets more room than a cube that is
+only looked at: on a phone the whole width, where the height allows. Neither
+first lesson makes anything, so neither has a caption, Check, Help or Practise.
 
 ## Parts
 

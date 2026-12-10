@@ -196,7 +196,7 @@ Rectangle {
                         width: parent.height; height: width
                         active: root.wide && root.upNext >= 0
                         sourceComponent: GoalCube {
-                            cubeName: "learn.cube"
+                            cubeName: "learn.upNextCube"
                             lesson: root.upNext >= 0 ? root.upNext : Learn.Daisy
                         }
                     }
