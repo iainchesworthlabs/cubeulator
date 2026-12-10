@@ -363,8 +363,8 @@ Teaching mode. Lane: experience. Spec: `screens/lesson.md`.
 | `lesson.default` | A lesson not yet done is open: its words, a picture and the cube | **I've done it** > `lesson.celebrating`. **Check my cube** > `check.looking`. **Help** > `hint.which-piece`. **Practise this** > `drill.on-screen`. A cube that is not far enough along > `comeback.offer`. Another step of the path (wide) > that lesson. Back > `learn.path` |
 | `lesson.meet` | The first lesson of a course | The two turns (3x3), or **I've done it** > `lesson.celebrating`. Back > `learn.path` |
 | `lesson.ticked` | A lesson already done is open | **Next lesson** > the next that is not done. Otherwise as `lesson.default` |
-| `lesson.celebrating` | A lesson has just been ticked off | **Next** > `lesson.default`. **All lessons** > `learn.path`. Back > `lesson.ticked` |
-| `lesson.course-done` | The tick that finished a course | **Try the 2x2** (or the 3x3) > `learn.path`. **All lessons** > `learn.course-done`. Back > `lesson.ticked` |
+| `lesson.celebrating` | A lesson has just been ticked off | **Next** > `lesson.default`. **All lessons** or Back > `learn.path` |
+| `lesson.course-done` | The tick that finished a course | **Try the 2x2** (or the 3x3) > `learn.path`. **All lessons** or Back > `learn.course-done` |
 
 ### check
 

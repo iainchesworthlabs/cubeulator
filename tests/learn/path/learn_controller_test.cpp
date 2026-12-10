@@ -12,7 +12,9 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QDir>
 #include <QString>
+#include <QTemporaryDir>
 #include <QVariantList>
 #include <QVariantMap>
 
@@ -21,8 +23,24 @@
 
 using cube::app::LearnController;
 using cube::app::LearnerStore;
+using cube::platform::platform_info::DeviceKind;
 
 namespace {
+
+// A device with nobody on it yet, its records in a folder of the test's own.
+class Device {
+public:
+    explicit Device(DeviceKind kind = DeviceKind::family)
+        : place_{.kind = kind, .file = QDir(dir_.path()).filePath("learners.txt")} {
+        // Who was last learning is in the settings, which every case shares.
+        LearnerStore(place_).forgetEveryone();
+    }
+    [[nodiscard]] const LearnerStore::Place& place() const { return place_; }
+
+private:
+    QTemporaryDir dir_;
+    LearnerStore::Place place_;
+};
 
 // How many of the lessons listed are ticked.
 [[nodiscard]] int ticked(const LearnController& learn) {
@@ -41,7 +59,8 @@ namespace {
 }  // namespace
 
 TEST_CASE("opening a lesson opens its course and is remembered", "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     LearnController learn(learners);
     CHECK(learn.course() == LearnController::Cube3);
     CHECK(learn.cubeSize() == 3);
@@ -56,7 +75,8 @@ TEST_CASE("opening a lesson opens its course and is remembered", "[learn][path]"
 }
 
 TEST_CASE("a number that is no lesson opens and ticks nothing", "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     LearnController learn(learners);
     CHECK_FALSE(learn.openLesson(-1));
     CHECK_FALSE(learn.openLesson(13));
@@ -68,7 +88,8 @@ TEST_CASE("a number that is no lesson opens and ticks nothing", "[learn][path]")
 }
 
 TEST_CASE("a tick is the learner's, and is listed", "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     LearnController learn(learners);
     CHECK(ticked(learn) == 0);
     learn.tick(LearnController::Daisy);
@@ -81,7 +102,8 @@ TEST_CASE("a tick is the learner's, and is listed", "[learn][path]") {
 }
 
 TEST_CASE("a lesson ticked for the first time is celebrated, once", "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     LearnController learn(learners);
     REQUIRE(learn.openLesson(LearnController::Daisy));
     CHECK(learn.celebrating() == -1);
@@ -102,7 +124,8 @@ TEST_CASE("a lesson ticked for the first time is celebrated, once", "[learn][pat
 }
 
 TEST_CASE("up next is the lesson last open, or else the first not done", "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     LearnController learn(learners);
     CHECK(learn.upNext() == LearnController::Meet3);
 
@@ -123,7 +146,8 @@ TEST_CASE("up next is the lesson last open, or else the first not done", "[learn
 
 TEST_CASE("the next lesson goes on through the course, and back for what was missed",
           "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     LearnController learn(learners);
     REQUIRE(learn.openLesson(LearnController::Daisy));
     CHECK(learn.nextLesson() == LearnController::WhiteCross);
@@ -138,7 +162,8 @@ TEST_CASE("the next lesson goes on through the course, and back for what was mis
 }
 
 TEST_CASE("a course is done when every one of its lessons is", "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     LearnController learn(learners);
     REQUIRE(learn.openLesson(LearnController::Meet2));
     for (const int lesson :
@@ -159,7 +184,8 @@ TEST_CASE("a course is done when every one of its lessons is", "[learn][path]") 
 }
 
 TEST_CASE("what changes about the open lesson is told", "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     LearnController learn(learners);
     int progress = 0;
     int celebrations = 0;
@@ -174,15 +200,78 @@ TEST_CASE("what changes about the open lesson is told", "[learn][path]") {
     CHECK(celebrations == 1);
 }
 
-TEST_CASE("a controller made for a learner shows the course they were in", "[learn][path]") {
-    LearnerStore learners;
-    cube::teach::Learner learner = learners.currentLearner();
-    learner.last = cube::teach::LessonId::PlaceCorners2;
-    learners.update(learner);
-
+TEST_CASE("coming back, the path is of the course the learner was in", "[learn][path]") {
+    // An iPhone, which goes straight to the path: nothing else says which course.
+    const Device phone(DeviceKind::one_person);
+    {
+        LearnerStore learners(phone.place());
+        LearnController learn(learners);
+        REQUIRE(learn.openLesson(LearnController::PlaceCorners2));
+    }
+    // The next time the app is opened.
+    LearnerStore learners(phone.place());
     const LearnController learn(learners);
+    CHECK(learners.opensOn() == "path");
     CHECK(learn.course() == LearnController::Cube2);
     CHECK(learn.lesson() == LearnController::PlaceCorners2);
+    CHECK(learn.upNext() == LearnController::PlaceCorners2);
+}
+
+TEST_CASE("the course is that of whoever is learning", "[learn][path]") {
+    const Device device;
+    LearnerStore learners(device.place());
+    LearnController learn(learners);
+    const int first = learners.current().value(QStringLiteral("id")).toInt();
+    REQUIRE(learn.openLesson(LearnController::Daisy));
+
+    // Someone new starts at the beginning, and does the 2x2.
+    const int second = learners.add(3, QStringLiteral("Sam"));
+    REQUIRE(second != 0);
+    CHECK(learn.course() == LearnController::Cube3);
+    CHECK(learn.lesson() == LearnController::Meet3);
+    REQUIRE(learn.openLesson(LearnController::WhiteSide2));
+
+    REQUIRE(learners.select(first));
+    CHECK(learn.course() == LearnController::Cube3);
+    CHECK(learn.lesson() == LearnController::Daisy);
+    REQUIRE(learners.select(second));
+    CHECK(learn.course() == LearnController::Cube2);
+    CHECK(learn.lesson() == LearnController::WhiteSide2);
+}
+
+TEST_CASE("starting again goes back to the first lesson of the 3x3", "[learn][path]") {
+    const Device device;
+    LearnerStore learners(device.place());
+    LearnController learn(learners);
+    REQUIRE(learn.openLesson(LearnController::WhiteSide2));
+    learn.tick(LearnController::WhiteSide2);
+    learners.startAgain();
+    CHECK(learn.course() == LearnController::Cube3);
+    CHECK(learn.lesson() == LearnController::Meet3);
+    CHECK(learn.celebrating() == -1);
+    CHECK(ticked(learn) == 0);
+}
+
+TEST_CASE("the last card taken away leaves no trace of its course", "[learn][path]") {
+    const Device device;
+    LearnerStore learners(device.place());
+    LearnController learn(learners);
+    REQUIRE(learn.openLesson(LearnController::WhiteSide2));
+    // The card made in its place can have the same number.
+    REQUIRE(learners.remove(learners.current().value(QStringLiteral("id")).toInt()));
+    CHECK(learn.course() == LearnController::Cube3);
+    CHECK(learn.lesson() == LearnController::Meet3);
+}
+
+TEST_CASE("a tick leaves the course on show alone", "[learn][path]") {
+    const Device device;
+    LearnerStore learners(device.place());
+    LearnController learn(learners);
+    REQUIRE(learn.openLesson(LearnController::Daisy));
+    // Looking at the other course's path, with the switch.
+    learn.setCourse(LearnController::Cube2);
+    learn.tick(LearnController::Daisy);
+    CHECK(learn.course() == LearnController::Cube2);
 }
 
 TEST_CASE("a goal is painted as each side is seen from outside, the rest left blank",
@@ -213,7 +302,8 @@ TEST_CASE("a goal is painted as each side is seen from outside, the rest left bl
 }
 
 TEST_CASE("every lesson's goal is a cube of its course's size", "[learn][path]") {
-    LearnerStore learners;
+    const Device device;
+    LearnerStore learners(device.place());
     const LearnController learn(learners);
     for (int lesson = 0; lesson < static_cast<int>(cube::teach::kLessonCount); ++lesson) {
         INFO("lesson " << lesson);

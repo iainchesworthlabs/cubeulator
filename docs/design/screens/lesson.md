@@ -64,7 +64,7 @@ so neither has a caption, Check, Help or Practise.
 
 | part | component | string | objectName |
 |---|---|---|---|
-| Back | icon button. Closes what is open over the lesson first | `common.back` | `lesson.back` |
+| Back | icon button. Closes a panel that is open over the lesson first | `common.back` | `lesson.back` |
 | Title | top bar title | `learn.lesson.*` | `lesson.title` |
 | The path (wide) | as on [the path](learn.md), with the open lesson marked | `learn.course.cube3`, `learn.course.cube2`, `learn.path.*` | `lesson.path`; each `lesson.row1` and so on |
 | Cube | the 3D cube | `learn.lesson.cubeName`, `learn.cube.*` | `lesson.cube`, or `lesson.turnable` in the first lesson |
@@ -92,7 +92,7 @@ so neither has a caption, Check, Help or Practise.
 The goal, the words and the buttons, for a lesson not yet done. **Check my
 cube**, **Help** and **Practise this** open their panel over the lesson, under
 the top bar and beside the path; the lesson underneath cannot be pressed until
-it is closed. Back: closes a panel, and then goes to the path.
+it is closed. Back: closes a panel, and otherwise goes to the path.
 
 ### `lesson.meet`
 
@@ -111,8 +111,7 @@ A lesson has just been ticked for the first time, by **I've done it**, by the
 two turns, or by a check (which calls `Learn.tick`: the celebration comes up
 once its panel is closed). Its drawing bursts open once; with reduced motion it
 is a still picture. A screen reader is told. **Next:**
-and the lesson's name goes on; **All lessons** goes to the path; Back puts the
-celebration away and leaves the lesson.
+and the lesson's name goes on; **All lessons** and Back go to the path.
 
 ### `lesson.course-done`
 

@@ -353,16 +353,16 @@ TEST_CASE("I've done it ticks the lesson, celebrates and offers the next", "[sys
         app.click("lesson.next");
         wait_for_lesson(app, LearnController::WhiteCross);
 
-        // Back puts a celebration away and stays on the lesson.
+        // Back from a celebration is the path, as from the lesson.
         app.click("lesson.done");
         wait_for_control(app, "lesson.celebrate.path");
         app.click("lesson.back");
-        CHECK(app.screen() == "lesson");
+        wait_for_screen(app, "learn");
         CHECK(learn(app).celebrating() == -1);
-        wait_for_control(app, "lesson.next");
 
-        // And All lessons goes to the path.
-        app.click("lesson.next");
+        // And so is All lessons.
+        wait_for_control(app, "learn.row4");
+        app.click("learn.row4");
         wait_for_lesson(app, LearnController::WhiteCorners);
         app.click("lesson.done");
         wait_for_control(app, "lesson.celebrate.path");

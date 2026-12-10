@@ -85,14 +85,17 @@ LearnController::LearnController(LearnerStore& learners, QObject* parent)
     connect(this, &LearnController::lessonChanged, this, &LearnController::progressChanged);
 }
 
-// Someone else is learning: show what they had open. Nothing changes while it is
-// the same person, so that ticking a lesson leaves the course on show alone.
+// Someone else is learning, or the one who is has been put somewhere else (Start
+// again; a card taken away and a new one made, which can have the same number):
+// show what they had open. A tick changes neither, so it leaves the course on
+// show alone.
 void LearnController::followLearner() {
     const cube::teach::Learner& learner = store_.currentLearner();
-    if (learner.id == learnerId_) {
+    if (learner.id == learnerId_ && learner.last == lastSeen_) {
         return;
     }
     learnerId_ = learner.id;
+    lastSeen_ = learner.last;
     setCourse(static_cast<Course>(cube::teach::course_of(learner.last)));
     setLesson(static_cast<Lesson>(learner.last));
     setCelebrating(-1);

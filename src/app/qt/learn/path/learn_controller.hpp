@@ -31,8 +31,8 @@ class LearnController : public QObject {
     // Everyone on this device, and the one learning now (LearnerStore).
     Q_PROPERTY(QVariantList learners READ learners NOTIFY learnersChanged)
     Q_PROPERTY(QVariantMap learner READ learner NOTIFY learnerChanged)
-    // The course on show. It follows the learner: another learner brings the
-    // course of the lesson they last had open.
+    // The course on show. It follows the learner: whoever is learning, from the
+    // start of the app on, is shown the course of the lesson they last had open.
     Q_PROPERTY(Course course READ course WRITE setCourse NOTIFY courseChanged)
     // The side length of the course's cube: 3 or 2.
     Q_PROPERTY(int cubeSize READ cubeSize NOTIFY courseChanged)
@@ -128,7 +128,9 @@ private:
     void followLearner();
 
     LearnerStore& store_;
+    // Who is being followed, and the lesson they last had open.
     std::uint32_t learnerId_ = 0;
+    cube::teach::LessonId lastSeen_{};
     Course course_ = Cube3;
     Lesson lesson_ = Meet3;
     int celebrating_ = -1;

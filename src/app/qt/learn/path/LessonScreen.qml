@@ -72,14 +72,12 @@ Rectangle {
         AppState.openPath();
     }
 
-    // Back closes what is up - a panel, or the celebration - and then the lesson.
+    // Back closes a panel that is up, and then the lesson, celebration and all.
     function goBack() {
         if (root.panelUp)
             AppState.closeLessonPanel();
-        else if (root.celebrating)
-            Learn.endCelebration();
         else
-            AppState.closeLesson();
+            root.leaveForPath();
     }
 
     // The arrow keys scroll the words, which a mouse wheel or a finger would.
