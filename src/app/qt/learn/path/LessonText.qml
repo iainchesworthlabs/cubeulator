@@ -3,6 +3,8 @@
 pragma Singleton
 import QtQuick
 import Cubeulator
+import "../art/art_cube.js" as Cube
+import "../art/art_scenes.js" as Scenes
 
 // The words of each lesson, by its number (Learn.Lesson), and which drawings go
 // with them. Every id is written out, as an id must be. The path, the cards and
@@ -270,23 +272,46 @@ QtObject {
         }
         return "";
     }
-    function patternMoves(pattern) {
-        switch (pattern) {
-        case "lift": return qsTrId("learn.pattern.lift.moves");
-        case "slideRight": return qsTrId("learn.pattern.slideRight.moves");
-        case "slideLeft": return qsTrId("learn.pattern.slideLeft.moves");
-        case "door": return qsTrId("learn.pattern.door.moves");
-        case "fish": return qsTrId("learn.pattern.fish.moves");
-        case "chase": return qsTrId("learn.pattern.chase.moves");
-        case "twist": return qsTrId("learn.pattern.twist.moves");
+    // A turn as it is said everywhere in teaching mode, a whole instruction
+    // ("Turn the right side up"): in a lesson, on the turn buttons and in Help.
+    // `code` is the side as held and its quarter turns clockwise seen from
+    // outside it, "R1". The back is said as it is seen from the front.
+    function turnWords(code) {
+        switch (code) {
+        case "U1": return qsTrId("learn.say.topLeft");
+        case "U2": return qsTrId("learn.say.topTwice");
+        case "U3": return qsTrId("learn.say.topRight");
+        case "R1": return qsTrId("learn.say.rightUp");
+        case "R2": return qsTrId("learn.say.rightTwice");
+        case "R3": return qsTrId("learn.say.rightDown");
+        case "L1": return qsTrId("learn.say.leftDown");
+        case "L2": return qsTrId("learn.say.leftTwice");
+        case "L3": return qsTrId("learn.say.leftUp");
+        case "D1": return qsTrId("learn.say.bottomRight");
+        case "D2": return qsTrId("learn.say.bottomTwice");
+        case "D3": return qsTrId("learn.say.bottomLeft");
+        case "F1": return qsTrId("learn.say.frontClockwise");
+        case "F2": return qsTrId("learn.say.frontTwice");
+        case "F3": return qsTrId("learn.say.frontAnticlockwise");
+        case "B1": return qsTrId("learn.say.backAnticlockwise");
+        case "B2": return qsTrId("learn.say.backTwice");
+        case "B3": return qsTrId("learn.say.backClockwise");
         }
         return "";
     }
-    // The same turns one by one, to be shown as a list. A translation parts
-    // them with its own comma.
+
+    // A pattern's turns one by one, in the same words, from the notation its
+    // drawing is made from. The Door has the Lift in the middle of it, which is
+    // said by its name.
     function patternTurns(pattern) {
-        return patternMoves(pattern).split(/\s*[,、，،]\s*/).filter((turn) => turn !== "")
-            .map((turn) => turn.charAt(0).toLocaleUpperCase() + turn.slice(1));
+        if (pattern === "door")
+            return [turnWords("F1"), qsTrId("learn.pattern.door.doLift"), turnWords("F3")];
+        const notation = Scenes.PATTERNS[pattern];
+        return notation ? Cube.parse(notation).map((move) => turnWords(move.face + move.turns)) : [];
+    }
+    // The same as one run of words.
+    function patternMoves(pattern) {
+        return sentences(patternTurns(pattern));
     }
     function patternTrick(pattern) {
         switch (pattern) {

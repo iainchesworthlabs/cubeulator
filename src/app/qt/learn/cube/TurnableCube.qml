@@ -81,31 +81,14 @@ Item {
     LayoutMirroring.childrenInherit: true
 
     // ---- the words for a turn ----------------------------------------------
-    // By move: the side's letter and its quarter turns. The back is said as it
-    // is seen from the front, as everywhere in the app.
-    readonly property var moveWords: ({
-        U1: qsTrId("learn.say.topLeft"), U3: qsTrId("learn.say.topRight"),
-        R1: qsTrId("learn.say.rightUp"), R3: qsTrId("learn.say.rightDown"),
-        L3: qsTrId("learn.say.leftUp"), L1: qsTrId("learn.say.leftDown"),
-        D3: qsTrId("learn.say.bottomLeft"), D1: qsTrId("learn.say.bottomRight"),
-        F1: qsTrId("learn.say.frontClockwise"), F3: qsTrId("learn.say.frontAnticlockwise"),
-        B1: qsTrId("learn.cube.say.backAnticlockwise"), B3: qsTrId("learn.cube.say.backClockwise")
-    })
+    // The same ones the lessons and Help use (LessonText.turnWords).
+    function labelFor(move) {
+        return move === "" ? "" : LessonText.turnWords(move);
+    }
     readonly property var moveArrows: ({
         U1: "left", U3: "right", R1: "up", R3: "down", L3: "up", L1: "down",
         D3: "left", D1: "right", F1: "cw", F3: "ccw", B1: "ccw", B3: "cw"
     })
-    // The words for a move ("U1"), as the start of a line.
-    function labelFor(move) {
-        if (move === "")
-            return "";
-        const side = move.charAt(0);
-        const words = move.charAt(1) === "2" ? qsTrId("learn.cube.twice").arg(moveWords[side + "1"])
-                                             : moveWords[move];
-        if (!words)
-            return "";
-        return words.charAt(0).toLocaleUpperCase() + words.slice(1);
-    }
     function arrowFor(move) {
         return move.charAt(1) === "2" ? "either" : (moveArrows[move] || "either");
     }
@@ -560,10 +543,10 @@ Item {
     onButtonsShownChanged: preview = ""
 
     // About how tall the buttons are under a cube this wide (TurnButtons.qml:
-    // rows of 48, and a little more where a label takes two lines).
+    // rows of 48, and a little more where a sentence takes three lines).
     function padHeight(width) {
         const rows = width - 2 * Theme.space2 >= 706 ? 3 : 6;
-        return rows * 48 + (rows - 1) * 6 + 12;
+        return rows * 48 + (rows - 1) * 6 + 24;
     }
     // Under the cube where there is room for them with the cube still a good
     // size; otherwise on a sheet of their own.

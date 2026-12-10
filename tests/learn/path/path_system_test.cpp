@@ -479,8 +479,13 @@ void press_turn(App& app, const char* button) {
     wait_for_the_cube(app);
 }
 
-[[nodiscard]] QString oops(const char* turn) {
-    return qtTrId("learn.lesson.try.wrong").arg(qtTrId(turn));
+// What is said when the side asked for went the other way, and when another
+// side went.
+[[nodiscard]] QString wrong_way() {
+    return qtTrId("learn.lesson.try.wrongWay");
+}
+[[nodiscard]] QString wrong_side(const char* place) {
+    return qtTrId("learn.lesson.try.wrongSide").arg(qtTrId(place));
 }
 
 // Where every sticker of the cube on screen is: its colour, its piece and the
@@ -543,7 +548,7 @@ TEST_CASE("meeting the cube shows its pieces first, and then the turning", "[sys
         wait_for_control(app, "lesson.turnable");
         CHECK(text_of(app, "lesson.whichCube.title") == qtTrId("learn.lesson.useScreen"));
         CHECK(app.find("lesson.words") == nullptr);
-        CHECK(text_of(app, "lesson.practice.head") == qtTrId("learn.lesson.try.topLeft"));
+        CHECK(text_of(app, "lesson.practice.head") == qtTrId("learn.say.topLeft"));
         CHECK(asked(app) == "U1");
         CHECK(app.find("learn.cube.arrow") != nullptr);
         // Its buttons are there without asking for them, and only these.
@@ -595,7 +600,7 @@ TEST_CASE("a turn that was not asked for is said to be, and taken back before an
 
         // The wrong way: the top to the right.
         press_turn(app, "learn.cube.turn.U3");
-        CHECK(text_of(app, "lesson.practice.head") == oops("learn.say.topRight"));
+        CHECK(text_of(app, "lesson.practice.head") == wrong_way());
         CHECK(text_of(app, "lesson.practice.how") == qtTrId("learn.lesson.try.wrongHow"));
         CHECK(asked(app) == "U1");
         CHECK(app.find("lesson.undo") != nullptr);
@@ -606,11 +611,11 @@ TEST_CASE("a turn that was not asked for is said to be, and taken back before an
         CHECK(made(app) == 0);
         CHECK(app.find("lesson.undo") == nullptr);
         CHECK(text_of(app, "lesson.practice.news") == qtTrId("learn.lesson.try.back"));
-        CHECK(text_of(app, "lesson.practice.head") == qtTrId("learn.lesson.try.topLeft"));
+        CHECK(text_of(app, "lesson.practice.head") == qtTrId("learn.say.topLeft"));
 
         // Two wrong ones, and Undo takes back both.
         press_turn(app, "learn.cube.turn.R3");
-        CHECK(text_of(app, "lesson.practice.head") == oops("learn.say.rightDown"));
+        CHECK(text_of(app, "lesson.practice.head") == wrong_side("solve.mistake.place.right"));
         CHECK(asked(app) == "R1");
         press_turn(app, "learn.cube.turn.R3");
         press_turn(app, "lesson.undo");
@@ -633,12 +638,12 @@ TEST_CASE("a turn that was not asked for is said to be, and taken back before an
         press_turn(app, "learn.cube.turn.U1");
         CHECK(made(app) == 1);
         CHECK(text_of(app, "lesson.practice.news") == qtTrId("learn.lesson.try.yes"));
-        CHECK(text_of(app, "lesson.practice.head") == qtTrId("learn.lesson.try.rightUp"));
+        CHECK(text_of(app, "lesson.practice.head") == qtTrId("learn.say.rightUp"));
         CHECK(asked(app) == "R1");
 
         // Undoing it is a different turn from the next one, and is said to be.
         press_turn(app, "learn.cube.turn.U3");
-        CHECK(text_of(app, "lesson.practice.head") == oops("learn.say.topRight"));
+        CHECK(text_of(app, "lesson.practice.head") == wrong_side("solve.mistake.place.top"));
         press_turn(app, "lesson.undo");
         CHECK(made(app) == 1);
         CHECK_FALSE(is_ticked(app, LearnController::Meet3));
@@ -646,7 +651,7 @@ TEST_CASE("a turn that was not asked for is said to be, and taken back before an
         // The speaker button reads what is on the card.
         auto& speech = app.runtime().controllers().readAloud;
         app.click("lesson.practice.speak");
-        CHECK(speech.reading().contains(qtTrId("learn.lesson.try.rightUp")));
+        CHECK(speech.reading().contains(qtTrId("learn.say.rightUp")));
         app.click("lesson.practice.speak");
         CHECK_FALSE(speech.wanted());
 

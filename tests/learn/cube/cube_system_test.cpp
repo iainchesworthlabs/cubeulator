@@ -236,18 +236,18 @@ struct Button {
     const char* label;
 };
 const std::array<Button, 12> kButtons = {{
-    {"learn.cube.turn.U1", "U1", "Top to the left"},
-    {"learn.cube.turn.U3", "U3", "Top to the right"},
-    {"learn.cube.turn.L3", "L3", "Left side upwards"},
-    {"learn.cube.turn.R1", "R1", "Right side upwards"},
-    {"learn.cube.turn.L1", "L1", "Left side downwards"},
-    {"learn.cube.turn.R3", "R3", "Right side downwards"},
-    {"learn.cube.turn.D3", "D3", "Bottom to the left"},
-    {"learn.cube.turn.D1", "D1", "Bottom to the right"},
-    {"learn.cube.turn.F3", "F3", "Front anticlockwise"},
-    {"learn.cube.turn.F1", "F1", "Front clockwise"},
-    {"learn.cube.turn.B1", "B1", "Back anticlockwise"},
-    {"learn.cube.turn.B3", "B3", "Back clockwise"},
+    {"learn.cube.turn.U1", "U1", "Turn the top layer to the left"},
+    {"learn.cube.turn.U3", "U3", "Turn the top layer to the right"},
+    {"learn.cube.turn.L3", "L3", "Turn the left side up"},
+    {"learn.cube.turn.R1", "R1", "Turn the right side up"},
+    {"learn.cube.turn.L1", "L1", "Turn the left side down"},
+    {"learn.cube.turn.R3", "R3", "Turn the right side down"},
+    {"learn.cube.turn.D3", "D3", "Turn the bottom layer to the left"},
+    {"learn.cube.turn.D1", "D1", "Turn the bottom layer to the right"},
+    {"learn.cube.turn.F3", "F3", "Turn the front against the clock"},
+    {"learn.cube.turn.F1", "F1", "Turn the front the way a clock goes"},
+    {"learn.cube.turn.B1", "B1", "Turn the back against the clock"},
+    {"learn.cube.turn.B3", "B3", "Turn the back the way a clock goes"},
 }};
 
 // The app's QML said nothing: a binding that threw, on the way in or on the way
@@ -281,7 +281,7 @@ TEST_CASE("the on-screen cube is drawn where it is swiped, and a mouse or a fing
         mouse_swipe(app, host.at(0.45, out, 1), host.at(-0.55, out, 1));
         REQUIRE(host.turned(1));
         CHECK(host.seen() == QStringList{QStringLiteral("U1")});
-        CHECK(host.words() == QStringLiteral("Top to the left"));
+        CHECK(host.words() == QStringLiteral("Turn the top layer to the left"));
         expected.apply(Move{Face::U, 1});
         expect_drawn(app, host, expected);
 
@@ -289,7 +289,7 @@ TEST_CASE("the on-screen cube is drawn where it is swiped, and a mouse or a fing
         finger_swipe(app, host.at(out, -0.45, 1), host.at(out, 0.55, 1));
         REQUIRE(host.turned(2));
         CHECK(host.seen() == (QStringList{QStringLiteral("U1"), QStringLiteral("R1")}));
-        CHECK(host.words() == QStringLiteral("Right side upwards"));
+        CHECK(host.words() == QStringLiteral("Turn the right side up"));
         expected.apply(Move{Face::R, 1});
         expect_drawn(app, host, expected);
 

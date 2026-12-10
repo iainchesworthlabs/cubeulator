@@ -27,9 +27,13 @@ and what the cube should look like at the end.
    picture of a cube is called a picture.
 4. **Say where to look before saying what to do.** "Look at the top. Find a
    corner with white on it."
-5. **Say a turn as the side, then which way its front goes**: "turn the top to
-   the left", "turn the right side upwards". Never "top left": it reads as a
-   place. Show it too: an arrow, or the layer moving.
+5. **Say a turn one way only: as a whole instruction**, "Turn the top layer to
+   the left", "Turn the right side up". The same sentence is on the turn
+   buttons, in the lessons and in Help, because two wordings sound like two
+   turns. The top and bottom are *layers*, the left and right are *sides*, and
+   the front and back are *the front* and *the back*. Never "top left": it reads
+   as a place. Show the turn too: an arrow, or the layer moving. The sentences
+   are in [How we say a turn](#how-we-say-a-turn).
 6. **Say how they will know it worked**: "That's a petal!", "You see an
    upside-down T."
 7. **Name the three pieces once, with a picture of each** (Meet your cube):
@@ -56,28 +60,38 @@ Yellow stays on top and white underneath for the whole course.
 
 ### How we say a turn
 
-The side, then the way its front moves. Notation is shown only to people who
-switch it on.
+A whole sentence, which names the side and then the way its front moves. These
+are the `learn.say.*` strings, and every screen that names a turn takes its words
+from them (`LessonText.turnWords`). Notation is shown only to people who switch
+it on.
 
 | we say | notation |
 |---|---|
-| top to the left / top to the right | U / U' |
-| right side upwards / right side downwards | R / R' |
-| left side upwards / left side downwards | L' / L |
-| bottom to the left / bottom to the right | D' / D |
-| front clockwise / front anticlockwise | F / F' |
+| Turn the top layer to the left / to the right | U / U' |
+| Turn the right side up / down | R / R' |
+| Turn the left side up / down | L' / L |
+| Turn the bottom layer to the left / to the right | D' / D |
+| Turn the front the way a clock goes / against the clock | F / F' |
+| Turn the back the way a clock goes / against the clock, as seen from the front | B' / B |
+| Turn the top layer two times (and the same for every other side) | U2 |
+
+"The way a clock goes" is said instead of "clockwise", which a young child may
+not know.
 
 ### The six patterns
 
-| name | what you do | the memory trick | notation | lesson |
+| name | what you do, said one turn at a time | the memory trick | notation | lesson |
 |---|---|---|---|---|
-| **The Lift** | right side upwards, top to the left, right side downwards, top to the right | "Up, left, down, right." | R U R' U' | 3 |
-| **The Slide** (to the right) | top to the left, right side upwards, top to the right, right side downwards, top to the right, front anticlockwise, top to the left, front clockwise | "First turn the top away from where the piece wants to go." | U R U' R' U' F' U F | 4 |
-| **The Slide** (to the left) | top to the right, left side upwards, top to the left, left side downwards, top to the left, front clockwise, top to the right, front anticlockwise | "The Slide to the right, the other way round." | U' L' U L U F U' F' | 4 |
-| **The Door** | front clockwise, the Lift, front anticlockwise | "Open the door, do the Lift, shut the door." | F R U R' U' F' | 5 |
-| **The Fish** | right side upwards, top to the left, right side downwards, top to the left, right side upwards, top to the left twice, right side downwards, top to the left | "The right side goes up and down. The top only ever goes left." | R U R' U R U2 R' U | 6 |
-| **The Chase** | top to the left, right side upwards, top to the right, left side upwards, top to the left, right side downwards, top to the right, left side downwards | "The top goes left, right, left, right. Your hands take turns." | U R U' L' U R' U' L | 7 |
-| **The Twist** | right side downwards, bottom to the left, right side upwards, bottom to the right | "Down, left, up, right." | R' D' R D | 8 |
+| **The Lift** | right side up, top layer left, right side down, top layer right | "Up, left, down, right." | R U R' U' | 3 |
+| **The Slide to the right** | top layer left, right side up, top layer right, right side down, top layer right, front against the clock, top layer left, front the way a clock goes | "First turn the top layer away from where the piece wants to go." | U R U' R' U' F' U F | 4 |
+| **The Slide to the left** | top layer right, left side up, top layer left, left side down, top layer left, front the way a clock goes, top layer right, front against the clock | "The Slide to the right, the other way round." | U' L' U L U F U' F' | 4 |
+| **The Door** | front the way a clock goes, **do the Lift**, front against the clock | "Open the door, do the Lift, shut the door." | F R U R' U' F' | 5 |
+| **The Fish** | right side up, top layer left, right side down, top layer left, right side up, top layer two times, right side down, top layer left | "The right side goes up and down. The top layer only ever goes left." | R U R' U R U2 R' U | 6 |
+| **The Chase** | top layer left, right side up, top layer right, left side up, top layer left, right side down, top layer right, left side down | "The top layer goes left, right, left, right. Your hands take turns." | U R U' L' U R' U' L | 7 |
+| **The Twist** | right side down, bottom layer left, right side up, bottom layer right | "Down, left, up, right." | R' D' R D | 8 |
+
+The table is shortened to fit. On screen each turn is the whole sentence
+("Turn the right side up"), in a numbered list.
 
 The Slide counts as one pattern with a mirror image, which is why the table has
 seven rows.
@@ -102,11 +116,12 @@ of one lifted out:
 
 **Then, turning**, one turn at a time, with an arrow on the cube:
 
-1. Turn the top to the left.
-2. Turn the right side upwards.
+1. Turn the top layer to the left.
+2. Turn the right side up.
 
-A different turn: "Oops, that was *top to the right*. Press Undo to put it back."
-Nothing counts until it is back.
+The side asked for, turned the other way: "Oops, wrong way!" Another side:
+"Oops! You turned the *left side*." Then "Press Undo to put it back." Nothing
+counts until it is back.
 
 **Done when** both turns have been made.
 
@@ -126,15 +141,15 @@ daisy." Each white edge piece on top is called a **petal**.
 4. Find your picture below. Do what it says.
 
 **Where is the white?** Before each turn, look at the top, just above the side
-you will turn. Is a petal there? Turn the top until it moves away.
+you will turn. Is a petal there? Turn the top layer until it moves away.
 
 | picture: the white... | do this | checked as |
 |---|---|---|
-| faces you, on the right | Turn the right side upwards. That's a petal! | R |
-| faces you, on the left | Turn the left side upwards. That's a petal! | L' |
-| faces you, at the top | Turn the front clockwise. Now the white is on the right. Turn the right side upwards. | F R |
-| faces you, at the bottom | Turn the front clockwise. Now the white is on the left. Turn the left side upwards. | F L' |
-| is underneath | Turn the front twice. That's a petal! | F2 |
+| faces you, on the right | Turn the right side up. That's a petal! | R |
+| faces you, on the left | Turn the left side up. That's a petal! | L' |
+| faces you, at the top | Turn the front the way a clock goes. Now the white is on the right. Turn the right side up. | F R |
+| faces you, at the bottom | Turn the front the way a clock goes. Now the white is on the left. Turn the left side up. | F L' |
+| is underneath | Turn the front two times. That's a petal! | F2 |
 
 Those five are every place the white of an edge piece can be, short of being a
 petal already. With any number of petals already made, in any places, making room
@@ -144,8 +159,8 @@ Do it again with the next white edge piece, until you have four petals.
 
 | hint | words |
 |---|---|
-| Which piece | This piece has white on it. It isn't a petal yet. |
-| The idea | Turn its side until the white comes to the top. If a petal is in the way, turn the top first. |
+| Which piece | This edge piece has white on it. It isn't a petal yet. |
+| The idea | Turn its side until the white comes to the top. If a petal is in the way, turn the top layer first. |
 | Show me | The exact turns, one at a time. |
 
 **Watch out:** a white *corner* is not a petal. A petal is an edge piece: it has
@@ -167,20 +182,20 @@ the side colours don't match."
 
 1. Hold your cube with yellow on top.
 2. Pick a petal. Look at the colour on its side.
-3. Turn the top until that colour is right above the centre of the same colour.
-   *(Drawn.)*
-4. Turn that side twice. The petal goes to the bottom. *(Drawn.)*
+3. Turn the top layer until that colour is right above the centre of the same
+   colour. *(Drawn.)*
+4. Turn that side two times. The petal goes to the bottom. *(Drawn.)*
 5. Do the same with the other three petals.
 6. Turn your cube over to check. Do you see a white cross, with matching sides?
 
 | hint | words |
 |---|---|
 | Which piece | This is a petal. Look at its other colour, the one that isn't white. |
-| The idea | Turn the top until that colour is above the same colour. Then turn that side two times. |
+| The idea | Turn the top layer until that colour is above the same colour. Then turn that side two times. |
 | Show me | The exact turns, one at a time. |
 
-**Watch out:** turned it before the colours matched? Turn that side twice again.
-The petal comes back up.
+**Watch out:** turned it before the colours matched? Turn that side two times
+again. The petal comes back up.
 
 ### 3. White corners
 
@@ -195,19 +210,19 @@ The petal comes back up.
 1. Hold your cube with yellow on top and your white cross underneath.
 2. Look at the top. Find a corner with white on it.
 3. Look at its other two colours. It goes between the centres of those colours.
-4. Turn the top until the corner is right above where it goes.
-5. Turn the whole cube until that corner is at the front, on the right.
+4. Turn the top layer until the corner is right above where it goes.
+5. Turn the whole cube until that corner is at the front, on your right.
 6. Do the Lift until the corner drops in, white side down. It takes one, three or
    five goes.
 7. Do the same for all four corners.
 
 **A white corner stuck at the bottom?** Is it in the wrong place, or twisted?
-Hold it at the front, on the right. Do the Lift once. It pops up to the top.
+Hold it at the front, on your right. Do the Lift once. It pops up to the top.
 
 | hint | words |
 |---|---|
-| Which piece | This corner goes next. It belongs between these two colours. |
-| The idea | Turn the top until the corner is above its space. Then do the Lift until it drops in. |
+| Which piece | Do this corner next. It goes between these two colours. |
+| The idea | Turn the top layer until the corner is above its space. Then do the Lift until it drops in. |
 | Show me | The exact turns, one at a time. |
 
 ### 4. The middle layer
@@ -222,20 +237,20 @@ Hold it at the front, on the right. Do the Lift once. It pops up to the top.
 
 1. Hold your cube with yellow on top.
 2. Look at the top. Find an edge piece with no yellow on it.
-3. Turn the top until its front colour is above the same colour. You see an
-   upside-down T.
+3. Turn the top layer until its front colour is above the same colour. You see
+   an upside-down T.
 4. Look at the colour on top of that piece. Is its centre on your right, or your
    left?
 5. Do the Slide to that side.
 6. Do the same for all four edge pieces.
 
-**A piece in the middle layer, but wrong?** Hold it at the front, on the right. Do
-the Slide to the right once. It comes out on top.
+**A piece in the middle layer, but wrong?** Hold it at the front, on your right.
+Do the Slide to the right once. It comes out on top.
 
 | hint | words |
 |---|---|
-| Which piece | This piece has no yellow. So it belongs in the middle. |
-| The idea | Turn the top until its front colour matches below. Then do the Slide towards its other colour. |
+| Which piece | This edge piece has no yellow. So it goes in the middle layer. |
+| The idea | Turn the top layer until its front colour matches below. Then do the Slide towards its other colour. |
 | Show me | The exact turns, one at a time. |
 
 ### 5. Yellow cross
@@ -255,8 +270,8 @@ see?
 | you see | do this |
 |---|---|
 | A dot: only the centre | Do the Door. |
-| A bent line, like the letter L | Turn the top until the L points to the back and to the left. Then do the Door. |
-| A straight line | Turn the top until the line goes from left to right. Then do the Door. |
+| A bent line, like the letter L | Turn the top layer until the L points to the back and to the left. Then do the Door. |
+| A straight line | Turn the top layer until the line goes from left to right. Then do the Door. |
 | A cross | You're done! |
 
 Look again after each Door. You never need it more than three times.
@@ -264,7 +279,7 @@ Look again after each Door. You never need it more than three times.
 | hint | words |
 |---|---|
 | Which piece | Look at the yellow on top. It makes this shape. |
-| The idea | Turn the top until your shape looks like the picture. Then do the Door. |
+| The idea | Turn the top layer until your shape looks like the picture. Then do the Door. |
 | Show me | The exact turns, one at a time. |
 
 ### 6. Match the edges
@@ -277,18 +292,18 @@ Look again after each Door. You never need it more than three times.
 
 **The move:** the Fish.
 
-1. Look at the sides of the top. Turn it until two pieces, or more, match the
-   centre below.
+1. Look at the sides of the top layer. Turn it until two pieces, or more, match
+   the centre below.
 2. Do all four match? You're done!
-3. Do two next to each other match? Hold one at the back and one on the right.
+3. Do two next to each other match? Hold one at the back and one on your right.
    Do the Fish.
 4. Do two across from each other match? Do the Fish once. Then start again at
    step 1.
 
 | hint | words |
 |---|---|
-| Which piece | These two pieces already match the colours below them. |
-| The idea | Hold them at the back and on the right. Then do the Fish. |
+| Which piece | These two edge pieces already match the colours below them. |
+| The idea | Hold them at the back and on your right. Then do the Fish. |
 | Show me | The exact turns, one at a time. |
 
 ### 7. Corners in their places
@@ -304,7 +319,7 @@ That's fine."
 
 1. Find a top corner in the right place. It has the colours of the three centres
    round it, on any side.
-2. Hold your cube so that corner is at the front, on the right.
+2. Hold your cube so that corner is at the front, on your right.
 3. Do the Chase.
 4. Are all four corners in the right places now? If not, do the Chase again.
 
@@ -312,7 +327,7 @@ That's fine."
 
 | hint | words |
 |---|---|
-| Which piece | This corner is already in the right place. Keep it near you, on the right. |
+| Which piece | This corner is already in the right place. Keep it at the front, on your right. |
 | The idea | Do the Chase. This corner stays put and the other three move. |
 | Show me | The exact turns, one at a time. |
 
@@ -328,21 +343,22 @@ That's fine."
 > comes back.
 
 1. Hold your cube with yellow on top.
-2. Find a top corner where yellow is not on top. Hold it at the front, on the
+2. Find a top corner where yellow is not on top. Hold it at the front, on your
    right.
 3. Do the Twist until yellow is on top of that corner. It takes two or four goes.
-4. Turn only the top, to bring the next twisted corner to the front right.
+4. Turn only the top layer, to bring the next twisted corner to the front, on
+   your right.
 5. Do the Twist again. Carry on until every corner has yellow on top.
-6. Turn the top until the colours match. You solved it!
+6. Turn the top layer until the colours match. You solved it!
 
 | hint | words |
 |---|---|
-| Which piece | This corner is turned the wrong way. Keep it near you, on the right. |
-| The idea | Do the Twist until yellow is on top. Then turn only the top to bring the next one. |
+| Which piece | This corner is turned the wrong way. Keep it at the front, on your right. |
+| The idea | Do the Twist until yellow is on top. Then turn only the top layer to bring the next one. |
 | Show me | The exact turns, one at a time. |
 
 **Watch out:** don't turn the whole cube to reach the next corner. Turn only the
-top. The app spots this and shows how to put it right.
+top layer. The app spots this and shows how to put it right.
 
 ## The 2x2 course
 
@@ -366,8 +382,8 @@ A drawing of a corner: "Corner. Three colours. It sits on a point of the cube."
    first corner!
 2. Look at the top. Find another corner with white on it.
 3. It goes next to a corner on the bottom with the same colour. Find that spot.
-4. Turn the top until your corner is right above that spot.
-5. Turn the whole cube until the spot is at the front, on the right. Keep white
+4. Turn the top layer until your corner is right above that spot.
+5. Turn the whole cube until the spot is at the front, on your right. Keep white
    underneath.
 6. Do the Lift until the corner drops in, white side down.
 7. Do the same until the whole bottom is white.
@@ -375,7 +391,7 @@ A drawing of a corner: "Corner. Three colours. It sits on a point of the cube."
 | hint | words |
 |---|---|
 | Which piece | This corner goes next. Its colours match the pieces already at the bottom. |
-| The idea | Turn the top until the corner is above its space. Then do the Lift until it drops in. |
+| The idea | Turn the top layer until the corner is above its space. Then do the Lift until it drops in. |
 | Show me | The exact turns, one at a time. |
 
 ### 2. Corners in their places
@@ -385,15 +401,16 @@ That's fine."
 
 1. A top corner is in the right place when it has the same colours as the two
    sides under it.
-2. Turn the top. Are all four in the right places? Then you're done!
-3. If not, turn the top until just one is. Hold it at the front, on the right.
+2. Turn the top layer. Are all four in the right places? Then you're done!
+3. If not, turn the top layer until just one is. Hold it at the front, on your
+   right.
 4. Do the Chase until all four are in the right places.
 
 **Can't get just one?** Do the Chase once. Then try again.
 
 | hint | words |
 |---|---|
-| Which piece | Only this corner is in the right place. Keep it near you, on the right. |
+| Which piece | Only this corner is in the right place. Keep it at the front, on your right. |
 | The idea | Do the Chase. This corner stays put and the other three move. |
 | Show me | The exact turns, one at a time. |
 
@@ -411,7 +428,7 @@ strings; these are examples ([Check my cube](../screens/check.md) has the rest).
 | Done | You did it! | "You made the white cross. Brilliant!" |
 | Nearly | Nearly there! | "You need one more white corner." |
 | A piece in the wrong place | Nearly there! | "One corner is stuck in the wrong place. Take it out. Then put it in again." |
-| The whole cube was turned | Nearly there! | "You turned your whole cube round. Only the top should turn. That's OK! Nothing is lost. Do you want help to fix it?" |
+| The whole cube was turned | Nearly there! | "You turned your whole cube round. Only the top layer should turn. That's OK! Nothing is lost. Do you want help to fix it?" |
 | Something earlier broke | A bit came undone | "One white corner came out. That's OK! It happens to everyone. Do you want help to fix it?" |
 | Not far enough along | Not ready yet | "Your cube needs some other steps first. That's OK!" |
 | Could not see | I couldn't see your cube | "I didn't see all six sides. Go somewhere bright. Then try again." |

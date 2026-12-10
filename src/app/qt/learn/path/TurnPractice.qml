@@ -49,6 +49,19 @@ Item {
         return move.charAt(0) + (4 - Number(move.charAt(1)));
     }
 
+    // What to say of a turn that was not the one asked for: the side asked for
+    // went the other way, or another side went.
+    function oops(move) {
+        if (move.charAt(0) === tasks[made].charAt(0))
+            return qsTrId("learn.lesson.try.wrongWay");
+        const places = {
+            U: qsTrId("solve.mistake.place.top"), D: qsTrId("solve.mistake.place.bottom"),
+            L: qsTrId("solve.mistake.place.left"), R: qsTrId("solve.mistake.place.right"),
+            F: qsTrId("solve.mistake.place.front"), B: qsTrId("solve.mistake.place.back")
+        };
+        return qsTrId("learn.lesson.try.wrongSide").arg(places[move.charAt(0)]);
+    }
+
     function sawTurn(face, turns) {
         if (finished)
             return;
@@ -95,8 +108,7 @@ Item {
         : result === "yes" ? qsTrId("learn.lesson.try.yes")
         : result === "back" ? qsTrId("learn.lesson.try.back") : ""
     readonly property string headWords: finished ? qsTrId("learn.lesson.try.done")
-        : wrong ? qsTrId("learn.lesson.try.wrong").arg(turner.moveWords[astray[astray.length - 1]])
-        : made === 0 ? qsTrId("learn.lesson.try.topLeft") : qsTrId("learn.lesson.try.rightUp")
+        : wrong ? oops(astray[astray.length - 1]) : turner.labelFor(tasks[made])
     readonly property string howWords: finished ? ""
         : wrong ? qsTrId("learn.lesson.try.wrongHow") : qsTrId("learn.lesson.try.how")
 

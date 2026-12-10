@@ -4,7 +4,7 @@ import QtQuick
 import Cubeulator
 
 // Every turn of the on-screen cube as a button, for anyone who cannot swipe it:
-// each says the turn the way the lessons say it ("Top left", "Right up") and
+// each says the turn the way the lessons say it ("Turn the right side up") and
 // has the arrow that goes with it. TurnableCube.qml puts it under the cube, or
 // on a sheet over the screen where there is no room under the cube.
 //
@@ -25,8 +25,9 @@ Grid {
     // The one to draw filled in, or "".
     property string asked: ""
 
-    // A button is never narrower than this: "anticlockwise" has to fit beside
-    // its arrow. A lesson that has none of those words may ask for less.
+    // Four go in a row only where each is at least this wide: its sentence has
+    // to sit beside its arrow in two or three lines. A lesson that shows four
+    // short ones may ask for less.
     property real leastCell: 172
     readonly property real rowHeight: 48
     readonly property real cellWidth: Math.floor((width - (columns - 1) * columnSpacing) / columns)
@@ -62,8 +63,9 @@ Grid {
 
             objectName: "learn.cube.turn." + modelData
             width: root.cellWidth
-            // As tall as the tallest in its row: a label that takes two lines
-            // takes its neighbour with it.
+            implicitHeight: Math.max(root.rowHeight, words.implicitHeight + Theme.space2)
+            // As tall as the tallest in its row: a sentence that takes three
+            // lines takes its neighbour with it.
             height: {
                 let most = Math.max(root.rowHeight, implicitHeight);
                 const first = index - index % root.columns;
@@ -76,9 +78,9 @@ Grid {
             }
             block: true
             variant: modelData === root.asked ? "primary" : "secondary"
-            // Keeps the room at the end of the button that the arrow is drawn
-            // in (Icon has nothing of this name to draw).
-            trailingIcon: "turn"
+            // A whole sentence, drawn here: smaller than a button's own label
+            // and closer to its edges, so that a row stays low.
+            ownContent: true
             text: root.cube.labelFor(modelData)
             onClicked: root.cube.chooseTurn(modelData)
             onActiveFocusChanged: root.cube.pointAt(modelData, activeFocus)
@@ -86,9 +88,22 @@ Grid {
             HoverHandler {
                 onHoveredChanged: root.cube.pointAt(button.modelData, hovered)
             }
+            Text {
+                id: words
+                anchors.left: parent.left; anchors.leftMargin: Theme.space2
+                anchors.right: arrow.left; anchors.rightMargin: Theme.space2
+                anchors.verticalCenter: parent.verticalCenter
+                text: button.text
+                wrapMode: Text.Wrap
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 13
+                color: button.primary ? Theme.paper : Theme.ink
+                // The button says it.
+                Accessible.ignored: true
+            }
             TurnArrow {
+                id: arrow
                 // The arrow is the way the layer goes, in every language.
-                anchors.right: parent.right; anchors.rightMargin: Theme.space4
+                anchors.right: parent.right; anchors.rightMargin: Theme.space2
                 anchors.verticalCenter: parent.verticalCenter
                 width: 18; height: 18
                 kind: root.cube.arrowFor(button.modelData)

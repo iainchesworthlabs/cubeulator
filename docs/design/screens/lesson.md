@@ -25,7 +25,7 @@ A band of colour across the top of the lesson, under the title, with a picture:
 
 | the lesson is done on | colour | picture | says |
 |---|---|---|---|
-| The learner's own cube (every lesson but the first) | `accent` | a cube in a hand | **Pick up your own cube** (**your own 2x2** in that course) |
+| The learner's own cube (every lesson but the first) | `accent` | a cube in a hand | **Use the cube in your hand** (**Use the 2x2 in your hand** in that course) |
 | The cube on the screen (the turning in Meet your cube) | `detected` | a cube on a screen | **Use the cube on the screen** |
 
 The picture jumps twice as the lesson opens (not with reduced motion). The
@@ -65,12 +65,14 @@ neither has a caption, Check, Help or Practise.
    or in one row in a short window with room across (a computer's at its opening
    size). Under 400 tall the card keeps only the turn.
 
-The turning asks for one turn at a time: the top to the left, then the right side
-upwards. The turn is in words, its layer leans the way it goes with a red arrow
-along it, and its button is red.
+The turning asks for one turn at a time: "Turn the top layer to the left", then
+"Turn the right side up". The sentence is on the card and on its button, which is
+red, and the layer leans the way it goes with a red arrow along it. Every turn in
+teaching mode is said that way
+([How we say a turn](../teaching/lessons.md#how-we-say-a-turn)).
 
-Any other turn is said to be a different one ("Oops, that was top to the
-right."), with **Undo**, and the arrow and the leaning layer now show the way
+Any other turn is said to be wrong ("Oops, wrong way!", or "Oops! You turned the
+left side."), with **Undo**, and the arrow and the leaning layer now show the way
 back. Nothing else counts until the cube is back where it was, whether by Undo or
 by turning it back. So taking back a wrong turn is never mistaken for making a
 right one. When both are made, the card says so for a moment before the

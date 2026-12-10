@@ -71,12 +71,10 @@ TurnableCube {
 }
 )QML";
 
-// No translations are loaded here, so a string is its id; a turn's words begin
-// a line, and so with a capital. (The English is cube_system_test.cpp's.)
+// No translations are loaded here, so a string is its id. (The English is
+// cube_system_test.cpp's.)
 [[nodiscard]] QString said(const char* id) {
-    QString words = QString::fromLatin1(id);
-    words[0] = words[0].toUpper();
-    return words;
+    return QString::fromLatin1(id);
 }
 
 struct Point3 {
@@ -534,7 +532,7 @@ TEST_CASE("only a turn of a side is played", "[qml][learn][cube]") {
 
 TEST_CASE("each turn is said as the lessons say it", "[qml][learn][cube]") {
     const Turnable cube;
-    const std::array<std::pair<const char*, const char*>, 14> words = {{
+    const std::array<std::pair<const char*, const char*>, 18> words = {{
         {"U1", "learn.say.topLeft"},
         {"U3", "learn.say.topRight"},
         {"R1", "learn.say.rightUp"},
@@ -546,11 +544,15 @@ TEST_CASE("each turn is said as the lessons say it", "[qml][learn][cube]") {
         {"F1", "learn.say.frontClockwise"},
         {"F3", "learn.say.frontAnticlockwise"},
         // The back as it is seen from the front: clockwise from behind is not.
-        {"B1", "learn.cube.say.backAnticlockwise"},
-        {"B3", "learn.cube.say.backClockwise"},
-        // A half turn is said as one turn, twice.
-        {"U2", "learn.cube.twice"},
-        {"R2", "learn.cube.twice"},
+        {"B1", "learn.say.backAnticlockwise"},
+        {"B3", "learn.say.backClockwise"},
+        // A half turn is two times, whichever way.
+        {"U2", "learn.say.topTwice"},
+        {"D2", "learn.say.bottomTwice"},
+        {"L2", "learn.say.leftTwice"},
+        {"R2", "learn.say.rightTwice"},
+        {"F2", "learn.say.frontTwice"},
+        {"B2", "learn.say.backTwice"},
     }};
     for (const auto& [move, id] : words) {
         INFO(move);

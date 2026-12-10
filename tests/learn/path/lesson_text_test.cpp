@@ -125,6 +125,34 @@ TEST_CASE("meeting the cube names its pieces, and read aloud says them", "[learn
     }
 }
 
+TEST_CASE("a pattern's turns are said one by one, as every turn is said", "[learn][path][qml]") {
+    // docs/design/teaching/lessons.md, "The six patterns".
+    const auto said = [](std::initializer_list<const char*> turns) {
+        QStringList all;
+        for (const char* turn : turns) {
+            all.append(QStringLiteral("learn.say.") + turn);
+        }
+        return all;
+    };
+    CHECK(list("patternTurns", "lift") == said({"rightUp", "topLeft", "rightDown", "topRight"}));
+    CHECK(list("patternTurns", "slideRight") ==
+          said({"topLeft", "rightUp", "topRight", "rightDown", "topRight", "frontAnticlockwise",
+                "topLeft", "frontClockwise"}));
+    CHECK(list("patternTurns", "slideLeft") ==
+          said({"topRight", "leftUp", "topLeft", "leftDown", "topLeft", "frontClockwise",
+                "topRight", "frontAnticlockwise"}));
+    // The middle of the Door is the Lift, and is called that.
+    CHECK(list("patternTurns", "door") == QStringList{"learn.say.frontClockwise",
+                                                      "learn.pattern.door.doLift",
+                                                      "learn.say.frontAnticlockwise"});
+    CHECK(list("patternTurns", "fish") == said({"rightUp", "topLeft", "rightDown", "topLeft",
+                                                "rightUp", "topTwice", "rightDown", "topLeft"}));
+    CHECK(list("patternTurns", "chase") == said({"topLeft", "rightUp", "topRight", "leftUp",
+                                                 "topLeft", "rightDown", "topRight", "leftDown"}));
+    CHECK(list("patternTurns", "twist") ==
+          said({"rightDown", "bottomLeft", "rightUp", "bottomRight"}));
+}
+
 TEST_CASE("every pattern a lesson uses has its name, its turns and its trick",
           "[learn][path][qml]") {
     QStringList taught;
@@ -132,10 +160,11 @@ TEST_CASE("every pattern a lesson uses has its name, its turns and its trick",
         for (const QString& pattern : list("patterns", lesson)) {
             INFO("lesson " << lesson << ", " << pattern.toStdString());
             CHECK(text("patternName", pattern) == "learn.pattern." + pattern + ".name");
-            CHECK(text("patternMoves", pattern) == "learn.pattern." + pattern + ".moves");
-            // And one by one, for the list on screen (an id has no commas).
-            CHECK(list("patternTurns", pattern) ==
-                  QStringList{"Learn.pattern." + pattern + ".moves"});
+            // One by one for the list on screen, and the same as one run of
+            // words for a voice.
+            const QStringList turns = list("patternTurns", pattern);
+            CHECK(turns.size() >= 3);
+            CHECK(text("patternMoves", pattern) == turns.join(". ") + ".");
             CHECK(text("patternTrick", pattern) == "learn.pattern." + pattern + ".trick");
             taught.append(pattern);
         }
