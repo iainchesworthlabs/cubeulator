@@ -233,7 +233,7 @@ jobs:
 
       - name: Install vcpkg build dependencies (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get install -y libx11-dev libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev autoconf autoconf-archive automake libtool libltdl-dev libxtst-dev
+        run: sudo apt-get install -y libx11-dev libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev autoconf autoconf-archive automake libtool libltdl-dev libxtst-dev libpulse0 libspeechd2
 
       - name: Install packaging tools (Linux)
         if: runner.os == 'Linux'
@@ -304,7 +304,7 @@ jobs:
         with:
           version: "6.12.0"
           aqtsource: ${{ runner.os == 'Windows' && 'git+https://github.com/miurahr/aqtinstall.git@076e1659807d0b362a3ed684d54c2e9c775eb9c7' || '' }}
-          modules: "qtquick3d qtshadertools"
+          modules: "qtquick3d qtshadertools qtmultimedia qtspeech"
           cache: true
 
       # The tests are not shipped, so neither they nor Catch2 are built.

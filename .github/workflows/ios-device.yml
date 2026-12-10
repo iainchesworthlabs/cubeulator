@@ -179,7 +179,7 @@ jobs:
           arch: ios
           dir: ${{ runner.temp }}
           aqtsource: "git+https://github.com/miurahr/aqtinstall.git@076e1659807d0b362a3ed684d54c2e9c775eb9c7"
-          modules: "qtquick3d qtshadertools"
+          modules: "qtquick3d qtshadertools qtmultimedia qtspeech"
           cache: false
 
       # Where the action put the two kits, which the preset reads (the runner
