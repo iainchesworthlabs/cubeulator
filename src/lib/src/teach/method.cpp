@@ -526,6 +526,68 @@ struct Way {
     return colour(cube, top_corner(cube, side).at(0)) == Color::Yellow;
 }
 
+[[nodiscard]] LessonId twist_lesson(const NCube& cube) {
+    return cube.size() == 2 ? LessonId::TwistCorners2 : LessonId::TwistCorners3;
+}
+
+// --- The cube turned round during the Twist ---------------------------------
+
+// Every corner between its own colours, whichever way round it is, the top ones
+// up to a turn of the top.
+[[nodiscard]] bool corners_in_place(const NCube& cube) {
+    return std::ranges::all_of(kSides,
+                               [&](Face side) {
+                                   const CornerAt at = bottom_corner(cube, side);
+                                   return belongs_at(at, cube, at);
+                               }) &&
+           std::ranges::any_of(
+               kTopTurns, [&](int quarters) { return placed_after(cube, quarters).size() == 4; });
+}
+
+// Whether the cube is as it could have been when it was first turned round: part
+// way through the Twist, in the ordinary way, with a corner just done. On a 3x3
+// the cube may also have been turned round part way through that corner, an odd
+// number of Twists done: the edges leave no doubt there. A 2x2 is only corners,
+// and allowing it would take four times as many other cubes for this one.
+[[nodiscard]] bool could_be_turned_from(const NCube& cube) {
+    const std::optional<Twisting> first = twisting(cube);
+    return first && (cube.size() == 3 || first->twists % 2 == 0);
+}
+
+// Takes back the Twists made with `sides` sides in front, the latest first,
+// looking for the cube as it was when first turned round. A side that was turned
+// away from later was left with its corner done, so an even number of Twists
+// were made with it; the latest may be part way through one. Of the answers for
+// the latest side, the one that leaves the fewest Twists to do.
+[[nodiscard]] std::optional<Twisting> take_back(const NCube& cube, int sides,
+                                                std::optional<Face> turned_to, bool latest) {
+    std::optional<Twisting> best;
+    for (const Face front : kSides) {
+        // Turning the cube round brings a different side to the front.
+        if (front == turned_to) {
+            continue;
+        }
+        const std::vector<Move> undo = undo_pattern_moves(Pattern::Twist, front);
+        NCube earlier = cube;
+        for (int twists = 1; twists < 6; ++twists) {
+            turn_by(earlier, undo);
+            if ((!latest && twists % 2 != 0) || (best && twists <= best->twists)) {
+                continue;
+            }
+            const bool found = sides == 1 ? could_be_turned_from(earlier)
+                                          : take_back(earlier, sides - 1, front, false).has_value();
+            if (!found) {
+                continue;
+            }
+            best = Twisting{.front = front, .twists = twists};
+            if (!latest) {
+                return best;
+            }
+        }
+    }
+    return best;
+}
+
 }  // namespace
 
 bool made(const NCube& cube, LessonId lesson) {
@@ -661,7 +723,7 @@ int corners_left_to_twist(const NCube& cube) {
 }
 
 Step twist_step(const NCube& cube, const Twisting& at) {
-    const LessonId lesson = cube.size() == 2 ? LessonId::TwistCorners2 : LessonId::TwistCorners3;
+    const LessonId lesson = twist_lesson(cube);
     // With Twists part done the same side stays in front. With the lower layers
     // whole any side will do, and green it is.
     const Face front = at.twists == 0 ? Face::F : at.front;
@@ -693,6 +755,41 @@ Step twist_step(const NCube& cube, const Twisting& at) {
         }
     }
     return {};
+}
+
+bool may_have_been_turned_round(const NCube& cube) {
+    if (cube.size() == 3 &&
+        (yellow_up(cube).size() != 4 || std::ranges::none_of(kTopTurns, [&](int quarters) {
+             return matching_after(cube, quarters).size() == 4;
+         }))) {
+        return false;
+    }
+    if (corners_in_place(cube)) {
+        return true;
+    }
+    // An even number of Twists leaves every corner where it was; an odd number
+    // swaps some, and one more with the same side in front swaps them back. The
+    // latest side can have an odd number, and on a 3x3 the first one too.
+    return std::ranges::any_of(kSides, [&](Face one) {
+        const NCube once = turned(cube, pattern_moves(Pattern::Twist, one));
+        return corners_in_place(once) ||
+               (cube.size() == 3 && std::ranges::any_of(kSides, [&](Face other) {
+                    return other != one &&
+                           corners_in_place(turned(once, pattern_moves(Pattern::Twist, other)));
+                }));
+    });
+}
+
+std::optional<Twisting> turned_round(const NCube& cube, int times) {
+    return take_back(cube, times, std::nullopt, true);
+}
+
+Step turn_back_step(const NCube& cube, const Twisting& since) {
+    Step step =
+        do_pattern({.pattern = Pattern::Twist, .front = since.front, .times = 6 - since.twists},
+                   stickers_of(top_corner(cube, since.front)), twist_lesson(cube));
+    step.turned_whole_cube = true;
+    return step;
 }
 
 }  // namespace cube::teach::detail

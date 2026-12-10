@@ -40,10 +40,30 @@
 //    A cube like that, any number of whole Twists into the lesson, is judged as
 //    part way through it, and the step keeps the same side in front. This is so
 //    only when the lesson asked about is the Twist lesson; asked about an
-//    earlier one, the same cube is taken as it looks. Not recognised, and so
-//    reported as broken: a cube stopped in the middle of one Twist, and one
-//    twisted on after the whole cube was turned round instead of its top.
+//    earlier one, the same cube is taken as it looks. A cube stopped in the
+//    middle of one Twist is not recognised, and is reported as broken.
 // The two "Meet" lessons make nothing: every cube has done them.
+//
+// THE WHOLE CUBE TURNED ROUND
+//
+// The Twist lesson's common slip is turning the whole cube to reach the next
+// corner, instead of only the top, and twisting on. Asked about the Twist lesson,
+// both functions recognise it, up to three times in one go, from any side, and
+// at whatever point the learner then asks. A 3x3 is recognised even when it was
+// turned before the corner in hand was finished; a 2x2 only when it was turned
+// between corners.
+//
+// The screens know by Report::turned_whole_cube and Step::turned_whole_cube. It
+// is not EarlierBroken: the verdict stays Nearly. Each step so marked is the
+// Twist, with one side in front, as many times as it takes to undo what was
+// twisted from that side; there are three such steps at most, one after another.
+// After the last the lesson carries on as usual, only the top being spun.
+//
+// The cube is all there is to go on, so a cube that got that way otherwise is
+// taken for the slip too. For a 3x3 that all but never happens. A 2x2 is only
+// corners, and about one scrambled one in ninety looks like it, as does one with
+// every corner in its place but some of them twisted. Following the steps solves
+// those as well. A single wrong turn during the lesson is not taken for it.
 //
 // WHEN AN EARLIER LESSON IS UNDONE
 //
@@ -117,7 +137,8 @@ struct Report {
     // otherwise. Pieces are the lesson's own: white edges (daisy, white cross),
     // white corners, middle edges, top edges, or top corners. In the Twist
     // lesson, the corners without yellow on top; when only the last spin of the
-    // top is left, all 4.
+    // top is left, all 4. After the whole cube was turned they say less, the
+    // lower layers being out too.
     int pieces_left = 0;
     // To light up, numbered as nxn::NCube numbers them: next_step()'s piece.
     // Empty when Done, and when no one piece matters (no top corner is in its
@@ -128,6 +149,11 @@ struct Report {
     // centre, a white corner or middle edge stuck in the wrong place or the
     // wrong way round. True only when that is the next thing to do.
     bool misplaced = false;
+    // Twist lessons only: the whole cube was turned round during the lesson,
+    // instead of only its top, and twisted on. Nothing is lost; next_step() puts
+    // it right. For "You turned the whole cube. Only the top moves." See "The
+    // whole cube turned round" above.
+    bool turned_whole_cube = false;
 };
 [[nodiscard]] Result<Report> check(const nxn::NCube& cube, LessonId lesson);
 
@@ -155,6 +181,11 @@ struct Step {
     LessonId lesson{};
     // This step takes a stuck piece out (Report::misplaced).
     bool takes_out = false;
+    // This step puts right a turn of the whole cube
+    // (Report::turned_whole_cube): `pattern` is the Twist, to be done
+    // turns.size() / 4 times with `front` towards the learner, who may have to
+    // turn the cube to get it there. False again once it is put right.
+    bool turned_whole_cube = false;
 };
 [[nodiscard]] Result<Step> next_step(const nxn::NCube& cube, LessonId lesson);
 

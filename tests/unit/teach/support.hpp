@@ -25,8 +25,10 @@
 #include <cstddef>
 #include <cstdint>
 #include <random>
+#include <set>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "../deterministic_rng.hpp"
@@ -293,6 +295,35 @@ using cube::teach::Step;
             break;
     }
     return true;
+}
+
+// --- The Twist lesson -------------------------------------------------------
+
+// Every cube a learner can have in hand during the Twist lesson with `front` in
+// front: any number of Twists, the top spun whenever a whole number of pairs of
+// them is done, which is when the corner at the front right is one from the top.
+[[nodiscard]] inline std::vector<NCube> during_the_twist(int size, Face front) {
+    const std::vector<Move> twist = as_held(Pattern::Twist, {.up = Face::U, .front = front}, 1);
+    std::set<std::pair<std::vector<Color>, bool>> seen;
+    std::vector<std::pair<NCube, bool>> todo{{solved(size), false}};  // cube, odd number done
+    std::vector<NCube> cubes;
+    std::set<std::vector<Color>> listed;
+    while (!todo.empty()) {
+        const auto [cube, odd] = todo.back();
+        todo.pop_back();
+        const std::vector<Color> stickers(cube.facelets().begin(), cube.facelets().end());
+        if (!seen.emplace(stickers, odd).second) {
+            continue;
+        }
+        if (listed.insert(stickers).second) {
+            cubes.push_back(cube);
+        }
+        todo.emplace_back(turned(cube, twist), !odd);
+        if (!odd) {
+            todo.emplace_back(turned(cube, algorithm("U")), false);
+        }
+    }
+    return cubes;
 }
 
 // --- Doing what the engine says ---------------------------------------------

@@ -8,4 +8,5 @@ target_sources(cube_unit_tests
         "${CMAKE_CURRENT_LIST_DIR}/course_test.cpp"
         "${CMAKE_CURRENT_LIST_DIR}/cases_test.cpp"
         "${CMAKE_CURRENT_LIST_DIR}/words_test.cpp"
+        "${CMAKE_CURRENT_LIST_DIR}/slip_test.cpp"
         "${CMAKE_CURRENT_LIST_DIR}/drill_test.cpp")
