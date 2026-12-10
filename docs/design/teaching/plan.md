@@ -69,8 +69,8 @@ edit, done once.
 | **P7** | Trial: checking from only some sides | a spike and a note in `docs/investigations/` | Measured on real recordings; says **use it** or **always scan all six** |
 
 Start P1, P2, P3 and P4 first. P5, P6 and P7 take slots as they free up.
-**P1, P4 and P7 are merged** (2026-12-10); P4's art is waiting for the
-maintainer's approval. P7's answer is **always scan all six**
+**P1, P2, P4 and P7 are merged** (2026-12-10), and the maintainer has approved
+P4's art. P7's answer is **always scan all six**
 ([the note](../../investigations/2026-12-10-teach-partial-check.md)). It also
 found that today's scan never finishes on a solved 2x2, which P8 has to fix: see
 the note's "What the check should do". The change to the shared scanner that it
