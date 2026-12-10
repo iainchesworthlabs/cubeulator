@@ -8,6 +8,9 @@
 target_sources(cube_qt_controller_tests PRIVATE
     "${CMAKE_CURRENT_LIST_DIR}/learner_store_test.cpp")
 
+target_sources(cube_qml_tests PRIVATE
+    "${CMAKE_CURRENT_LIST_DIR}/ways_in_test.cpp")
+
 target_sources(cube_system_tests PRIVATE
     "${CMAKE_CURRENT_LIST_DIR}/cards_system_test.cpp"
     "${CMAKE_CURRENT_LIST_DIR}/cards_reach.cpp")
