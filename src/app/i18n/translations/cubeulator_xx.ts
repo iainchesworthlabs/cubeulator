@@ -4535,6 +4535,11 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <extracomment>All six sides were seen and they could be more than one cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation>[Î'm nõt sûré whàt Î sàw. Try àgàîn, ànd shõw mé à cõrnér tõõ. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
+    <message id="learn.check.unseen.colours">
+        <source>Some colours looked the same. Go somewhere bright. Then try again.</source>
+        <extracomment>All six sides were seen, but the camera could not be sure which colour is which, as when red and orange look alike in poor light. Said by Check my cube and by Help, over a Try again button. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
+        <translation>[Sõmé cõlõûrs lõõkéd thé sàmé. Gõ sõméwhéré brîght. Thén try àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
     <message id="learn.check.unseen.noCamera">
         <source>I can't find a camera on this device.</source>
         <extracomment>There is no camera. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>

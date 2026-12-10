@@ -33,6 +33,8 @@ const cube::systest::MoreReach kHelp{
                  !a.runtime().directScan().cameraError().isEmpty();
       },
       ""},
+     {"lesson", "help-colours-alike", [](App& a) { return helping(a, LessonHelp::ColoursAlike); },
+      ""},
      {"lesson", "help-not-ready", [](App& a) { return helping(a, LessonHelp::NotReady); }, ""},
      {"lesson", "help-which-piece", [](App& a) { return helping(a, LessonHelp::WhichPiece); }, ""},
      {"lesson", "help-idea", [](App& a) { return helping(a, LessonHelp::Idea); }, ""},

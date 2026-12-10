@@ -92,6 +92,12 @@ using cube::teach::Report;
 
 }  // namespace
 
+bool colours_look_alike(std::span<const NCube> cubes, LessonId lesson) {
+    // The engine refuses a cube that no one could be holding.
+    return std::ranges::any_of(
+        cubes, [lesson](const NCube& cube) { return !cube::teach::check(cube, lesson); });
+}
+
 std::optional<CheckFinding> examine(std::span<const NCube> cubes, LessonId lesson) {
     std::optional<CheckFinding> all;
     for (const NCube& cube : cubes) {

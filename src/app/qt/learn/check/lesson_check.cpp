@@ -260,8 +260,11 @@ LessonCheck::LessonCheck(const LessonParts& parts, QObject* parent)
             giveUp(NothingSeen);
         } else if (sides < 6) {
             giveUp(NotAllSides);
+        } else if (!parts_.scan.ambiguous()) {
+            giveUp(DoesNotAddUp);
         } else {
-            giveUp(parts_.scan.ambiguous() ? CannotTell : DoesNotAddUp);
+            giveUp(colours_look_alike(parts_.scan.candidates(), lesson_) ? ColoursAlike
+                                                                         : CannotTell);
         }
     });
 }

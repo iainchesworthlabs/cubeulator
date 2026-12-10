@@ -456,10 +456,15 @@ public:
     // when the scan has it, several while it is ambiguous_scan. For a caller
     // that can answer without knowing which, as a lesson's check can when all
     // of them get the same answer; the scan itself needs one, and does not use
-    // this. A 2x2 has no centres, so its sides also fit as mirror images of
-    // cubes, which no real cube is: those are left out here whether or not the
-    // names are sure (AssemblyPath), and a cube the sides fit several ways up
-    // is listed each way, even when the scan has settled on it.
+    // this. A cube the sides fit several ways up is listed each way, even when
+    // the scan has settled on it.
+    //
+    // A 2x2 has no centres, so its sides also fit as mirror images of cubes,
+    // which no real cube is. Those are left out where the names are sure
+    // (AssemblyPath). Where they are not, they are listed too: one may be the
+    // cube in the hand with two colours named the wrong way round, so a list
+    // that holds a cube no one could be holding says nothing sure of any of
+    // them.
     //
     // Empty when there is nothing sound to say: fewer than six sides, a naming
     // that makes no cube (the scan's own repairs are left to the scan), or more

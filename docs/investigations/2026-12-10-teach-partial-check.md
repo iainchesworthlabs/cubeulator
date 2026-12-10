@@ -217,6 +217,33 @@ On the 43 recorded scans of a real 2x2, which have no truth to score against, a
 cube came out of 13 instead of 12, the 12 unchanged, and three more were left
 choosing between 2 cubes instead of 5.
 
+### Since: the check asks again when unsure of the colours
+
+*2026-12-11.* Check my cube's list of the cubes six sides could be, which Help
+uses too, left the mirror images out whether or not the colour names were sure.
+It could then be a list without the cube in the hand: 148 of 4,000 scans under
+the lamp that trades red and orange. It now leaves them out only on the solve
+scan's test. With one still in it there is nothing to judge, so Check my cube
+goes on asking for two sides and then says that some colours looked the same, and
+Help does the same. Under that lamp the real cube is now missing from no list.
+
+4,155 checks of a 2x2 in each light, of the cubes a learner holds up
+(`tools/teach_partial_check`), answered as the app answers them:
+
+| light and reads | checks answered, before and now | wrong answers, before and now | Help took a wrong cube, before and now |
+| --- | ---: | ---: | ---: |
+| exact colours, even light | 3,952 and 3,952 | 0 and 0 | 0 and 0 |
+| even light, noise on every sticker | 4,051 and 4,029 | 0 and 0 | 0 and 0 |
+| warm lamp, noise on every sticker | 3,770 and 2,913 | 15 and 0 | 42 and 8 |
+| a lamp that trades red and orange | 3,755 and 3,342 | 41 and 0 | 79 and 0 |
+| lamps of any tint | 3,851 and 3,520 | 6 and 1 | 14 and 1 |
+| one sticker read as another colour | 3,243 and 2,147 | 43 and 37 | 111 and 105 |
+
+All but one of the wrong answers left, and all but one of Help's wrong cubes,
+come from scans that finished on their own with the wrong cube, as the solve
+screen's can. Refusing every list while unsure, mirror image in it or not, would
+have saved that one and lost 362 answers.
+
 ## Not measured
 
 - A check a few minutes after the scan with the camera left open.

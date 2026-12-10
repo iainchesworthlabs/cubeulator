@@ -49,4 +49,11 @@ struct CheckFinding {
 [[nodiscard]] std::optional<CheckFinding> examine(std::span<const cube::nxn::NCube> cubes,
                                                   cube::teach::LessonId lesson);
 
+// Whether `cubes`, as DirectScan::candidates() lists them, hold a cube nobody
+// could be holding. It lists one only when the camera is not sure which colour is
+// which - a 2x2's red and orange in poor light, say - and then examine() says
+// nothing of any of them: the learner has to be asked to show their cube again.
+[[nodiscard]] bool colours_look_alike(std::span<const cube::nxn::NCube> cubes,
+                                      cube::teach::LessonId lesson);
+
 }  // namespace cube::app

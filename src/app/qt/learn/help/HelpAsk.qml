@@ -4,9 +4,9 @@ import QtQuick
 import Cubeulator
 
 // Help before it can help: the app does not know the learner's cube (or has read
-// one that makes no sense), or the cube has not got as far as this lesson. The
-// words in the middle, with what to do about it under them, at the bottom under
-// the thumbs.
+// one that makes no sense, or could not tell its colours apart), or the cube has
+// not got as far as this lesson. The words in the middle, with what to do about
+// it under them, at the bottom under the thumbs.
 Item {
     id: root
 
@@ -16,6 +16,7 @@ Item {
 
     readonly property bool notReady: LessonHelp.stage === LessonHelp.NotReady
     readonly property bool unreadable: LessonHelp.stage === LessonHelp.Unreadable
+    readonly property bool coloursAlike: LessonHelp.stage === LessonHelp.ColoursAlike
 
     readonly property string title: notReady ? qsTrId("learn.help.notReady.title")
                                              : qsTrId("learn.help.need.title")
@@ -24,6 +25,8 @@ Item {
             return qsTrId("learn.help.notReady.body").arg(LessonText.title(LessonHelp.stepLesson));
         if (unreadable)
             return qsTrId("learn.help.unreadable");
+        if (coloursAlike)
+            return qsTrId("learn.check.unseen.colours");
         return LessonHelp.cameraRefused ? qsTrId("learn.help.need.noCamera")
                                         : qsTrId("learn.help.need.body");
     }
@@ -129,8 +132,8 @@ Item {
                 objectName: "help.scan"
                 visible: !root.notReady
                 width: parent.width; height: Math.max(56, implicitHeight)
-                leadingIcon: "camera"
-                text: qsTrId("learn.help.need.scan")
+                leadingIcon: root.coloursAlike ? "refresh" : "camera"
+                text: root.coloursAlike ? qsTrId("common.tryAgain") : qsTrId("learn.help.need.scan")
                 onClicked: LessonHelp.scan()
             }
             AppButton {

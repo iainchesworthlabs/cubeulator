@@ -41,7 +41,9 @@ Help needs to know what the learner's cube looks like. It uses the cube a lesson
 last read, by Help or by Check my cube, kept up to date as the turns are made, so
 one scan is enough to go from lesson to lesson. Without one it asks: the camera,
 or a cube on screen set up for the lesson. A 2x2 whose six sides fit more than
-one cube is helped once all it could be comes to the same.
+one cube is helped once all it could be comes to the same, but never where the
+camera is unsure which colour is which: then the cube in the hand may be one
+with two colours the other way round, and Help asks to see it again.
 
 ## The camera
 
@@ -62,8 +64,8 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 |---|---|---|---|
 | Which cube | bar along the top | `learn.help.cube.*`, `common.help` | `help.which` |
 | Back to the lesson | button, in the bar | `learn.help.close` | `help.close` |
-| Which cube to use | heading and a line | `learn.help.need.*`, `learn.help.unreadable` | `help.heading`, `help.body` |
-| Show my cube to the camera | button, primary | `learn.help.need.scan` | `help.scan` |
+| Which cube to use | heading and a line | `learn.help.need.*`, `learn.help.unreadable`, `learn.check.unseen.colours` | `help.heading`, `help.body` |
+| Show my cube to the camera | button, primary. It says **Try again** where the colours looked the same | `learn.help.need.scan`, `common.tryAgain` | `help.scan` |
 | Use a cube on the screen | button | `learn.help.need.screen` | `help.screen` |
 | Camera | the picture, with a dot on each sticker found | - | `help.camera` |
 | What to do for the camera | a line, and the sides read | `learn.help.scan.*`, `colour.word.*` | `help.guidance`, `help.sides` |
@@ -113,6 +115,10 @@ before the lesson carries on.
 The app does not know the learner's cube: **Show my cube to the camera**, or
 **Use a cube on the screen**. Said again, with why, if the camera was refused. A
 cube that was read but makes no sense is asked for again here.
+
+So is a 2x2 whose colours the camera could not be sure of: "Some colours looked
+the same. Go somewhere bright. Then try again.", with **Try again**. Help gets
+here after 45 seconds with all six sides seen, as Check my cube gives up.
 
 ### `hint.scanning`
 

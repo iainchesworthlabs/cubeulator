@@ -15,6 +15,7 @@
 #include <QTimer>
 #include <QVariantMap>
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <optional>
@@ -117,15 +118,16 @@ class LessonHelp : public QObject {
 
 public:
     enum Stage {
-        Closed,      // no panel
-        NeedCube,    // the app does not know the cube: a scan, or one on screen
-        Scanning,    // the camera is reading it
-        NotReady,    // much of an earlier lesson is still to do
-        WhichPiece,  // the first layer
-        Idea,        // the second
-        ShowMe,      // the third: the turns
-        Done,        // the cube has what the lesson makes
-        Unreadable,  // the cube read is none a person could hold
+        Closed,        // no panel
+        NeedCube,      // the app does not know the cube: a scan, or one on screen
+        Scanning,      // the camera is reading it
+        NotReady,      // much of an earlier lesson is still to do
+        WhichPiece,    // the first layer
+        Idea,          // the second
+        ShowMe,        // the third: the turns
+        Done,          // the cube has what the lesson makes
+        Unreadable,    // the cube read is none a person could hold
+        ColoursAlike,  // the camera is not sure which colour is which: ask again
     };
     Q_ENUM(Stage)
 
@@ -214,6 +216,10 @@ public:
     // Which drill the next cube on screen is (cube::teach::make_drill). Left
     // alone it is a different one each time; a test names it.
     void setDrillSeed(std::uint32_t seed) noexcept { seed_ = seed; }
+    // How long help goes on looking at six sides whose colours it cannot be sure
+    // of before it asks to be shown the cube again. As long as Check my cube
+    // waits (LessonCheck::Patience).
+    void setPatience(std::chrono::milliseconds patience) noexcept { patience_ = patience; }
     // Forgets the learner's cube, as help does by itself when the lessons'
     // camera reads another or lets go of the one it had.
     void forgetCube();
@@ -244,6 +250,9 @@ private:
     // could be comes to the same, help need not wait for more.
     void sidesChanged();
     void judgeCandidates();
+    // Nor can it wait for ever: where the camera is not sure which colour is
+    // which, nothing it could be is sure either.
+    void askAgainIfColoursAlike();
     void setStage(Stage stage);
     [[nodiscard]] bool hasStep() const noexcept;
     [[nodiscard]] bool stepping() const noexcept;
@@ -267,6 +276,9 @@ private:
     // Sides change many times a second, and listing the cubes they could be
     // takes a moment: they are looked at a little after they change.
     QTimer settling_;
+    // Runs from when all six sides are in and no one cube has come of them.
+    QTimer waiting_;
+    std::chrono::milliseconds patience_{45'000};
 
     // The step in hand, the cube it starts from, and how many of its turns are
     // made. Without a step (`step_.turns` empty) `start_` is the cube as it is.

@@ -15,6 +15,7 @@
 #include "learn/path/learn_controller.hpp"
 #include "solve_controller.hpp"
 #include "unit/drawn_cube.hpp"
+#include "unit/two_by_two_done_two_ways.hpp"
 
 #include <cube/nxn/cube.hpp>
 #include <cube/nxn/geometry.hpp>
@@ -36,6 +37,7 @@
 #include <QVariantList>
 #include <QVariantMap>
 
+#include <chrono>
 #include <cstddef>
 #include <optional>
 #include <set>
@@ -677,37 +679,69 @@ TEST_CASE("the cube Check my cube worked out is helped with, without another sca
     CHECK(f.help.stage() == LessonHelp::NeedCube);
 }
 
-TEST_CASE("a 2x2 whose sides fit several ways does not leave help waiting", "[learn][help]") {
-    // A solved 2x2 does where the scan is not sure of its colours' names, and so cannot
-    // leave out the mirror images: no further look at it will settle which it is.
-    Fixture f;
-    const NCube solved = NCube::solved(2).value();
+namespace {
+
+// A scan of a 2x2 asked for by help, each side held long enough to count.
+void show_two_by_two_to_help(Fixture& f, const NCube& cube, const cube::test::Drawing& drawing) {
     f.scan.setSize(2);
     f.scan.restart();
-    f.open(LessonId::TwistCorners2);
     f.help.scan();
     f.camera.setUse(LessonCamera::Scan);
     constexpr int kFrames = static_cast<int>(cube::vision::SideScan::kMinReads) + 4;
     for (const Face face : cube::solver::kAllFaces) {
         const cv::Mat side =
-            cube::test::draw_side(cube::test::camera_view(solved, face), cube::test::Pose{},
-                                  cube::test::dark_orange_drawing());
+            cube::test::draw_side(cube::test::camera_view(cube, face), cube::test::Pose{}, drawing);
         for (int i = 0; i < kFrames; ++i) {
             f.scan.processFrame(side);
         }
         f.scan.processFrame(cube::test::room({640, 360}));
     }
-    REQUIRE_FALSE(f.scan.complete());
-    REQUIRE(f.scan.ambiguous());
+}
 
+// Runs the event loop until help has stopped looking, or ten seconds.
+void wait_until_help_has_looked(const Fixture& f) {
     QElapsedTimer waited;
     waited.start();
     while (f.help.stage() == LessonHelp::Scanning && waited.elapsed() < 10'000) {
         QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
     }
+}
+
+}  // namespace
+
+TEST_CASE("a 2x2 whose sides fit several ways does not leave help waiting", "[learn][help]") {
+    // Two cubes fit, and both have the white side made.
+    const NCube either = cube::test::two_by_two_done_two_ways();
+    Fixture f;
+    f.open(LessonId::WhiteSide2);
+    show_two_by_two_to_help(f, either, {});
+    REQUIRE_FALSE(f.scan.complete());
+    REQUIRE(f.scan.ambiguous());
+
+    wait_until_help_has_looked(f);
     CHECK(f.help.stage() == LessonHelp::Done);
     REQUIRE(f.help.shownCube().has_value());
-    CHECK(f.help.shownCube()->is_solved());
+}
+
+TEST_CASE("a 2x2 whose colours look alike is not guessed at: help asks for it again",
+          "[learn][help]") {
+    const NCube solved = NCube::solved(2).value();
+    Fixture f;
+    f.help.setPatience(std::chrono::milliseconds(600));
+    f.open(LessonId::TwistCorners2);
+    // Its orange as dark as its red: it could be a cube with the two the other way round.
+    show_two_by_two_to_help(f, solved, cube::test::dark_orange_drawing());
+    REQUIRE(f.scan.ambiguous());
+    CHECK(f.help.stage() == LessonHelp::Scanning);
+
+    wait_until_help_has_looked(f);
+    CHECK(f.help.stage() == LessonHelp::ColoursAlike);
+    CHECK_FALSE(f.help.shownCube().has_value());
+
+    // Shown again in a better light, it is read.
+    show_two_by_two_to_help(f, solved, {});
+    wait_until_help_has_looked(f);
+    CHECK(f.help.stage() == LessonHelp::Done);
 }
 
 TEST_CASE("help reads the cube through the camera and follows the turns it sees", "[learn][help]") {

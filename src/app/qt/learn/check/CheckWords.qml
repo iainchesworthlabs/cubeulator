@@ -228,6 +228,7 @@ QtObject {
         case LessonCheck.NotAllSides: return qsTrId("learn.check.unseen");
         case LessonCheck.DoesNotAddUp: return qsTrId("learn.check.unseen.mismatch");
         case LessonCheck.CannotTell: return qsTrId("learn.check.unseen.cannotTell");
+        case LessonCheck.ColoursAlike: return qsTrId("learn.check.unseen.colours");
         case LessonCheck.NoCamera: return qsTrId("learn.check.unseen.noCamera");
         case LessonCheck.CameraFailed: return qsTrId("learn.check.unseen.cameraFailed");
         case LessonCheck.NotAllowed:

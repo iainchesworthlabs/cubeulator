@@ -10,6 +10,7 @@
 #include "fake_camera.hpp"
 #include "learn/speech/silent_voice.hpp"
 #include "scan_script.hpp"
+#include "unit/drawn_cube.hpp"
 
 #include "app_runtime.hpp"
 #include "controllers/held_cube.hpp"
@@ -22,6 +23,7 @@
 #include <cube/error.hpp>
 #include <cube/learner/learner.hpp>
 #include <cube/nxn/cube.hpp>
+#include <cube/nxn/outside_view.hpp>
 #include <cube/solver/cube.hpp>
 #include <cube/solver/hold.hpp>
 #include <cube/teach/teach.hpp>
@@ -34,6 +36,7 @@
 #include <QString>
 #include <QVariant>
 
+#include <chrono>
 #include <cstdint>
 #include <functional>
 #include <optional>
@@ -436,6 +439,50 @@ TEST_CASE("a camera that will not start can be tried again, or done without",
         wait_for_stage(app, LessonHelp::WhichPiece);
         CHECK(help(app).onScreen());
         REQUIRE(app.wait_for([&]() { return !scan.running() && !scan.starting(); }));
+        expect_no_qml_warnings();
+    }
+}
+
+TEST_CASE("help asks to see a 2x2 again when it cannot tell its colours apart",
+          "[system][learn][help]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_lesson(layout, LearnController::TwistCorners2);
+        const PutsHelpAway tidy(app);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        auto& scan = app.runtime().directScan();
+        const auto solved = cube::nxn::NCube::solved(2);
+        REQUIRE(solved.has_value());
+        const auto show = [&](const cube::test::Drawing& drawing) {
+            REQUIRE(app.wait_for([&]() { return scan.running() && !scan.watching(); }, 60'000));
+            app.pump(150);
+            for (const cube::solver::Face face : cube::solver::kAllFaces) {
+                cube::systest::FakeCamera::instance().play(
+                    cube::test::draw_side(cube::nxn::outside_view(*solved, face),
+                                          cube::test::Pose{.pitch = 90.0F}, drawing),
+                    cube::systest::kHoldFrames);
+                cube::systest::show_empty_room();
+            }
+        };
+
+        press(app, "lesson.help");
+        wait_for_stage(app, LessonHelp::NeedCube);
+        // Not so long as a learner is given to find a corner to show.
+        help(app).setPatience(std::chrono::seconds(5));
+        press(app, "help.scan");
+        // A light in which its orange is as dark as its red.
+        show(cube::test::dark_orange_drawing());
+        wait_for_stage(app, LessonHelp::ColoursAlike);
+        help(app).setPatience(std::chrono::seconds(45));
+        CHECK(text_of(app, "help.body") == qtTrId("learn.check.unseen.colours"));
+        CHECK(text_of(app, "help.scan") == qtTrId("common.tryAgain"));
+        CHECK(app.find("help.screen") != nullptr);
+        REQUIRE(app.wait_for([&]() { return !scan.running() && !scan.starting(); }));
+
+        // In a better light the same cube is read.
+        press(app, "help.scan");
+        show({});
+        wait_for_stage(app, LessonHelp::Done);
         expect_no_qml_warnings();
     }
 }

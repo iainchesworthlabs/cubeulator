@@ -25,6 +25,7 @@ Rectangle {
     readonly property int stage: LessonHelp.stage
     readonly property bool asking: stage === LessonHelp.NeedCube || stage === LessonHelp.NotReady
                                    || stage === LessonHelp.Unreadable
+                                   || stage === LessonHelp.ColoursAlike
     readonly property bool scanning: stage === LessonHelp.Scanning
     // A cube is being talked about, and it matters which.
     readonly property bool aboutCube: stage === LessonHelp.WhichPiece || stage === LessonHelp.Idea
