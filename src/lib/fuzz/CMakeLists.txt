@@ -3,7 +3,7 @@
 # ---------------------------------------------------------------------------
 # Fuzz harnesses for the code that reads input a person does not control: a
 # move notation, a state string, a recording's index and manifest, a camera
-# frame (docs/testing.md, "Fuzzing"). Each harness is one function,
+# frame, the learners' records (docs/testing.md, "Fuzzing"). Each harness is one function,
 # LLVMFuzzerTestOneInput, in fuzz_<name>.cpp, with a seed corpus in
 # seeds/<name>/ and the inputs that once crashed it in regressions/<name>/.
 #
@@ -47,3 +47,4 @@ cube_add_fuzzer(state_string)
 cube_add_fuzzer(recording_index)
 cube_add_fuzzer(manifest)
 cube_add_fuzzer(frame)
+cube_add_fuzzer(learners)

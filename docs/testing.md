@@ -1027,6 +1027,7 @@ This is the list, and it is the list the [security policy](SECURITY.md) names
 | `fuzz_recording_index` | `read_index` and `parse_index_line`: a recording's `index.csv` | |
 | `fuzz_manifest` | `read_manifest`: a recording's `manifest.json` | |
 | `fuzz_frame` | `read_side` and `read_corner`: a camera frame up to 128 × 128 and any size of cube | |
+| `fuzz_learners` | `read_learners`: teaching mode's records of who is learning (a stub until the reader is written) | records that read write as text that reads back and writes the same |
 
 The harnesses are not built for the browser: they read their seeds from the host's
 directories, which a WebAssembly program under Node does not see (the

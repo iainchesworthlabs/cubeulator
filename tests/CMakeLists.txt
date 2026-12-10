@@ -108,6 +108,10 @@ add_executable(cube_unit_tests
     unit/nxn/validate_test.cpp
     unit/nxn/scan_assembly_test.cpp)
 
+# Teaching mode's library tests, each folder listing its own.
+include("${CMAKE_CURRENT_SOURCE_DIR}/unit/teach/files.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/unit/learner/files.cmake")
+
 target_link_libraries(cube_unit_tests
     PRIVATE
         cube::lib
