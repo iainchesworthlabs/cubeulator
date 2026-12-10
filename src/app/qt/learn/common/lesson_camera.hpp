@@ -63,6 +63,11 @@ public:
     void setUse(Use use);
     // The scan that has just finished is this lesson's: keeps its cube.
     void takeScan();
+    // Keeps the cube a lesson worked out from a scan that cannot finish
+    // (LessonCheck, on a 2x2 whose sides fit several ways). Given nothing, when
+    // the cube is still not known, it forgets the one before, which is no longer
+    // the cube in the learner's hand. Not a scan finishing: no cubeScanned.
+    void keepCube(std::optional<cube::nxn::NCube> cube);
 
 signals:
     void useChanged();
