@@ -49,6 +49,10 @@ set(CUBEULATOR_PLATFORM_SOURCES
     platform/posix/crash_handler_posix.cpp
     platform/posix/graphics_probe_none.cpp)
 
+# Read aloud speaks through Qt TextToSpeech (qt/learn/speech/files.cmake), so
+# the platform has no speech code of its own.
+set(CUBEULATOR_PLATFORM_SPEECH_SOURCES "")
+
 # The Direct3D 11 Tracy GPU backend, built into cube::lib when Tracy is on.
 set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/posix/tracy_gpu_direct3d_none.cpp)
 
@@ -102,7 +106,8 @@ function(cube_ios_default_plugins)
             QQmlPreviewServiceFactoryPlugin QQmlProfilerServiceFactoryPlugin
             QQuickProfilerAdapterFactoryPlugin QSCNetworkReachabilityNetworkInformationPlugin
             QSecureTransportBackendPlugin QSvgIconPlugin QSvgPlugin
-            QTcpServerConnectionFactoryPlugin QDarwinCameraPermissionPlugin)
+            QTcpServerConnectionFactoryPlugin QDarwinCameraPermissionPlugin
+            QTextToSpeechDarwinPlugin)
         if(TARGET Qt6::${_plugin})
             get_target_property(_default Qt6::${_plugin} QT_DEFAULT_PLUGIN)
             if(_default STREQUAL "_default-NOTFOUND")
@@ -110,15 +115,17 @@ function(cube_ios_default_plugins)
             endif()
         endif()
     endforeach()
-    # Opt-in only: the other integrations, and the permission plugins of services
+    # Opt-in only: the other integrations, the permission plugins of services
     # the app does not use (no Info.plist usage text exists for them, so linking
-    # one would crash the first time its check ran).
+    # one would crash the first time its check ran), Qt Multimedia's media
+    # backends (read aloud needs none) and Qt's pretend voice.
     foreach(_plugin IN ITEMS
             QDarwinBluetoothPermissionPlugin QDarwinCalendarPermissionPlugin
             QDarwinContactsPermissionPlugin QDarwinLocationPermissionPlugin
             QDarwinMicrophonePermissionPlugin QIosOptionalPlugin_NSPhotoLibraryPlugin
             QMinimalIntegrationPlugin QOffscreenIntegrationPlugin
-            QTlsBackendCertOnlyPlugin QTuioTouchPlugin)
+            QTlsBackendCertOnlyPlugin QTuioTouchPlugin
+            QDarwinMediaPlugin QFFmpegMediaPlugin QTextToSpeechMockPlugin)
         if(TARGET Qt6::${_plugin})
             get_target_property(_default Qt6::${_plugin} QT_DEFAULT_PLUGIN)
             if(_default STREQUAL "_default-NOTFOUND")

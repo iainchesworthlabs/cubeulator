@@ -25,6 +25,10 @@
       "_comment": "Only for libraries the Qt SBOMs do not list as packaged binaries; qt-modules.json 'files' is generated and covers every plugin and module library the SBOMs name.",
       "qt6entrypoint": "qtbase/EntryPointPrivate"
     },
+    "filePrefixes": {
+      "_comment": "Qt Speech's engine plugins on platforms whose speech SBOMs have not been read (only Windows's have; docs/licensing.md): each is part of Qt Speech, under its module's licence.",
+      "qtexttospeech_": "qtspeech/TextToSpeech"
+    },
     "qmlImports": {
       "QtQuick": [
         "qtdeclarative/Quick",
@@ -60,8 +64,10 @@
     "repoNames": {
       "qtbase": "Qt Base (Core, GUI, Network, Concurrent, platform plugins)",
       "qtdeclarative": "Qt Declarative (QML, Qt Quick, Quick Controls 2, QtCore Settings)",
+      "qtmultimedia": "Qt Multimedia (the audio output read aloud plays through)",
       "qtquick3d": "Qt Quick 3D",
       "qtshadertools": "Qt Shader Tools",
+      "qtspeech": "Qt Speech (TextToSpeech, for read aloud)",
       "qtsvg": "Qt SVG",
       "qttranslations": "Qt translations"
     },
@@ -135,6 +141,7 @@
         "qtdeclarative/qtquickcontrols2windowsstyleplugin",
         "qtdeclarative/qtquicktemplates2plugin",
         "qtdeclarative/workerscriptplugin",
+        "qtmultimedia/Multimedia",
         "qtquick3d/QQuick3DProfilerAdapterFactoryPlugin",
         "qtquick3d/Quick3D",
         "qtquick3d/Quick3DHelpers",
@@ -145,6 +152,9 @@
         "qtquick3d/qtquick3dhelpersimplplugin",
         "qtquick3d/qtquick3dhelpersplugin",
         "qtshadertools/ShaderTools",
+        "qtspeech/QTextToSpeechSapiPlugin",
+        "qtspeech/QTextToSpeechWinRTPlugin",
+        "qtspeech/TextToSpeech",
         "qtsvg/QSvgIconPlugin",
         "qtsvg/QSvgPlugin",
         "qtsvg/Svg"
@@ -169,14 +179,16 @@
     "CC0-1.0 OR Apache-2.0": "Apache-2.0",
     "Apache-2.0 OR MIT": "MIT",
     "LicenseRef-Qt-Commercial OR BSD-3-Clause": "BSD-3-Clause",
-    "AFL-2.1 OR GPL-2.0-or-later": "GPL-3.0-only"
+    "AFL-2.1 OR GPL-2.0-or-later": "GPL-3.0-only",
+    "Unlicense OR MIT-0": "Unlicense"
   },
   "textExemptions": {
     "_comment": "SPDX ids whose terms impose no notice or text-reproduction duty, so no text is bundled for them.",
     "CC0-1.0": "public-domain dedication",
     "LicenseRef-SHA1-Public-Domain": "public domain",
     "LicenseRef-Qt-Commercial": "not a licence this build uses; the commercial option is not elected",
-    "blessing": "SQLite's public-domain dedication (a blessing, not a licence with conditions); no text has to be reproduced"
+    "blessing": "SQLite's public-domain dedication (a blessing, not a licence with conditions); no text has to be reproduced",
+    "Unlicense": "public-domain dedication"
   },
   "components": [
     {

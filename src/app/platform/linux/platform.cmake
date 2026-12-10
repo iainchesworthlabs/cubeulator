@@ -46,6 +46,10 @@ set(CUBEULATOR_PLATFORM_SOURCES
     platform/posix/crash_handler_posix.cpp
     platform/detail/vulkan_probe.cpp)
 
+# Read aloud speaks through Qt TextToSpeech (qt/learn/speech/files.cmake), so
+# the platform has no speech code of its own.
+set(CUBEULATOR_PLATFORM_SPEECH_SOURCES "")
+
 # The Direct3D 11 Tracy GPU backend, built into cube::lib when Tracy is on.
 set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/posix/tracy_gpu_direct3d_none.cpp)
 

@@ -82,6 +82,10 @@ set(CUBEULATOR_PLATFORM_SOURCES
     platform/posix/crash_handler_posix.cpp
     platform/posix/graphics_probe_none.cpp)
 
+# Qt's WebAssembly kit has no speech module, so reading aloud uses the page's
+# own speech (qt/learn/speech/files.cmake compiles this instead of Qt's).
+set(CUBEULATOR_PLATFORM_SPEECH_SOURCES platform/web/speech_web.cpp)
+
 # The Direct3D 11 Tracy GPU backend, built into cube::lib when Tracy is on.
 set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/posix/tracy_gpu_direct3d_none.cpp)
 
@@ -103,8 +107,9 @@ set(CUBEULATOR_PLATFORM_HARDENING OFF)
 # to the main thread. As a link flag of the static library it reaches the app's
 # link line. profile_web.js is the page's half of the profiling export
 # (profile_web.cpp, compiled into the app itself: see
-# cube_platform_deploy_qt_runtime), and settings_web.js the page's half of
-# keeping settings across a reload (settings_web.cpp, likewise).
+# cube_platform_deploy_qt_runtime), settings_web.js the page's half of keeping
+# settings across a reload (settings_web.cpp, likewise), and speech_web.js the
+# page's half of reading aloud (speech_web.cpp).
 #
 # A diagnostics build (docs/profiling.md, docs/testing.md) adds to that:
 #   - with the recorder behind the zone macros (CUBEULATOR_ENABLE_PROFILE_RECORDER)
@@ -118,7 +123,8 @@ set(CUBEULATOR_PLATFORM_LINK_LIBRARIES
     -fexceptions
     "--js-library=${CUBEULATOR_PLATFORM_DIR}/camera_web.js"
     "--js-library=${CUBEULATOR_PLATFORM_DIR}/profile_web.js"
-    "--js-library=${CUBEULATOR_PLATFORM_DIR}/settings_web.js")
+    "--js-library=${CUBEULATOR_PLATFORM_DIR}/settings_web.js"
+    "--js-library=${CUBEULATOR_PLATFORM_DIR}/speech_web.js")
 if(CUBEULATOR_ENABLE_PROFILE_RECORDER)
     list(APPEND CUBEULATOR_PLATFORM_LINK_LIBRARIES "--profiling-funcs")
 endif()
@@ -218,6 +224,7 @@ function(cube_platform_deploy_qt_runtime target qml_dir)
         "${CUBEULATOR_PLATFORM_DIR}/camera_web.js"
         "${CUBEULATOR_PLATFORM_DIR}/profile_web.js"
         "${CUBEULATOR_PLATFORM_DIR}/settings_web.js"
+        "${CUBEULATOR_PLATFORM_DIR}/speech_web.js"
         "${CUBEULATOR_PLATFORM_DIR}/driver_web.js")
 endfunction()
 
