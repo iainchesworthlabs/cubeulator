@@ -125,6 +125,7 @@
 
   "home.lede": ["Show your cube to the camera, then follow one turn at a time until it is solved.", "One sentence under the headline on the home screen."],
   "home.scan": ["Scan a cube", "The main button. Starts the camera."],
+  "home.scan.line": ["Point the camera at it and follow the turns.", "Under home.scan on the same large button: what scanning does. Short."],
   "home.history": ["History", "Button. Opens the list of past solves."],
   "home.other": ["Another size of cube", "Button on Home. Opens the screen for a cube the camera does not read: a different size, or a cube typed in as the scramble that mixed it up."],
   "entry.title": ["Another cube", "Title of the screen reached from Home by \"Another size of cube\"."],
@@ -560,7 +561,8 @@
   "menu.zoom": ["Zoom", "Menu item, macOS Window menu. Makes the window as large as the screen allows. Use macOS's own wording."],
   "menu.bringAllToFront": ["Bring All to Front", "Menu item, macOS Window menu. Use macOS's own wording for this command in this language."],
 
-  "learn.home": ["Learn", "Button on the home screen. Opens the mode that teaches a person to solve the cube themselves."],
+  "learn.home": ["Learn to solve it", "Button on the home screen. Opens the mode that teaches a person to solve the cube themselves."],
+  "learn.home.line": ["Step by step, until you can do it yourself.", "Under learn.home on the same large button: what Learn does. Short."],
 
   "learn.cards.title": ["Who's learning?", "Title of the screen with a picture card for each person who is learning on this device."],
   "learn.cards.card": ["%1, up to %2", "What a screen reader says for a person's card. %1 is their name, or their picture's name; %2 is the title of the lesson they are up to (learn.lesson.*.title)."],

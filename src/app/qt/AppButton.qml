@@ -31,6 +31,10 @@ Item {
     property bool trailingSlot: false
     property string leadingIcon: ""
     property bool block: false // fill width; label flush-left instead of centered
+    // The caller draws what is on the button, as its children: nothing of the
+    // label or its icons is drawn here. `text` is still what the button is
+    // called.
+    property bool ownContent: false
     // The widest the button may be, for one that is as wide as its label (a
     // chip in a row). A label that does not fit wraps onto another line and
     // the button grows taller; it is never cut off or run past the edge. -1:
@@ -120,6 +124,7 @@ Item {
 
     Row {
         id: content
+        visible: !root.ownContent
         anchors.verticalCenter: parent.verticalCenter
         anchors.left: root.block ? parent.left : undefined
         anchors.leftMargin: root.block ? Theme.space4 : 0

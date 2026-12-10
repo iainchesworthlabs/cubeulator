@@ -25,6 +25,102 @@ Rectangle {
         function onFrameSwapped() { root.menuDrawn = true; }
     }
 
+    // One of the two things the app is for: solving the cube for you, and
+    // teaching you to. The two are the same size and the same red, each with a
+    // picture, its name and a line about it; everything else on this screen is
+    // plainly lesser.
+    component Choice: AppButton {
+        id: choice
+        property string line: ""
+        property Component picture
+        variant: "primary"
+        ownContent: true
+        accessibleDescription: choice.line
+        implicitHeight: Math.max(84, choiceWords.implicitHeight + 2 * Theme.space3)
+        height: implicitHeight
+
+        Rectangle {
+            id: tile
+            anchors.left: parent.left; anchors.leftMargin: Theme.space3
+            anchors.verticalCenter: parent.verticalCenter
+            width: 56; height: 56
+            color: Theme.paper
+            Loader {
+                anchors.centerIn: parent
+                sourceComponent: choice.picture
+            }
+        }
+        Column {
+            id: choiceWords
+            anchors.left: tile.right; anchors.leftMargin: Theme.space3
+            anchors.right: chevron.left; anchors.rightMargin: Theme.space2
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 2
+            Text {
+                width: parent.width
+                text: choice.text
+                wrapMode: Text.Wrap
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                color: Theme.paper
+                Accessible.ignored: true
+            }
+            Text {
+                width: parent.width
+                text: choice.line
+                wrapMode: Text.Wrap
+                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13
+                color: Theme.paper
+                Accessible.ignored: true
+            }
+        }
+        Icon {
+            id: chevron
+            anchors.right: parent.right; anchors.rightMargin: Theme.space3
+            anchors.verticalCenter: parent.verticalCenter
+            width: 20; height: 20
+            name: "chevron-right"
+            strokeWidth: 3
+            color: Theme.paper
+        }
+    }
+    Component {
+        id: cameraPicture
+        Icon { width: 34; height: 34; name: "camera"; color: Theme.accent }
+    }
+    // A scholar's cap, drawn with the camera's line.
+    Component {
+        id: learnPicture
+        Canvas {
+            width: 38; height: 38
+            Accessible.ignored: true
+            readonly property color ink: Theme.accent
+            onInkChanged: requestPaint()
+            onPaint: {
+                const ctx = getContext("2d");
+                ctx.reset();
+                ctx.clearRect(0, 0, width, height);
+                ctx.scale(width / 24, height / 24);
+                ctx.strokeStyle = ink;
+                ctx.lineWidth = 1.8;
+                ctx.lineJoin = "round";
+                ctx.lineCap = "round";
+                // The board, the cap under it and the tassel.
+                ctx.beginPath();
+                ctx.moveTo(1.5, 9); ctx.lineTo(12, 4); ctx.lineTo(22.5, 9); ctx.lineTo(12, 14);
+                ctx.closePath();
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(6, 11.5); ctx.lineTo(6, 17);
+                ctx.bezierCurveTo(9, 20.5, 15, 20.5, 18, 17);
+                ctx.lineTo(18, 11.5);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(22.5, 9); ctx.lineTo(22.5, 16);
+                ctx.stroke();
+            }
+        }
+    }
+
     // ---- narrow (phone) ----
     Column {
         visible: !root.wide
@@ -33,6 +129,7 @@ Rectangle {
         spacing: Theme.space4
 
         Text {
+            id: narrowName
             text: qsTrId("app.name")
             font.capitalization: Font.AllUppercase
             color: Theme.accent
@@ -47,7 +144,8 @@ Rectangle {
             id: cubeRoom
             width: parent.width
             // What the name and the buttons under it leave.
-            height: root.height - 412
+            height: Math.max(0, root.height - 2 * Theme.space6 - 2 * Theme.space4
+                                - narrowName.height - narrowMenu.height)
             // Only the layout that is on show has a cube: the other was built
             // and never drawn, and a cube costs more to make than the rest of
             // the screen put together.
@@ -69,32 +167,37 @@ Rectangle {
         }
 
         Column {
+            id: narrowMenu
             width: parent.width
             spacing: Theme.space2
 
-            AppButton {
-                width: parent.width; height: 46
-                variant: "primary"; block: true
-                objectName: "launch.startScan"; text: qsTrId("home.scan"); trailingIcon: "chevron-right"
+            Choice {
+                width: parent.width
+                objectName: "launch.startScan"
+                text: qsTrId("home.scan"); line: qsTrId("home.scan.line")
+                picture: cameraPicture
                 onClicked: AppState.beginScan()
             }
-            AppButton {
-                width: parent.width; height: 44
-                variant: "secondary"; block: true
-                objectName: "launch.learn"; text: qsTrId("learn.home"); trailingIcon: "chevron-right"
+            Choice {
+                width: parent.width
+                objectName: "launch.learn"
+                text: qsTrId("learn.home"); line: qsTrId("learn.home.line")
+                picture: learnPicture
                 onClicked: AppState.openLearn()
             }
-            AppButton {
-                width: parent.width; height: 44
-                variant: "secondary"; block: true
-                objectName: "launch.other"; text: qsTrId("home.other"); trailingIcon: "chevron-right"
-                onClicked: AppState.openEntry()
-            }
-            AppButton {
-                width: parent.width; height: 44
-                variant: "secondary"; block: true
-                objectName: "launch.solveHistory"; text: qsTrId("home.history"); trailingIcon: "chevron-right"
-                onClicked: AppState.openHistory()
+            Flow {
+                width: parent.width
+                spacing: Theme.space2
+                AppButton {
+                    objectName: "launch.other"; variant: "ghost"; text: qsTrId("home.other")
+                    maxWidth: parent.width
+                    onClicked: AppState.openEntry()
+                }
+                AppButton {
+                    objectName: "launch.solveHistory"; variant: "ghost"; text: qsTrId("home.history")
+                    maxWidth: parent.width
+                    onClicked: AppState.openHistory()
+                }
             }
             Rectangle { width: parent.width; height: 1; color: Theme.divider }
             Item {
@@ -178,27 +281,34 @@ Rectangle {
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
                 }
-                Text {
-                    text: qsTrId("home.lede")
-                    color: Theme.inkMuted(0.55)
-                    font.family: Theme.fontHeading
-                    font.pixelSize: 15
-                    // 340 where the pane has it; an iPad mini held upright does not.
-                    width: Math.min(340, parent.width)
-                    wrapMode: Text.WordWrap
+                Item { width: 1; height: Theme.space2 }
+                Choice {
+                    width: Math.min(420, parent.width)
+                    objectName: "launch.startScan"
+                    text: qsTrId("home.scan"); line: qsTrId("home.scan.line")
+                    picture: cameraPicture
+                    onClicked: AppState.beginScan()
+                }
+                Choice {
+                    width: Math.min(420, parent.width)
+                    objectName: "launch.learn"
+                    text: qsTrId("learn.home"); line: qsTrId("learn.home.line")
+                    picture: learnPicture
+                    onClicked: AppState.openLearn()
                 }
                 Flow {
                     width: parent.width
-                    spacing: Theme.space3
-                    topPadding: Theme.space3
+                    spacing: Theme.space2
                     AppButton {
-                        height: 46; variant: "primary"
-                        objectName: "launch.startScan"; text: qsTrId("home.scan"); trailingIcon: "chevron-right"
-                        onClicked: AppState.beginScan()
+                        objectName: "launch.other"; variant: "ghost"; text: qsTrId("home.other")
+                        maxWidth: parent.width
+                        onClicked: AppState.openEntry()
                     }
-                    AppButton { objectName: "launch.learn"; height: 46; variant: "secondary"; text: qsTrId("learn.home"); onClicked: AppState.openLearn() }
-                    AppButton { objectName: "launch.other"; height: 46; variant: "secondary"; text: qsTrId("home.other"); onClicked: AppState.openEntry() }
-                    AppButton { objectName: "launch.solveHistory"; height: 46; variant: "secondary"; text: qsTrId("home.history"); onClicked: AppState.openHistory() }
+                    AppButton {
+                        objectName: "launch.solveHistory"; variant: "ghost"; text: qsTrId("home.history")
+                        maxWidth: parent.width
+                        onClicked: AppState.openHistory()
+                    }
                 }
             }
 
