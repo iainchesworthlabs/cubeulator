@@ -225,6 +225,45 @@ TEST_CASE("a step of the path opens its lesson, and back leads to the path", "[s
     }
 }
 
+TEST_CASE("every step of both paths opens its lesson", "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        const struct {
+            LearnController::Lesson first;
+            int steps;
+        } courses[] = {{LearnController::Meet3, 9}, {LearnController::Meet2, 4}};
+        for (const auto& course : courses) {
+            set_learner(app, 0U, course.first);
+            for (int place = 1; place <= course.steps; ++place) {
+                const QString row = QStringLiteral("learn.row%1").arg(place);
+                INFO(row.toStdString());
+                app.go("learn");
+                app.pump(120);
+                app.click(row);
+                wait_for_lesson(app,
+                                static_cast<LearnController::Lesson>(course.first + place - 1));
+            }
+        }
+
+        // And of the path beside a lesson, where there is one.
+        if (layout == Layout::wide) {
+            REQUIRE(QMetaObject::invokeMethod(
+                &app.app_state(), "openLesson",
+                Q_ARG(QVariant, QVariant(static_cast<int>(LearnController::TwistCorners3)))));
+            wait_for_lesson(app, LearnController::TwistCorners3);
+            for (int place = 1; place <= 9; ++place) {
+                const QString row = QStringLiteral("lesson.row%1").arg(place);
+                INFO(row.toStdString());
+                app.click(row);
+                wait_for_lesson(app, static_cast<LearnController::Lesson>(place - 1));
+            }
+        }
+        expect_no_qml_warnings();
+    }
+}
+
 TEST_CASE("when wide, the lesson the learner is up to is beside the path", "[system][learn]") {
     App& app = at_path(Layout::wide);
     wait_for_control(app, "learn.start");
