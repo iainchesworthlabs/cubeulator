@@ -2,10 +2,9 @@
 
 > [!NOTE]
 > **Teaching mode, being built:** the lesson is built (`LessonScreen.qml`). What
-> it leans on is not all there yet: the cube shows every sticker in colour until
-> the engine says which matter, there is no voice for read aloud, the cube in the
-> first lesson cannot be turned (**I've done it** finishes it), and Check, Help
-> and Practise open empty panels. The design is in
+> it leans on is not all there yet: there is no voice for read aloud, the cube in
+> the first lesson cannot be turned (**I've done it** finishes it), and Check,
+> Help and Practise open empty panels. The design is in
 > [the teaching mode design](../teaching/README.md), and the packages that build
 > it in [its plan](../teaching/plan.md).
 

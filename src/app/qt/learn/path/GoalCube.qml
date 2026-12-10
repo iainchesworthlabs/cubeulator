@@ -68,8 +68,8 @@ Item {
         }
         return out;
     }
-    // The grey the colours screen paints a sticker that has no colour yet.
-    readonly property color unimportant: "#6F6B6B"
+    // The grey of the lesson drawings (art/ArtCube.qml), which sit beside it.
+    readonly property color unimportant: Theme.effectiveDark ? "#5A5655" : "#8F8B8A"
     readonly property var painting: painted(Learn.goalStickers(lesson))
 
     // The cube is the same way round in every language.
