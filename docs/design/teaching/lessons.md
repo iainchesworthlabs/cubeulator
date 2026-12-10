@@ -1,10 +1,10 @@
 # Teaching mode: the method and the lesson words
 
 > [!NOTE]
-> **First draft, 2026-12-10, for the maintainer to read.** When the build starts,
-> the words move to `../strings.json` and that file becomes the source. Every move
-> pattern and every "how to hold it" rule here was checked on a sticker-level
-> model of the cube, on every case it can meet.
+> **First draft, 2026-12-10, for the maintainer to read.** The words are now in
+> `../strings.json` (the `learn.*` keys), which is the source: change them there.
+> Every move pattern and every "how to hold it" rule here was checked on a
+> sticker-level model of the cube, on every case it can meet.
 
 The design is in [README.md](README.md). The build plan is in [plan.md](plan.md).
 
