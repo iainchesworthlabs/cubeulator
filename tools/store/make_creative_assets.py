@@ -67,7 +67,8 @@ class Canvas:
 
     def paste(self, picture, left, top, width, height):
         resized = picture.resize((width * OVERSAMPLE, height * OVERSAMPLE), Image.LANCZOS)
-        self.image.paste(resized, (left * OVERSAMPLE, top * OVERSAMPLE))
+        see_through = resized if resized.mode == "RGBA" else None
+        self.image.paste(resized, (left * OVERSAMPLE, top * OVERSAMPLE), see_through)
 
     def finished(self):
         return self.image.resize(self.size, Image.LANCZOS)
@@ -152,7 +153,10 @@ def header() -> Image.Image:
 
 
 def cut_out(picture: Image.Image, box) -> Image.Image:
-    """What is inside `box` and is not its background, cut square with a little air."""
+    """What is inside `box` and is not its background, cut square with a little air.
+
+    The background round it is made clear, so that what it is pasted on shows.
+    """
     region = picture.crop(box)
     background = Image.new("RGB", region.size, region.getpixel((0, 0)))
     found = ImageChops.difference(region, background).convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()
@@ -162,6 +166,13 @@ def cut_out(picture: Image.Image, box) -> Image.Image:
     side = round(max(part.size) * 1.02)
     square = Image.new("RGB", (side, side), region.getpixel((0, 0)))
     square.paste(part, ((side - part.width) // 2, (side - part.height) // 2))
+    # Flooded from a corner, so that only the background round the edge goes: a pale
+    # sticker inside the cube stays.
+    marker = (255, 0, 255)
+    flooded = square.copy()
+    ImageDraw.floodfill(flooded, (0, 0), marker, thresh=12)
+    solid = ImageChops.difference(flooded, Image.new("RGB", flooded.size, marker))
+    square.putalpha(solid.convert("L").point(lambda v: 255 if v else 0))
     return square
 
 

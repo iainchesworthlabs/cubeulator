@@ -15,7 +15,7 @@ licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https:/
 | Icon | One 1024 px icon from `docs/design/identity/icon.svg`, now a red top with a blue and a green side (it had two white sides). `packaging/make_platform_icons.py --ios-assets` makes the catalogue |
 | Privacy manifest | `packaging/ios/PrivacyInfo.xcprivacy`, in the bundle root; `verify_ipa.sh` checks it is there. **Not yet seen by Apple**: the first upload after this change tells whether a reason code is missing |
 | Listing text | Below |
-| Screenshots | Five for the iPhone and five for the iPad, in `docs/store/screenshots/` (see [Screenshots](#screenshots)) |
+| Screenshots | Five each for the 6.3-inch iPhone, the 6.9-inch iPhone and the iPad, in `docs/store/screenshots/` (see [Screenshots](#screenshots)) |
 | Header and search images | `docs/store/creative/` (see [Header and search images](#header-and-search-images)) |
 | App Store Connect record | Made by the account holder (the *Apps*, **New App** step in [iPhone build: signing and releasing](ios-signing.md)) |
 
@@ -34,7 +34,7 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 | --- | --- |
 | **Name** (10) | Cubeulator |
 | **Subtitle** (27) | Scan. Solve. In your hands. |
-| **Promotional text** (147) | Hold your cube up to the camera and follow one turn at a time, in plain words, until it is solved. Free, with no account and nothing sent anywhere. |
+| **Promotional text** (155) | Show your cube to the camera. Then follow the instructions, one turn at a time, until you solve it. The app is free. It needs no account and sends no data. |
 | **Keywords** (92) | cube,puzzle,solver,solve,3x3,2x2,4x4,5x5,scan,camera,speedcube,algorithm,beginner,CFOP,learn |
 | **Primary category** | Utilities (the build's `LSApplicationCategoryType` is already `public.app-category.utilities`) |
 | **Secondary category** | Education |
@@ -49,71 +49,83 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 ### Description
 
 ```text
-Cubeulator solves your 3×3 cube puzzle and shows you how, one turn at a time.
+Cubeulator solves your 3×3 cube puzzle. It shows you each turn, one at a time.
 
-Hold each side of your scrambled cube up to the camera. Cubeulator reads the colours, checks that the six sides can really be a cube, and works out the solution. Then it walks you through it: a 3D cube on the screen shows the layer to turn, a short instruction says which way, and the app moves on when it sees you make the turn.
+Show the 6 sides of your cube to the camera. Cubeulator reads the colours and makes sure that the cube can exist. Then it calculates the solution.
 
-SCAN
-• Show the six sides in any order and either way up.
-• Hold the cube on a corner and it uses two or three sides at once.
-• If it misread a colour, check the colours side by side and paint over any sticker.
+A 3D cube on the screen shows the layer to turn. A short instruction tells you the direction. When the camera sees your turn, the app goes to the next turn.
 
-SOLVE YOUR WAY
-• Beginner: layer by layer, in stages you can learn, about 100 turns.
-• Intermediate: the way fast solvers do it, about 50 turns.
-• Advanced: the fewest turns, about 20.
-• Change your mind half-way: the cube is solved again from where it stands now.
+SCAN YOUR CUBE
+• Show the 6 sides in any order and in any orientation.
+• Hold the cube on a corner to show 2 or 3 sides at the same time.
+• If the camera reads a sticker incorrectly, open “Check the colours”. Then paint the sticker with the correct colour.
 
-FOLLOW IT
-• Every stage says what it is for, in plain words.
-• The camera follows how you hold the cube, and the solution steps on when you make the turn.
-• Turn the wrong side and it tells you which.
-• Review the whole solution afterwards, step by step.
+3 METHODS
+• Beginner: you solve the cube layer by layer, in stages that you can learn. It takes about 100 turns.
+• Intermediate: this is the method of fast solvers. It takes about 50 turns.
+• Advanced: this method uses the fewest turns, about 20.
+• You can change the method at any time. The new solution starts from the position of your cube at that time.
+
+FOLLOW THE SOLUTION
+• Each stage tells you its purpose in simple words.
+• The 3D cube turns to agree with the way that you hold your cube.
+• If you turn the wrong side, the app tells you which side.
+• After you finish, you can review the full solution, one turn at a time.
 
 OTHER SIZES
-• 2×2, 4×4 and 5×5 too: scan them, paste a scramble from a timer or puzzle site, or paint the colours in.
+Cubeulator also solves 2×2, 4×4 and 5×5 cubes. You can scan them, paste a scramble from a timer or a puzzle website, or paint the colours.
 
-MADE FOR EVERYONE
+DEVICES AND DISPLAY
 • For iPhone and iPad.
-• Nine languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish.
-• Light and dark appearance, three looks for the 3D cube, and colours that carry a mark as well, so they can be told apart without colour.
-• Works with VoiceOver and respects the device's Reduce Motion setting.
+• 9 languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish.
+• Light and dark appearance, and 3 styles for the 3D cube.
+• The colours also have marks. You can identify them without colour vision.
+• The app obeys the Reduce Motion setting of your device.
 
-PRIVATE
-• The camera picture is read on your device and is never saved or sent anywhere.
-• No account, no ads, no tracking, no analytics.
-• Free, and open source: the code and the licence notices are in the app and at github.com/iainchesworthlabs/cubeulator.
+PRIVACY
+• The app reads the camera picture on your device. It does not save the picture or send it.
+• No account, no ads, no tracking and no analytics.
+• The app is free and open source. The licence notices are in the app. The source code is at github.com/iainchesworthlabs/cubeulator.
 
-Cubeulator is an independent project. It is not affiliated with or endorsed by the owner of any cube trade mark.
+Cubeulator is an independent project. It is not affiliated with the owner of any cube trade mark, and no such owner endorses it.
 ```
 
-Before pasting, check three things in the text against the build that is being submitted: the VoiceOver line
-(the app's accessibility is checked by automated tests and has not been tried with VoiceOver; see
-[Accessibility](accessibility.md)) and the Reduce Motion line (the app follows the device's request "where Qt can
-read it"), and the nine-languages line (eight of the nine are machine-assisted translations). If the owner has
-not tried VoiceOver on the phone, take that bullet out rather than promise it.
+The promotional text, the description, the release notes and the review notes are in Simplified Technical English,
+by the rules in [Writing the site pages](site-style.md). The subtitle is the app's own tagline and stays as it is.
+
+Before pasting, check two things against the build that is being submitted: the Reduce Motion line (the app follows
+the device's request "where Qt can read it"), and the languages line (8 of the 9 are machine-assisted translations).
+The description does not claim VoiceOver support: the app's accessibility is checked by automated tests and has not
+been tried with VoiceOver (see [Accessibility](accessibility.md)). Add the claim only after trying it on a phone.
 
 ### What's New (1.0.0)
 
 ```text
-The first release on the App Store.
+This is the first release on the App Store.
 
-• A new icon.
-• The whole app works with a keyboard and a screen reader, and follows your device's Reduce Motion setting.
-• Every word of the scan and solve screens is in the language you chose.
-• Allowing the camera takes you straight on to the scan.
+• The app has a new icon.
+• You can use the full app with a keyboard and a screen reader.
+• The app obeys the Reduce Motion setting of your device.
+• All the words on the scan and solve screens are in your language.
+• When you permit the camera, the app goes directly to the scan.
 ```
 
 ### Review notes (App Review Information)
 
 ```text
-Cubeulator needs no account and has no sign-in, so there is no demo account.
+Cubeulator has no account and no sign-in. Thus there is no demo account.
 
-The camera is used on the scan screen to read the colours of a 3x3 puzzle cube, and on the solve screen to follow the turns. The picture is analysed in memory and never stored or sent anywhere; the app's own code makes no network connections.
+The scan screen uses the camera to read the colours of a 3x3 puzzle cube. The solve screen uses the camera to follow your turns. The app analyses each picture in memory. It does not save the pictures or send them. The code of Cubeulator makes no network connections.
 
-If you have no cube to hand, you can still see everything after the scan: on the start screen choose "Another size of cube", pick 3x3, type a scramble such as  R U R' U' F2 D  and press "Solve it". The solve screen then shows the 3D cube and the moves.
+If you do not have a cube, you can see the solve screen as follows:
+1. On the start screen, tap “Another size of cube”.
+2. Tap 3x3.
+3. Type a scramble, for example: R U R' U' F2 D
+4. Tap “Solve it”.
+The solve screen then shows the 3D cube and the moves.
 
-The source code is public under the GPL: https://github.com/iainchesworthlabs/cubeulator. The licence, the third-party notices and the source address are in the app under Settings, About, Licences.
+The source code is public under the GPL: https://github.com/iainchesworthlabs/cubeulator
+To see the licence and the third-party notices in the app, tap Settings, About, Licences.
 ```
 
 ### App Privacy ("nutrition label")
@@ -136,14 +148,15 @@ analytics, no crash upload and no tracking. `NSPrivacyTracking` is `false` in th
 
 ## Screenshots
 
-Apple needs a set for the **6.9-inch iPhone display, 1320 × 2868 px**, and, since the app runs on the iPad, one
-for the **13-inch iPad display, 2064 × 2752 px** (portrait, PNG or JPEG, no transparency, 1 to 10 images). It
-scales each set for the smaller devices.
+App Store Connect needs a set for the **6.3-inch iPhone display, 1206 × 2622 px**, and, since the app runs on the
+iPad, one for the **13-inch iPad display, 2064 × 2752 px** (portrait, PNG or JPEG, no transparency, 1 to 10
+images). A set for the 6.9-inch iPhone is optional.
 
 | Set | Folder |
 | --- | --- |
-| iPhone 6.9-inch | `docs/store/screenshots/iphone-6.9/` |
-| iPad 13-inch | `docs/store/screenshots/ipad-13/` |
+| iPhone 6.3-inch (required) | `docs/store/screenshots/iphone-6.3/` |
+| iPhone 6.9-inch (optional) | `docs/store/screenshots/iphone-6.9/` |
+| iPad 13-inch (required) | `docs/store/screenshots/ipad-13/` |
 
 The six shots and their captions are the table in [Identity](design/identity/README.md#store-screenshots)
 (captions are `store.caption.*` in `docs/design/strings.json`). They come from the screenshot tour, with a drawn cube
@@ -202,7 +215,7 @@ read on 2026-12-10.
 - **Trade marks.** The listing keeps "Rubik's" out; the app's own text should be checked for it too.
   `docs/design/identity/README.md` already says the name and the icon should be looked at before a store release;
   that has not been done by anyone but the maintainer.
-- **A statement that is not true on the phone.** Every claim in the description is one the guide makes; the three
+- **A statement that is not true on the phone.** Every claim in the description is one the guide makes; the ones
   to check on the device are in the note under the description.
 - **The first launch with no camera permission.** The app shows *Camera access is off* and offers Settings; a
   reviewer who taps *Don't Allow* can still reach the typed route through *Another size of cube*.
