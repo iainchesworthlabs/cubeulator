@@ -28,7 +28,7 @@ are in [Releasing to the App Store](app-store.md).
 
 ## What the build is
 
-- iOS 18 or later (the deployment target; Qt 6.12's floor), iPhone only for now.
+- iOS 18 or later (the deployment target; Qt 6.12's floor), iPhone and iPad.
 - A static Qt: the program is one executable with the QML modules and Qt's plugins
   linked in (`packaging/ios/ConfigureApp.cmake` names the plugins).
 - `CFBundleShortVersionString` is the plain `X.Y.Z` (iOS accepts no label),

@@ -48,10 +48,9 @@ struct Variant {
 };
 
 const std::vector<Variant> kVariants = {
-    {"narrow", cube::systest::kPhone, "light"},
-    {"narrow", cube::systest::kPhone, "dark"},
-    {"wide", cube::systest::kDesktop, "light"},
-    {"wide", cube::systest::kDesktop, "dark"},
+    {"narrow", cube::systest::kPhone, "light"}, {"narrow", cube::systest::kPhone, "dark"},
+    {"wide", cube::systest::kDesktop, "light"}, {"wide", cube::systest::kDesktop, "dark"},
+    {"ipad", cube::systest::kTablet, "light"},  {"ipad", cube::systest::kTablet, "dark"},
 };
 
 struct Tour {
@@ -415,4 +414,11 @@ TEST_CASE("the screenshot tour: every screen in the narrow layout, light and dar
 TEST_CASE("the screenshot tour: every screen in the wide layout, light and dark",
           "[system][tour][wide]") {
     tour_layout("wide");
+}
+
+// The App Store's iPad pictures. It has no ctest entry: it is run by hand when the
+// pictures are made (tools/store/make_screenshots.py), and the iPad's layout is
+// held by layout_test.cpp.
+TEST_CASE("the screenshot tour: every screen on an iPad, light and dark", "[system][tour][ipad]") {
+    tour_layout("ipad");
 }

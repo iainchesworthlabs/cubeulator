@@ -1046,6 +1046,13 @@ struct SideFit {
     // Summed distance of the stickers other than the centre.
     float cost = 0.0F;
     bool same = false;
+    // The two centres are within kSameColourLab of each other; true for an even
+    // size, which has none to disagree. `same` can hold without it: the centre
+    // read through glare, the eight others matching. Only a frame that follows
+    // another of the same side can be taken for that (see SideScan::count_read);
+    // a side shown fresh whose eight others match another's and whose centre
+    // does not is another side, as a partly solved cube often has.
+    bool centre_agrees = true;
 };
 
 // Lays `read` on `side` under whichever quarter-turn fits best, `prior_roll`
@@ -1106,10 +1113,11 @@ struct FitInputs {
             ++differing;
         }
     }
+    fit.centre_agrees = !has_centre || lab_gap(read.at(rolled_cell(size, fit.roll, centre)),
+                                               side.at(centre)) <= kSameColourLab;
     if (differing > most_stickers_a_hand_covers(size)) {
         fit.same = false;
-    } else if (has_centre && lab_gap(read.at(rolled_cell(size, fit.roll, centre)),
-                                     side.at(centre)) <= kSameColourLab) {
+    } else if (has_centre && fit.centre_agrees) {
         fit.same = true;
     } else {
         fit.same = differing <= (has_centre ? 0 : most_stickers_unlike_in_one_side(size));
@@ -2385,6 +2393,7 @@ void SideScan::reset() {
     failed_.reset();
     assemblies_ = 0;
     previous_centre_.reset();
+    chain_.reset();
     previous_corner_centres_.clear();
     in_view_.clear();
 }
@@ -2395,16 +2404,42 @@ bool SideScan::count_read(const std::vector<cv::Vec3f>& lab, bool square_on) {
     std::optional<std::size_t> nearest;
     SideFit nearest_fit;
     std::size_t claiming = 0;
-    for (std::size_t i = 0; i < groups_.size(); ++i) {
-        const SideFit fit = fit_to_side(
-            {.read = &lab, .side = &groups_.at(i).fused, .prior_roll = groups_.at(i).roll});
-        if (!fit.same) {
-            continue;
-        }
-        ++claiming;
-        if (!nearest.has_value() || fit.cost < nearest_fit.cost) {
-            nearest = i;
-            nearest_fit = fit;
+
+    // A read that follows the one before it, the lattice not having moved
+    // (add() lets a read through only then), is the same side still: nothing
+    // can turn a side into another between two frames and leave the lattice
+    // where it was, since a cube being turned is not read square-on in between
+    // and the chain is broken there. It stays with that side however far the
+    // light has taken its colours from the side's fused ones - a lamp, a
+    // camera settling, a hand tilting the side away - which is what started a
+    // side of its own for a cube held perfectly still: the scan counted it as
+    // the second side, then the third. And a glare on its centre does not
+    // make it another side either, when the eight others are as they were.
+    if (square_on && chain_.has_value() && chain_->group < groups_.size() &&
+        fit_to_side({.read = &lab, .side = &chain_->lab, .prior_roll = 0}).same) {
+        nearest = chain_->group;
+        nearest_fit = fit_to_side({
+            .read = &lab,
+            .side = &groups_.at(*nearest).fused,
+            .prior_roll = groups_.at(*nearest).roll,
+        });
+        claiming = 1;
+    } else {
+        for (std::size_t i = 0; i < groups_.size(); ++i) {
+            const SideFit fit = fit_to_side(
+                {.read = &lab, .side = &groups_.at(i).fused, .prior_roll = groups_.at(i).roll});
+            // A side shown afresh whose centre is not the side's is not that
+            // side, however alike the other eight: a partly solved cube has
+            // sides that differ in nothing else, and counting them as one left
+            // the scan a side short for good.
+            if (!fit.same || !fit.centre_agrees) {
+                continue;
+            }
+            ++claiming;
+            if (!nearest.has_value() || fit.cost < nearest_fit.cost) {
+                nearest = i;
+                nearest_fit = fit;
+            }
         }
     }
     // A side seen at an angle sits several Lab units from its own colours, so
@@ -2456,6 +2491,9 @@ bool SideScan::count_read(const std::vector<cv::Vec3f>& lab, bool square_on) {
     if (std::ranges::find(in_view_, index) == in_view_.end()) {
         in_view_.push_back(index);
     }
+    if (square_on) {
+        chain_ = Chain{.group = index, .lab = lab};
+    }
     // These renumber the groups and, with them, the sides in view.
     merge_alike_groups();
     drop_weakest_stray();
@@ -2468,6 +2506,7 @@ void SideScan::add(const std::optional<SideRead>& read, float interval_ms) {
     // A read of another size is not of this cube.
     if (!read.has_value() || read->size != size_) {
         previous_centre_.reset();
+        chain_.reset();
         return;
     }
     // A side square to the camera: whatever corner view came before is over.
@@ -2478,6 +2517,7 @@ void SideScan::add(const std::optional<SideRead>& read, float interval_ms) {
                             kSteadyFraction * interval_scale(interval_ms) * read->pitch;
     previous_centre_ = centre;
     if (!steady) {
+        chain_.reset();
         return;
     }
     count_read(read->lab, true);
@@ -2508,6 +2548,13 @@ void SideScan::drop_weakest_stray() {
             --viewed;
         }
     }
+    if (chain_.has_value()) {
+        if (chain_->group == *weakest) {
+            chain_.reset();
+        } else if (chain_->group > *weakest) {
+            --chain_->group;
+        }
+    }
 }
 
 // A group begun while its side was only a read or two old is judged on a
@@ -2525,7 +2572,11 @@ std::optional<SideScan::AlikePair> SideScan::first_alike_pair() const {
                 .side = &groups_.at(keep).fused,
                 .prior_roll = 0,
             });
-            if (fit.same) {
+            // Two groups are one side only if their centres say so. The other
+            // eight alike with the centres not is a partly solved cube's pair of
+            // sides; a centre read through glare is one read, and a group's centre
+            // is the median of them.
+            if (fit.same && fit.centre_agrees) {
                 return AlikePair{.keep = keep, .other = other, .roll = fit.roll};
             }
         }
@@ -2539,6 +2590,13 @@ void SideScan::absorb(const AlikePair& pair) {
     kept.flat_reads.absorb(groups_.at(pair.other).flat_reads, pair.roll);
     kept.fused = fused_of(kept);
     groups_.erase(groups_.begin() + static_cast<std::ptrdiff_t>(pair.other));
+    if (chain_.has_value()) {
+        if (chain_->group == pair.other) {
+            chain_->group = pair.keep;
+        } else if (chain_->group > pair.other) {
+            --chain_->group;
+        }
+    }
     for (std::size_t& viewed : in_view_) {
         if (viewed == pair.other) {
             viewed = pair.keep;

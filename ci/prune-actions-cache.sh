@@ -36,9 +36,12 @@
 #        vcpkg[-downloads]-<OS>-<ARCH>-<40 hex>-<64 hex>[-<lineage>][-<16 hex>]
 #                                                     ICL Forge, aqualink-automate
 #        vcpkg-downloads-<40 hex>-<64 hex>            aqualink-automate
+#        vcpkg-tool-<OS>-<ARCH>-<release tag>-<16 hex>  setup-vcpkg (the bootstrapped tool)
 #        ccache-<job>-<OS>-<ARCH>-<40 hex>            ICL Forge
 #        install-qt-action-<os>-...-<desktop|android|ios>-...
 #        cache-trivy-<date>                           aqualink-automate
+#        apt-debs-<OS>-<ARCH>-<gcc-N|llvm-N|qt-deps>-<image version | week-<ISO week> | nothing>
+#                                                     setup-gcc, setup-llvm, setup-qt (the .deb files of an install)
 #   3. Anything matching --purge PREFIX, on every ref. This is the manual reset
 #      for a vcpkg cache that has carried stale archives for too long: archives
 #      are never garbage-collected, because vcpkg has no notion of "no longer
@@ -132,8 +135,10 @@ def family:
       then "vcpkg:" + ($k | capture("^vcpkg-binary-cache-(?<p>.+?)-[0-9a-f]{64}").p)
     elif ($k | test("^vcpkg-binary-cache-.+-[0-9a-f]{16}$"))
       then "vcpkg:" + ($k | capture("^vcpkg-binary-cache-(?<t>.+)-[0-9a-f]{16}$").t)
+    elif ($k | test("^vcpkg-tool-[A-Za-z0-9]+-[A-Za-z0-9]+-"))
+      then ($k | capture("^vcpkg-tool-(?<os>[A-Za-z0-9]+)-(?<arch>[A-Za-z0-9]+)-") | "vcpkg-tool:" + .os + "-" + .arch)
     elif ($k | test("^vcpkg(-downloads)?-[A-Za-z0-9]+-[A-Za-z0-9]+-[0-9a-f]{40}-[0-9a-f]{64}"))
-      then ($k | capture("^(?<kind>vcpkg(?:-downloads)?)-(?<os>[A-Za-z0-9]+)-(?<arch>[A-Za-z0-9]+)-[0-9a-f]{40}-[0-9a-f]{64}(?:-(?<suffix>.+?))?(?:-[0-9a-f]{16})?$")
+      then ($k | capture("^(?<kind>vcpkg(?:-downloads)?)-(?<os>[A-Za-z0-9]+)-(?<arch>[A-Za-z0-9]+)-[0-9a-f]{40}-[0-9a-f]{64}(?:-(?<suffix>(?![0-9a-f]{16}$).+?))?(?:-[0-9a-f]{16})?$")
             | .kind + ":" + .os + "-" + .arch + (if .suffix then "-" + .suffix else "" end))
     elif ($k | test("^vcpkg-downloads-[0-9a-f]{40}-[0-9a-f]{64}"))
       then "vcpkg-downloads"
@@ -144,6 +149,9 @@ def family:
             | if . then "qt:" + .os + ":" + .target else null end)
     elif ($k | test("^cache-trivy-[0-9]{4}-[0-9]{2}-[0-9]{2}$"))
       then "trivy"
+    elif ($k | test("^apt-debs-[A-Za-z0-9]+-[A-Za-z0-9]+-(gcc-[0-9]+|llvm-[0-9]+|qt-deps)-"))
+      then ($k | capture("^apt-debs-(?<os>[A-Za-z0-9]+)-(?<arch>[A-Za-z0-9]+)-(?<kind>gcc-[0-9]+|llvm-[0-9]+|qt-deps)-")
+            | "apt-debs:" + .os + "-" + .arch + "-" + .kind)
     else null end;
 
 def orphan:

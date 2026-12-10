@@ -34,7 +34,7 @@ jobs:
     if: github.event_name == 'pull_request' && github.event.action != 'closed'
     permissions:
       contents: read
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs.yml@89f16aeb04005ec4dd6a0117f8aab87ce5352bda # v0.1.36
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
     with:
       requirements: docs/requirements.txt
       site-artifact: docs-site
@@ -90,7 +90,7 @@ jobs:
 
       - name: Set up vcpkg
         if: steps.cached.outputs.cache-hit != 'true'
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@89f16aeb04005ec4dd6a0117f8aab87ce5352bda # v0.1.36
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
         with:
           cache-key-suffix: wasm32-emscripten-threads
 
@@ -114,7 +114,7 @@ jobs:
       - name: Save vcpkg binaries
         if: ${{ always() && steps.cached.outputs.cache-hit != 'true' }}
         continue-on-error: true
-        uses: iainchesworthlabs/icl-common-infra/actions/save-vcpkg-cache@89f16aeb04005ec4dd6a0117f8aab87ce5352bda # v0.1.36
+        uses: iainchesworthlabs/icl-common-infra/actions/save-vcpkg-cache@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
 
   # The pages and the web app as one site. The app goes under app/, which is where the pages link. It is static files; the
   # edge serves .wasm as application/wasm. The app cannot get the response headers its threads need from the edge, so it brings
@@ -177,7 +177,7 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@89f16aeb04005ec4dd6a0117f8aab87ce5352bda # v0.1.36
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
     with:
       prefix: cubeulator
       production-ref: refs/heads/site
@@ -217,7 +217,7 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@89f16aeb04005ec4dd6a0117f8aab87ce5352bda # v0.1.36
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
     with:
       prefix: cubeulator
       preview: true
@@ -238,7 +238,7 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@89f16aeb04005ec4dd6a0117f8aab87ce5352bda # v0.1.36
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/docs-deploy-aws.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
     with:
       mode: remove-preview
       prefix: cubeulator

@@ -27,6 +27,7 @@
 #include <limits>
 #include <optional>
 #include <random>
+#include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
@@ -1392,4 +1393,124 @@ TEST_CASE("fewer than six sides are not put together", "[direct-scan]") {
     }
     CHECK(scan.scanned().error() == CubeError::face_capture_incomplete);
     CHECK(scan.assemblies() == 0);
+}
+
+namespace {
+
+// A side as the camera would measure it in even light.
+Lab9 lab_of_colours(const std::array<Color, 9>& side) {
+    Lab9 lab{};
+    for (std::size_t i = 0; i < 9; ++i) {
+        lab.at(i) = lab_of(paint(side.at(i)));
+    }
+    return lab;
+}
+
+// Holds a side that is not moving while the light on it changes: a hand
+// tilting it away darkens the columns a little more with every frame.
+void hold_while_shading_changes(SideScan& scan, Hand& hand, const Lab9& side) {
+    constexpr int kReads = 24;
+    constexpr float kFadePerRead = 0.02F;
+    for (int i = 0; i < kReads; ++i) {
+        Lab9 lab = hand.look(side);
+        const float lost = kFadePerRead * static_cast<float>(i);
+        for (std::size_t cell = 0; cell < 9; ++cell) {
+            const float shade = 1.0F - (lost * static_cast<float>(cell % 3) / 2.0F);
+            lab.at(cell) = cv::Vec3f(lab.at(cell)(0) * shade, lab.at(cell)(1) * shade,
+                                     lab.at(cell)(2) * shade);
+        }
+        scan.add(read_of(lab));
+    }
+    scan.add(std::nullopt);
+}
+
+}  // namespace
+
+TEST_CASE("two sides that differ only in their centres are two sides", "[direct-scan]") {
+    // A partly solved cube has them: B2 R' L' L' R2 R B U2 leaves a green side and
+    // a blue one with the same eight stickers around a different centre. A read
+    // of one was taken for the other (the centre "read through glare"), the two
+    // groups were then joined, and the scan stayed a side short for good.
+    const Cube cube = after("B2 R' L' L' R2 R B U2");
+    const Lab9 green = lab_of_colours(outside_view(cube, Face::F));
+    const Lab9 blue = lab_of_colours(outside_view(cube, Face::B));
+    REQUIRE(green.at(4) != blue.at(4));
+
+    SideScan scan;
+    Hand hand{.glare_and_thumbs = false};
+    for (int round = 0; round < 3; ++round) {
+        hold_lab(scan, hand, green, 14);
+        hold_lab(scan, hand, blue, 14);
+    }
+    const std::vector<SideScan::Side> sides = scan.sides();
+    REQUIRE(sides.size() == 2);
+    CHECK(sides.at(0).reads == 39);  // the first frame of a hold is not yet steady
+    CHECK(sides.at(1).reads == 39);
+}
+
+TEST_CASE("a partly solved cube is read as six sides, and as the cube or as ambiguous",
+          "[direct-scan]") {
+    // Cubes a few turns from solved make look-alike sides far more often than a
+    // scramble does, and nearly half of them make more than one cube from six flat
+    // sides (which the corner views then settle): so each is six sides, and the
+    // cube itself when the sides make one, ambiguous_scan when they make several -
+    // never a scan that waits for a side it has already swallowed.
+    std::mt19937 rng = cube::test::deterministic_rng(12345);
+    constexpr std::array<std::string_view, 6> kFaces = {"U", "D", "L", "R", "F", "B"};
+    constexpr std::array<std::string_view, 3> kTurns = {"", "'", "2"};
+    int ambiguous = 0;
+    for (int n = 0; n < 120; ++n) {
+        std::string algorithm;
+        for (int move = 0; move < 2 + (n % 7); ++move) {
+            algorithm += kFaces.at(rng() % kFaces.size());
+            algorithm += kTurns.at(rng() % kTurns.size());
+            algorithm += ' ';
+        }
+        INFO(algorithm);
+        const Cube cube = after(algorithm);
+
+        SideScan scan;
+        Hand hand;
+        for (const Face face : kAllFaces) {
+            Lab9 side = lab_of_colours(outside_view(cube, face));
+            for (auto turns = rng() % 4; turns > 0; --turns) {
+                side = turned_once(side);
+            }
+            hold_lab(scan, hand, side, 16);
+        }
+        REQUIRE(scan.sides().size() == 6);
+        const auto read = scan.cube();
+        if (cube::test::sides_make_one_cube(cube)) {
+            REQUIRE(read.has_value());
+            CHECK(*read == cube);
+        } else {
+            REQUIRE_FALSE(read.has_value());
+            CHECK(read.error() == CubeError::ambiguous_scan);
+            ++ambiguous;
+        }
+    }
+    // The sweep does meet cubes of both kinds.
+    CHECK(ambiguous > 20);
+    CHECK(ambiguous < 100);
+}
+
+TEST_CASE("a side held still while the light on it changes stays the one side", "[direct-scan]") {
+    // A hand tilting a side away darkens it a little more with every frame. The
+    // colours leave the side's fused ones behind, and a read that fit no side
+    // began one: it reached eight reads, was counted as the second side, and
+    // another as the third, with the cube not moved at all.
+    for (const unsigned seed : {1U, 2U, 3U, 4U, 5U, 6U}) {
+        INFO("seed " << seed);
+        const Cube cube = cube::test::scramble(seed);
+        SideScan scan;
+        Hand hand{.rng = cube::test::deterministic_rng(seed), .glare_and_thumbs = false};
+        for (const Face face : kAllFaces) {
+            hold_while_shading_changes(scan, hand, lab_of_colours(outside_view(cube, face)));
+            CHECK(scan.diagnose().groups <= 6);
+        }
+        REQUIRE(scan.sides().size() == 6);
+        const auto read = scan.cube();
+        REQUIRE(read.has_value());
+        CHECK(*read == cube);
+    }
 }

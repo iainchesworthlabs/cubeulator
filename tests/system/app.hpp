@@ -61,6 +61,9 @@ inline constexpr int kScrambleMoves = 10;
 // desktop window the shape the app opens at.
 inline constexpr QSize kPhone{390, 844};
 inline constexpr QSize kDesktop{900, 640};
+// A 13-inch iPad held upright, in points: the size the App Store asks for
+// iPad screenshots at (2064 x 2752 pixels at a scale of two).
+inline constexpr QSize kTablet{1032, 1376};
 
 class App {
 public:
