@@ -5,7 +5,11 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
 #include <cstddef>
+#include <functional>
+
+#include "support.hpp"
 
 using cube::teach::CourseId;
 using cube::teach::LessonId;
@@ -35,4 +39,32 @@ TEST_CASE("each lesson's goal is shown on its course's cube", "[teach]") {
             CHECK_FALSE(goal.facelets.empty());
         }
     }
+}
+
+TEST_CASE("each lesson's goal has what the lesson makes", "[teach]") {
+    for (const CourseId course : {CourseId::Cube3, CourseId::Cube2}) {
+        for (const LessonId lesson : cube::teach::lessons_of(course)) {
+            INFO("lesson " << static_cast<int>(lesson));
+            const cube::teach::Goal goal = cube::teach::goal(lesson);
+            CHECK(cube::test::teach::has_made(goal.cube, lesson));
+            const auto report = cube::teach::check(goal.cube, lesson);
+            REQUIRE(report.has_value());
+            CHECK(report->verdict == cube::teach::Report::Verdict::Done);
+            // Each sticker once, and on the cube.
+            CHECK(std::ranges::adjacent_find(goal.facelets, std::greater_equal{}) ==
+                  goal.facelets.end());
+            CHECK(goal.facelets.back() < goal.cube.facelets().size());
+        }
+    }
+}
+
+TEST_CASE("the daisy's goal is a daisy, not a solved cube", "[teach]") {
+    const cube::teach::Goal goal = cube::teach::goal(LessonId::Daisy);
+    CHECK_FALSE(goal.cube.is_solved());
+    // The yellow centre and four white petals.
+    REQUIRE(goal.facelets.size() == 5);
+    CHECK(std::ranges::count(goal.facelets, cube::solver::Color::White,
+                             [&goal](std::size_t i) { return goal.cube.facelet(i); }) == 4);
+    CHECK(std::ranges::count(goal.facelets, cube::solver::Color::Yellow,
+                             [&goal](std::size_t i) { return goal.cube.facelet(i); }) == 1);
 }

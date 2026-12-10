@@ -2,11 +2,26 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <cube/teach/teach.hpp>
 
+#include "standing.hpp"
+
+#include <utility>
+
 namespace cube::teach {
 
-// A stub until package P1 writes it: no cube is judged.
-Result<Report> check(const nxn::NCube& /*cube*/, LessonId /*lesson*/) {
-    return std::unexpected(CubeError::no_solution);
+Result<Report> check(const nxn::NCube& cube, LessonId lesson) {
+    Result<detail::Standing> standing = detail::standing_of(cube, lesson);
+    if (!standing) {
+        return std::unexpected(standing.error());
+    }
+    if (!standing->undone) {
+        return Report{.verdict = Report::Verdict::Done, .first_undone = lesson};
+    }
+    return Report{.verdict = *standing->undone == lesson ? Report::Verdict::Nearly
+                                                         : Report::Verdict::EarlierBroken,
+                  .first_undone = *standing->undone,
+                  .pieces_left = standing->pieces_left,
+                  .facelets = std::move(standing->step.piece),
+                  .misplaced = standing->step.takes_out};
 }
 
 }  // namespace cube::teach
