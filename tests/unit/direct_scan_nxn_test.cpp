@@ -673,3 +673,67 @@ TEST_CASE("a scan whose naming already makes a standard scheme is not renamed", 
         }
     }
 }
+
+TEST_CASE("the cubes a 2x2's six sides could be are listed, mirror images left out",
+          "[vision][nxn][candidates]") {
+    // A solved 2x2 fits its six sides several ways, turned about the first one shown, and no
+    // view can ever tell those apart: the scan never finishes. What it can say is that every
+    // cube it could be is the solved one.
+    const auto made_solved = NCube::solved(2);
+    REQUIRE(made_solved.has_value());
+    const NCube& solved = *made_solved;
+    SideScan scan(2);
+    CHECK(scan.candidates().empty());
+    show_cube(scan, solved, 1U, even_light(), 0.6F);
+    REQUIRE(scan.sides().size() == 6);
+    const auto before = scan.scanned_n();
+    REQUIRE_FALSE(before.has_value());
+    CHECK(before.error() == cube::CubeError::ambiguous_scan);
+
+    const std::vector<NCube> cubes = scan.candidates();
+    CHECK(cubes.size() > 1);
+    for (const NCube& made : cubes) {
+        // A mirror image of the solved cube is no way of holding it.
+        CHECK(is_cube(made, solved));
+    }
+    // Asking changes nothing about the scan.
+    const auto after = scan.scanned_n();
+    REQUIRE_FALSE(after.has_value());
+    CHECK(after.error() == cube::CubeError::ambiguous_scan);
+}
+
+TEST_CASE("a scrambled 2x2 that six sides leave open is among the cubes listed",
+          "[vision][nxn][candidates]") {
+    std::size_t open = 0;
+    for (unsigned seed = 1; seed <= 40 && open < 3; ++seed) {
+        CAPTURE(seed);
+        const NCube cube = cube::nxn::random_scramble({.size = 2, .seed = seed, .moves = 30});
+        SideScan scan(2);
+        show_cube(scan, cube, seed, even_light(), 0.6F);
+        const auto made = scan.scanned_n();
+        if (made.has_value() || made.error() != cube::CubeError::ambiguous_scan) {
+            continue;
+        }
+        ++open;
+        // Often just the one: what kept the scan open was a mirror image of it.
+        const std::vector<NCube> cubes = scan.candidates();
+        CHECK(
+            std::ranges::any_of(cubes, [&](const NCube& listed) { return is_cube(listed, cube); }));
+    }
+    // One 2x2 in four or so is left open by six flat sides.
+    CHECK(open > 0);
+}
+
+TEST_CASE("a scan that has its cube lists that one", "[vision][nxn][candidates]") {
+    for (const int size : {3, 5}) {
+        CAPTURE(size);
+        const NCube cube = cube::nxn::random_scramble({.size = size, .seed = 31, .moves = 100});
+        SideScan scan(size);
+        show_cube(scan, cube, 9U, even_light(), 0.65F);
+        const auto made = scan.scanned_n();
+        REQUIRE(made.has_value());
+        const std::vector<NCube> cubes = scan.candidates();
+        REQUIRE(cubes.size() == 1);
+        CHECK(cubes.front() == made->cube);
+    }
+}
