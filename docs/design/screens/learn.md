@@ -2,8 +2,7 @@
 
 > [!NOTE]
 > **Teaching mode, being built:** the path is built (`LearnScreen.qml`,
-> `PathList.qml`). The learners' menu in its top bar is still empty. The design
-> is in
+> `PathList.qml`), with the learners' menu in its top bar. The design is in
 > [the teaching mode design](../teaching/README.md), and the packages that build
 > it in [its plan](../teaching/plan.md).
 
@@ -11,6 +10,7 @@ Lane: experience. The course as a line of steps, from meeting the cube to a solv
 ([the design](../teaching/README.md#the-path)). A switch at the top chooses the 3x3 or the 2x2.
 
 Entered from: **Learn** on Home (`learn.home`), back from a lesson, and Who's learning?.
+It shows the course of the lesson the learner last had open.
 
 ## Layout
 
