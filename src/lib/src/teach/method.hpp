@@ -44,4 +44,27 @@ struct Twisting {
 // The cube is twisting() so, and is not solved.
 [[nodiscard]] Step twist_step(const NCube& cube, const Twisting& at);
 
+// The last lesson's common slip: the whole cube turned round to reach the next
+// corner, instead of the top, and the Twists carried on. Turning the cube round
+// changes nothing on it, only which side the Twists after are made with, so what
+// is left is Twists made with one side in front, then with another, and so on.
+// It is recognised this many times in one go: once for every corner after the
+// first.
+inline constexpr int kMostTimesTurnedRound = 3;
+
+// A quick look that rules out nearly every other cube before the search below:
+// whether the top edges, which the Twist never moves, and the corners are where
+// Twists made with several sides in front could have left them.
+[[nodiscard]] bool may_have_been_turned_round(const NCube& cube);
+
+// The Twists made since the cube was last turned round (the side that has been in
+// front for them, and how many, 1 to 5), when the cube is what turning it round
+// `times` times, at most kMostTimesTurnedRound, would leave. Empty when it is
+// not. Ask about fewer times first.
+[[nodiscard]] std::optional<Twisting> turned_round(const NCube& cube, int times);
+
+// Takes those Twists back, by doing the Twist until there have been six: the
+// cube is then as it was when it was turned round.
+[[nodiscard]] Step turn_back_step(const NCube& cube, const Twisting& since);
+
 }  // namespace cube::teach::detail

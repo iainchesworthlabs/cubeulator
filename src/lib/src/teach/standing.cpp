@@ -147,6 +147,16 @@ private:
             .step = framed.back(twist_step(cube, at))};
 }
 
+// Part way through the last lesson, with the whole cube turned round on the way:
+// the next thing is to take back the Twists made since.
+[[nodiscard]] Standing turned_on_the_way(const Framed& framed, const Twisting& since,
+                                         LessonId lesson) {
+    return {.undone = lesson,
+            // All the top corners can be the right way up and the cube still out.
+            .pieces_left = std::max(1, corners_left_to_twist(framed.cube())),
+            .step = framed.back(turn_back_step(framed.cube(), since))};
+}
+
 [[nodiscard]] Result<Standing> standing_of_3x3(const NCube& cube, LessonId lesson) {
     const std::optional<std::size_t> hold = hold_by_centres(cube);
     if (!hold) {
@@ -157,8 +167,39 @@ private:
         if (const std::optional<Twisting> at = twisting(framed.cube())) {
             return part_twisted(framed, *at, lesson);
         }
+        if (may_have_been_turned_round(framed.cube())) {
+            for (int times = 1; times <= kMostTimesTurnedRound; ++times) {
+                if (const std::optional<Twisting> since = turned_round(framed.cube(), times)) {
+                    return turned_on_the_way(framed, *since, lesson);
+                }
+            }
+        }
     }
     return in_order(framed, lesson);
+}
+
+// The same for a 2x2, which has to be held some way first: of the ways of holding
+// it that explain it by the fewest turns of the cube, the one whose stickers come
+// first in order, so that it is the same however the cube was handed over.
+[[nodiscard]] std::optional<Standing> turned_on_the_way_2x2(const NCube& cube, LessonId lesson) {
+    std::vector<Framed> possible;
+    for (std::size_t rotation = 0; rotation < kHolds; ++rotation) {
+        Framed framed(cube, rotation);
+        if (may_have_been_turned_round(framed.cube())) {
+            possible.push_back(std::move(framed));
+        }
+    }
+    std::ranges::sort(possible, [](const Framed& one, const Framed& other) {
+        return std::ranges::lexicographical_compare(one.cube().facelets(), other.cube().facelets());
+    });
+    for (int times = 1; times <= kMostTimesTurnedRound; ++times) {
+        for (const Framed& framed : possible) {
+            if (const std::optional<Twisting> since = turned_round(framed.cube(), times)) {
+                return turned_on_the_way(framed, *since, lesson);
+            }
+        }
+    }
+    return std::nullopt;
 }
 
 [[nodiscard]] Result<Standing> standing_of_2x2(const NCube& cube, LessonId lesson) {
@@ -177,6 +218,9 @@ private:
         }
         if (found) {
             return part_twisted(Framed(cube, found->first), found->second, lesson);
+        }
+        if (std::optional<Standing> turned = turned_on_the_way_2x2(cube, lesson)) {
+            return *std::move(turned);
         }
     }
     // Otherwise white underneath, the way that has the most of the white side

@@ -44,6 +44,9 @@ struct Seen {
     if (step.lesson != lesson) {
         return "a step of another lesson";
     }
+    if (report.turned_whole_cube || step.turned_whole_cube) {
+        return "said to have turned the cube, having done as told";
+    }
     // "It takes two or four goes."
     if (step.pattern == Pattern::Twist && step.turns.size() != 8 && step.turns.size() != 16) {
         return "a Twist step that is not two or four goes";
