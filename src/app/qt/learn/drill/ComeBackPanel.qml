@@ -7,7 +7,6 @@ import Cubeulator
 // further along than the one in the learner's hand, so warm up, be taken there,
 // or use the cube on screen. It fills the lesson under the top bar while
 // AppState.lessonPanel is "comeBack".
-//
-// A stub until package P10 builds it.
-Item {
+DrillFrame {
+    comingBack: true
 }
