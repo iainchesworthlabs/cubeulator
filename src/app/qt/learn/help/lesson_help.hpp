@@ -197,6 +197,9 @@ public:
     void useCube(const cube::nxn::NCube& cube);
     // From NotReady: help from where the cube is.
     Q_INVOKABLE void helpFromHere();
+    // Gives the lessons the learner's cube as help has it, which may be further
+    // on than the one last read: for coming back, which starts from it.
+    Q_INVOKABLE void handOverCube();
     // One layer further: which piece, the idea, show me.
     Q_INVOKABLE void deeper();
     // The learner's cube has had `turn` made on it: they pressed Next, or the

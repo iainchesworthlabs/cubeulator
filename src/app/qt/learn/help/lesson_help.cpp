@@ -621,6 +621,13 @@ void LessonHelp::helpFromHere() {
     }
 }
 
+void LessonHelp::handOverCube() {
+    // A copy: the lessons' camera says the cube changed, and help forgets its own.
+    if (const std::optional<NCube> cube = shownCube(); cube && !on_screen_) {
+        parts_.camera.keepCube(cube);
+    }
+}
+
 void LessonHelp::deeper() {
     if (stage_ == WhichPiece) {
         setStage(Idea);

@@ -386,7 +386,7 @@ Teaching mode, over a lesson. Lane: experience. Spec: `screens/hint.md`.
 |---|---|---|
 | `hint.need-cube` | **Help**, and the app does not know the learner's cube | **Show my cube to the camera** > `hint.scanning`. **Use a cube on the screen** > `hint.which-piece`. Back > `lesson.default` |
 | `hint.scanning` | **Show my cube to the camera**, or **Show my cube again** | The cube read > `hint.which-piece`, `hint.not-ready` or `hint.done`. **Use a cube on the screen** > `hint.which-piece`. Back > `lesson.default` |
-| `hint.not-ready` | Much of an earlier lesson is still to do | **Yes, help me** or **Use a cube on the screen** > `hint.which-piece`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.not-ready` | Much of an earlier lesson is still to do | **Yes, help me** or **Use a cube on the screen** > `hint.which-piece`. **Other ways to get ready** > `comeback.offer`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
 | `hint.which-piece` | **Help**, when the cube is known: the piece to work on is lit | **How to do it** > `hint.idea`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
 | `hint.idea` | **How to do it**: a sentence and a drawing | **Show me** > `hint.show-me`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
 | `hint.show-me` | **Show me**: the exact turns, one at a time, with the camera following or on the cube on screen | **Next turn**, or the turn seen or made > the next one, and after a piece's last the next piece's first. The lesson made > `hint.done`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
@@ -398,8 +398,14 @@ Teaching mode, over a lesson. Lane: experience. Spec: `screens/drill.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `drill.on-screen` | Practising one skill on the cube on screen | Solving it sets up another. Back > `lesson.default`, nothing lost |
-| `drill.real-cube` | The same on a real cube, after a few set-up turns from solved | The same |
+| `drill.choose` | **Practise this**: on which cube? | **The cube on this screen** > `drill.on-screen`. **My own cube** > `drill.solved-first`. Back > `lesson.default` |
+| `drill.on-screen` | Practising one skill on the cube on screen | Solving it > `drill.solved`. **Show me how** > `drill.show-me`. **Use my own cube** > `drill.solved-first`. Back > `lesson.default`, nothing lost |
+| `drill.show-me` | The turns that do it, one at a time, on the cube on screen | The last turn > `drill.solved`. Back > `lesson.default` |
+| `drill.solved-first` | Practising on their own cube: is it solved? | **Yes** > `drill.set-up`. **No, help me solve it** > `drill.camera`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
+| `drill.set-up` | A few turns from a solved cube make the practice, one at a time; the same view shows how to do it, and how to solve the cube | The last turn > `drill.real-cube`, or `drill.solved`. Back > `lesson.default` |
+| `drill.camera` | The camera reads their cube | The cube read > `drill.set-up`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
+| `drill.real-cube` | The same practice on a real cube | **I did it!** > `drill.solved`. **Show me how** > `drill.set-up`. Back > `lesson.default`, nothing lost |
+| `drill.solved` | You did it | **Another one** > `drill.on-screen` or `drill.set-up`. Back > `lesson.default` |
 
 ### comeback
 
@@ -407,7 +413,11 @@ Teaching mode, over a lesson. Lane: experience. Spec: `screens/comeback.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `comeback.offer` | The lesson needs a cube further along than the one in hand | Warm up, be taken there, or use the cube on screen. Back > `learn.path` |
+| `comeback.offer` | The lesson needs a cube further along than the one in hand | **Take me there** > `comeback.camera` (or `comeback.turns`, the cube known). **Warm up** > `comeback.warm-up`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
+| `comeback.warm-up` | An earlier skill to do again | **I did it!** > the next, then `comeback.ready`. **Show me how** > `comeback.camera` or `comeback.turns`. Back > `lesson.default` |
+| `comeback.camera` | The camera reads their cube | The cube read > `comeback.turns`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
+| `comeback.turns` | One turn at a time to where the lesson starts | The last turn > `comeback.ready`, or the next warm-up. **My cube looks different** > `comeback.camera`. Back > `lesson.default` |
+| `comeback.ready` | Their cube is ready for the lesson | **Start the lesson** or Back > `lesson.default` |
 
 ## Interruptions
 
