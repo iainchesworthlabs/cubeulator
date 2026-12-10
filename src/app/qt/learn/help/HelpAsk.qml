@@ -11,6 +11,8 @@ Item {
     id: root
 
     property bool beside: false
+    // The other ways to get a cube that is not ready there.
+    signal otherWays()
 
     readonly property bool notReady: LessonHelp.stage === LessonHelp.NotReady
     readonly property bool unreadable: LessonHelp.stage === LessonHelp.Unreadable
@@ -114,6 +116,14 @@ Item {
                 width: parent.width; height: Math.max(56, implicitHeight)
                 text: qsTrId("learn.help.notReady.fromHere")
                 onClicked: LessonHelp.helpFromHere()
+            }
+            AppButton {
+                objectName: "help.getReady"
+                visible: root.notReady
+                width: parent.width; height: Math.max(52, implicitHeight)
+                variant: "secondary"
+                text: qsTrId("learn.drill.comeBack.otherWays")
+                onClicked: root.otherWays()
             }
             AppButton {
                 objectName: "help.scan"

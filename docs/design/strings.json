@@ -1102,6 +1102,7 @@
   "learn.drill.comeBack.takeMeAbout": ["I tell you every turn.", "Under 'Take me there'. The app speaks as 'I'."],
   "learn.drill.comeBack.warmUp": ["Warm up", "Button: the person does the earlier lessons again themselves."],
   "learn.drill.comeBack.warmUpAbout": ["You do the earlier steps again.", "Under 'Warm up'."],
+  "learn.drill.comeBack.otherWays": ["Other ways to get ready", "Button in Help, when the cube is not ready for the lesson: offers warming up, being taken there, or the cube on the screen."],
   "learn.drill.comeBack.screenAbout": ["It's already set up for you.", "Under the button for the cube on the screen: it is ready for the lesson."],
   "learn.drill.warmUp.step": ["Warm-up %1 of %2", "Which earlier step this is. %1 and %2 are numbers."],
   "learn.drill.warmUp.body": ["Do it on your own cube. Then press I did it!", "Under an earlier step to do again. Use the same words as learn.drill.didIt."],

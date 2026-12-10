@@ -70,6 +70,7 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 | Try again | button, when the camera would not start | `common.tryAgain` | `help.tryAgain` |
 | Not ready | heading and a line | `learn.help.notReady.*` | `help.heading`, `help.body` |
 | Yes, help me | button, primary | `learn.help.notReady.fromHere` | `help.fromHere` |
+| Other ways to get ready | button: opens [coming back](comeback.md) | `learn.drill.comeBack.otherWays` | `help.getReady` |
 | The three layers | which this is, by weight and a heavier line | `learn.help.whichPiece`, `learn.help.idea`, `learn.help.showMe`, `learn.help.showMe.body` | - |
 | The cube | the 3D cube, or the one to turn | `learn.lesson.cubeName`, `learn.cube.*` | `help.cube`, `help.turnable` |
 | Labels on the pictures | small tags | `learn.help.picture`, `learn.help.copyThis`, `learn.help.yourCube` | `help.pictureTag`, `help.yourCube` |
@@ -123,8 +124,9 @@ would not start.
 Three or more pieces of an earlier lesson are still to do. It says which lesson
 comes first and shows what it makes: **Yes, help me** takes the learner there a
 step at a time, or they can use a cube on the screen, or show their cube again.
-(One or two pieces out is something that came loose: help just puts them back,
-and says so.)
+**Other ways to get ready** opens [coming back](comeback.md), with the cube help
+has. (One or two pieces out is something that came loose: help just puts them
+back, and says so.)
 
 ### `hint.which-piece`
 

@@ -57,6 +57,13 @@ Rectangle {
         Learn.tick(LessonHelp.lesson);
         AppState.closeLessonPanel();
     }
+    // The cube has not got as far as the lesson: warm up, be taken there, or use
+    // the cube on screen (ComeBackPanel). The camera is left as it is, so that it
+    // can go on to follow.
+    function otherWays() {
+        LessonHelp.handOverCube();
+        AppState.openLessonPanel("comeBack");
+    }
 
     focus: true
     Component.onCompleted: {
@@ -153,7 +160,10 @@ Rectangle {
 
     Component {
         id: ask
-        HelpAsk { beside: root.beside }
+        HelpAsk {
+            beside: root.beside
+            onOtherWays: root.otherWays()
+        }
     }
     Component {
         id: scan

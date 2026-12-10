@@ -12,6 +12,7 @@
 #include "app_runtime.hpp"
 #include "learn/common/lesson_camera.hpp"
 #include "learn/drill/lesson_drill.hpp"
+#include "learn/help/lesson_help.hpp"
 #include "learn/path/learn_controller.hpp"
 
 #include <cube/error.hpp>
@@ -411,6 +412,41 @@ TEST_CASE("coming back from Check my cube: the cube it read is walked from at on
         CHECK(drill(app).turnNumber() == 2);
         app.click("drill.close");
         REQUIRE(app.wait_for([&]() { return panel(app).isEmpty(); }));
+        expect_no_qml_warnings();
+    }
+}
+
+TEST_CASE("coming back from Help: the camera stays on and follows", "[system][learn][drill]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_lesson(layout, LearnController::MiddleLayer);
+        // Help as new, whatever a case before this one left it doing.
+        auto& help = app.runtime().controllers().lessonHelp;
+        help.panelGone(help.panelUp());
+        app.click("lesson.help");
+        REQUIRE(app.wait_for([&]() { return app.find("help.scan") != nullptr; }));
+        app.pump(150);
+        app.click("help.scan");
+        auto& scan = app.runtime().directScan();
+        REQUIRE(app.wait_for([&]() { return scan.running(); }, 60'000));
+        cube::systest::show_cube(cube::systest::scramble(62));
+        REQUIRE(app.wait_for([&]() { return app.find("help.getReady") != nullptr; }, 90'000));
+        app.pump(200);
+        picture(app, layout, "back-0-help-not-ready");
+
+        app.click("help.getReady");
+        wait_for_stage(app, LessonDrill::Offer);
+        CHECK(panel(app) == "comeBack");
+        REQUIRE(drill(app).needed() >= 0);
+
+        app.click("comeBack.takeMeThere");
+        wait_for_stage(app, LessonDrill::Turns);
+        CHECK(drill(app).following());
+        REQUIRE(app.wait_for([&]() { return scan.watching(); }));
+        CHECK(app.find("drill.camera") != nullptr);
+        app.click("drill.close");
+        REQUIRE(app.wait_for([&]() { return panel(app).isEmpty(); }));
+        REQUIRE(app.wait_for([&]() { return !scan.running() && !scan.starting(); }, 60'000));
         expect_no_qml_warnings();
     }
 }
