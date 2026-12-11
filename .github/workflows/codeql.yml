@@ -104,16 +104,27 @@ jobs:
         if: ${{ steps.changed.outputs.code == 'true' }}
         run: sudo apt-get install -y libx11-dev libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev
 
+      # The build legs' Qt, version and action pin (and so their Qt cache):
+      # without it the app and its tests are not compiled, and CodeQL reads
+      # only what is compiled.
+      - name: Install Qt (prebuilt)
+        if: ${{ steps.changed.outputs.code == 'true' }}
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: "6.12.0"
+          modules: "qtquick3d qtshadertools"
+          cache: true
+
       # Sanitizers disabled: CodeQL's build tracer sets its own LD_PRELOAD for
       # the whole build step, which collides with ASan needing to be first in
       # the preload chain. CodeQL is pure static analysis and gets nothing
       # from ASan/UBSan being enabled here.
-      - name: Configure (library + platform only, no Qt app)
+      - name: Configure
         if: ${{ steps.changed.outputs.code == 'true' }}
         run: >
           cmake --preset linux-gcc-debug
           -DCMAKE_CXX_COMPILER=g++-16
-          -DCUBEULATOR_BUILD_APP=OFF
+          -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
           -DCUBEULATOR_ENABLE_SANITIZERS=OFF
 
       # Initialised AFTER the configure step above, which is where vcpkg builds
@@ -150,7 +161,7 @@ jobs:
         run: >
           cmake --fresh --preset linux-gcc-debug
           -DCMAKE_CXX_COMPILER=g++-16
-          -DCUBEULATOR_BUILD_APP=OFF
+          -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
           -DCUBEULATOR_ENABLE_SANITIZERS=OFF
           -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 
