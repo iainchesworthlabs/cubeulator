@@ -108,7 +108,8 @@ public:
         for (int steps = 0; steps < kMostSteps; ++steps) {
             passed.push_back(stickers(cube));
             if (finished_.contains(passed.back())) {
-                return remember(passed);
+                remember(passed);
+                return "";
             }
             const auto report = cube::teach::check(cube, lesson_);
             const auto step = cube::teach::next_step(cube, lesson_);
@@ -116,7 +117,11 @@ public:
                 return "the cube was refused";
             }
             if (step->turns.empty()) {
-                return cube.is_solved() ? remember(passed) : "stopped short";
+                if (!cube.is_solved()) {
+                    return "stopped short";
+                }
+                remember(passed);
+                return "";
             }
             if (std::string fault = fault_beside(*step, *report, lesson_); !fault.empty()) {
                 return fault;
@@ -143,9 +148,8 @@ public:
     }
 
 private:
-    [[nodiscard]] std::string remember(const std::vector<std::vector<Color>>& passed) {
+    void remember(const std::vector<std::vector<Color>>& passed) {
         finished_.insert(passed.begin(), passed.end());
-        return "";
     }
 
     LessonId lesson_;

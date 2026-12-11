@@ -16,13 +16,15 @@ Result<Report> check(const nxn::NCube& cube, LessonId lesson) {
     if (!standing->undone) {
         return Report{.verdict = Report::Verdict::Done, .first_undone = lesson};
     }
-    return Report{.verdict = *standing->undone == lesson ? Report::Verdict::Nearly
-                                                         : Report::Verdict::EarlierBroken,
-                  .first_undone = *standing->undone,
-                  .pieces_left = standing->pieces_left,
-                  .facelets = std::move(standing->step.piece),
-                  .misplaced = standing->step.takes_out,
-                  .turned_whole_cube = standing->step.turned_whole_cube};
+    return Report{
+        .verdict =
+            *standing->undone == lesson ? Report::Verdict::Nearly : Report::Verdict::EarlierBroken,
+        .first_undone = *standing->undone,
+        .pieces_left = standing->pieces_left,
+        .facelets = std::move(standing->step.piece),
+        .misplaced = standing->step.takes_out,
+        .turned_whole_cube = standing->step.turned_whole_cube,
+    };
 }
 
 }  // namespace cube::teach

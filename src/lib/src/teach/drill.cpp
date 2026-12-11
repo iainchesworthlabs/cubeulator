@@ -134,8 +134,11 @@ constexpr int kMostSteps = 40;
     for (const Face front : kSides) {
         for (int quarters = 0; quarters < 4; ++quarters) {
             // Five Lifts are undone by one more, six being none.
-            for (const Moves& lifts : {undo(Pattern::Lift, front, 1), undo(Pattern::Lift, front, 3),
-                                       redo(Pattern::Lift, front, 1)}) {
+            for (const Moves& lifts : {
+                     undo(Pattern::Lift, front, 1),
+                     undo(Pattern::Lift, front, 3),
+                     redo(Pattern::Lift, front, 1),
+                 }) {
                 all.push_back(lifts + top(quarters));
                 all.push_back(lifts + top(quarters) + undo(Pattern::Lift, front));
             }

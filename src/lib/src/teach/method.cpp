@@ -31,10 +31,12 @@ template <std::size_t N>
 
 [[nodiscard]] Step spin_top(int quarters, Face front, std::vector<std::size_t> piece,
                             LessonId lesson) {
-    return {.piece = std::move(piece),
-            .front = front,
-            .turns = {Move{.face = Face::U, .turns = quarters}},
-            .lesson = lesson};
+    return {
+        .piece = std::move(piece),
+        .front = front,
+        .turns = {Move{.face = Face::U, .turns = quarters}},
+        .lesson = lesson,
+    };
 }
 
 // A pattern to do, and how many times in a row.
@@ -45,11 +47,13 @@ struct Play {
 };
 
 [[nodiscard]] Step do_pattern(Play play, std::vector<std::size_t> piece, LessonId lesson) {
-    return {.piece = std::move(piece),
-            .pattern = play.pattern,
-            .front = play.front,
-            .turns = pattern_moves(play.pattern, play.front, play.times),
-            .lesson = lesson};
+    return {
+        .piece = std::move(piece),
+        .pattern = play.pattern,
+        .front = play.front,
+        .turns = pattern_moves(play.pattern, play.front, play.times),
+        .lesson = lesson,
+    };
 }
 
 // --- The daisy and the white cross ------------------------------------------
@@ -80,9 +84,11 @@ struct WhiteEdge {
         if (colour(cube, at.at(0)) != Color::White) {
             continue;
         }
-        WhiteEdge edge{.at = at,
-                       .white_on = geometry.face_of(at.at(0)),
-                       .other_on = geometry.face_of(at.at(1))};
+        WhiteEdge edge{
+            .at = at,
+            .white_on = geometry.face_of(at.at(0)),
+            .other_on = geometry.face_of(at.at(1)),
+        };
         if (edge.white_on == Face::U) {
             edge.state = Petal::Up;
         } else if (edge.white_on == Face::D) {
@@ -181,10 +187,12 @@ struct Way {
             const std::pair<int, std::size_t> cost{lost, way.turns.size()};
             if (cost < best_cost) {
                 best_cost = cost;
-                best = {.piece = stickers_of(edge.at),
-                        .front = way.front,
-                        .turns = std::move(way.turns),
-                        .lesson = LessonId::Daisy};
+                best = {
+                    .piece = stickers_of(edge.at),
+                    .front = way.front,
+                    .turns = std::move(way.turns),
+                    .lesson = LessonId::Daisy,
+                };
             }
         }
     }
@@ -203,11 +211,13 @@ struct Way {
         }
         std::vector<Move> turns = clear_above(cube, edge.other_on);
         turns.push_back({.face = edge.other_on, .turns = 2});
-        return {.piece = stickers_of(edge.at),
-                .front = edge.other_on,
-                .turns = std::move(turns),
-                .lesson = LessonId::WhiteCross,
-                .takes_out = true};
+        return {
+            .piece = stickers_of(edge.at),
+            .front = edge.other_on,
+            .turns = std::move(turns),
+            .lesson = LessonId::WhiteCross,
+            .takes_out = true,
+        };
     }
     // Then the petal nearest its centre: spin it over the centre of its other
     // colour and turn that side twice.
@@ -228,10 +238,12 @@ struct Way {
             turns.push_back({.face = Face::U, .turns = quarters});
         }
         turns.push_back({.face = centre, .turns = 2});
-        best = {.piece = stickers_of(edge.at),
-                .front = centre,
-                .turns = std::move(turns),
-                .lesson = LessonId::WhiteCross};
+        best = {
+            .piece = stickers_of(edge.at),
+            .front = centre,
+            .turns = std::move(turns),
+            .lesson = LessonId::WhiteCross,
+        };
     }
     return best;
 }

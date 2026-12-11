@@ -46,12 +46,14 @@ TEST_CASE("a new learner has ticked nothing and starts at the first lesson", "[l
 TEST_CASE("the records are written a line to a person", "[learner]") {
     const std::vector<Learner> learners{
         {.id = 1},
-        {.id = 4,
-         .picture = 11,
-         .name = "Sam",
-         .ticked = 0b1011,
-         .last = LessonId::TwistCorners2,
-         .read_aloud = true},
+        {
+            .id = 4,
+            .picture = 11,
+            .name = "Sam",
+            .ticked = 0b1011,
+            .last = LessonId::TwistCorners2,
+            .read_aloud = true,
+        },
     };
     CHECK(write_learners(learners) == kHeader + "1\t0\t0\t0\t0\t\n4\t11\t11\t12\t1\tSam\n");
 }
@@ -115,8 +117,11 @@ TEST_CASE("text that is not records is refused", "[learner]") {
 TEST_CASE("a name has twenty characters, however many bytes they take", "[learner]") {
     // U+1F419, four bytes.
     const std::string twenty = repeated("\xf0\x9f\x90\x99", 20);
-    CHECK(read_learners(kHeader + "1\t0\t0\t0\t0\t" + twenty + "\n").has_value());
-    CHECK_FALSE(read_learners(kHeader + "1\t0\t0\t0\t0\t" + twenty + "a\n").has_value());
+    const std::string row = kHeader + "1\t0\t0\t0\t0\t";
+    const std::string fits = row + twenty + "\n";
+    const std::string too_long = row + twenty + "a\n";
+    CHECK(read_learners(fits).has_value());
+    CHECK_FALSE(read_learners(too_long).has_value());
     CHECK(tidy_name(twenty + "abc") == twenty);
 }
 
@@ -137,10 +142,12 @@ TEST_CASE("a name is tidied before it is kept", "[learner]") {
 TEST_CASE("what cannot be kept is put right as it is written", "[learner]") {
     const std::vector<Learner> learners{
         {.id = 0, .name = "nobody"},
-        {.id = 1,
-         .picture = 200,
-         .name = " Sam\t" + std::string(30, 'a'),
-         .last = static_cast<LessonId>(99)},
+        {
+            .id = 1,
+            .picture = 200,
+            .name = " Sam\t" + std::string(30, 'a'),
+            .last = static_cast<LessonId>(99),
+        },
         {.id = 1, .name = "the same id"},
     };
     const auto read = read_learners(write_learners(learners));

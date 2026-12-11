@@ -160,8 +160,12 @@ constexpr std::array kRound = {Face::F, Face::R, Face::B, Face::L};
 // The corners in their places, 0 the front right one and on round to the
 // right. On a 2x2 the right place is told by the colours underneath.
 [[nodiscard]] std::vector<std::size_t> placed_corners(const NCube& seen) {
-    constexpr std::array kCorners = {std::array{Face::F, Face::R}, std::array{Face::R, Face::B},
-                                     std::array{Face::B, Face::L}, std::array{Face::L, Face::F}};
+    constexpr std::array kCorners = {
+        std::array{Face::F, Face::R},
+        std::array{Face::R, Face::B},
+        std::array{Face::B, Face::L},
+        std::array{Face::L, Face::F},
+    };
     std::vector<std::size_t> placed;
     for (std::size_t i = 0; i < kCorners.size(); ++i) {
         const Face one = kCorners.at(i).at(0);

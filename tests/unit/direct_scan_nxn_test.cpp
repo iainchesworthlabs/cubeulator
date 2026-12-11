@@ -839,8 +839,11 @@ TEST_CASE("a 2x2 whose sides fit only one real cube is read, and read right",
           "[vision][nxn][mirrors]") {
     std::size_t scanned = 0;
     std::size_t settled = 0;
-    for (const Drawing& drawing : {even_light(), cube::test::warm_lamp_drawing(),
-                                   evening_lamp_drawing({1.0F, 1.0F, 1.0F})}) {
+    for (const Drawing& drawing : {
+             even_light(),
+             cube::test::warm_lamp_drawing(),
+             evening_lamp_drawing({1.0F, 1.0F, 1.0F}),
+         }) {
         for (unsigned seed = 1; seed <= 60; ++seed) {
             CAPTURE(seed);
             const NCube cube = scrambled_2x2(seed);

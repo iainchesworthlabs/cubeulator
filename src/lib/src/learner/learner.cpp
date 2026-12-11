@@ -135,12 +135,14 @@ struct Character {
     if (!id || *id == 0 || !picture || !ticked || !last || !read_aloud || !is_name(fields.at(5))) {
         return std::nullopt;
     }
-    return Learner{.id = *id,
-                   .picture = static_cast<std::uint8_t>(*picture),
-                   .name = std::string(fields.at(5)),
-                   .ticked = *ticked,
-                   .last = static_cast<LessonId>(*last),
-                   .read_aloud = *read_aloud == 1};
+    return Learner{
+        .id = *id,
+        .picture = static_cast<std::uint8_t>(*picture),
+        .name = std::string(fields.at(5)),
+        .ticked = *ticked,
+        .last = static_cast<LessonId>(*last),
+        .read_aloud = *read_aloud == 1,
+    };
 }
 
 }  // namespace

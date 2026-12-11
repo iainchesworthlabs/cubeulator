@@ -179,8 +179,10 @@ TEST_CASE("a turn the learner was not asked for is put right", "[teach][slow]") 
                 const Step step = step_for(cube, last);
                 cube.apply(step.turns);
             }
-            cube.apply(Move{.face = static_cast<Face>(rng() % 6U),
-                            .turns = 1 + static_cast<int>(rng() % 3U)});
+            cube.apply(Move{
+                .face = static_cast<Face>(rng() % 6U),
+                .turns = 1 + static_cast<int>(rng() % 3U),
+            });
             INFO("scramble " << seed << ", slip after " << slip_after);
             require_follows(cube, last);
             REQUIRE(cube.is_solved());

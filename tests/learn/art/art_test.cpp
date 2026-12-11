@@ -825,8 +825,8 @@ TEST_CASE("no two of the twelve pictures have the same shape", "[qml][learn][art
             std::size_t either = 0;
             std::size_t one_only = 0;
             for (std::size_t p = 0; p < shapes[a].size(); ++p) {
-                either += shapes[a][p] || shapes[b][p] ? 1 : 0;
-                one_only += shapes[a][p] != shapes[b][p] ? 1 : 0;
+                either += shapes[a][p] || shapes[b][p] ? 1U : 0U;
+                one_only += shapes[a][p] != shapes[b][p] ? 1U : 0U;
             }
             INFO(kAnimals.at(a) << " and " << kAnimals.at(b));
             // At least this much of the two silhouettes is in one and not the other.

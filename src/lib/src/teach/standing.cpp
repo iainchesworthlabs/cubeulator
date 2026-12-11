@@ -121,16 +121,20 @@ private:
             // The cross takes the daisy apart, so all it asks is that no white
             // edge has strayed; the lessons after it do not ask for it at all.
             if (lesson == LessonId::WhiteCross && !petals_held(cube)) {
-                return {.undone = each,
-                        .pieces_left = strayed_petals(cube),
-                        .step = framed.back(bring_back_petal(cube))};
+                return {
+                    .undone = each,
+                    .pieces_left = strayed_petals(cube),
+                    .step = framed.back(bring_back_petal(cube)),
+                };
             }
             continue;
         }
         if (!made(cube, each)) {
-            return {.undone = each,
-                    .pieces_left = pieces_left(cube, each),
-                    .step = framed.back(step_towards(cube, each))};
+            return {
+                .undone = each,
+                .pieces_left = pieces_left(cube, each),
+                .step = framed.back(step_towards(cube, each)),
+            };
         }
     }
     return nothing_to_do(framed, lesson);
@@ -142,19 +146,23 @@ private:
     if (all_home(cube)) {
         return nothing_to_do(framed, lesson);
     }
-    return {.undone = lesson,
-            .pieces_left = corners_left_to_twist(cube),
-            .step = framed.back(twist_step(cube, at))};
+    return {
+        .undone = lesson,
+        .pieces_left = corners_left_to_twist(cube),
+        .step = framed.back(twist_step(cube, at)),
+    };
 }
 
 // Part way through the last lesson, with the whole cube turned round on the way:
 // the next thing is to take back the Twists made since.
 [[nodiscard]] Standing turned_on_the_way(const Framed& framed, const Twisting& since,
                                          LessonId lesson) {
-    return {.undone = lesson,
-            // All the top corners can be the right way up and the cube still out.
-            .pieces_left = std::max(1, corners_left_to_twist(framed.cube())),
-            .step = framed.back(turn_back_step(framed.cube(), since))};
+    return {
+        .undone = lesson,
+        // All the top corners can be the right way up and the cube still out.
+        .pieces_left = std::max(1, corners_left_to_twist(framed.cube())),
+        .step = framed.back(turn_back_step(framed.cube(), since)),
+    };
 }
 
 [[nodiscard]] Result<Standing> standing_of_3x3(const NCube& cube, LessonId lesson) {
