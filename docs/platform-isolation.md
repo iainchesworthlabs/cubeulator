@@ -50,6 +50,7 @@ platform's fragment. Every other CMake file reads what the fragment declared:
 | What | Where it is declared | Who reads it |
 |---|---|---|
 | Source files compiled into `cube_platform` | `CUBEULATOR_PLATFORM_SOURCES` | `src/app/CMakeLists.txt` |
+| The platform's own way of reading aloud, for the Qt app: the browser's speech (`web/speech_web.cpp`, with `web/speech_web.js` for the page's half). Empty elsewhere, where Qt TextToSpeech speaks, or `voice_none.cpp` where the Qt kit has no speech module | `CUBEULATOR_PLATFORM_SPEECH_SOURCES` | `src/app/qt/learn/speech/files.cmake` |
 | The Direct3D 11 Tracy GPU backend, compiled into `cube::lib` when Tracy is on (`windows/tracy_gpu_d3d11_windows.cpp`, or `posix/tracy_gpu_direct3d_none.cpp`) | `CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES` | `src/lib/CMakeLists.txt` |
 | Whether the platform has OpenGL for Tracy's OpenGL GPU backend (`src/lib/src/profile/tracy_gpu.cpp`, or the `tracy_gpu_opengl_none.cpp` stub; not on Apple, where Tracy's header refuses to compile) | `CUBEULATOR_PLATFORM_PROFILING_OPENGL` | `src/lib/CMakeLists.txt` |
 | Whether the platform has Vulkan for Tracy's Vulkan GPU backend (`src/lib/src/profile/tracy_gpu_vulkan.cpp`, with the Vulkan headers, and the app's `qt/render_profiler_vulkan.cpp`), or gets the `*_none.cpp` stubs | `CUBEULATOR_PLATFORM_PROFILING_VULKAN` | `src/lib/CMakeLists.txt`, `src/app/CMakeLists.txt` |
@@ -76,6 +77,7 @@ platform's fragment. Every other CMake file reads what the fragment declared:
 | Keep awake, process identity, window traits (desktop shell) | `cube_platform_configure_desktop_shell()` adds `platform/<name>/desktop_shell_<name>.cpp` (`posix/desktop_shell_mobile.cpp` on a phone and in the browser), behind `interfaces/desktop_shell.hpp` | `src/app/CMakeLists.txt` (`cube_app_desktop`), `src/app/desktop/` |
 | The app as an installable program (file name, version resource or bundle, install rules, Qt deployment) | `cube_platform_configure_desktop_app()`, which includes `packaging/<name>/ConfigureApp.cmake` | `cmake/DesktopPackaging.cmake` |
 | Where the licence and notices install | `CUBEULATOR_PLATFORM_NOTICES_DIR` | `cmake/ThirdPartyNotices.cmake` |
+| What the device asks for so the app can be used, where Qt does not say, and the screen reader's gestures (`interfaces/accessibility.hpp`: `ios/accessibility_ios.mm`, `detail/accessibility_none.cpp` elsewhere) | the file named in `CUBEULATOR_PLATFORM_SOURCES` | `src/app/qt/SystemTheme.cpp`, `src/app/qt/ScreenReader.cpp` |
 
 The full contract is the header comment of `cmake/Platform.cmake`, and
 `cmake/PlatformContract.cmake` lists its variables and hooks; a fragment that

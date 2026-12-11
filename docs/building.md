@@ -47,7 +47,9 @@ sanitizer legs build it with ASan and UBSan; see [CI & dependencies](ci.md)),
 On Linux, CI compiles with GCC 16 (`-DCMAKE_CXX_COMPILER=g++-16`; the presets
 say plain `g++`, so pass it if yours is older) and installs the X11 and OpenGL
 development packages before the vcpkg build: `libx11-dev libgl1-mesa-dev
-libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev`.
+libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev`. Where it
+builds the app it also installs `libpulse0 libspeechd2`, which Qt Multimedia
+and Qt Speech load.
 
 Android and iOS (`ios-device-release`) build the Qt/QML shell like every other
 platform (see [Architecture](architecture.md)); `ios-clang-*` is the cheaper,
@@ -90,6 +92,26 @@ The preset also chainloads the NDK's own toolchain file from
 `$ANDROID_NDK_HOME`, so that environment variable has to point at an NDK (CI
 uses r28c, 28.2.13676358, with JDK 21 and Android platform 36; the versions
 and why are in [Toolchain versions](ci.md#toolchain-versions)).
+
+## Read aloud
+
+Learn reads its words with the device's own voice
+([teaching mode](design/teaching/README.md#read-aloud)). Which code speaks is
+CMake's choice (`src/app/qt/learn/speech/files.cmake`), with no option to set:
+
+| build | speaks with | needs |
+|---|---|---|
+| Windows, macOS, Linux, iOS, Android | Qt TextToSpeech, and so the system's voices | Qt's `qtspeech` module, and `qtmultimedia`, which it links (`ci/install-qt.*` install both) |
+| Browser | the page's `speechSynthesis`, using only voices on the device | nothing: Qt's WebAssembly kit has no speech module |
+
+A Qt without `qtspeech` still builds the app, with a configure warning and no
+speaker buttons. On Linux the voice is speech-dispatcher's
+(`speech-dispatcher`, with one of its synthesisers); without it there is no
+voice and the buttons stay hidden.
+
+No test talks out loud: the test programs replace the voice with a silent one
+(`tests/learn/speech/silent_voice.hpp`). One test speaks with the device's own
+voice at volume zero, and is skipped where there is no voice or no audio output.
 
 ## WebAssembly (browser)
 

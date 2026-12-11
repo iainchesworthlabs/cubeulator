@@ -188,10 +188,24 @@ same for Quick 3D and Shader Tools (see section 3).
 | Qt Qml, Quick, Quick Controls 2 (+ Templates 2), QmlCore (`QtCore`'s `Settings`) | `cube_app`, QML imports | same | W M L A I |
 | **Qt Quick 3D** (Quick3D, Quick3DRuntimeRender, Quick3DUtils, Quick3DHelpers, Quick3DHelpersImpl) | `cube_app`; `import QtQuick3D`, `QtQuick3D.Helpers` in `Cube3DView.qml` | **Commercial OR GPL-3.0-only** | W M L A I |
 | Qt Shader Tools (runtime library) | pulled in by Quick 3D (`Quick3DRuntimeRender` DEPENDS_ON `ShaderTools`) [V: SBOM]; the custom materials bake `*.frag` at run time | Commercial OR LGPL-3.0 OR GPL-2.0 OR GPL-3.0 | W M L A I |
+| Qt Speech: TextToSpeech and the engine plugins for the system's voices | `cube_app_controllers` (`learn/speech/voice_qt.cpp`), for read aloud; added 2026-12-10 | Commercial OR LGPL-3.0 OR GPL-2.0 OR GPL-3.0 [V: the Windows SBOM] | W M L A I (not the browser, which speaks for itself) |
+| Qt Multimedia, the library alone: none of its media backends, and so no FFmpeg ([packaging](packaging.md#read-aloud-on-every-desktop)) | linked by Qt Speech, which plays through it | the same set [V: the Windows SBOM]; it carries TLSF (BSD-3-Clause) and dr_libs (Unlicense OR MIT-0; the Unlicense, a public-domain dedication, is the one taken) | W M L A I |
 | `qsb` (the shader baker), `moc`, `rcc`, `uic`, `lrelease`, `lupdate`, `windeployqt`, `androiddeployqt` | build tools (`lrelease` and `lupdate` through `find_package(Qt6 ... LinguistTools)` for the translations) | Commercial OR GPL-3.0 **with the Qt GPL exception 1.0** | no - build time only; the exception covers their output |
 | Qt EntryPoint (`Qt6EntryPoint.lib`, Windows `WinMain` shim) | `WIN32_EXECUTABLE` | Commercial OR BSD-3-Clause | W |
 | Qt Svg (+ `qsvg`, `qsvgicon` plugins) | deployed by `windeployqt`, not linked or imported [V: found by the notices test on the real deploy directory] | Commercial OR LGPL-3.0 OR GPL-2.0 OR GPL-3.0 | W (and wherever `windeployqt`/`androiddeployqt` add it) |
 | Quick Controls 2 styles (Basic, Fusion, Imagine, Material, Universal, FluentWinUI3, Windows) and the Qt platform, image-format, TLS and network-information plugins | deployed by `windeployqt` because `QtQuick.Controls` is imported | same LGPL set; the Material style carries an MIT attribution (Angular Material shadows); the Windows platform plugin carries wintab's `LicenseRef-Lcs-Telegraphics` | W |
+
+**Qt Speech and Qt Multimedia were read from the Windows SBOMs alone**
+(2026-12-10), the only kit at hand that had them. Their components were merged
+into `qt-modules.json` with the snapshot tool's own parser, the other entries
+untouched: platform-neutral, except the two Windows speech engines and the
+Windows media plugin. The speech engines of the other platforms are attributed to
+Qt Speech by the name their libraries start with (`qt.filePrefixes` in
+`manifest.json`). Whether Qt Multimedia carries anything more on macOS, iOS,
+Android or Linux has **not** been read [I]. Before regenerating the snapshot,
+install `qtspeech` and `qtmultimedia` into every kit given to the tool: a kit
+without them would have their entries tagged for the others only, and the notices
+of that platform would leave them out.
 
 The Qt Company's bundled third-party code (zlib, libpng, harfbuzz, freetype,
 PCRE2, double-conversion, md4c, tinycbor, Unicode CLDR, glslang, SPIRV-Cross,
@@ -666,7 +680,7 @@ Maintaining it:
 | vendor code under `third_party/` or add a file under `assets/` | add a `components` entry (or `ignoredFiles`) in `manifest.json` |
 | add a QML `import` of a new Qt module | add it to `qt.qmlImports`; the module may need to be added to `qt-modules.json` |
 | a test copies another Qt module's library beside the executables | add its component id to `qt.testOnlyModules` in `manifest.json`, with the test that copies it; the deployment scan then ignores the file. The attributions bundled in that module are not components either: they ship only if the module does. |
-| upgrade Qt | `python -I tools/licences/qt_sbom_manifest.py --sbom <platform>=<qt>/sbom --out third_party/notices/qt-modules.json`, review the diff, update `qt.expectedQtVersion` |
+| upgrade Qt | `python -I tools/licences/qt_sbom_manifest.py --sbom <platform>=<qt>/sbom --out third_party/notices/qt-modules.json`, review the diff, update `qt.expectedQtVersion`. Each kit needs the `qtmultimedia` and `qtspeech` modules (section 2.2) |
 | add the bundled fonts | add the files at the paths the planned manifest entries name (`src/app/qt/fonts/`; the web build's faces are in `src/app/platform/web/fonts/`); the entries start emitting; verify their copyright lines against the fonts. Done for Archivo and IBM Plex Mono; the Noto Hebrew and Arabic files are not in the tree yet (they are on `origin/feature/ax-kit`) |
 | add a platform (Linux; iOS has been read since 2026-10-21) | run the Qt SBOM tool on that platform's Qt install (the browser build's kit, `wasm_multithread`, carries its SBOMs too, and `web` is verified since 2026-10-14) and add `--sbom <platform>=<dir>`; its components are over-included until then (the JSON says `qtPlatformVerified:false`). macOS: the kit's SBOMs are inside the `qtbase`, `qtdeclarative`, ... `.7z` archives under `sbom/`; extracting only that folder avoids aqtinstall's symlink step on Windows |
 

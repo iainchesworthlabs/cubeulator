@@ -129,6 +129,17 @@ line, solid fills, round joins and caps); it stops with an error on anything
 else rather than render it wrongly. Re-run `make_icon.py` and rebuild, and the
 icons follow.
 
+### Read aloud, on every desktop
+
+Every package carries Qt TextToSpeech with the system's speech engines, and Qt
+Multimedia, which it links. It carries none of Qt Multimedia's media backends,
+nor the FFmpeg libraries the default one brings: the speech engines need only the
+library's audio output (checked on Windows, with both its engines). Qt's mock
+engine, which says nothing, is left out too. The platform's
+`ConfigureApp.cmake` does the leaving out: windeployqt and Linux's deployment
+are told not to copy them; on macOS they are removed from the bundle before it
+is signed.
+
 ### Windows
 
 - **Version resource** (`Cubeulator.rc.in`): company, product name, file
@@ -168,6 +179,12 @@ icons follow.
 - The `.deb` recommends `fonts-noto-cjk`, and the `.rpm` suggests
   `google-noto-sans-cjk-fonts`, for Japanese and Chinese text on a minimal
   install (`platforms.md`, "Fonts").
+- Read aloud speaks through speech-dispatcher. The package depends on its client
+  library (`libspeechd2`, `speech-dispatcher-libs`) and on PulseAudio's for Qt
+  Multimedia (`libpulse0`, `pulseaudio-libs`), and only recommends (`.rpm`:
+  suggests) `speech-dispatcher` itself: without it there is no voice and no
+  speaker button. Qt's Flite engine is left out, so that `libflite` is not
+  needed.
 - Qt and OpenCV are inside the package, so its dependencies are the system
   libraries Qt's xcb and OpenGL plumbing loads, and a few its own libraries
   link (GLVND's `libOpenGL`, GSSAPI through Qt6Network). The list is in
@@ -179,7 +196,7 @@ icons follow.
   any system library whose package the `Depends` neither names nor pulls in.
   It found two the first dry run's package lacked: `libopengl0` and
   `libgssapi-krb5-2`. The `.rpm` list is written to match, with Fedora's names
-  (`libglvnd-opengl`, `krb5-libs`). **Only the `.deb`'s `Depends` is
+  (`libglvnd-opengl`, `krb5-libs`, and the two above). **Only the `.deb`'s `Depends` is
   machine-checked**: nothing compares the `.rpm` list with the files (an
   `rpm -qp --requires` comparison in a Fedora container job would), and it is
   the list that drifts first. It has also only been named for Fedora: another
