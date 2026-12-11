@@ -10,11 +10,13 @@ licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https:/
 | | State |
 | --- | --- |
 | Build, signing, upload to TestFlight | Done and in use (`ios-device.yml`, called by `release.yml`) |
-| Licence | Decided on 2026-12-09: the iPhone app goes to the App Store, free, with the source published |
+| Licence | Decided on 2026-12-09: the app goes to the App Store, free, with the source published |
+| iPad | The build is for the iPhone and the iPad. The layout is tested at iPad sizes on a desktop; **nobody has run it on an iPad** |
 | Icon | One 1024 px icon from `docs/design/identity/icon.svg`, now a red top with a blue and a green side (it had two white sides). `packaging/make_platform_icons.py --ios-assets` makes the catalogue |
 | Privacy manifest | `packaging/ios/PrivacyInfo.xcprivacy`, in the bundle root; `verify_ipa.sh` checks it is there. **Not yet seen by Apple**: the first upload after this change tells whether a reason code is missing |
 | Listing text | Below |
-| Screenshots | Five, `docs/store/screenshots/iphone-6.9/`, made by `tools/store/make_screenshots.py` from the screenshot tour (see [Screenshots](#screenshots)) |
+| Screenshots | Five for the iPhone and five for the iPad, in `docs/store/screenshots/` (see [Screenshots](#screenshots)) |
+| Header and search images | `docs/store/creative/` (see [Header and search images](#header-and-search-images)) |
 | App Store Connect record | Made by the account holder (the *Apps*, **New App** step in [iPhone build: signing and releasing](ios-signing.md)) |
 
 ## The listing
@@ -72,12 +74,13 @@ OTHER SIZES
 • 2×2, 4×4 and 5×5 too: scan them, paste a scramble from a timer or puzzle site, or paint the colours in.
 
 MADE FOR EVERYONE
+• For iPhone and iPad.
 • Nine languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish.
 • Light and dark appearance, three looks for the 3D cube, and colours that carry a mark as well, so they can be told apart without colour.
 • Works with VoiceOver and respects the device's Reduce Motion setting.
 
 PRIVATE
-• The camera picture is read on your phone and is never saved or sent anywhere.
+• The camera picture is read on your device and is never saved or sent anywhere.
 • No account, no ads, no tracking, no analytics.
 • Free, and open source: the code and the licence notices are in the app and at github.com/iainchesworthlabs/cubeulator.
 
@@ -133,33 +136,54 @@ analytics, no crash upload and no tracking. `NSPrivacyTracking` is `false` in th
 
 ## Screenshots
 
-Apple needs one set for the **6.9-inch iPhone display, 1320 × 2868 px** (portrait, PNG or JPEG, no
-transparency), 1 to 10 images; it scales the set for smaller phones. The app is iPhone only
-(`TARGETED_DEVICE_FAMILY` is 1), so no iPad set is asked for; if the iPad is added later, 13-inch iPad shots
-become required.
+Apple needs a set for the **6.9-inch iPhone display, 1320 × 2868 px**, and, since the app runs on the iPad, one
+for the **13-inch iPad display, 2064 × 2752 px** (portrait, PNG or JPEG, no transparency, 1 to 10 images). It
+scales each set for the smaller devices.
+
+| Set | Folder |
+| --- | --- |
+| iPhone 6.9-inch | `docs/store/screenshots/iphone-6.9/` |
+| iPad 13-inch | `docs/store/screenshots/ipad-13/` |
 
 The six shots and their captions are the table in [Identity](design/identity/README.md#store-screenshots)
 (captions are `store.caption.*` in `docs/design/strings.json`). They come from the screenshot tour, with a drawn cube
-as the camera picture: **no camera frame of a real room or a person is ever used.** There are **five** shots, not six: the sixth caption, "Colours you can tell apart", is about the marks on the cube
-colours in the dark theme, and the tour's dark picture does not show them, so it is left out until the tour does. The
-solved picture (shot 6 in the file name) carries the caption "Solved", the same word as its own heading. Shots 2, 3 and 4's
-camera picture is the tour's drawn stand-in room, a grey wall with coloured rectangles. Regenerate them with
-`python tools/store/make_screenshots.py <tour screens folder>` after a tour run at three times the scale (the script's own
-header says how). Look at every picture before uploading: the tour is
-checked for being written and not blank, not for being right.
+as the camera picture: **no camera frame of a real room or a person is ever used.** There are **five** shots, not six:
+the sixth caption, "Colours you can tell apart", is about the marks on the cube colours in the dark theme, and the
+tour's dark picture does not show them, so it is left out until the tour does. The solved picture (shot 6 in the file
+name) carries the caption "Solved", the same word as its own heading. The camera picture in shots 2 and 3 is the
+tour's drawn stand-in room, a grey wall with coloured rectangles. Regenerate them with
+`tools/store/make_screenshots.py` (the script's own header says how). Look at every picture before uploading: the
+tour is checked for being written and not blank, not for being right.
+
+## Header and search images
+
+Apple's *creative assets*, shown on iOS and iPadOS 27 and later. They are optional: without them the store shows
+the screenshots.
+
+| Where in App Store Connect | File | Size |
+| --- | --- | --- |
+| Product page header | `docs/store/creative/product-page-header.png` | 3840 × 1646 |
+| Search results | `docs/store/creative/search-results.png` | 3840 × 2560 |
+
+Neither has any words in it, so one of each serves every language. `tools/store/make_creative_assets.py` draws
+them and keeps what matters inside Apple's safe area. Look at them in App Store Connect's preview before
+submitting. The sizes and rules are Apple's
+[creative assets specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications/),
+read on 2026-12-10.
 
 ## Steps for the account holder
 
 1. **Merge the work for 1.0.0** into `develop`, then cut the release the usual way ([Cutting a release](releasing.md)).
    A real release uploads the iPhone build to TestFlight with the next build number.
-2. **Install that build from TestFlight and use it on a phone**: scan a real cube, follow a solve, open
-   Settings, About, Licences, and check the camera permission text. The camera and the 3D cube have had little
+2. **Install that build from TestFlight and use it on a phone and on an iPad**: scan a real cube, follow a solve,
+   turn the device, open Settings, About, Licences, and check the camera permission text. Apple reviews the iPad
+   too. The camera and the 3D cube have had little
    use on a phone so far ([the iPhone build](guide/iphone.md)).
 3. **Look at the email from Apple** about the upload. A line naming `ITMS-91053` (missing API declaration) means
    a category is missing from `packaging/ios/PrivacyInfo.xcprivacy`: add it with the reason Apple names, run the
    release again.
-4. **App Store Connect**, the app's page, **iOS App**, version 1.0.0: paste the text above, add the screenshots,
-   the support, marketing and privacy URLs, set the price to Free, answer the age rating and *App Privacy*, and
+4. **App Store Connect**, the app's page, **iOS App**, version 1.0.0: paste the text above, add both sets of screenshots
+   and the header and search images, the support, marketing and privacy URLs, set the price to Free, answer the age rating and *App Privacy*, and
    pick the TestFlight build.
 5. **Add the review notes** (above) and choose **Manually release this version**.
 6. **Submit for Review.** Apple's first answer usually comes within a day or two. If it is a rejection, the
