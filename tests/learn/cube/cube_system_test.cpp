@@ -322,10 +322,15 @@ TEST_CASE("the on-screen cube has a button for every turn, wherever there is roo
         INFO(place.what);
         app.resize(place.window);
         // macOS keeps a window inside its screen, and a build server's is too
-        // short for a phone. The computer's window still presses every button.
-        if (app.window().size() != place.window) {
+        // short for a phone. The sheet still comes up there and its buttons
+        // are pressed; only whether it keeps clear of the cube goes unchecked.
+        // Buttons under the cube would be off the bottom of the window.
+        const bool fits = app.window().size() == place.window;
+        if (!fits) {
             WARN(place.what << " does not fit on this screen");
-            continue;
+            if (!place.sheet) {
+                continue;
+            }
         }
         Host host(app, place.box);
         CHECK_FALSE(host.shown("learn.cube.turn.U1"));
@@ -334,7 +339,7 @@ TEST_CASE("the on-screen cube has a button for every turn, wherever there is roo
         REQUIRE(host.shown("learn.cube.turn.U1"));
         CHECK(host.shown("learn.cube.sheet") == place.sheet);
 
-        const QRectF window(QPointF(0, 0), QSizeF(place.window));
+        const QRectF window(QPointF(0, 0), QSizeF(app.window().size()));
         const QRectF whole = in_window(host.cube());
         if (place.sheet) {
             // All of it on the screen, and the cube and the words under it
@@ -343,7 +348,9 @@ TEST_CASE("the on-screen cube has a button for every turn, wherever there is roo
             INFO("the sheet is at " << sheet.x() << "," << sheet.y() << " " << sheet.width() << "x"
                                     << sheet.height());
             CHECK(window.contains(sheet));
-            CHECK_FALSE(sheet.intersects(whole));
+            if (fits) {
+                CHECK_FALSE(sheet.intersects(whole));
+            }
         }
         // Side by side, the same height.
         for (std::size_t i = 0; i + 1 < kButtons.size(); i += 2) {
