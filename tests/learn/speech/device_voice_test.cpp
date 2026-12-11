@@ -50,6 +50,11 @@ TEST_CASE("the device's own voice speaks, turned all the way down", "[learn][spe
     if (engine->state() == QTextToSpeech::Error) {
         SKIP("the engine cannot play here: " << engine->errorString().toStdString());
     }
+    // A build server can take the words, never say them and report nothing
+    // wrong (macOS's does). On somebody's own machine that is a fault.
+    if (!started && qEnvironmentVariableIsSet("CI")) {
+        SKIP("this build server never started to speak");
+    }
     REQUIRE(started);
     INFO("engine " << engine->engine().toStdString() << ", voice "
                    << engine->voice().name().toStdString());

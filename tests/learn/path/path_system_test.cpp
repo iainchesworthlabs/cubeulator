@@ -675,8 +675,10 @@ TEST_CASE("the keys turn the first lesson's cube from anywhere on it",
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
         App& app = at_turning(layout);
         static_cast<void>(cube::systest::take_qml_warnings());
-        // On a phone the cube is big enough to drag a finger across.
-        if (layout == Layout::narrow) {
+        // On a phone the cube is big enough to drag a finger across. Not asked
+        // where the screen cannot hold a phone's window: macOS keeps a window
+        // inside its screen, and a build server's is short.
+        if (layout == Layout::narrow && app.window().size() == cube::systest::kPhone) {
             CHECK(box_of(app, "learn.cube.area").width() >= 280);
         }
         const auto turn = [&](Qt::Key key, Qt::KeyboardModifiers modifiers = Qt::NoModifier) {
@@ -865,6 +867,12 @@ TEST_CASE("a lesson lays itself out for the room there is", "[system][learn][lay
         INFO(room.what);
         app.resize(room.size);
         app.pump(150);
+        // macOS keeps a window inside its screen, and a build server's is too
+        // short for some of these. There is nothing to hold the layout to.
+        if (app.window().size() != room.size) {
+            WARN(room.what << " does not fit on this screen");
+            continue;
+        }
         CHECK((app.find("lesson.path") != nullptr) == room.path);
         const QRectF stage = box_of(app, "lesson.stage");
         const QRectF words = box_of(app, "lesson.words");

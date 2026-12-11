@@ -115,10 +115,11 @@ foreach(shard RANGE 1 ${CUBE_SYSTEM_WALK_SHARDS})
                 --shard-count ${CUBE_SYSTEM_WALK_SHARDS} --shard-index ${shard_index}
         WORKING_DIRECTORY "$<TARGET_FILE_DIR:cube_system_tests>")
     # The timeout is a safety net sized for a slow runner, not a budget: the
-    # progress lines the run prints say where the time went.
+    # progress lines the run prints say where the time went. macOS's runner
+    # needs about 23 minutes for the last shard.
     set_tests_properties(${walk_test} PROPERTIES
         LABELS "system"
-        TIMEOUT 1200
+        TIMEOUT 2400
         ENVIRONMENT "CUBE_SYSTEM_TEST_OUT=${CUBE_SYSTEM_OUT}")
     list(APPEND cube_system_walk_tests ${walk_test})
 endforeach()
