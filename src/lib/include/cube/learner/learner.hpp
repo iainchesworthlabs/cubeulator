@@ -41,6 +41,8 @@ inline constexpr std::size_t kLearnerLimit = 24;
 struct Learner {
     std::uint32_t id = 0;
     std::uint8_t picture = 0;  // 0 to 11
+    // So that a designated initialiser may leave it out, which GCC otherwise rejects.
+    // NOLINTNEXTLINE(readability-redundant-member-init)
     std::string name{};        // may be empty; at most 20 characters
     std::uint32_t ticked = 0;  // one bit per LessonId
     LessonId last{};

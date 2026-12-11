@@ -126,6 +126,10 @@ inline constexpr std::size_t kLessonCount = 13;
 // patterns"; the Slide has a mirror image, hence seven).
 enum class Pattern : std::uint8_t { Lift, SlideRight, SlideLeft, Door, Fish, Chase, Twist };
 
+// The `{}` on members of the structs below is not redundant: it lets a
+// designated initialiser leave them out, which GCC otherwise rejects.
+// NOLINTBEGIN(readability-redundant-member-init)
+
 // How far a cube has got with a lesson.
 struct Report {
     enum class Verdict : std::uint8_t { Done, Nearly, EarlierBroken };
@@ -216,5 +220,7 @@ struct Goal {
     std::vector<std::size_t> facelets{};  // numbered as nxn::NCube numbers them
 };
 [[nodiscard]] Goal goal(LessonId lesson);
+
+// NOLINTEND(readability-redundant-member-init)
 
 }  // namespace cube::teach

@@ -16,6 +16,7 @@ namespace cube::teach::detail {
 struct Standing {
     // The first lesson, up to the one asked about, that is not made. Empty when
     // they all are.
+    // NOLINTNEXTLINE(readability-redundant-member-init): see teach.hpp
     std::optional<LessonId> undone{};
     int pieces_left = 0;
     // The next thing to do, in the frame of the cube that was asked about.

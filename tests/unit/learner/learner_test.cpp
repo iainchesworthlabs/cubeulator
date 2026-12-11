@@ -20,6 +20,8 @@ using cube::teach::write_learners;
 
 namespace {
 
+// A short constant string in a test: building it cannot fail in practice.
+// NOLINTNEXTLINE(bugprone-throwing-static-initialization)
 const std::string kHeader = "cubeulator-learners 1\n";
 
 // `text` repeated `times` times.
@@ -119,10 +121,10 @@ TEST_CASE("a name has twenty characters, however many bytes they take", "[learne
 }
 
 TEST_CASE("a name is tidied before it is kept", "[learner]") {
-    CHECK(tidy_name("") == "");
+    CHECK(tidy_name("").empty());
     CHECK(tidy_name("Sam") == "Sam");
     CHECK(tidy_name("  Sam Lee  ") == "Sam Lee");
-    CHECK(tidy_name("   ") == "");
+    CHECK(tidy_name("   ").empty());
     // Control characters and bytes that are no character go.
     CHECK(tidy_name("S\ta\nm\x7f") == "Sam");
     CHECK(tidy_name("S\xff"
