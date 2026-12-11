@@ -57,10 +57,12 @@ which was advisory, the fragment check inside `Policy` blocks, as `CI Status` do
 
 ### CodeQL
 
-`codeql.yml` builds the library and its tests, not the Qt app, and configures that build with
-`CMAKE_CXX_SCAN_FOR_MODULES=OFF`. With the scan on, CMake compiles with GCC's `-fmodules-ts`, and CodeQL's extractor
-skips every file compiled with it: the run passes having read none of the C++. The `CodeQL scanned N out of M C++ files`
-line in the analysis step's log says how much it read. A run without that line, or with a small N, is not an analysis.
+`codeql.yml` builds the library, the Qt app and their tests on Linux; CodeQL reads only what that build compiles, so
+code for the other platforms is not analysed. It configures the build with `CMAKE_CXX_SCAN_FOR_MODULES=OFF`: with the
+scan on, CMake compiles with GCC's `-fmodules-ts`, and CodeQL's extractor skips every file compiled with it, so the
+run passes having read none of the C++. The `CodeQL scanned N out of M C++ files` line in the analysis step's log says
+how much it read. Only a run on `develop` or `main` prints it; a pull request's run also reports alerts on changed
+lines alone.
 
 ### Documentation-only changes
 
@@ -694,8 +696,8 @@ the latest?":
 
 - **Qt** — `ci/install-qt.sh`, `ci/install-qt.ps1`, and the `version:` of every
   `jurplel/install-qt-action` step: three in `ci.yml` (desktop, Android and the
-  system tests), the build job in `release.yml`, and the WebAssembly one in
-  `.github/actions/web-build/action.yml`.
+  system tests), the build job in `release.yml`, the one in `codeql.yml`, and the
+  WebAssembly one in `.github/actions/web-build/action.yml`.
 - **Android NDK / SDK / JDK** — the `sdkmanager --install` lines and
   `JAVA_HOME` in the `android-build` job. Qt pins the NDK it was built with;
   follow Qt's *Qt for Android* page, not the newest NDK.
