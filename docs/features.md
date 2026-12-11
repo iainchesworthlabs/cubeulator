@@ -41,7 +41,7 @@ description: "What Cubeulator does: reads a cube with the camera, solves it thre
 <h2>Yours, on your device</h2>
 <ul class="icl-points">
 <li><h3>Past solves</h3><p>If you leave a solve before the end, it continues from the turn that it reached. The list is a file on your device. It keeps the newest 100 solves and never holds a picture. You can turn it off. <a href="../guide/history/">Past solves</a></p></li>
-<li><h3>Nine languages</h3><p>English, Deutsch, Fran&ccedil;ais, Espa&ntilde;ol, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish. The app mirrors the layout for the last three, and every screen has a translation. English came first. The translation of the other eight languages used machine help. If a line does not read well to you, tell us. <a href="../guide/settings/#language">Language settings</a></p></li>
+<li><h3>Nine languages</h3><p>English, Deutsch, Fran&ccedil;ais, Espa&ntilde;ol, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish. The app mirrors the layout for the last three. Every screen has a translation, except the screens of Learn, which are in English for now. English came first. The translation of the other eight languages used machine help. If a line does not read well to you, tell us. <a href="../guide/settings/#language">Language settings</a></p></li>
 <li><h3>Light, dark and three cube looks</h3><p>The app can use the setting of your device, or you can choose. The 3D cube can have one of three looks: <em>Physically-Based Realism</em>, <em>Instructional Glow</em> or <em>Borderlands Cel-Shading</em>.</p></li>
 <li><h3>No account, no upload</h3><p>The app has no telemetry, no crash upload and no update check. <a href="../privacy/">Privacy</a></p></li>
 </ul>

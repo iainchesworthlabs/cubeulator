@@ -3,13 +3,35 @@ template: marketing.html
 layout: prose
 title: What's new
 title_tag: "What's new in Cubeulator"
-description: "What each Cubeulator version changed. The latest is 1.0.0-rc.1, the release candidate for 1.0."
+description: "What each Cubeulator version changed. The latest is 1.0.0-rc.2, a release candidate for 1.0."
 ---
 # What's new
 
-The latest version is **1.0.0-rc.1** of 25 November 2026. It is the release candidate for 1.0. Download it from the
+The latest version is **1.0.0-rc.2** of 11 December 2026. It is a release candidate for 1.0. Download it from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
 [changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md) is the full record, with every change.
+
+## 1.0.0-rc.2 (11 December 2026)
+
+This is the second release candidate for 1.0. It adds Learn.
+
+- **Learn to solve the cube yourself.** The new **Learn** button on the start screen teaches the 3x3 and the 2x2, one
+  step at a time. Each lesson shows you the goal, and the camera checks your cube. If you cannot find the next turn, the
+  app gives you help a little at a time. The app can read the lessons aloud. On an iPad or a computer, each person can
+  have a picture card. Learn is in English for now.
+- **Cubeulator runs on the iPad,** upright or sideways.
+- **The words follow the text size of your iPhone or iPad.** The screens of Learn do not do this yet.
+- **VoiceOver works as it does in other iPhone apps.** A two-finger scrub goes back. A two-finger double tap makes the
+  next turn of a solve.
+- **You can leave a solve before the end.** Press the cross at the top of the solve screen. If you made a turn and
+  history is on, **History** continues the solve later.
+- **The scan reads a partly solved cube better.** It tells apart two sides that look almost the same. A change of light
+  no longer makes it count one side two times.
+- **More 2x2 scans finish after the six sides.**
+- **Text and buttons are easier to read.** This includes the buttons over the camera picture and the buttons that are
+  switched off.
+- **In a browser, the Back button goes back one screen.**
+- **The app icon has a blue side and a green side.**
 
 ## 1.0.0-rc.1 (25 November 2026)
 

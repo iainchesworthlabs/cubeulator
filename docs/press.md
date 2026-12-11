@@ -20,7 +20,7 @@ Cubeulator reads the cube, solves it and shows you the turns, one at a time, on 
 | Cube sizes | 3×3 by camera. 2×2 to 5×5 by camera, by typed scramble or by typed colours |
 | Methods | Beginner, about 100 turns. Intermediate, about 50 turns. Advanced, about 20 turns |
 | Runs on | Windows 10 and later. macOS 14.4 and later on Apple silicon. Linux: Debian, Ubuntu and Fedora. A web browser. An iPhone app is on TestFlight for invited testers |
-| Version | 1.0.0-rc.1 of 25 November 2026. It is the release candidate for 1.0 |
+| Version | 1.0.0-rc.2 of 11 December 2026. It is a release candidate for 1.0 |
 | Price | Free |
 | Licence | GNU General Public License. The source is version 3 or later. The binaries are version 3 |
 | Privacy | The device reads the camera picture and does not save it. No account, no telemetry, no update check |
