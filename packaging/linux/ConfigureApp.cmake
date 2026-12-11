@@ -40,8 +40,13 @@ install(CODE "
 cube_install_desktop_executable(${target} "${_bindir}")
 
 # Qt's runtime, plugins and the QML modules the app imports: the libraries and
-# plugins are copied beside the executable.
-cube_deploy_qt_on_install(${target})
+# plugins are copied beside the executable. Not Qt Multimedia's media backends
+# (read aloud needs only the library), nor two of Qt's speech engines: the one
+# that says nothing, and Flite's, whose library the package does not ask for.
+# The voice is speech-dispatcher's.
+cube_deploy_qt_on_install(${target}
+    EXCLUDE_PLUGIN_TYPES multimedia
+    EXCLUDE_PLUGINS qtexttospeech_mock qtexttospeech_flite)
 
 # Two things Qt's deployment script does not do the way a package needs.
 #

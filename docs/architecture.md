@@ -6,13 +6,16 @@
 src/
   lib/            cube:: — GUI-free core: solver (3x3), nxn (the other sizes),
                   vision, diagnostics, profile, graphics (the choice of
-                  graphics API); i18n is a placeholder
+                  graphics API), teach and learner (teaching mode's engine and
+                  its records of who is learning); i18n is a placeholder
     variants/       the headers CMake chooses between: cube/profiling.hpp
                     (Tracy on, Tracy off, or the in-process recorder) and the
                     reader's channel kernels (simd-generic, simd-vector128)
     fuzz/           the fuzz harnesses, with their seeds and regressions
   app/
     qt/            Qt 6 Quick/QML shell, shared by every platform
+      learn/        teaching mode's screens and controllers, a folder per part,
+                    each listing its own files (design/teaching/plan.md)
     desktop/        the shell's start-up manners (window geometry, keep-awake,
                     process identity, the graphics-API guard)
     i18n/           the language list and the translation catalogues
@@ -26,6 +29,7 @@ tests/
   system/         draws the real app in a window
   perf/           budgets on the solver and the reader
   i18n/
+  learn/          teaching mode's app tests, a folder per part
   platform/       test cases only one OS can run
   web/            Playwright tests of the browser build
 tools/            cube_scan, cube_solve_bench, cube_nxn_bench, the table

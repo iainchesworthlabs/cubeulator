@@ -97,8 +97,8 @@ test.describe('a keyboard', () => {
   };
 
   test('reaches the controls of the launch screen with Tab, in order, and comes round', async ({ app }) => {
-    const order = ['launch.startScan', 'launch.other', 'launch.solveHistory', 'launch.language',
-      'launch.settings'];
+    const order = ['launch.startScan', 'launch.learn', 'launch.other', 'launch.solveHistory',
+      'launch.language', 'launch.settings'];
     for (const name of order) {
       await app.key('Tab');
       await expect.poll(() => focusedControl(app)).toBe(name);
@@ -110,7 +110,7 @@ test.describe('a keyboard', () => {
   });
 
   test('presses the control it is on with Enter, and Escape goes back', async ({ app }) => {
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       await app.key('Tab');
     }
     await expect.poll(() => focusedControl(app)).toBe('launch.settings');

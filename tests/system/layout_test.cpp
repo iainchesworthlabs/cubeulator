@@ -37,7 +37,8 @@ struct Screen {
 constexpr Screen kScreens[] = {
     {"launch", false},   {"permission", false}, {"scan", false},     {"solve", true},
     {"settings", false}, {"history", false},    {"complete", false}, {"solution", true},
-    {"about", false},    {"licences", false},
+    {"about", false},    {"licences", false},   {"learners", false}, {"learn", false},
+    {"lesson", false},
 };
 
 // Puts `screen` up the way the tests that cannot walk to it do.
@@ -100,7 +101,8 @@ TEST_CASE("only one layout's controls are on show at a time", "[system][layout]"
         App& app = App::fresh();
         app.resize(layout == Layout::wide ? cube::systest::kDesktop : cube::systest::kPhone);
 
-        for (const char* name : {"launch.startScan", "launch.settings", "launch.language"}) {
+        for (const char* name :
+             {"launch.startScan", "launch.learn", "launch.settings", "launch.language"}) {
             INFO("control " << name);
             const auto all = app.find_all(name);
             CHECK(all.size() == 2);

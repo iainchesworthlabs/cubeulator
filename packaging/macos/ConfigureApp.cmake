@@ -51,6 +51,23 @@ install(CODE "
     file(REMOVE_RECURSE \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/Cubeulator.app/Contents/PlugIns/qmltooling\")
 ")
 
+# Nor Qt Multimedia's media backends and the FFmpeg libraries they bring (read
+# aloud needs only the Qt Multimedia library), nor Qt's pretend voice.
+install(CODE "
+    set(_contents \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/Cubeulator.app/Contents\")
+    file(REMOVE_RECURSE \"\${_contents}/PlugIns/multimedia\")
+    file(REMOVE \"\${_contents}/PlugIns/texttospeech/libqtexttospeech_mock.dylib\")
+    file(GLOB _ffmpeg
+        \"\${_contents}/Frameworks/libavcodec*.dylib\"
+        \"\${_contents}/Frameworks/libavformat*.dylib\"
+        \"\${_contents}/Frameworks/libavutil*.dylib\"
+        \"\${_contents}/Frameworks/libswresample*.dylib\"
+        \"\${_contents}/Frameworks/libswscale*.dylib\")
+    if(_ffmpeg)
+        file(REMOVE \${_ffmpeg})
+    endif()
+")
+
 # Sign the bundle after Qt has been deployed into it. Apple Silicon kills a
 # process whose code carries no signature at all, so an ad-hoc one ("-") is the
 # floor and the unsigned build still opens (from the Finder's right-click >

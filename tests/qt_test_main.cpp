@@ -7,8 +7,24 @@
 #include <catch2/catch_session.hpp>
 
 #include <QCoreApplication>
+#include <QSettings>
+#include <QTemporaryDir>
+#include <QtGlobal>
 
 int main(int argc, char* argv[]) {
+    // What the controllers keep goes in directories of this process's own, not in
+    // the developer's: settings, and the app's data folder, where teaching mode's
+    // learners are kept as soon as one is changed.
+    QCoreApplication::setOrganizationName("Cubeulator");
+    QCoreApplication::setApplicationName("Cubeulator-controller-tests");
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    const QTemporaryDir settings_dir;
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, settings_dir.path());
+    const QTemporaryDir data_dir;
+    if (!qEnvironmentVariableIsSet("CUBEULATOR_DATA_DIR")) {
+        qputenv("CUBEULATOR_DATA_DIR", data_dir.path().toLocal8Bit());
+    }
+
     QCoreApplication app(argc, argv);
     return Catch::Session().run(argc, argv);
 }

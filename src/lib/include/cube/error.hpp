@@ -34,6 +34,9 @@ enum class CubeError : std::uint8_t {
 
     // i18n
     locale_resource_not_found,
+
+    // Teaching mode
+    invalid_learner_records,
 };
 
 [[nodiscard]] constexpr std::string_view to_string(CubeError error) noexcept {
@@ -66,6 +69,8 @@ enum class CubeError : std::uint8_t {
             return "inference failed to produce a result";
         case CubeError::locale_resource_not_found:
             return "a locale resource file could not be found";
+        case CubeError::invalid_learner_records:
+            return "the saved learner records are not in a form that can be read";
     }
     return "unknown error";
 }

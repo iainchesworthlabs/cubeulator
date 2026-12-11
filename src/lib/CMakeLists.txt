@@ -101,6 +101,11 @@ target_sources(cube_lib
         src/profile/session.cpp
         src/i18n/i18n.cpp)
 
+# Teaching mode (docs/design/teaching/plan.md): the engine and the learner
+# records, each listing its own sources.
+include("${CMAKE_CURRENT_SOURCE_DIR}/src/teach/files.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/src/learner/files.cmake")
+
 # What a process with no profiling switch does (cube/profile/session.hpp) is a
 # build-configuration fact, so it reaches session.cpp as a compile definition
 # computed by CMake (cmake/Tracy.cmake) and not as an #ifdef on NDEBUG.

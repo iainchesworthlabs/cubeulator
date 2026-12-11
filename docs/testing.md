@@ -317,10 +317,15 @@ somewhere to draw. CI runs it in its own Linux job (`System tests (Linux, Xvfb
 Windows and macOS build legs run `<preset>-system` as a step of their own,
 which fails the leg (since 2026-10-21; it reported without blocking while it
 was found out whether Qt Quick 3D renders on those runners, and two real
-faults hid behind that). Times on those runners, from the last forty runs:
-Windows' longest shard is about 160 s and macOS's is `system.walk.5of5` at
-about 640 s, against a 1200 s timeout per test (1.9x of headroom on macOS, 7x
-on Windows); the whole macOS step is about 28 minutes.
+faults hid behind that). Times on those runners with the teaching screens in
+(2026-12-11): the longest shard is `system.walk.5of5`, about 450 s on Windows
+and about 23 minutes on macOS, against a 2400 s timeout for each shard; the
+whole macOS step is about an hour.
+
+macOS keeps a window inside its screen, and the runner's screen is shorter than
+a phone held upright. A case that holds a layout to a window of an exact size
+leaves that size out where the window does not take it; Linux and Windows hold
+all of them.
 
 ### How it works
 
@@ -421,7 +426,7 @@ case was slow, so the walk is cut into
 **shards** - Catch2's `--shard-count`/`--shard-index` split the
 declaration-order list into contiguous runs, `CUBE_SYSTEM_WALK_SHARDS` of them
 (5). Every case is in exactly one, a case added tomorrow is in one without
-being told, and each shard's `TIMEOUT` (1200 s) is a safety net, not a budget.
+being told, and each shard's `TIMEOUT` (2400 s) is a safety net, not a budget.
 Cases are independent - each begins with `App::fresh()` - so a shard needs
 nothing from the one before.
 
@@ -1027,6 +1032,7 @@ This is the list, and it is the list the [security policy](SECURITY.md) names
 | `fuzz_recording_index` | `read_index` and `parse_index_line`: a recording's `index.csv` | |
 | `fuzz_manifest` | `read_manifest`: a recording's `manifest.json` | |
 | `fuzz_frame` | `read_side` and `read_corner`: a camera frame up to 128 × 128 and any size of cube | |
+| `fuzz_learners` | `read_learners`: teaching mode's records of who is learning | records that read write as text that reads back and writes the same |
 
 The harnesses are not built for the browser: they read their seeds from the host's
 directories, which a WebAssembly program under Node does not see (the

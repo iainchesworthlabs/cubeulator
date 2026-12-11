@@ -13,6 +13,11 @@
   from the app's catalogues (iOS reads them in the language of the device),
   and CFBundleLocalizations lists those languages.
 
+  NSMicrophoneUsageDescription (`permission.system.microphone`) is there
+  because reading lessons aloud links Qt Multimedia, whose code can record, and
+  the App Store can refuse such an upload without the key. The app never asks
+  for the microphone, so nobody is shown the text.
+
   CFBundleShortVersionString is the plain X.Y.Z (iOS accepts no label), and
   CFBundleVersion is the build number: the workflow passes its run number, so
   that two builds of one version differ.
@@ -53,6 +58,8 @@
     <string>public.app-category.utilities</string>
     <key>NSCameraUsageDescription</key>
     <string>@CUBEULATOR_CAMERA_USAGE_DESCRIPTION@</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>@CUBEULATOR_MICROPHONE_USAGE_DESCRIPTION@</string>
     <key>NSHumanReadableCopyright</key>
     <string>@CUBEULATOR_COPYRIGHT@</string>
     <key>ITSAppUsesNonExemptEncryption</key>

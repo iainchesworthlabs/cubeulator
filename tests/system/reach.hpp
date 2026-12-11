@@ -50,6 +50,13 @@ struct StateDef {
 
 [[nodiscard]] const std::vector<ScreenDef>& screen_inventory();
 [[nodiscard]] const std::vector<StateDef>& state_inventory();
+// Adds screens and states to the two inventories from a file of its own, so that
+// work going on side by side does not share one list (tests/learn/*/*_reach.cpp).
+// Made at namespace scope; the inventories read what has been added when they
+// are first asked for.
+struct MoreReach {
+    MoreReach(std::vector<ScreenDef> screens, std::vector<StateDef> states);
+};
 // .qml files in the Cubeulator module that no route instantiates, with why.
 // A screen file that is in neither list fails the reach check.
 [[nodiscard]] const std::map<QString, QString>& dead_screen_files();

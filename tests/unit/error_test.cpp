@@ -34,6 +34,8 @@ TEST_CASE("to_string covers every CubeError value", "[error]") {
     REQUIRE(cube::to_string(CubeError::inference_failed) == "inference failed to produce a result");
     REQUIRE(cube::to_string(CubeError::locale_resource_not_found) ==
             "a locale resource file could not be found");
+    REQUIRE(cube::to_string(CubeError::invalid_learner_records) ==
+            "the saved learner records are not in a form that can be read");
 }
 
 TEST_CASE("Result<T> composes with std::expected's monadic operations", "[error]") {

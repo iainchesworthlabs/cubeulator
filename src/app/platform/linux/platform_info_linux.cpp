@@ -22,6 +22,8 @@ PlatformInfo current() {
                 "Source Han Sans SC",
                 "WenQuanYi Micro Hei",
             },
+        // A computer at home is usually shared.
+        .device_kind = DeviceKind::family,
     };
 }
 

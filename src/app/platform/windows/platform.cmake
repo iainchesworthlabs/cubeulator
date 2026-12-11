@@ -49,6 +49,10 @@ set(CUBEULATOR_PLATFORM_SOURCES
     platform/windows/platform_info_windows.cpp
     platform/detail/vulkan_probe.cpp)
 
+# Read aloud speaks through Qt TextToSpeech (qt/learn/speech/files.cmake), so
+# the platform has no speech code of its own.
+set(CUBEULATOR_PLATFORM_SPEECH_SOURCES "")
+
 # The Direct3D 11 Tracy GPU backend, built into cube::lib when Tracy is on.
 set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/windows/tracy_gpu_d3d11_windows.cpp)
 
@@ -99,9 +103,15 @@ function(cube_platform_deploy_qt_runtime target qml_dir)
         NAMES windeployqt6 windeployqt
         HINTS "${Qt6_DIR}/../../../bin")
     if(CUBEULATOR_WINDEPLOYQT_EXECUTABLE)
+        # Qt Multimedia is here for read aloud, which needs the library and
+        # none of its media backends, and Qt's pretend voice is no voice.
+        # packaging/windows/ConfigureApp.cmake leaves the same things out.
         add_custom_command(TARGET ${target} POST_BUILD
             COMMAND "${CUBEULATOR_WINDEPLOYQT_EXECUTABLE}"
                 --qmldir "${qml_dir}"
+                --skip-plugin-types multimedia
+                --no-ffmpeg
+                --exclude-plugins qtexttospeech_mock
                 "$<TARGET_FILE:${target}>"
             COMMENT "windeployqt: copying Qt runtime next to $<TARGET_FILE_NAME:${target}>")
     else()

@@ -27,6 +27,12 @@ desktops is small:
   reloads the page once. A host that sends the headers itself needs none of
   it, and the worker steps aside. Its scope is the `/app/` directory: nothing
   else on this site is touched.
+- **The browser's Back button** goes back a screen, as a phone's does
+  (`back_web.cpp`, `back_web.js`). The page keeps one history entry of its own
+  from the first press, and Back sends the app the same key Android's back
+  does. On Home there is nowhere to go back to, so the browser leaves the page.
+- **Reading aloud** uses the browser's own speech (`speech_web.cpp`), and the
+  settings are written as the page is put away (`settings_web.cpp`).
 - **Nothing else** is platform code: the solver, the vision pipeline and the
   QML are the shared ones.
 

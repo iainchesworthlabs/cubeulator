@@ -13,14 +13,15 @@ include(DesktopPackaging)
 
 # --- the bundle and its Info.plist --------------------------------------------
 cube_string_from_inventory("permission.system.camera" CUBEULATOR_CAMERA_USAGE_DESCRIPTION)
+cube_string_from_inventory("permission.system.microphone" CUBEULATOR_MICROPHONE_USAGE_DESCRIPTION)
 set(CUBEULATOR_BUNDLE_ID "${CUBEULATOR_APP_ID}")
 set(CUBEULATOR_BUNDLE_NAME "${CUBEULATOR_APP_DISPLAY_NAME}")
 set(CUBEULATOR_BUNDLE_EXECUTABLE "${CUBEULATOR_APP_DISPLAY_NAME}")
 # iOS takes X.Y.Z only; the pre-release label stays in the file name of the IPA.
 set(CUBEULATOR_BUNDLE_SHORT_VERSION "${PROJECT_VERSION}")
 set(CUBEULATOR_BUNDLE_BUILD "${CUBEULATOR_IOS_BUILD_NUMBER}")
-# The camera text in each language the app has it in, for the system's own prompt:
-# <language>.lproj/InfoPlist.strings, written at configure time like the assets.
+# The prompt texts in each language the app has them in, for the system's own
+# prompts: <language>.lproj/InfoPlist.strings, written at configure time like the assets.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(_lproj_dir "${CMAKE_BINARY_DIR}/packaging/ios/lproj")
 execute_process(

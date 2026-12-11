@@ -133,3 +133,9 @@ name.
   before the lattice, where reflections bridge stickers into one blob. The
   recordings are all downscaled to 640, so tune above a 3x3 only at the reader's
   width, and label them first: none has a truth to score against.
+
+- [2026-12-10: should teaching mode's "Check my cube" ask for only the sides a
+  lesson needs?](2026-12-10-teach-partial-check.md) - no, scan all six: a 3x3
+  check needs four or five sides to be sure anyway, and colours learned in one
+  recording read only 56% of another's sides right. Also found: the scan can
+  never finish a solved 2x2. `cube_teach_partial_check` repeats it.

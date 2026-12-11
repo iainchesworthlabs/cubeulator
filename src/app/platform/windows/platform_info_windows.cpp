@@ -23,6 +23,8 @@ PlatformInfo current() {
         .software_graphics_api = "d3d11",
         .japanese_faces = {"Yu Gothic UI", "Meiryo UI", "MS UI Gothic"},
         .chinese_faces = {"Microsoft YaHei UI", "Microsoft YaHei"},
+        // A computer at home is usually shared.
+        .device_kind = DeviceKind::family,
     };
 }
 

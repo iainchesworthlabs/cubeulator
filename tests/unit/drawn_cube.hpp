@@ -192,6 +192,18 @@ struct Drawing {
     return drawing;
 }
 
+// A cube whose orange is as dark as its red. Their hues still tell them apart, but not
+// surely enough for a 2x2's mirror images to be left out (vision::AssemblyPath), so a 2x2
+// whose sides fit several ways stays open under it.
+[[nodiscard]] inline Drawing dark_orange_drawing() {
+    Drawing drawing;
+    drawing.paint = [](solver::Color colour) {
+        return colour == solver::Color::Orange ? cv::Scalar(10, 75, 175)
+                                               : cube::test::paint(colour);
+    };
+    return drawing;
+}
+
 // The wordmark of Drawing::logo_on_centre: four squares stepping along the
 // sticker's diagonal.
 inline void draw_logo(cv::Mat& frame, const Pose& pose, float column, float row,

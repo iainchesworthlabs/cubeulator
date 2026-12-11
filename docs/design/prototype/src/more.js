@@ -320,3 +320,52 @@ Object.assign(actions, {
   permAllow() { P.d.camAllowed = true; P.d.permRefused = false; const prev = P.stack[P.stack.length - 1]; if (prev && prev.screen === 'settings') return popBack(); go('scan', 'starting', {push: false}); },
   permDeny() { P.d.permRefused = true; P.state = 'refused'; render(); }
 });
+
+// ---- learn (teaching mode) ---------------------------------------------------------------------------
+// Plain pages with the real words, until the teaching screens are designed here.
+const learnPage = (title, parts) => `<div class="screen">${topbar(title)}<div class="page" data-scroll="learn"><div class="col prose">${parts.join('')}</div></div></div>`;
+const words = text => `<p>${text}</p>`;
+const onward = (label, to) => btn(label, 'go', {cls: 'block', arg: to, trail: 'chev-r'});
+const first = (state, screenState) => (state === 'default' ? screenState : undefined);
+screens.learners = {
+  enter(st) { return first(st, 'cards'); },
+  render() { return learnPage(t('learn.cards.title'), [onward(t('common.carryOn'), 'learn')]); }
+};
+screens.learn = {
+  enter(st) { return first(st, 'path'); },
+  render() {
+    const lessons = ['meet3', 'daisy', 'whiteCross', 'whiteCorners', 'middleLayer', 'yellowCross', 'matchEdges', 'placeCorners3', 'twistCorners3'];
+    return learnPage(t('learn.path.title'), [`<div class="rows">${lessons.map(k => row(t('learn.lesson.' + k + '.title'), 'go', 'lesson')).join('')}</div>`]);
+  }
+};
+screens.lesson = {
+  enter(st) { return first(st, 'default'); },
+  render() {
+    const steps = [1, 2, 3, 4, 5].map(i => `<li>${t('learn.lesson.daisy.' + 'step' + i)}</li>`).join('');
+    return learnPage(t('learn.lesson.daisy.title'), [words(t('learn.lesson.daisy.make')), `<ol>${steps}</ol>`,
+      onward(t('learn.check.title'), 'check'), onward(t('common.help'), 'hint'), onward(t('learn.drill.title'), 'drill')]);
+  }
+};
+screens.check = {
+  enter(st) { return first(st, 'looking'); },
+  render(st) {
+    const said = {done: t('learn.check.done.whiteCross'), nearly: t('learn.check.nearly.corners'), 'earlier-broke': t('learn.check.earlierBroken'), unseen: t('learn.check.unseen')}[st];
+    return learnPage(t('learn.check.title'), [said ? words(said) : '']);
+  }
+};
+screens.hint = {
+  enter(st) { return first(st, 'which-piece'); },
+  render(st) {
+    if (st === 'show-me') return learnPage(t('learn.help.showMe'), [words(t('learn.help.showMe.body'))]);
+    const said = st === 'idea' ? t('learn.lesson.daisy.hintIdea') : t('learn.lesson.daisy.hintPiece');
+    return learnPage(t('common.help'), [words(said), onward(st === 'idea' ? t('learn.help.showMe') : t('common.help'), st === 'idea' ? 'hint.show-me' : 'hint.idea')]);
+  }
+};
+screens.drill = {
+  enter(st) { return first(st, 'on-screen'); },
+  render() { return learnPage(t('learn.drill.title'), []); }
+};
+screens.comeback = {
+  enter(st) { return first(st, 'offer'); },
+  render() { return learnPage(t('learn.lesson.daisy.title'), [words(t('learn.course.hold'))]); }
+};

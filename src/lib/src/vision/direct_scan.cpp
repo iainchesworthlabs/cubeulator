@@ -18,6 +18,7 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <numbers>
 #include <tuple>
 #include <utility>
 
@@ -1713,6 +1714,106 @@ void rename_into_standard_scheme(std::vector<nxn::NCube>& candidates, SessionCol
     trace.scheme_fix = repair->fix;
 }
 
+// Whether `cube` wears a standard cube's scheme under the names it has: the only kind a
+// person can be holding (see SchemeRepair).
+[[nodiscard]] bool is_real(const nxn::NCube& cube) {
+    return std::ranges::any_of(nxn::standard_renamings(cube), keeps_names);
+}
+
+// Whether `cube` is `other` held some way up.
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters): either way round is the same question
+[[nodiscard]] bool is_turned(const nxn::NCube& cube, const nxn::NCube& other) {
+    const nxn::Geometry& geometry = other.geometry();
+    for (std::size_t rotation = 0; rotation < geometry.rotations().size(); ++rotation) {
+        nxn::NCube held = other;
+        held.apply(geometry.rotation_permutation(rotation));
+        if (held == cube) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// What a 2x2's colours have to measure, one against another, for their names to be sure (see
+// names_are_sure). The margins are about half of the least measured under the lamps this
+// has been recorded in, where red and orange are the closest: 10 to 13 apart in lightness and 4
+// to 9 degrees in hue.
+constexpr float kSureOrangeLighterThanRed = 5.0F;
+constexpr float kSureOrangeHueOverRed = 2.0F;
+constexpr float kSureYellowHueOverOrange = 8.0F;
+constexpr float kSureYellowChromaOverWhite = 10.0F;
+constexpr float kSureGreenYellowerThanBlue = 10.0F;
+// And the least confidence any sticker may have in its colour: at a half it is twice as
+// far from the next colour as from its own.
+constexpr float kSureSticker = 0.5F;
+
+// Whether a 2x2's colour names can be relied on to say which arrangements of its sides are
+// mirror images of cubes.
+//
+// Which colour got which name is the one thing six sides with no centres cannot check. A
+// cube whose red and orange were named the wrong way round is, under those names, a mirror
+// image; where its sides also fit another arrangement, that one passes for the real cube.
+// So the colours are asked to measure the way their names say, in ways a lamp does not
+// change - it tints all six together, and the orange stays lighter and yellower than the
+// red, the yellow yellower than the orange and stronger than the white, the green yellower
+// than the blue - and no sticker may sit near enough to a second colour to have been that
+// one.
+[[nodiscard]] bool names_are_sure(const NamedFaces& named, const SessionColours& colours) {
+    const auto of = [&colours](solver::Color colour) -> const cv::Vec3f& {
+        return colours.at(static_cast<std::size_t>(colour));
+    };
+    const auto hue = [&of](solver::Color colour) {
+        return std::atan2(of(colour)(2), of(colour)(1)) * 180.0F / std::numbers::pi_v<float>;
+    };
+    const auto chroma = [&of](solver::Color colour) {
+        return std::hypot(of(colour)(1), of(colour)(2));
+    };
+    using enum solver::Color;
+    return of(Orange)(0) - of(Red)(0) >= kSureOrangeLighterThanRed &&
+           hue(Orange) - hue(Red) >= kSureOrangeHueOverRed &&
+           hue(Yellow) - hue(Orange) >= kSureYellowHueOverOrange &&
+           chroma(Yellow) - chroma(White) >= kSureYellowChromaOverWhite &&
+           of(Green)(2) - of(Blue)(2) >= kSureGreenYellowerThanBlue &&
+           std::ranges::all_of(named, [](const std::vector<model::Facelet>& side) {
+               return std::ranges::all_of(side, [](const model::Facelet& facelet) {
+                   return facelet.confidence >= kSureSticker;
+               });
+           });
+}
+
+// Leaves of `candidates` the real cubes, each once however many ways up it is among them:
+// a side that looks the same turned (all one colour, say) lets the others be laid round it
+// several ways, and those are one cube, which no further view could split. All are left as
+// they are when none is real.
+void keep_real_cubes(std::vector<nxn::NCube>& candidates) {
+    std::vector<nxn::NCube> real;
+    for (const nxn::NCube& candidate : candidates) {
+        if (is_real(candidate) && std::ranges::none_of(real, [&](const nxn::NCube& kept) {
+                return is_turned(candidate, kept);
+            })) {
+            real.push_back(candidate);
+        }
+    }
+    if (!real.empty()) {
+        candidates = std::move(real);
+    }
+}
+
+// What an even size needs, having no centres to pin its colour names: its cubes renamed
+// into a standard cube's scheme where they are in none (rename_into_standard_scheme).
+//
+// And a 2x2, whose sides often fit mirror images of cubes as well, which no cube in a hand
+// is, has those left out: where the names are sure and did not have to be changed, and not
+// where there are more cubes than were listed.
+void settle_without_centres(std::vector<nxn::NCube>& candidates, const NamedFaces& named,
+                            SessionColours& colours, AssemblyTrace& trace, int size) {
+    rename_into_standard_scheme(candidates, colours, trace);
+    if (size == 2 && !trace.scheme_fix.has_value() && candidates.size() <= kMaxCandidates &&
+        names_are_sure(named, colours)) {
+        keep_real_cubes(candidates);
+    }
+}
+
 // The cube of any size that trading the names of the two closest-looking
 // centres makes, when any trade does: the 3x3's repair (see
 // assemble_with_closest_exchange) for a size the 3x3 assembly cannot read.
@@ -1739,7 +1840,7 @@ void rename_into_standard_scheme(std::vector<nxn::NCube>& candidates, SessionCol
     // An odd size's centres pin the names, so a naming that is wrong makes no cube and is
     // repaired below. An even size's cannot, and a wrong one makes a cube all the same.
     if (size % 2 == 0) {
-        rename_into_standard_scheme(candidates, colours, trace);
+        settle_without_centres(candidates, named, colours, trace, size);
     }
     if (candidates.size() == 1) {
         trace.path = AssemblyPath::single_candidate;
@@ -2897,6 +2998,9 @@ ScanDiagnosis SideScan::judge(const std::array<CapturedFace, 6>& faces) const {
     }
     const NamedFaces& named = naming->faces;
     const auto names = names_of(named);
+    // A 2x2's answer rests on this too, and one sticker's median settling can change it
+    // without moving any colour as far as kRejudgeLabDistance.
+    const bool sure = size_ == 2 && names_are_sure(named, colours_of(named, faces));
 
     // The assembly that failed is the answer again when what it rested on is as
     // it was. Where no cube can be made that is the names alone: assembling,
@@ -2906,8 +3010,9 @@ ScanDiagnosis SideScan::judge(const std::array<CapturedFace, 6>& faces) const {
     // cube about adds a corner read a frame.
     if (failed_.has_value() && failed_->names == names) {
         const bool several = failed_->trace.candidates > 1;
-        if (!several || (failed_->corner_revision == corner_revision_ &&
-                         !colours_moved(colours_of(named, faces), failed_->colours))) {
+        if (!several ||
+            (failed_->corner_revision == corner_revision_ && failed_->names_sure == sure &&
+             !colours_moved(colours_of(named, faces), failed_->colours))) {
             judged.assembly = failed_->trace;
             // What the trace says it was given, as of now.
             judged.assembly->corner_reads = corners_.size();
@@ -2931,6 +3036,7 @@ ScanDiagnosis SideScan::judge(const std::array<CapturedFace, 6>& faces) const {
         failed_ = FailedAssembly{
             .names = names,
             .colours = colours_of(named, faces),
+            .names_sure = sure,
             .corner_revision = corner_revision_,
             .trace = assembled.trace,
             .error = assembled.result_n.error(),
@@ -2949,6 +3055,41 @@ ScanDiagnosis SideScan::judge(const std::array<CapturedFace, 6>& faces) const {
     }
     judged.naming = std::move(*naming);
     return judged;
+}
+
+std::vector<nxn::NCube> SideScan::candidates() const {
+    CUBE_ZONE_SCOPED_N("vision.direct_scan.candidates");
+    const ScanDiagnosis diagnosis = diagnose();
+    if (!diagnosis.naming.has_value()) {
+        return {};
+    }
+    std::vector<nxn::NCube> cubes;
+    if (size_ == 3) {
+        // The 3x3's own assembly, as assemble_three makes them.
+        for (const solver::Cube& cube : solver::assemble_all_scanned_faces(
+                 as_three(diagnosis.naming->faces), kMaxCandidates + 1)) {
+            cubes.push_back(nxn::NCube::from_cube3(cube));
+        }
+    } else if (const auto sides = colours_of_names(diagnosis.naming->faces); sides.has_value()) {
+        cubes = nxn::assemble_all_scanned_sides(size_, *sides, kMaxCandidates + 1);
+    }
+    // One more than is listed was asked for, to know that there are more: then
+    // the cube in the hand may be one of those not here.
+    if (cubes.size() > kMaxCandidates) {
+        return {};
+    }
+    // A mirror image is no cube a person can be holding - if the names are right. Where a
+    // 2x2's are not sure, one of them may be the cube in the hand with two colours named
+    // the wrong way round, and what is left without it can all be wrong: none is left out.
+    std::array<CapturedFace, 6> faces{};
+    for (std::size_t i = 0; i < 6; ++i) {
+        faces.at(i).lab = diagnosis.sides.at(i).lab;
+    }
+    const NamedFaces& named = diagnosis.naming->faces;
+    if (size_ != 2 || names_are_sure(named, colours_of(named, faces))) {
+        std::erase_if(cubes, [](const nxn::NCube& cube) { return !is_real(cube); });
+    }
+    return cubes;
 }
 
 ScanDiagnosis SideScan::diagnose() const {

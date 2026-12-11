@@ -2,10 +2,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
 namespace cube::platform::platform_info {
+
+// Whose a device is, which decides how a person finds their place in teaching
+// mode (docs/design/teaching/README.md, "Finding your place, by device"). It
+// follows the device and not the window: a narrow window on a computer is still
+// a family's, and a phone's browser is still the web.
+enum class DeviceKind : std::uint8_t {
+    one_person,  // a phone
+    family,      // a tablet or a computer, which several people may share
+    visitor,     // a web page, which anyone may open
+};
 
 // One graphics API the Settings screen offers beyond "auto". `key` is the
 // value that is persisted and that desktop/graphics_backend.cpp accepts
@@ -71,6 +82,13 @@ struct PlatformInfo {
     // fonts). Empty means "the default face".
     std::vector<std::string> japanese_faces;
     std::vector<std::string> chinese_faces;
+
+    DeviceKind device_kind = DeviceKind::family;
+
+    // A file the app writes is there the next time it starts. Not in a browser,
+    // whose files go with the page: what has to last goes in QSettings there,
+    // which is the browser's own storage.
+    bool files_survive_restart = true;
 };
 
 // There is exactly one definition of `current()` per platform, living in
