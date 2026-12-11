@@ -138,6 +138,13 @@ jobs:
       # (CMake's compiler checks), which a configure that is only re-read from
       # the cache does not do - with the tracer started after the one and only
       # configure, "CodeQL could not process any code written in C/C++".
+      #
+      # No module scan: for C++23 sources CMake compiles with GCC's
+      # -fmodules-ts, and CodeQL's extractor skips every file compiled with it
+      # while the run still passes (run 48668433712, 2026-12-10: 144 compiles
+      # and a source archive of 22 KiB). The project uses no C++ modules. It
+      # belongs on this configure, the one the build runs from: --fresh drops
+      # whatever the first one cached.
       - name: Configure again under the tracer
         if: ${{ steps.changed.outputs.code == 'true' }}
         run: >
@@ -145,6 +152,7 @@ jobs:
           -DCMAKE_CXX_COMPILER=g++-16
           -DCUBEULATOR_BUILD_APP=OFF
           -DCUBEULATOR_ENABLE_SANITIZERS=OFF
+          -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 
       - name: Build
         if: ${{ steps.changed.outputs.code == 'true' }}
