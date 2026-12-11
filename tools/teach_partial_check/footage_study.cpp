@@ -71,16 +71,16 @@ struct Session {
     std::string name;
     std::size_t frames = 0;
     std::size_t frames_read = 0;
-    std::optional<SessionColours> colours;
+    std::optional<SessionColours> colours{};
     std::array<Side, 6> sides{};
     bool labelled = false;
-    std::optional<bool> scan_matches;
+    std::optional<bool> scan_matches{};
     // Seconds from the first frame to each side counting, and to the cube.
-    std::vector<double> side_at;
-    std::optional<double> cube_at;
-    std::vector<Window> windows;
+    std::vector<double> side_at{};
+    std::optional<double> cube_at{};
+    std::vector<Window> windows{};
     // Steady single frames: how many, and how many had all nine right.
-    std::vector<std::vector<cv::Vec3f>> frames_steady;
+    std::vector<std::vector<cv::Vec3f>> frames_steady{};
 };
 
 [[nodiscard]] std::vector<fs::path> frames_of(const fs::path& session) {

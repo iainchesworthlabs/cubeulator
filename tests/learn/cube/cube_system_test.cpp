@@ -578,7 +578,7 @@ TEST_CASE("a turn that is asked for has an arrow along its layer", "[system][lea
 // write theirs to. cube_system_tests "[cube-shot]"
 TEST_CASE("pictures of the on-screen cube", "[.cube-shot]") {
     App& app = App::fresh(App::Start::elsewhere, App::Scene3D::full);
-    for (const QString theme : {QStringLiteral("light"), QStringLiteral("dark")}) {
+    for (const QString& theme : {QStringLiteral("light"), QStringLiteral("dark")}) {
         app.set_theme(theme);
         app.resize(cube::systest::kPhone);
         {

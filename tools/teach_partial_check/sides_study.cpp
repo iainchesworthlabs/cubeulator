@@ -133,8 +133,8 @@ struct Lesson {
     LessonId id{};
     Condition made;
     Condition before;
-    std::vector<Record> finished;
-    std::vector<Record> unfinished;
+    std::vector<Record> finished{};
+    std::vector<Record> unfinished{};
     std::size_t sampled = 0;
 };
 
