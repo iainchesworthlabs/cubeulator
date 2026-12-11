@@ -3,7 +3,7 @@ name: Tag a release
 # Makes the tag of a release, with the release bot's token, so that the owner can start a release from a phone: run it
 # (Actions, Tag a release, Run workflow, branch develop) after the pull request that prepared the release
 # (tools/release/prepare_release.py) has merged. The tag starts the Release workflow (release.yml), which builds, and
-# whose publish job then waits for the owner to approve the `release` environment (docs/releasing.md).
+# whose publish job then publishes it, with no further approval (docs/releasing.md).
 #
 # The `tags` ruleset lets only organisation admins and the release bot create a v* tag, so the workflow's own token
 # cannot, and a tag pushed with it would not start the Release workflow either. A tag made with an App token does.
@@ -80,5 +80,5 @@ jobs:
           {
             echo "### Tagged $TAG"
             echo
-            echo "The tag is on \`$GITHUB_SHA\`, the tip of develop. The Release workflow has started; its publish job waits for you to approve the \`release\` environment."
+            echo "The tag is on \`$GITHUB_SHA\`, the tip of develop. The Release workflow has started; it publishes the release when the builds are green."
           } >> "$GITHUB_STEP_SUMMARY"

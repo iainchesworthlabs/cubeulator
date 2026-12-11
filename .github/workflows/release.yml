@@ -7,8 +7,8 @@ name: Release
 #
 #   push a tag vX.Y.Z[-label.N]      ->  a release: verify, build, then publish. The tag is on a commit of develop. The
 #                                        tag is pushed by the owner, or made by the `Tag a release` workflow with the
-#                                        release bot's token (tag-release.yml). The publish job waits for the owner to
-#                                        approve the `release` environment.
+#                                        release bot's token (tag-release.yml). The publish job runs when the builds
+#                                        are green; nothing waits for an approval.
 #   run by hand                      ->  a rehearsal of the packaging: build every package and the SBOMs, with Apple
 #                                        validating the iPhone build, and publish nothing
 #   a PR that changes the release    ->  only the tools' self-test runs, so that GitHub parses this file and a mistake
@@ -598,7 +598,7 @@ jobs:
   # Everything between "the packages exist" and "a release exists" is the shared workflow of icl-common-infra
   # (release-publish.yml): the SHA-512 manifest, the GPG signatures (checked against docs/signing-key.asc), the
   # provenance and SBOM attestations (read back), the notes and the GitHub Release; and, for a final release, the
-  # fast-forward of `main`. Its publish job waits for the owner to approve the `release` environment. The project's
+  # fast-forward of `main`. Its publish job runs in the `release` environment, which has no required reviewer. The project's
   # part is the notes, which are the ones every release of this project has had (tools/release/render_release_notes.py).
   # The public key is not in the release: it is docs/signing-key.asc in the repository, the key every signature is
   # checked against.

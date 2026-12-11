@@ -6,8 +6,8 @@ name: Docs
 # is not built for it). A push to the branch `site` builds the pages and the web app, and publishes both.
 #
 # The branch `site` is moved by two things, both with the release bot's App token: a release (the job `site` of release.yml,
-# to the tag) and publish-site.yml (a commit of site files only, after the owner approves it). A merge to develop does not
-# publish by itself. The job `guard` checks every push to `site` before anything is built: it may change site files
+# to the tag) and publish-site.yml (a commit of site files only, when a merge to develop changes them). A merge to develop
+# that changes nothing else does not publish. The job `guard` checks every push to `site` before anything is built: it may change site files
 # (tools/docs/site_paths.json) and nothing else, unless it is the move of a release (docs/ci.md, "Publishing the site between
 # releases").
 
