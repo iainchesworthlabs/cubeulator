@@ -105,8 +105,8 @@ Rectangle {
             id: tagWords
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.width - 2 * Theme.space2)
-            fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9
-            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13
+            fontSizeMode: Text.HorizontalFit; minimumPixelSize: Theme.px(9)
+            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(13)
             color: Theme.ink
             text: qsTrId("learn.drill.yourCube")
         }

@@ -97,7 +97,7 @@ Flickable {
                 text: list.intro
                 wrapMode: Text.WordWrap
                 lineHeight: 1.2
-                font.family: Theme.fontHeading; font.pixelSize: 15
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
                 color: Theme.inkMuted(0.75)
             }
         }
@@ -181,7 +181,7 @@ Flickable {
                     anchors.left: parent.left; anchors.leftMargin: Theme.space4
                     anchors.verticalCenter: parent.verticalCenter
                     width: 38; height: 38
-                    color: row.here && !row.ticked ? Theme.accent : Theme.paper
+                    color: row.here && !row.ticked ? Theme.accentFill : Theme.paper
                     border.width: row.ticked ? 3 : row.here ? 0 : 2
                     border.color: row.ticked ? Theme.detected : Theme.outline
                     Icon {
@@ -196,8 +196,8 @@ Flickable {
                         visible: !row.ticked
                         anchors.centerIn: parent
                         text: list.digits(row.index + 1)
-                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 17
-                        color: row.here ? Theme.paper : Theme.ink
+                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(17)
+                        color: row.here ? Theme.accentInk : Theme.ink
                         Accessible.ignored: true
                     }
                 }
@@ -212,7 +212,7 @@ Flickable {
                         width: parent.width
                         text: row.titleWords
                         wrapMode: Text.Wrap
-                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 16
+                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(16)
                         color: Theme.ink
                         Accessible.ignored: true
                     }
@@ -220,7 +220,7 @@ Flickable {
                         width: parent.width
                         text: row.stateWords
                         wrapMode: Text.Wrap
-                        font.family: Theme.fontHeading; font.pixelSize: 13
+                        font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                         font.weight: row.here ? Font.Bold : Font.Normal
                         color: row.here ? Theme.ink : Theme.inkMuted(0.65)
                         Accessible.ignored: true
@@ -287,7 +287,7 @@ Flickable {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTrId("learn.path.solved")
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 16
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(16)
                 color: Learn.courseDone ? Theme.ink : Theme.inkMuted(0.65)
             }
         }

@@ -15,6 +15,9 @@
 #include "cube_view_reading.hpp"
 #include "screen_app.hpp"
 
+#include "learn/cards/learner_store.hpp"
+#include "learn/path/learn_controller.hpp"
+
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
@@ -26,6 +29,7 @@
 
 #include <QColor>
 #include <QDir>
+#include <QFont>
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QImage>
@@ -35,6 +39,7 @@
 #include <QQuickWindow>
 #include <QStringList>
 #include <QSurfaceFormat>
+#include <QTemporaryDir>
 #include <QUrl>
 #include <QVariant>
 
@@ -43,6 +48,7 @@
 #include <cstdint>
 #include <functional>
 #include <initializer_list>
+#include <map>
 #include <memory>
 #include <optional>
 #include <string_view>
@@ -110,10 +116,11 @@ public:
 
     // Positioners lay their children out, and lists make the rows they show,
     // when a window polishes them; there is no window, so ask each, outermost
-    // first.
+    // first. One pass settles one level of positioner inside positioner (a column
+    // of rows of columns, as a lesson's words have), so there are enough of them.
     void settle() {
         QCoreApplication::processEvents();
-        for (int pass = 0; pass < 3; ++pass) {
+        for (int pass = 0; pass < 8; ++pass) {
             lay_out(screen_.get());
             QCoreApplication::processEvents();
         }
@@ -685,6 +692,149 @@ struct NoticesMissing {
     NoticesMissing& operator=(const NoticesMissing&) = delete;
 };
 
+// Teaching mode (docs/design/teaching): somebody learning on a device of `kind`,
+// at the start of the first course, and nobody when this is gone out of scope.
+// The learner store keeps its records in a file of its own, and not the
+// machine's.
+class Learning {
+public:
+    explicit Learning(cube::platform::platform_info::DeviceKind kind)
+        : place_{.kind = kind, .file = QDir(dir_.path()).filePath("learners.txt")} {
+        store().open(place_);
+        store().forgetEveryone();
+        learn().setCourse(cube::app::LearnController::Cube3);
+    }
+    ~Learning() {
+        app_state("closeLessonPanel");
+        learn().endCelebration();
+        store().forgetEveryone();
+        store().open(cube::app::LearnerStore::thisDevice());
+        store().forgetEveryone();
+        learn().setCourse(cube::app::LearnController::Cube3);
+    }
+    Learning(const Learning&) = delete;
+    Learning& operator=(const Learning&) = delete;
+    Learning(Learning&&) = delete;
+    Learning& operator=(Learning&&) = delete;
+
+    [[nodiscard]] static cube::app::LearnerStore& store() { return t::controllers().learners; }
+    [[nodiscard]] static cube::app::LearnController& learn() { return t::controllers().learn; }
+
+    // A function of AppState (its panels and its screens), with the panel it is
+    // called for if there is one.
+    static void app_state(const char* function, const QString& argument = {}) {
+        auto* state = t::engine().singletonInstance<QObject*>("Cubeulator", "AppState");
+        REQUIRE(state != nullptr);
+        INFO(function);
+        if (argument.isEmpty()) {
+            REQUIRE(QMetaObject::invokeMethod(state, function));
+        } else {
+            REQUIRE(QMetaObject::invokeMethod(state, function, Q_ARG(QVariant, argument)));
+        }
+    }
+
+private:
+    QTemporaryDir dir_;
+    cube::app::LearnerStore::Place place_;
+};
+
+// Who's learning?, asking to pick a picture, for someone new or for the one who
+// is learning.
+void picking_a_picture(Screen& screen) {
+    REQUIRE(QMetaObject::invokeMethod(screen.item(), "startChoosing",
+                                      Q_ARG(QVariant, QVariant(QStringLiteral("add")))));
+}
+void picking_their_own(Screen& screen) {
+    REQUIRE(QMetaObject::invokeMethod(screen.item(), "startChoosing",
+                                      Q_ARG(QVariant, QVariant(QStringLiteral("picture")))));
+}
+// The path, and a lesson, turned to the page where the learner makes the
+// turns on the cube on the screen.
+void turning_the_cube(Screen& screen) {
+    REQUIRE(QMetaObject::invokeMethod(screen.item(), "tryTurning"));
+}
+
+// What is done with a screen of Teaching mode in one of its states: the screen's
+// type, and what to do to it once it is made.
+using TeachingScreens = std::function<void(const char*, const std::function<void(Screen&)>&)>;
+
+// Every screen of Teaching mode, each in the states that change what is on it:
+// who is learning, the path of each course (new, begun and done), each of the
+// thirteen lessons, the first of each course on its second page, each lesson
+// under each of the panels that go over it, and the celebrations. The panels
+// start where they start with no camera.
+void each_teaching_screen(const TeachingScreens& hold) {
+    using cube::app::LearnController;
+    using cube::platform::platform_info::DeviceKind;
+    constexpr int kLessons = 13;
+    constexpr int kLastOf3x3 = LearnController::TwistCorners3;
+    constexpr int kLastOf2x2 = LearnController::TwistCorners2;
+
+    {
+        // A family's device: a card each, and who is learning with only one.
+        const Learning learning(DeviceKind::family);
+        hold("LearnersScreen", {});
+        Learning::store().add(2, QStringLiteral("Ada"));
+        Learning::store().add(5, QStringLiteral("Bartholomew-Fitzgerald"));
+        hold("LearnersScreen", {});
+        hold("LearnersScreen", picking_a_picture);
+        hold("LearnersScreen", picking_their_own);
+    }
+    {
+        // The web, where anyone may open it: Welcome back, and Start fresh.
+        const Learning learning(DeviceKind::visitor);
+        hold("LearnersScreen", {});
+    }
+
+    const Learning learning(DeviceKind::one_person);
+    LearnController& learn = Learning::learn();
+    // The path: at the start, begun, and the course done, of each course.
+    for (const auto course : {LearnController::Cube3, LearnController::Cube2}) {
+        learn.setCourse(course);
+        const int first = course == LearnController::Cube3 ? 0 : LearnController::Meet2;
+        const int last = course == LearnController::Cube3 ? kLastOf3x3 : kLastOf2x2;
+        hold("LearnScreen", {});
+        learn.tick(first);
+        learn.endCelebration();
+        hold("LearnScreen", {});
+        for (int lesson = first; lesson <= last; ++lesson) {
+            learn.tick(lesson);
+        }
+        learn.endCelebration();
+        hold("LearnScreen", {});
+    }
+
+    // Each lesson, and the second page of the two that meet the cube.
+    Learning::learn().setCourse(LearnController::Cube3);
+    for (int lesson = 0; lesson < kLessons; ++lesson) {
+        REQUIRE(learn.openLesson(lesson));
+        INFO("lesson " << lesson);
+        hold("LessonScreen", {});
+        if (lesson == LearnController::Meet3 || lesson == LearnController::Meet2) {
+            hold("LessonScreen", turning_the_cube);
+        }
+    }
+
+    // A lesson with each panel over it (Check my cube starts looking, Help at its
+    // first step, Practise this and Coming back where they begin).
+    REQUIRE(learn.openLesson(LearnController::WhiteCross));
+    for (const char* panel : {"check", "help", "drill", "comeBack"}) {
+        INFO("panel " << panel);
+        Learning::app_state("openLessonPanel", QString::fromLatin1(panel));
+        hold("LessonScreen", {});
+        Learning::app_state("closeLessonPanel");
+    }
+
+    // The celebrations: a lesson done, the last of a course, and of the other.
+    for (const int lesson : {static_cast<int>(LearnController::Daisy), kLastOf3x3, kLastOf2x2}) {
+        REQUIRE(learn.openLesson(lesson));
+        learn.tick(lesson);
+        INFO("celebrating lesson " << lesson);
+        hold("LessonScreen", {});
+        learn.endCelebration();
+    }
+}
+
 // Every converted screen, at both sizes, in `language`: no string cut off, run
 // off the window or out of its pane, and no label out of its button. The
 // pseudo-locale is the proxy for a real translation (40% longer than the
@@ -745,7 +895,23 @@ void holds_the_layout_in(const char* language) {
     }
 }
 
+// Teaching mode's screens in `language`, as `holds_the_layout_in` holds the rest.
+void holds_the_teaching_layout_in(const char* language) {
+    each_teaching_screen([&](const char* type, const std::function<void(Screen&)>& prepare) {
+        holds_the_layout_of(language, {type}, prepare);
+    });
+}
+
 }  // namespace
+
+// Teaching mode's screens (docs/design/teaching) at the usual size of type, in the
+// words they were written in. Its translations are the translation lanes' own
+// (docs/i18n-lanes.md): the screens are held at the largest size in English and
+// German below.
+TEST_CASE("Teaching mode's screens hold English, the words they were written in",
+          "[i18n][screen][teaching]") {
+    holds_the_teaching_layout_in("en");
+}
 
 TEST_CASE("every converted screen holds the pseudo-locale without cutting a string off",
           "[i18n][screen][pseudo]") {
@@ -822,6 +988,7 @@ TEST_CASE("every converted screen holds English at the largest text the app foll
           "[i18n][screen][larger-text]") {
     const LargestText largest;
     holds_the_layout_in("en");
+    holds_the_teaching_layout_in("en");
 }
 
 TEST_CASE("every converted screen holds German at the largest text the app follows",
@@ -829,6 +996,82 @@ TEST_CASE("every converted screen holds German at the largest text the app follo
     // The longest words at the largest size.
     const LargestText largest;
     holds_the_layout_in("de");
+    holds_the_teaching_layout_in("de");
+}
+
+namespace {
+
+// The size of type of every string on the screen that is on show, in the order
+// the strings were made, each with the string.
+[[nodiscard]] std::vector<std::pair<QString, int>> type_sizes(const Screen& screen) {
+    std::vector<std::pair<QString, int>> sizes;
+    for (QQuickItem* text : screen.find_all("QQuickText")) {
+        const QString shown = text->property("text").toString();
+        if (!shown.isEmpty()) {
+            sizes.emplace_back(shown, text->property("font").value<QFont>().pixelSize());
+        }
+    }
+    return sizes;
+}
+
+}  // namespace
+
+// Held by the layout tests above only where a size of type is as large as it
+// should be: a size left out of Theme.px() is the same at the largest text, and
+// the screen holds it there all the same. So every string is read at both.
+TEST_CASE("every size of type on Teaching mode's screens follows the device's text size",
+          "[i18n][screen][larger-text]") {
+    in_language("en");
+    int compared = 0;
+    each_teaching_screen([&](const char* type, const std::function<void(Screen&)>& prepare) {
+        for (const auto& [width, height] : {std::pair{900, 640}, std::pair{390, 780}}) {
+            const auto sizes_at = [&](bool largest_text) {
+                std::optional<LargestText> largest;
+                if (largest_text) {
+                    largest.emplace();
+                }
+                Screen screen(type, width, height);
+                if (prepare) {
+                    prepare(screen);
+                    screen.settle();
+                }
+                return type_sizes(screen);
+            };
+            const auto usual = sizes_at(false);
+            const auto larger = sizes_at(true);
+            INFO(type << ", " << width << "x" << height);
+            // By the words, a word said in more than one size (a lesson's name in
+            // the bar and on the path) with its sizes in order: what a screen says
+            // while it waits (the camera of Check my cube starting, or looking) is
+            // not the same at the two.
+            const auto by_words = [](const std::vector<std::pair<QString, int>>& all) {
+                std::map<QString, std::vector<int>> sizes;
+                for (const auto& [words, size] : all) {
+                    sizes[words].push_back(size);
+                }
+                for (auto& entry : sizes) {
+                    std::sort(entry.second.begin(), entry.second.end());
+                }
+                return sizes;
+            };
+            const auto at_usual = by_words(usual);
+            const auto at_larger = by_words(larger);
+            for (const auto& [words, sizes] : at_usual) {
+                const auto found = at_larger.find(words);
+                if (found == at_larger.end() || found->second.size() != sizes.size()) {
+                    continue;
+                }
+                INFO("text: " << str(words));
+                for (std::size_t i = 0; i < sizes.size(); ++i) {
+                    // 1.35 times as large, to the pixel or to the rounding of one that
+                    // is worked out (a picture's size).
+                    CHECK(std::abs(found->second[i] - std::lround(sizes[i] * 1.35)) <= 1);
+                    ++compared;
+                }
+            }
+        }
+    });
+    CHECK(compared > 500);
 }
 
 namespace {
@@ -1574,6 +1817,19 @@ TEST_CASE("a picture of a screen in a language", "[.shots]") {
         have_a_wide_solution();
     } else if (qEnvironmentVariable("CUBE_I18N_SHOT_CUBE") == QLatin1String("history")) {
         have_a_history();
+    }
+
+    // A lesson of Teaching mode (CUBE_I18N_SHOT_LESSON=<number>, 0 to 12), with a panel over
+    // it (CUBE_I18N_SHOT_PANEL=check, help, drill or comeBack).
+    std::optional<Learning> learning;
+    if (const int lesson =
+            qEnvironmentVariable("CUBE_I18N_SHOT_LESSON", QStringLiteral("-1")).toInt();
+        lesson >= 0) {
+        learning.emplace(cube::platform::platform_info::DeviceKind::one_person);
+        REQUIRE(Learning::learn().openLesson(lesson));
+        if (const QString panel = qEnvironmentVariable("CUBE_I18N_SHOT_PANEL"); !panel.isEmpty()) {
+            Learning::app_state("openLessonPanel", panel);
+        }
     }
 
     // At the largest text the app follows (CUBE_I18N_SHOT_LARGEST_TEXT=1), and

@@ -1364,8 +1364,12 @@ has none of them. What each one is for, and what to do when it fails, is in
 [Translations](i18n.md).
 
 The same layout checks run at the largest text size the app follows
-(`ctest -L larger-text`: every converted screen, in English and German), and the
-scan screen's guidance and the solve screen on a phone are held at both sizes.
+(`ctest -L larger-text`: every converted screen, and every screen of Teaching mode,
+in English and German), and the scan screen's guidance and the solve screen on a
+phone are held at both sizes. Teaching mode's screens are walked by`each_teaching_screen` in `tests/i18n/screen_test.cpp` (who is learning, the path,
+each lesson, each panel over a lesson, the celebrations), and a case there reads the
+size of every string at both sizes, so that a size of type left out of `Theme.px()`
+is found even where the screen holds it all the same.
 A screen added to the list of converted screens is held at both without more
 work. What a phone's own accessibility settings change - text size, a mark on
 each colour, a dialog that hides what is under it from a screen reader,

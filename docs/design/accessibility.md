@@ -133,14 +133,18 @@ Checked against `src/app/qt`, `tests/system/accessibility_test.cpp` and
   and every size of type goes through `Theme.px()`. 1.35 is iOS's largest
   ordinary size; the five accessibility sizes above it are drawn at 1.35.
   `tests/i18n/screen_test.cpp` ("larger text") holds every screen it holds in
-  other languages at 1.35, in English and German. The launch, scan and solve
-  screens of a phone have not been looked at on a device at that size.
+  other languages at 1.35, in English and German, and holds Teaching mode's
+  screens (the path, each lesson, each panel over a lesson, who is learning) at
+  1.35 too, with a test that every size of type on them follows the setting. The
+  launch, scan and solve screens of a phone, and Teaching mode's, have not been
+  looked at on a device at that size.
 - **Increase Contrast.** `Theme.highContrast` darkens muted text and the
   hairlines.
 - **Marks on the cube colours, where the device asks** (iOS: Differentiate
   Without Colour; `Theme.colourMarks`, `ColourMark.qml`): on the colours
   screen's stickers and palette and the swatch beside a turn on the solve and
-  solution screens; and the scan's dots are a ring while a side is only seen and
+  solution screens; on the stickers of Teaching mode's drawings of the cube, which
+  are painted (`learn/art/art_cube.js` draws the same shapes); and the scan's dots are a ring while a side is only seen and
   a disc while it counts. Not on the 3D cube, the scan chips (they are the
   colours the camera measured, which have no names until the scan is complete)
   or the history. The design has them on by default with a switch in Settings;
@@ -153,7 +157,7 @@ Checked against `src/app/qt`, `tests/system/accessibility_test.cpp` and
   button that is drawn smaller; a switch is pressed anywhere on its line.
 - **A dialog hides what is under it from the screen reader**
   (`ScreenReader.hideBehind`): without it VoiceOver reaches, and can press, what
-  the dialog covers.
+  the dialog covers. Teaching mode's path menu does the same.
 - **VoiceOver's gestures** (`platform/ios/accessibility_ios.mm`): the two-finger
   scrub is Esc and the two-finger double tap is Space. And Smart Invert is told
   to leave the app's pixels alone, so that the cube keeps its colours.

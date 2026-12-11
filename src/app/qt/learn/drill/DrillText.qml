@@ -12,13 +12,13 @@ Text {
     wrapMode: Text.WordWrap
     lineHeight: 1.15
     font.family: Theme.fontHeading
-    font.pixelSize: look === "title" ? 26 : look === "strong" ? 21 : look === "small" ? 15
-                    : look === "eyebrow" ? 13 : 17
+    font.pixelSize: Theme.px(look === "title" ? 26 : look === "strong" ? 21 : look === "small" ? 15
+                             : look === "eyebrow" ? 13 : 17)
     font.weight: look === "title" || look === "strong" ? Font.ExtraBold
                  : look === "eyebrow" ? Font.Bold : Font.Normal
     font.capitalization: look === "eyebrow" ? Font.AllUppercase : Font.MixedCase
     font.letterSpacing: look === "eyebrow" ? 1.2 : 0
-    color: look === "eyebrow" ? Theme.accent : look === "small" ? Theme.inkMuted(0.75) : Theme.ink
+    color: look === "eyebrow" ? Theme.accentOnPage : look === "small" ? Theme.inkMuted(0.75) : Theme.ink
     Accessible.role: look === "title" ? Accessible.Heading : Accessible.StaticText
     Accessible.name: text
 }

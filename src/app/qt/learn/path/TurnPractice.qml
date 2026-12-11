@@ -160,9 +160,9 @@ Item {
                             text: root.progressWords
                             wrapMode: Text.WordWrap
                             font.capitalization: Font.AllUppercase
-                            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13
+                            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(13)
                             font.letterSpacing: 1.3
-                            color: root.wrong ? Theme.ink : Theme.accent
+                            color: root.wrong ? Theme.ink : Theme.accentOnPage
                         }
                         SpeakButton {
                             id: speak
@@ -190,7 +190,7 @@ Item {
                             width: parent.width - 22 - Theme.space2
                             text: root.newsWords
                             wrapMode: Text.WordWrap
-                            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 16
+                            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(16)
                             color: Theme.ink
                         }
                     }
@@ -204,7 +204,7 @@ Item {
                             width: 28; height: 28
                             name: root.wrong ? "alert-triangle" : "check"
                             strokeWidth: root.wrong ? 2.5 : 3.5
-                            color: root.wrong ? Theme.accent : Theme.detected
+                            color: root.wrong ? Theme.accentOnPage : Theme.detected
                         }
                         Text {
                             objectName: "lesson.practice.head"
@@ -212,7 +212,7 @@ Item {
                             text: root.headWords
                             wrapMode: Text.WordWrap
                             font.family: Theme.fontHeading; font.weight: Font.ExtraBold
-                            font.pixelSize: root.compact ? 18 : 23
+                            font.pixelSize: Theme.px(root.compact ? 18 : 23)
                             color: Theme.ink
                             Accessible.role: Accessible.Heading
                             Accessible.name: text
@@ -226,7 +226,7 @@ Item {
                         text: root.howWords
                         wrapMode: Text.WordWrap
                         lineHeight: 1.15
-                        font.family: Theme.fontHeading; font.pixelSize: 16
+                        font.family: Theme.fontHeading; font.pixelSize: Theme.px(16)
                         color: Theme.ink
                     }
 

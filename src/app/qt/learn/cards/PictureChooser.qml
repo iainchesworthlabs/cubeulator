@@ -80,7 +80,7 @@ Column {
                         text: LearnerWords.picture(choice.index)
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.Wrap
-                        font.family: Theme.fontHeading; font.pixelSize: 13
+                        font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                         font.weight: choice.chosen ? Font.ExtraBold : Font.Normal
                         color: Theme.ink
                         Accessible.ignored: true
@@ -114,7 +114,7 @@ Column {
             width: parent.width
             text: qsTrId("learn.cards.name")
             wrapMode: Text.Wrap
-            font.family: Theme.fontHeading; font.pixelSize: 14
+            font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
             color: Theme.ink
             // The box says it.
             Accessible.ignored: true
@@ -135,9 +135,9 @@ Column {
                 maximumLength: 20
                 Accessible.name: nameLabel.text
                 color: Theme.ink
-                selectionColor: Theme.accent
-                selectedTextColor: Theme.paper
-                font.family: Theme.fontHeading; font.pixelSize: 16
+                selectionColor: Theme.accentFill
+                selectedTextColor: Theme.accentInk
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(16)
                 background: null
                 onAccepted: root.accepted()
             }

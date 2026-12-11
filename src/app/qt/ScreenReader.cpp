@@ -58,6 +58,11 @@ void ScreenReader::hideBehind(QQuickItem* modal) {
         return;
     }
     QAccessibleInterface* under = QAccessible::queryAccessibleInterface(modal->parentItem());
+    // The window's own content item, where a sheet that covers the whole window is
+    // put, has no interface of its own: the window's lists the same things.
+    if (under == nullptr && modal->window() != nullptr) {
+        under = QAccessible::queryAccessibleInterface(modal->window());
+    }
     if (under == nullptr) {
         return;
     }
