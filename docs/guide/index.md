@@ -62,7 +62,7 @@ solution and shows you the turns one at a time on a 3D cube.
   even light. You can also scan a 2x2 to a 5x5. For these cubes, check the colours screen after the scan, or type in the
   scramble. See [Another size of cube](other-sizes.md).
 - **Other languages.** A machine helped to translate the 8 languages other than English, so some wording can sound
-  strange. See [Settings and shortcuts](settings.md#language).
+  strange. Learn is in English for now. See [Settings and shortcuts](settings.md#language).
 - **The first run.** Windows and macOS ask you to confirm the first time you open the app. Cubeulator does not sign the
   installers with a certificate from Microsoft or Apple yet. [Installing](install.md) says where to click.
 
