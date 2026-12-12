@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-536 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+1091 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -351,6 +351,7 @@ Review the solution.
 |---|---|---|
 | `home.lede` | Show your cube to the camera, then follow one turn at a time until it is solved. | One sentence under the headline on the home screen. |
 | `home.scan` | Scan a cube | The main button. Starts the camera. |
+| `home.scan.line` | Point the camera at it and follow the turns. | Under home.scan on the same large button: what scanning does. Short. |
 | `home.history` | History | Button. Opens the list of past solves. |
 | `home.other` | Another size of cube | Button on Home. Opens the screen for a cube the camera does not read: a different size, or a cube typed in as the scramble that mixed it up. |
 | `home.findingCamera` | Looking for a camera… | Shown briefly at start-up on a computer. |
@@ -415,6 +416,7 @@ Review the solution.
 | `permission.refused.body` | Cubeulator cannot scan without the camera. You can allow it in your device's settings, or enter the colours by hand. | Body. |
 | `permission.askAgain` | Ask again | Button. Tries the system prompt once more. |
 | `permission.system.camera` | Cubeulator uses the camera to read the colours on your cube. Pictures stay on this device. | The reason shown by iOS and macOS inside their own permission prompt (NSCameraUsageDescription). One or two sentences. |
+| `permission.system.microphone` | Cubeulator does not record sound. Sound is only used to read lessons aloud. | The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud. |
 
 #### `scan`
 
@@ -851,6 +853,564 @@ Review the solution.
 | `menu.minimise` | Minimise | Menu item, macOS Window menu. Use macOS's own wording for this command in this language. |
 | `menu.zoom` | Zoom | Menu item, macOS Window menu. Makes the window as large as the screen allows. Use macOS's own wording. |
 | `menu.bringAllToFront` | Bring All to Front | Menu item, macOS Window menu. Use macOS's own wording for this command in this language. |
+
+#### `learn`
+
+| key | English | note for translators |
+|---|---|---|
+| `learn.home` | Learn to solve it | Button on the home screen. Opens the mode that teaches a person to solve the cube themselves. |
+| `learn.home.line` | Step by step, until you can do it yourself. | Under learn.home on the same large button: what Learn does. Short. |
+| `learn.cards.title` | Who's learning? | Title of the screen with a picture card for each person who is learning on this device. |
+| `learn.cards.card` | %1, up to %2 | What a screen reader says for a person's card. %1 is their name, or their picture's name; %2 is the title of the lesson they are up to (learn.lesson.*.title). |
+| `learn.cards.card.finished` | %1, all lessons done | What a screen reader says for the card of a person who has done every lesson. %1 is their name, or their picture's name. |
+| `learn.cards.allDone` | All lessons done | On a person's card, in place of the lesson they are up to, when they have ticked every lesson of the course. |
+| `learn.cards.someoneNew` | Someone new | A card with a plus sign on it, for adding another person who is learning. Also the title of the screen where that person picks a picture. |
+| `learn.cards.notMe` | Not me | Button beside the only card on a shared device: the person using it is someone else, and wants a card of their own. |
+| `learn.cards.remove` | Remove | Small button under a person's card, and the button that does it in the question that follows. |
+| `learn.cards.remove.name` | Remove the card for %1 | What a screen reader says for the Remove button under a card. %1 is the person's name, or their picture's name. |
+| `learn.cards.remove.title` | Remove the card for %1? | Dialog title. %1 is the person's name, or their picture's name. |
+| `learn.cards.remove.body` | The lessons ticked on it will be forgotten. | Dialog body, under learn.cards.remove.title. |
+| `learn.cards.remove.keep` | Keep it | Dialog button: the safe choice. Keeps the card. |
+| `learn.cards.welcome` | Welcome back | Title of the screen someone sees on coming back to the web app, with the choice to carry on or to start fresh. |
+| `learn.cards.welcome.upTo` | You're up to: %1 | Said to someone coming back to the web app. %1 is the title of the lesson they are up to (learn.lesson.*.title). |
+| `learn.cards.startFresh` | Start fresh | Button for someone coming back to the web app who is not the person who was learning, or wants to begin again: forgets the progress saved in this browser. |
+| `learn.cards.startFresh.title` | Start fresh? | Dialog title. |
+| `learn.cards.startFresh.body` | The lessons ticked in this browser will be forgotten. | Dialog body, under learn.cards.startFresh.title. |
+| `learn.cards.startFresh.keep` | Keep them | Dialog button: the safe choice. Keeps the ticked lessons. |
+| `learn.cards.startAgain` | Start again | Button in the menu on the list of lessons, and the button that does it in the question that follows. Clears every tick, back to the first lesson. |
+| `learn.cards.startAgain.title` | Start again? | Dialog title. |
+| `learn.cards.startAgain.body` | Every tick will be cleared, and you will be back at the first lesson. | Dialog body, under learn.cards.startAgain.title. |
+| `learn.cards.startAgain.keep` | Keep my ticks | Dialog button: the safe choice. |
+| `learn.cards.addPerson` | Add a person | Button in the menu on the list of lessons. Makes a picture card for another person. |
+| `learn.cards.pickPicture` | Pick a picture | Button, and the title of the screen where a person chooses the picture for their card. Keep it short: it sits in a narrow top bar. |
+| `learn.cards.changePicture` | Change my picture | Button in the menu on the list of lessons. |
+| `learn.cards.menu.name` | Menu for %1 | What a screen reader says for the button that opens the menu, when the button shows a person's name. %1 is the name, or their picture's name. |
+| `learn.cards.name` | Name, if you like | Label of the box where a person may type a name for their card. They do not have to. |
+| `learn.cards.picture.fox` | Fox | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.frog` | Frog | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.owl` | Owl | Name of one of twelve pictures a person can choose for their card. The bird. |
+| `learn.cards.picture.cat` | Cat | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.dog` | Dog | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.rabbit` | Rabbit | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.lion` | Lion | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.penguin` | Penguin | Name of one of twelve pictures a person can choose for their card. The bird. |
+| `learn.cards.picture.turtle` | Turtle | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.whale` | Whale | Name of one of twelve pictures a person can choose for their card. The animal. |
+| `learn.cards.picture.bee` | Bee | Name of one of twelve pictures a person can choose for their card. The insect. |
+| `learn.cards.picture.octopus` | Octopus | Name of one of twelve pictures a person can choose for their card. The sea animal. |
+| `learn.path.title` | Learn | Title of the screen that lists the lessons in order. |
+| `learn.path.list` | Lessons | What a screen reader calls the list of lessons. |
+| `learn.path.done` | Done | Under a lesson in the list: the learner has done this one. |
+| `learn.path.here` | You are here | Under a lesson in the list: the one the learner is up to. |
+| `learn.path.toDo` | Not done yet | Under a lesson in the list: the learner has still to do this one. |
+| `learn.path.step` | Lesson %1: %2. %3 | What a screen reader says for a lesson in the list. %1 is its number, %2 its title, %3 one of learn.path.done, learn.path.here or learn.path.toDo. |
+| `learn.path.solved` | Solved | The end of the list of lessons: where they lead, a solved cube. |
+| `learn.path.upNext` | Up next | Small heading above the lesson the learner is up to. |
+| `learn.path.start` | Start | Button that opens the first lesson of a course. |
+| `learn.course.cube3` | The 3x3 course | Name of the set of lessons for a cube with three squares along each edge. |
+| `learn.course.cube2` | The 2x2 course | Name of the set of lessons for a cube with two squares along each edge. |
+| `learn.course.hold` | Always hold your cube with yellow on top and white on the bottom. | How to hold the cube in every lesson. |
+| `learn.course.cube2.intro` | A 2x2 has only corners. You need just three moves: the Lift, the Chase and the Twist. It’s a good one to start with. | Introduces the 2x2 course. Use the pattern names as learn.pattern.*.name have them. |
+| `learn.course.cube3.done` | You can solve the 3x3! | Heading when every lesson of the 3x3 course has been done. |
+| `learn.course.cube2.done` | You can solve the 2x2! | Heading when every lesson of the 2x2 course has been done. |
+| `learn.course.allDone` | You have done every lesson of this course. Brilliant. | Under learn.course.cube3.done or learn.course.cube2.done. |
+| `learn.course.tryCube2` | Try the 2x2 | Button after finishing the 3x3 course: goes to the lessons for the 2x2 cube. |
+| `learn.course.tryCube3` | Try the 3x3 | Button after finishing the 2x2 course: goes to the lessons for the 3x3 cube. |
+| `learn.say.topLeft` | Turn the top layer to the left | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The top layer moves the way its front edge goes: to the left. Never mirrored: it is the physical left. |
+| `learn.say.topRight` | Turn the top layer to the right | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. As learn.say.topLeft, to the right. |
+| `learn.say.rightUp` | Turn the right side up | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The right side's front edge goes up. |
+| `learn.say.rightDown` | Turn the right side down | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The right side's front edge goes down. |
+| `learn.say.leftUp` | Turn the left side up | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The left side's front edge goes up. |
+| `learn.say.leftDown` | Turn the left side down | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The left side's front edge goes down. |
+| `learn.say.bottomLeft` | Turn the bottom layer to the left | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The bottom layer's front edge goes to the left. |
+| `learn.say.bottomRight` | Turn the bottom layer to the right | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The bottom layer's front edge goes to the right. |
+| `learn.say.frontClockwise` | Turn the front the way a clock goes | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing the person, clockwise. Said without the word 'clockwise', which a young child may not know. |
+| `learn.say.frontAnticlockwise` | Turn the front against the clock | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing the person, anticlockwise. |
+| `learn.say.backClockwise` | Turn the back the way a clock goes | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing away, clockwise as seen from the front, not from behind. |
+| `learn.say.backAnticlockwise` | Turn the back against the clock | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing away, anticlockwise as seen from the front. |
+| `learn.say.topTwice` | Turn the top layer two times | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way. |
+| `learn.say.bottomTwice` | Turn the bottom layer two times | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way. |
+| `learn.say.leftTwice` | Turn the left side two times | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way. |
+| `learn.say.rightTwice` | Turn the right side two times | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way. |
+| `learn.say.frontTwice` | Turn the front two times | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way. |
+| `learn.say.backTwice` | Turn the back two times | A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way. |
+| `learn.pattern.lift.name` | The Lift | Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation. |
+| `learn.pattern.lift.trick` | Up, left, down, right. | A memory trick for the pattern. |
+| `learn.pattern.slideRight.name` | The Slide to the right | Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation. |
+| `learn.pattern.slideRight.trick` | First turn the top layer away from where the piece wants to go. | A memory trick for the pattern. Read aloud. |
+| `learn.pattern.slideLeft.name` | The Slide to the left | Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation. |
+| `learn.pattern.slideLeft.trick` | The Slide to the right, the other way round. | A memory trick for the pattern. Read aloud. |
+| `learn.pattern.door.name` | The Door | Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation. |
+| `learn.pattern.door.doLift` | Do the Lift | The middle step of the Door, in the list of its turns. The Lift is learn.pattern.lift.name. Read aloud. |
+| `learn.pattern.door.trick` | Open the door, do the Lift, shut the door. | A memory trick for the pattern. |
+| `learn.pattern.fish.name` | The Fish | Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation. |
+| `learn.pattern.fish.trick` | The right side goes up and down. The top layer only ever goes left. | A memory trick for the pattern. Read aloud. |
+| `learn.pattern.chase.name` | The Chase | Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation. |
+| `learn.pattern.chase.trick` | The top layer goes left, right, left, right. Your hands take turns. | A memory trick for the pattern. |
+| `learn.pattern.twist.name` | The Twist | Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation. |
+| `learn.pattern.twist.trick` | Down, left, up, right. | A memory trick for the pattern. |
+| `learn.lesson.why` | Why do this? | Small heading above the sentence saying why a lesson's step matters. |
+| `learn.lesson.move` | The move to learn | Small heading above the pattern a lesson uses. |
+| `learn.lesson.slip` | Watch out | Small heading above a mistake people often make. |
+| `learn.lesson.haveAGo` | What to do | Small heading above a lesson's instructions. |
+| `learn.lesson.goal` | A picture of what you will make | Under the cube on screen in a lesson, which shows the cube as the lesson leaves it, and is only to be looked at. Grey squares do not matter yet. |
+| `learn.lesson.goalUnderneath` | What you will make, seen from underneath | As learn.lesson.goal, where the cube on screen is shown from below. |
+| `learn.lesson.cubeName` | The cube when this lesson is done | What a screen reader calls the cube on screen in a lesson. |
+| `learn.lesson.useScreen` | Use the cube on the screen | A banner at the top of a lesson that is done on the cube drawn on the screen, not a real one. Short. Read aloud. |
+| `learn.lesson.useScreenLine` | You don’t need your own cube yet. | Under learn.lesson.useScreen. Read aloud. |
+| `learn.lesson.useOwn` | Use the cube in your hand | A banner at the top of a lesson done on a real cube, in the learner’s hands. Short. Read aloud. |
+| `learn.lesson.useOwn2` | Use the 2x2 in your hand | As learn.lesson.useOwn, in the course for the 2x2 cube. Read aloud. |
+| `learn.lesson.useOwnLine` | Turn the real cube, not the picture. | Under learn.lesson.useOwn. Read aloud. |
+| `learn.lesson.iveDoneIt` | I've done it | Button on a lesson: the learner says they have done it, without the camera checking. |
+| `learn.lesson.ticked` | You've done this one. | At the top of a lesson the learner has already done. |
+| `learn.lesson.next` | Next lesson | Button on a lesson that has been done. |
+| `learn.lesson.wellDone` | Well done! | Heading shown when the learner finishes a lesson. |
+| `learn.lesson.nextOwnCube` | Next, you need your own cube. Go and get it! | After the lesson done on the screen, before the first one done on a real cube. Read aloud. |
+| `learn.lesson.finished` | You finished “%1”. | Under learn.lesson.wellDone. %1 is the lesson's title. |
+| `learn.lesson.nextNamed` | Next: %1 | Button after finishing a lesson. %1 is the next lesson's title. |
+| `learn.lesson.toPath` | All lessons | Button that goes back to the list of lessons. |
+| `learn.lesson.meet3.title` | Meet your cube | Title of a lesson. The first lesson of the 3x3 course. |
+| `learn.lesson.meet3.make` | Your cube has three kinds of piece. | First line of a lesson. Read aloud. |
+| `learn.lesson.meet3.centre` | Centre | Name of a kind of piece of the cube: the one in the middle of a side. |
+| `learn.lesson.meet3.centreLine` | One colour. It’s in the middle of a side, and never moves. It tells you that side’s colour. | Under learn.lesson.meet3.centre, beside a picture of one. Read aloud. |
+| `learn.lesson.meet3.edge` | Edge piece | Name of a kind of piece of the cube: the one with two colours. |
+| `learn.lesson.meet3.edgeLine` | Two colours. It sits between two corners. | Under learn.lesson.meet3.edge, beside a picture of one. Read aloud. |
+| `learn.lesson.meet3.corner` | Corner | Name of a kind of piece of the cube: the one with three colours. |
+| `learn.lesson.meet3.cornerLine` | Three colours. It sits on a point of the cube. | Under learn.lesson.meet3.corner, beside a picture of one. A point is where three sides meet. Read aloud. |
+| `learn.lesson.meet3.next` | Next, you will turn the cube on the screen. | Under the three kinds of piece, before the button that goes to the turning. Read aloud. |
+| `learn.lesson.meet3.tryIt` | Try some turns | Button under the three kinds of piece. Goes to the part where the learner turns the cube on screen. |
+| `learn.lesson.meet3.pieces` | The three pieces | Button on the turning part of the first lesson. Goes back to the three kinds of piece. |
+| `learn.lesson.try.progress` | Turn %1 of %2 | Small heading above a turn the learner is asked to make: which one of how many. Here "turn" is the turn of the cube. |
+| `learn.lesson.try.how` | Follow the arrow. Press the coloured button, or drag the cube. | Under the turn that is asked for: how to make it. An arrow on the cube shows the way, and the button that makes it is filled with colour, where the others are only outlines. Read aloud. |
+| `learn.lesson.try.yes` | Yes, that’s it! | Said when the learner has made the turn that was asked for, above the next one. Read aloud. |
+| `learn.lesson.try.wrongWay` | Oops, wrong way! | The learner turned the side that was asked for, but the other way. Read aloud. |
+| `learn.lesson.try.wrongSide` | Oops! You turned the %1. | The learner turned a different side from the one asked for. %1 is where that side is (solve.mistake.place.*): top, left side and so on. Read aloud. |
+| `learn.lesson.try.wrongHow` | Press Undo to put it back. | Under learn.lesson.try.wrongWay or wrongSide. Undo is the button learn.lesson.try.undo. Read aloud. |
+| `learn.lesson.try.undo` | Undo | Button. Takes back the turns that were not asked for. |
+| `learn.lesson.try.back` | Good, it’s back. Now try again. | Said once a turn that was not asked for has been taken back. Read aloud. |
+| `learn.lesson.try.done` | You made both turns! | Said when the learner has made every turn asked for. Read aloud. |
+| `learn.lesson.daisy.title` | Make a daisy | Title of a lesson. A daisy: a yellow centre with four white pieces round it, like a flower. |
+| `learn.lesson.daisy.make` | Put four white edge pieces round the yellow centre, like a daisy. | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.daisy.goal` | Each white edge piece on top is called a petal. | Under a drawing of the daisy: a yellow middle with four white pieces round it. Read aloud. |
+| `learn.lesson.daisy.why` | It gets the white edge pieces together, ready for the white cross. | Why the step matters, under the heading learn.lesson.why. |
+| `learn.lesson.daisy.step1` | Hold your cube with yellow on top. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.daisy.step2` | Find a white edge piece that isn’t on top yet. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.daisy.step3` | Turn the whole cube until its white faces you, or is underneath. Keep yellow on top. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.daisy.step4` | Find your picture below. Do what it says. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.daisy.casesTitle` | Where is the white? | Heading above five pictures, one for each place the white sticker of an edge can be. Read aloud. |
+| `learn.lesson.daisy.makeRoom` | Before each turn, look at the top, just above the side you will turn. Is a petal there? Turn the top layer until it moves away. | A rule that applies to every one of the five pictures, shown above them. Read aloud. |
+| `learn.lesson.daisy.caseRight` | The white faces you, on the right | One of the five places the white sticker can be: on the side facing the learner, in the middle row, at its right. Read aloud. |
+| `learn.lesson.daisy.caseRightDo` | Turn the right side up. That’s a petal! | What to do for learn.lesson.daisy.caseRight. Read aloud. |
+| `learn.lesson.daisy.caseLeft` | The white faces you, on the left | One of the five places: on the side facing the learner, in the middle row, at its left. Read aloud. |
+| `learn.lesson.daisy.caseLeftDo` | Turn the left side up. That’s a petal! | What to do for learn.lesson.daisy.caseLeft. Read aloud. |
+| `learn.lesson.daisy.caseTop` | The white faces you, at the top | One of the five places: on the side facing the learner, in the middle of its top row. Read aloud. |
+| `learn.lesson.daisy.caseTopDo` | Turn the front the way a clock goes. Now the white is on the right. Turn the right side up. | What to do for learn.lesson.daisy.caseTop. Read aloud. |
+| `learn.lesson.daisy.caseBottom` | The white faces you, at the bottom | One of the five places: on the side facing the learner, in the middle of its bottom row. Read aloud. |
+| `learn.lesson.daisy.caseBottomDo` | Turn the front the way a clock goes. Now the white is on the left. Turn the left side up. | What to do for learn.lesson.daisy.caseBottom. Read aloud. |
+| `learn.lesson.daisy.caseUnder` | The white is underneath | One of the five places: facing down, at the front. Read aloud. |
+| `learn.lesson.daisy.caseUnderDo` | Turn the front two times. That’s a petal! | What to do for learn.lesson.daisy.caseUnder. Read aloud. |
+| `learn.lesson.daisy.again` | Do it again with the next white edge piece, until you have four petals. | Under the five pictures. Read aloud. |
+| `learn.lesson.daisy.hintPiece` | This edge piece has white on it. It isn't a petal yet. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.daisy.hintIdea` | Turn its side until the white comes to the top. If a petal is in the way, turn the top layer first. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.daisy.slip` | A white corner is not a petal. A petal is an edge piece: it has two colours, not three. | A common mistake, under the heading learn.lesson.slip. |
+| `learn.lesson.whiteCross.title` | White cross | Title of a lesson. A white plus sign on one side of the cube. |
+| `learn.lesson.whiteCross.make` | Make a white cross on the bottom. The side colours must match too. | First line of a lesson: what the learner will make. Both halves matter: the cross goes underneath, and each side colour must match the centre beside it. Read aloud. |
+| `learn.lesson.whiteCross.before` | Now: petals on top | Under a picture of the daisy, which the learner has made: what the cube is like before this lesson. Short. Read aloud. |
+| `learn.lesson.whiteCross.after` | Goal: cross underneath, colours matching | Under a picture of the cube seen from below with a white cross, each side colour matching the middle beside it: what the cube will be like after this lesson. Short. Read aloud. |
+| `learn.lesson.whiteCross.yellowStays` | Yellow stays on top. The white pieces move down to the bottom. | Under the two pictures, before and after. Read aloud. |
+| `learn.lesson.whiteCross.noMatch` | Not this one. The cross is there, but the side colours don’t match. | Beside a picture of a white cross whose side colours do not match. Read aloud. |
+| `learn.lesson.whiteCross.why` | The cross is the floor of your cube. Everything else is built on it. | Why the step matters, under the heading learn.lesson.why. |
+| `learn.lesson.whiteCross.step1` | Hold your cube with yellow on top. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCross.step2` | Pick a petal. Look at the colour on its side. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCross.step3` | Turn the top layer until that colour is right above the centre of the same colour. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCross.step4` | Turn that side two times. The petal goes to the bottom. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCross.step5` | Do the same with the other three petals. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCross.step6` | Turn your cube over to check. Do you see a white cross, with matching sides? | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCross.hintPiece` | This is a petal. Look at its other colour, the one that isn't white. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.whiteCross.hintIdea` | Turn the top layer until that colour is above the same colour. Then turn that side two times. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.whiteCross.slip` | Turned it before the colours matched? Turn that side two times again. The petal comes back up. | A common mistake, under the heading learn.lesson.slip. |
+| `learn.lesson.whiteCorners.title` | White corners | Title of a lesson. The corner pieces with white on them. |
+| `learn.lesson.whiteCorners.make` | Fill in the four white corners, so the whole bottom is white. | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.whiteCorners.why` | This finishes the bottom of your cube. | Why the step matters, under the heading learn.lesson.why. |
+| `learn.lesson.whiteCorners.step1` | Hold your cube with yellow on top and your white cross underneath. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCorners.step2` | Look at the top. Find a corner with white on it. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCorners.step3` | Look at its other two colours. It goes between the centres of those colours. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCorners.step4` | Turn the top layer until the corner is right above where it goes. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCorners.step5` | Turn the whole cube until that corner is at the front, on your right. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCorners.step6` | Do the Lift until the corner drops in, white side down. It takes one, three or five goes. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCorners.step7` | Do the same for all four corners. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteCorners.stuckTitle` | A white corner stuck at the bottom? | A question heading a short note about getting unstuck. |
+| `learn.lesson.whiteCorners.stuck` | Is it in the wrong place, or twisted? Hold it at the front, on your right. Do the Lift once. It pops up to the top. | What to do, under the question before it. |
+| `learn.lesson.whiteCorners.hintPiece` | Do this corner next. It goes between these two colours. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.whiteCorners.hintIdea` | Turn the top layer until the corner is above its space. Then do the Lift until it drops in. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.middleLayer.title` | The middle layer | Title of a lesson. The layer between the top and the bottom. |
+| `learn.lesson.middleLayer.make` | Fill in the middle layer, all the way round. | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.middleLayer.why` | After this, only the top is left! | Why the step matters, under the heading learn.lesson.why. |
+| `learn.lesson.middleLayer.step1` | Hold your cube with yellow on top. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.middleLayer.step2` | Look at the top. Find an edge piece with no yellow on it. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.middleLayer.step3` | Turn the top layer until its front colour is above the same colour. You see an upside-down T. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.middleLayer.step4` | Look at the colour on top of that piece. Is its centre on your right, or your left? | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.middleLayer.step5` | Do the Slide to that side. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.middleLayer.step6` | Do the same for all four edge pieces. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.middleLayer.stuckTitle` | A piece in the middle layer, but wrong? | A question heading a short note about getting unstuck. |
+| `learn.lesson.middleLayer.stuck` | Hold it at the front, on your right. Do the Slide to the right once. It comes out on top. | What to do, under the question before it. |
+| `learn.lesson.middleLayer.hintPiece` | This edge piece has no yellow. So it goes in the middle layer. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.middleLayer.hintIdea` | Turn the top layer until its front colour matches below. Then do the Slide towards its other colour. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.yellowCross.title` | Yellow cross | Title of a lesson. A yellow plus sign on top of the cube. |
+| `learn.lesson.yellowCross.make` | Make a yellow cross on top. Don’t worry about the corners yet. | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.yellowCross.why` | It’s the first thing to do on top. | Why the step matters, under the heading learn.lesson.why. |
+| `learn.lesson.yellowCross.look` | Look down at the top. Look only at the yellow edge pieces. Which shape do you see? | Comes before the list of shapes. |
+| `learn.lesson.yellowCross.dot` | A dot: only the centre | A shape the yellow stickers on top can make. Read aloud. |
+| `learn.lesson.yellowCross.dotDo` | Do the Door. | What to do when the top shows the shape before it. |
+| `learn.lesson.yellowCross.bent` | A bent line, like the letter L | A shape the yellow stickers on top can make. Read aloud. |
+| `learn.lesson.yellowCross.bentDo` | Turn the top layer until the L points to the back and to the left. Then do the Door. | What to do when the top shows the shape before it. |
+| `learn.lesson.yellowCross.line` | A straight line | A shape the yellow stickers on top can make. Read aloud. |
+| `learn.lesson.yellowCross.lineDo` | Turn the top layer until the line goes from left to right. Then do the Door. | What to do when the top shows the shape before it. |
+| `learn.lesson.yellowCross.plus` | A cross | A shape the yellow stickers on top can make: a plus sign. Read aloud. |
+| `learn.lesson.yellowCross.plusDo` | You’re done! | What to do when the top shows the shape before it. |
+| `learn.lesson.yellowCross.atMost` | Look again after each Door. You never need it more than three times. | A reassurance under the list of shapes. |
+| `learn.lesson.yellowCross.hintPiece` | Look at the yellow on top. It makes this shape. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.yellowCross.hintIdea` | Turn the top layer until your shape looks like the picture. Then do the Door. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.matchEdges.title` | Match the edges | Title of a lesson. Making each top edge's side colour match the centre under it. |
+| `learn.lesson.matchEdges.make` | Make every yellow edge piece match the centre on its side. | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.matchEdges.why` | It puts the top edge pieces where they go. | Why the step matters, under the heading learn.lesson.why. |
+| `learn.lesson.matchEdges.step1` | Look at the sides of the top layer. Turn it until two pieces, or more, match the centre below. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.matchEdges.step2` | Do all four match? You’re done! | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.matchEdges.step3` | Do two next to each other match? Hold one at the back and one on your right. Do the Fish. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.matchEdges.step4` | Do two across from each other match? Do the Fish once. Then start again at step 1. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.matchEdges.hintPiece` | These two edge pieces already match the colours below them. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.matchEdges.hintIdea` | Hold them at the back and on your right. Then do the Fish. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.placeCorners3.title` | Corners in their places | Title of a lesson. Moving the top corners to where they belong. |
+| `learn.lesson.placeCorners3.make` | Move each top corner to the right place. It may be twisted. That’s fine. | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.placeCorners3.why` | After this, every piece is in the right place. Only twisting is left. | Why the step matters, under the heading learn.lesson.why. |
+| `learn.lesson.placeCorners3.step1` | Find a top corner in the right place. It has the colours of the three centres round it, on any side. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.placeCorners3.step2` | Hold your cube so that corner is at the front, on your right. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.placeCorners3.step3` | Do the Chase. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.placeCorners3.step4` | Are all four corners in the right places now? If not, do the Chase again. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.placeCorners3.stuckTitle` | No corner in the right place? | A question heading a short note about getting unstuck. |
+| `learn.lesson.placeCorners3.stuck` | Do the Chase once. Then look again. | What to do, under the question before it. |
+| `learn.lesson.placeCorners3.hintPiece` | This corner is already in the right place. Keep it at the front, on your right. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.placeCorners3.hintIdea` | Do the Chase. This corner stays put and the other three move. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.twistCorners3.title` | Twist the corners | Title of a lesson. Turning each top corner the right way up. The last lesson. |
+| `learn.lesson.twistCorners3.make` | Twist the corners the right way up. Then your cube is solved! | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.twistCorners3.warning` | Halfway through, your cube will look broken. It isn’t! Keep going and it all comes back. | A warning shown before the steps, so that nobody gives up halfway. |
+| `learn.lesson.twistCorners3.step1` | Hold your cube with yellow on top. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.twistCorners3.step2` | Find a top corner where yellow is not on top. Hold it at the front, on your right. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.twistCorners3.step3` | Do the Twist until yellow is on top of that corner. It takes two or four goes. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.twistCorners3.step4` | Turn only the top layer, to bring the next twisted corner to the front, on your right. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.twistCorners3.step5` | Do the Twist again. Carry on until every corner has yellow on top. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.twistCorners3.step6` | Turn the top layer until the colours match. You solved it! | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.twistCorners3.hintPiece` | This corner is turned the wrong way. Keep it at the front, on your right. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.twistCorners3.hintIdea` | Do the Twist until yellow is on top. Then turn only the top layer to bring the next one. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.twistCorners3.slip` | Don’t turn the whole cube to reach the next corner. Turn only the top layer. | A common mistake, under the heading learn.lesson.slip. |
+| `learn.lesson.meet2.title` | Meet your 2x2 | Title of a lesson. The first lesson of the 2x2 course. |
+| `learn.lesson.meet2.step1` | Your 2x2 is made of corners, and nothing else. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.meet2.step2` | Every corner has three colours. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.meet2.step3` | There are no centres. So the first corner you put down decides where every colour goes. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteSide2.title` | The white side | Title of a lesson. A 2x2 lesson: making one side all white. |
+| `learn.lesson.whiteSide2.make` | Make one side all white, with the colours round it matching. | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.whiteSide2.step1` | Pick a corner with white on it. Hold it so its white faces down. That’s your first corner! | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteSide2.step2` | Look at the top. Find another corner with white on it. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteSide2.step3` | It goes next to a corner on the bottom with the same colour. Find that spot. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteSide2.step4` | Turn the top layer until your corner is right above that spot. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteSide2.step5` | Turn the whole cube until the spot is at the front, on your right. Keep white underneath. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteSide2.step6` | Do the Lift until the corner drops in, white side down. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteSide2.step7` | Do the same until the whole bottom is white. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.whiteSide2.hintPiece` | This corner goes next. Its colours match the pieces already at the bottom. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.whiteSide2.hintIdea` | Turn the top layer until the corner is above its space. Then do the Lift until it drops in. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.placeCorners2.title` | Corners in their places | Title of a lesson. A 2x2 lesson: moving the top corners to where they belong. |
+| `learn.lesson.placeCorners2.make` | Move each top corner to the right place. It may be twisted. That’s fine. | First line of a lesson: what the learner will make. Read aloud. |
+| `learn.lesson.placeCorners2.step1` | A top corner is in the right place when it has the same colours as the two sides under it. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.placeCorners2.step2` | Turn the top layer. Are all four in the right places? Then you’re done! | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.placeCorners2.step3` | If not, turn the top layer until just one is. Hold it at the front, on your right. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.placeCorners2.step4` | Do the Chase until all four are in the right places. | One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud. |
+| `learn.lesson.placeCorners2.stuckTitle` | Can’t get just one? | A question heading a short note about getting unstuck. |
+| `learn.lesson.placeCorners2.stuck` | Do the Chase once. Then try again. | What to do, under the question before it. |
+| `learn.lesson.placeCorners2.hintPiece` | Only this corner is in the right place. Keep it at the front, on your right. | Help, first press: which piece to work on. The app lights that piece up. |
+| `learn.lesson.placeCorners2.hintIdea` | Do the Chase. This corner stays put and the other three move. | Help, second press: the idea, without the exact turns. |
+| `learn.lesson.twistCorners2.title` | Twist the corners | Title of a lesson. The last 2x2 lesson; its steps are those of learn.lesson.twistCorners3. |
+| `learn.speak.button` | Read aloud | Button beside a lesson's words. The device's own voice reads them. |
+| `learn.speak.stop` | Stop reading | What the Read aloud button says while the voice is reading. Pressing it stops the voice. |
+| `learn.cube.title` | Cube on screen | What a screen reader calls the cube on screen that the learner can turn. |
+| `learn.cube.hint` | Drag across the cube to turn it. | Small line under the cube on screen. Drag means to move a finger (or the mouse) across part of the cube. Keep it short: it shares the line with a button. |
+| `learn.cube.keys` | Keys: U D L R F B. Shift: the other way. | Small line under the cube on screen while a keyboard is on it. The six letters are the keys to press and are not translated. Keep it very short. |
+| `learn.cube.help` | Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube. | What a screen reader says about the cube on screen: how to turn it. The six letters are keys and are not translated. |
+| `learn.cube.did` | That was: %1 | Under the cube on screen, just after the learner has turned it: the turn they made. %1 is that turn as learn.say.* words it, such as 'Turn the left side down'. It must not read as the next thing to do. |
+| `learn.cube.middle` | The middle layer doesn’t turn. Drag one at the outside. | Said under the cube on screen when someone drags across the middle, which does not turn: they should drag one of the rows at the outside of the cube instead. |
+| `learn.cube.buttons.show` | Show turn buttons | Button under the cube on screen. Shows a button for every turn, for someone who cannot drag. |
+| `learn.cube.buttons.hide` | Hide turn buttons | The same button as learn.cube.buttons.show while the turn buttons are on show. |
+| `learn.cube.buttons.title` | Turn buttons | Heading of the panel of buttons that turn the cube on screen, one for every turn. |
+| `learn.check.title` | Check my cube | Button on a lesson. The learner shows the camera their cube and the app says how they got on. |
+| `learn.check.looking.title` | Show me your cube | Heading while the camera looks at the cube in the child's hand. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.starting` | Wait. The camera is starting. | While the camera is opening. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.settling` | Wait a moment. Keep your cube still. | While the camera gets used to the light. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.first` | Hold your cube up to the camera. Show it one flat side. | Before any side has been seen. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.hold` | Good. Hold it still. | A side of the cube is in view and being read. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.next` | Got it! Now turn your cube. Show a different side. | A side has been seen; asks for another. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.corner` | Nearly done! Show the camera the corner that is %1, %2 and %3. | All six sides are seen and one corner is needed to be sure. %1, %2 and %3 are colour words (colour.word.*). |
+| `learn.check.looking.twoSides` | Nearly done! Tip your cube so the camera can see two sides. | All six sides are seen and the app needs to see two at once to be sure. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.mismatch` | Something looked wrong. Show me all the sides again. | All six sides were seen but they do not fit together. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.tip` | Nothing happening? Go somewhere bright. Hold your cube closer. | Smaller words under the instruction while the camera looks: what to do if it is not working. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.looking.sides` | Sides seen: %1 of 6 | While the camera looks. %1 is a number from 0 to 6. |
+| `learn.check.done.title` | You did it! | Heading when the check finds the lesson done. |
+| `learn.check.done.daisy` | You made a daisy on your cube. Well done! | The daisy lesson is done. A daisy is four white pieces round the yellow centre. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.done.whiteCross` | You made the white cross. Brilliant! | The white cross lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.done.whiteCorners` | One side of your cube is all white. Great job! | The white corners lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.done.middleLayer` | Two whole layers are finished. Superb! | The middle layer lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.done.yellowCross` | You made a yellow cross on top. Nice one! | The yellow cross lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.done.matchEdges` | All the colours on your cross match. Brilliant! | The lesson that matches the top edge pieces to their centres is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.done.placeCorners` | All the corners are in the right places. Great job! | The lesson that puts the top corners where they belong is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.done.solved3` | You solved the whole cube. Amazing! | The last lesson of the 3x3 course is done. |
+| `learn.check.done.whiteSide` | One side of your cube is all white. Great job! | The white side lesson of the 2x2 course is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.done.solved2` | You solved the whole cube. Amazing! | The last lesson of the 2x2 course is done. |
+| `learn.check.nearly.title` | Nearly there! | Heading when the lesson is almost done. |
+| `learn.check.nearly.some` | You have a little bit left to do. | The lesson is not finished and the app cannot say how much is left. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.petalOne` | You need one more white petal. | One of the daisy's four white petals is not there yet. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.petalMany` | White petals you still need: %1 | %1 is a number from 2 to 4. |
+| `learn.check.nearly.edgeOne` | You need one more white edge piece. | One piece of the white cross is not in yet. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.edgeMany` | White edge pieces you still need: %1 | %1 is a number from 2 to 4. |
+| `learn.check.nearly.corners` | You need one more white corner. | One of the four white corners is not in yet. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.cornersMany` | White corners you still need: %1 | %1 is a number from 2 to 4. |
+| `learn.check.nearly.middleOne` | You need one more piece in the middle layer. | One edge piece of the middle layer is not in yet. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.middleMany` | Middle layer pieces you still need: %1 | %1 is a number from 2 to 4. |
+| `learn.check.nearly.yellowCross` | Your yellow cross isn't finished yet. | Said in the yellow cross lesson. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.matchEdges` | Some colours on your cross don't match yet. | Said in the lesson that matches the top edge pieces to their centres. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.placeCorners` | Some top corners are in the wrong places. | Said in the lesson that puts the top corners where they belong. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.twistOne` | One corner still needs a twist. | Last lesson: one top corner is still twisted. 'Twist' is the move the lesson teaches. |
+| `learn.check.nearly.twistMany` | Corners that still need a twist: %1 | %1 is a number from 2 to 4. |
+| `learn.check.nearly.spin` | So close! Turn the top layer to finish. | Last lesson: every corner is right and only the top has to be turned into place. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.wrongPlace` | One white piece is in the wrong place. Take it back to the top. Then try again. | A white edge piece was put in the wrong place. The picture lights it up. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.wrongCorner` | One corner is stuck in the wrong place. Take it out. Then put it in again. | The picture lights the corner up. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.wrongEdge` | One piece is stuck in the wrong place. Take it out. Then put it in again. | An edge piece of the middle layer. The picture lights it up. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.turned` | You turned your whole cube round. Only the top layer should turn. | Last lesson: the learner turned the whole cube to reach the next corner, instead of only its top layer. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.nearly.turnedFix` | That's OK! Nothing is lost. Do you want help to fix it? | Follows learn.check.nearly.turned. Goes with the button learn.check.putItBack. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.lit.next` | Look at the picture. Do the bright piece next. | 'The picture' is the 3D cube on the screen, not the cube in the child's hand. One piece in it is brighter than the rest. |
+| `learn.check.lit.daisy` | Look at the picture. Find the bright piece on your cube. | 'The picture' is the 3D cube on the screen, not the cube in the child's hand. One piece in it is brighter than the rest. |
+| `learn.check.lit.shape` | Look at the yellow shape in the picture. Then do the Door. | 'The picture' is the 3D cube on the screen, not the cube in the child's hand. 'The Door' is the name of a move (learn.pattern.door.name). |
+| `learn.check.lit.match` | The bright pieces in the picture already match. | 'The picture' is the 3D cube on the screen, not the cube in the child's hand. |
+| `learn.check.lit.home` | Find the bright corner. Hold it at the front, on your right. | 'The picture' is the 3D cube on the screen, not the cube in the child's hand. That corner is already where it belongs. |
+| `learn.check.lit.noHome` | No corner is in the right place yet. Do the Chase once. Then check again. | 'The Chase' is the name of a move (learn.pattern.chase.name). 'Check again' is the button learn.check.again. |
+| `learn.check.lit.twist` | Look at the picture. Twist the bright corner first. | 'The picture' is the 3D cube on the screen, not the cube in the child's hand. |
+| `learn.check.broke.title` | A bit came undone | Heading when something made in an earlier lesson has been undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.daisy` | Some of your white petals came off. | The daisy has come undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.whiteCross` | Your white cross came apart. | The white cross has come undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.cornerOne` | One white corner came out. | One of the white corners is no longer in place. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.cornerMany` | Some white corners came out. | More than one white corner is no longer in place. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.middleOne` | One piece came out of the middle layer. | Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.middleMany` | Some pieces came out of the middle layer. | Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.yellowCross` | Your yellow cross came apart. | The yellow cross has come undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.matchEdges` | The colours on your cross got mixed up. | The top edge pieces no longer match their centres. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.topCorners` | Your top corners moved. | The top corners are no longer where they belong. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.broke.ask` | That's OK! It happens to everyone. Do you want help to fix it? | Follows the sentence that says what came undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.earlierBroken` | Something you made before came undone. Do you want help to fix it? | When something from an earlier lesson came undone and the app cannot say what. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.notReady.title` | Not ready yet | Heading when the cube has not got as far as this lesson. |
+| `learn.check.notReady.body` | Your cube needs some other steps first. That's OK! | A lot from earlier lessons is missing, perhaps because someone else has had the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.notReady.first` | Start with the lesson “%1”. | %1 is the title of an earlier lesson (learn.lesson.*.title). |
+| `learn.check.unseen.title` | I couldn't see your cube | Heading when the camera could not read the cube. |
+| `learn.check.unseen` | I didn't see all six sides. Go somewhere bright. Then try again. | The camera read only some of the six sides. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.unseen.nothing` | Go somewhere bright. Hold your cube close to the camera. Then try again. | The camera never saw the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.unseen.mismatch` | Some colours looked wrong. Move away from shiny lights. Then try again. | All six sides were seen but they do not fit together. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.unseen.cannotTell` | I'm not sure what I saw. Try again, and show me a corner too. | All six sides were seen and they could be more than one cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.unseen.colours` | Some colours looked the same. Go somewhere bright. Then try again. | All six sides were seen, but the camera could not be sure which colour is which, as when red and orange look alike in poor light. Said by Check my cube and by Help, over a Try again button. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.unseen.noCamera` | I can't find a camera on this device. | There is no camera. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.unseen.cameraFailed` | The camera didn't start. Close your other apps. Then try again. | The camera is there but would not open. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words. |
+| `learn.check.unseen.notAllowed` | I need the camera to see your cube. Press “%1”, then say yes. | The app has not been let use the camera. %1 is the button common.tryAgain. |
+| `learn.check.unseen.orTell` | Did you already do it? Press “%1”. | Follows why the camera could not see the cube. %1 is the button learn.lesson.iveDoneIt. |
+| `learn.check.back` | Back to the lesson | Button, on every part of the check. Leaves the check and goes back to the lesson. |
+| `learn.check.helpMe` | Help me | Button. Opens help with the lesson. |
+| `learn.check.putItBack` | Help me fix it | Button. Opens help to repair what came undone. |
+| `learn.check.getReady` | Help me get ready | Button. Offers ways to get the cube as far as this lesson. |
+| `learn.check.again` | Check again | Button. Uses the camera to check the cube once more. |
+| `learn.check.cube.yours` | A picture of your cube | Names the 3D picture of the learner's own cube to a screen reader. |
+| `learn.check.cube.edge` | The bright piece is %1 and %2. | Under the picture of the cube. %1 and %2 are colour words (colour.word.*). |
+| `learn.check.cube.corner` | The bright corner is %1, %2 and %3. | Under the picture of the cube. %1, %2 and %3 are colour words (colour.word.*). |
+| `learn.check.cube.hold` | Hold your cube with yellow on top and %1 facing you. | Under the picture, so the cube in the hand can be held the same way. %1 is a colour word (colour.word.*). |
+| `learn.check.cube.below` | The picture shows the bottom of your cube. | Under a picture of the cube seen from underneath. |
+| `learn.help.showMe` | Show me | Help, third press: the app gives the exact turns. |
+| `learn.help.showMe.body` | The exact turns, one at a time. | What learn.help.showMe does, in a few words. |
+| `learn.help.whichPiece` | Which piece | Help, first press: the app lights up the piece of the cube to work on. Short: it is one of three steps listed in a row. |
+| `learn.help.idea` | How to do it | Help, second press: a sentence and a drawing of what to do with the piece. Also the button that goes to it. Short: it is one of three steps listed in a row. |
+| `learn.help.cube.yours` | Use the cube in your hand | Banner at the top of Help when it is about the learner's own real cube. It has to be plain which cube is meant: the real one they hold, not the picture on the screen. |
+| `learn.help.cube.screen` | Use the cube on the screen | Banner at the top of Help when it is about the cube drawn on the screen, which the learner turns by swiping, and not a real one. |
+| `learn.help.close` | Back to the lesson | Button at the top of Help, always there. Closes Help. |
+| `learn.help.need.title` | Which cube shall we use? | Heading in Help when the app does not know what the learner's cube looks like. The reader is about eight and has never solved a cube: short, everyday words. |
+| `learn.help.need.body` | I can help with your own cube. First the camera needs to see it. Or you can use a cube on the screen. | Under learn.help.need.title. 'I' is the app speaking. The reader is about eight and has never solved a cube: short, everyday words. |
+| `learn.help.need.scan` | Show my cube to the camera | Button in Help. Opens the camera to read the colours on the learner's own cube. |
+| `learn.help.need.screen` | Use a cube on the screen | Button in Help. Gives the learner a cube drawn on the screen to try this step on, instead of their own. |
+| `learn.help.need.noCamera` | I can't use the camera. You can still use a cube on the screen. | Said in Help after the person has refused the camera. |
+| `learn.help.unreadable` | I can't make sense of that cube. A piece may be twisted or put in wrong. Show it to me again. | Said in Help when the colours read make a cube that cannot be solved. |
+| `learn.help.scan.title` | Show me your cube | Heading in Help while the camera reads the learner's own cube. |
+| `learn.help.scan.starting` | Wait. The camera is starting. | In Help, while the camera opens. |
+| `learn.help.scan.first` | Hold your cube up to the camera. Show it one flat side. | In Help, before the camera has read any side. The reader is about eight and has never solved a cube: short, everyday words. |
+| `learn.help.scan.still` | Good. Hold it still. | In Help, while the camera is reading a side. |
+| `learn.help.scan.next` | Got it! Now turn your cube. Show a different side. | In Help, after a side has been read and before all six have. |
+| `learn.help.scan.corner` | Nearly done! Show the camera the corner that is %1, %2 and %3. | In Help, when the camera needs to see one corner of the cube, three sides at once. %1, %2 and %3 are colour words (colour.word.*). |
+| `learn.help.scan.twoSides` | Nearly done! Tip your cube so the camera can see two sides. | In Help, when the camera needs to see two sides in one picture. |
+| `learn.help.scan.again` | Something looked wrong. Show me all the sides again. | In Help, when the six sides read do not make a cube. |
+| `learn.help.scan.count` | Sides seen: %1 of 6 | In Help while the camera reads the cube. %1 is 0 to 6. |
+| `learn.help.scan.failed` | The camera isn't working. Try again, or use a cube on the screen. | In Help when the camera would not start. |
+| `learn.help.notReady.title` | Your cube needs a few steps first | Heading in Help when the learner's own cube has not got as far as the lesson they asked about. |
+| `learn.help.notReady.body` | Before this lesson comes “%1”. I can help you do it now, one turn at a time. | Under learn.help.notReady.title. %1 is the title of the earlier lesson. |
+| `learn.help.notReady.fromHere` | Yes, help me | Button under learn.help.notReady.body: the app shows the turns from where the cube is. |
+| `learn.help.find.yours` | Find the bright piece on your cube. | In Help, under the sentence about which piece, when helping with the learner's own cube. 'It' is the piece. |
+| `learn.help.find.screen` | It is the bright piece on the screen. | As learn.help.find.yours, when helping with the cube drawn on the screen. |
+| `learn.help.notLikeThis` | Does your cube look different? Press Show my cube again. | In Help, in case the learner's real cube is not as the picture shows it. 'Show my cube again' is learn.help.scanAgain. |
+| `learn.help.earlier` | Something came apart. Let's fix this first: “%1”. | In Help, when something the learner made earlier has come undone and is put right before going on. %1 is the title of that lesson. |
+| `learn.help.hold` | Hold your cube with %1 on top and %2 facing you. | In Help: how to hold the learner's own 3x3. %1 and %2 are colour words (colour.word.*), of the middle square of each side. |
+| `learn.help.holdPicture` | Hold your cube so it looks like the picture. | In Help: how to hold the learner's own 2x2, whose sides have no middle square to name them by. |
+| `learn.help.turnRound` | Turn your whole cube round, so %1 faces you. | In Help between two steps, when the whole real cube has to be turned in the hands. %1 is a colour word (colour.word.*). |
+| `learn.help.turnRoundPicture` | Turn your whole cube round, so it looks like the picture. | As learn.help.turnRound, for a 2x2. |
+| `learn.help.screenTurned` | I turned the cube round for you. | In Help between two steps, when the cube drawn on the screen has been turned as a whole to show another side. 'I' is the app. |
+| `learn.help.takeOut.petal` | This white petal is in the wrong place. | Help in the white cross lesson. A petal is one of the white pieces round the yellow middle; here it was turned down to the wrong place. |
+| `learn.help.takeOut.petal.idea` | Turn its side two times. The petal comes back to the top. | What to do about learn.help.takeOut.petal. |
+| `learn.help.takeOut.corner` | This white corner is stuck in the wrong place. | Help in the white corners lesson. |
+| `learn.help.takeOut.corner.idea` | Hold it at the front, on your right. Do the Lift once. The corner pops up to the top. | What to do about learn.help.takeOut.corner. 'The Lift' is learn.pattern.lift.name. |
+| `learn.help.takeOut.edge` | This edge piece is stuck in the middle layer, the wrong way. | Help in the middle layer lesson. |
+| `learn.help.takeOut.edge.idea` | Hold it at the front, on your right. Do the Slide to the right once. The piece comes out on top. | What to do about learn.help.takeOut.edge. 'The Slide to the right' is learn.pattern.slideRight.name. |
+| `learn.help.opposite` | These two edge pieces match. But they are across from each other. | Help in the lesson that matches the top pieces to the middle squares: the two that match are on opposite sides. |
+| `learn.help.opposite.idea` | Do the Fish once. Then look again. | What to do about learn.help.opposite. 'The Fish' is learn.pattern.fish.name. |
+| `learn.help.allMatch` | All four of these edge pieces can match. | Help when one turn of the top will line all four top pieces up with their colours. |
+| `learn.help.allMatch.idea` | Turn the top layer until each one matches the colour below it. | What to do about learn.help.allMatch. |
+| `learn.help.noneHome` | No corner is in the right place yet. | Help in the lesson that puts the top corners in their places. |
+| `learn.help.noneHome.idea` | That's OK. Do the Chase once. Then look again. | What to do about learn.help.noneHome. 'The Chase' is learn.pattern.chase.name. |
+| `learn.help.allHome` | All four corners can go to the right place. | Help in the 2x2 when one turn of the top will put all four corners in their places. |
+| `learn.help.allHome.idea` | Turn the top layer until each corner matches the colours below it. | What to do about learn.help.allHome. |
+| `learn.help.nextTwisted` | This corner is next. It is still turned the wrong way. | Help in the last lesson. The corner is in the right place but turned, so its colours face the wrong way. |
+| `learn.help.nextTwisted.idea` | Turn only the top layer, until this corner is at the front, on your right. Don't turn the whole cube. | What to do about learn.help.nextTwisted. |
+| `learn.help.finish` | All the corners are the right way up! | Help at the very end of the last lesson. |
+| `learn.help.finish.idea` | Turn the top layer to finish. | What to do about learn.help.finish. |
+| `learn.help.wholeCube` | You turned your whole cube round. Only the top layer should turn. | Help in the last lesson, when the learner has turned the whole cube in their hands to reach the next corner instead of turning only its top layer. |
+| `learn.help.wholeCube.find` | That's OK. We can fix it. | Under learn.help.wholeCube. |
+| `learn.help.wholeCube.idea` | Do the Twist this many times: %1. Don't turn the whole cube. | How to put learn.help.wholeCube right. %1 is a number, from 2 to 5 or so. 'The Twist' is learn.pattern.twist.name. Written so that no plural is needed. |
+| `learn.help.onYourCube` | On your cube | Small heading over the turn to make, when it is to be made on the learner's own real cube. |
+| `learn.help.onTheScreen` | On the screen | Small heading over the turn to make, when it is to be made on the cube drawn on the screen. |
+| `learn.help.copyThis` | Copy this turn | Label on the picture of the cube that shows the turn, beside the camera's view of the learner's own cube. |
+| `learn.help.yourCube` | Your cube | Label on the camera's view, which shows the learner's own cube. |
+| `learn.help.picture` | Picture of your cube | Label under the drawing of the learner's own cube, so that it is not mistaken for something to turn. |
+| `learn.help.next` | Next turn | Button in Help's Show me. The learner has made the turn shown; show the one after. |
+| `learn.help.back` | Go back one | Button in Help's Show me. Goes back one turn. |
+| `learn.help.scanAgain` | Show my cube again | Button in Help. Reads the learner's own cube with the camera again, when it has changed or something went wrong. |
+| `learn.help.turnOf` | Turn %1 of %2 | In Help's Show me: which turn this is of those for this piece. %1 and %2 are numbers. |
+| `learn.help.patternRound` | %1, time %2 of %3 | In Help's Show me, when a memorised run of turns is done several times in a row. %1 is its name (learn.pattern.*.name), %2 which time this is and %3 how many there are, as in 'The Lift, time 2 of 3'. |
+| `learn.help.nextPiece` | Great! Now the next piece. | In Help's Show me, when the turns for one piece are all made and the turns for the next piece start. |
+| `learn.help.onceMore` | Good. Now turn it one more time. | In Help, on the cube on screen: a turn that has to be made twice has been made once. |
+| `learn.help.strayed` | Oops, that was a different turn. Turn it back. The cube shows you how. | In Help, on the cube on screen: the learner made another turn than the one asked for. The cube now shows how to undo it. |
+| `learn.help.screenTurn` | Swipe the cube to turn it, or press Next turn. | In Help's Show me with the cube on screen. 'Next turn' is learn.help.next. |
+| `learn.help.camera.show` | Hold your cube up to the camera. | In Help's Show me, before the camera has found the cube. |
+| `learn.help.camera.following` | I can see your cube. Make the turn. | In Help's Show me, when the camera sees the cube and will notice the turn. |
+| `learn.help.camera.hidden` | I can't see this turn. Do it, then press Next turn. | In Help's Show me: the camera cannot see the side this turn is on. 'Next turn' is learn.help.next. |
+| `learn.help.camera.unsure` | Show me a different side of your cube. | In Help's Show me, when the side in view could be held more than one way. |
+| `learn.help.camera.off` | Do the turn, then press Next turn. | In Help's Show me, when the camera is not watching the turns. 'Next turn' is learn.help.next. |
+| `learn.help.camera.offer` | Do you want me to watch? Press Show my cube again. | In Help's Show me, under learn.help.camera.off: the camera can watch the turns once it has read the cube again. 'Show my cube again' is learn.help.scanAgain. |
+| `learn.help.camera.staysOn` | The camera stays on, ready to watch your turns. | In Help, before Show me, after the camera has read the cube: says why the camera is still on. |
+| `learn.help.camera.wrongWay` | Oops, wrong way! Turn it back. | In Help's Show me: the camera saw the right side of the cube turned the wrong way. |
+| `learn.help.camera.wrongSide` | Oops! You turned the %1. Turn it back. | In Help's Show me: the camera saw a different side turned. %1 is where that side is (solve.mistake.place.*): 'top', 'left side' and so on. |
+| `learn.help.camera.mismatch` | Your cube looks different now. Press Show my cube again. | In Help's Show me: the camera sees a side that is not on the cube as the app knows it. 'Show my cube again' is learn.help.scanAgain. |
+| `learn.help.done.title` | You did it! | Heading in Help when the cube has what the lesson makes. |
+| `learn.help.done.body` | You finished “%1”. | Under learn.help.done.title. %1 is the lesson's title. |
+| `learn.help.done.another` | Try another one | Button in Help after finishing on the cube on screen: sets up another cube to try the same step. |
+| `learn.drill.title` | Practise this | Button on a lesson. Starts a short, optional practice of that one skill. |
+| `learn.drill.cube.screen` | The cube on this screen | Heading along the top: the cube being talked about is the one drawn on the screen, not a real one. |
+| `learn.drill.cube.yours` | Your own cube | Heading along the top: the cube being talked about is the real one in the person's hands, not the one on the screen. |
+| `learn.drill.close` | Back to the lesson | Button. Leaves practice (or getting ready) and goes back to the lesson. Nothing is lost. |
+| `learn.drill.choose.title` | Which cube do you want to use? | Heading when practice starts: the person picks the cube on the screen or their own real cube. |
+| `learn.drill.choose.body` | One little puzzle at a time. Stop whenever you like. | Under 'Which cube do you want to use?'. Practice is short and optional. |
+| `learn.drill.choose.screen` | The cube on this screen | Button: practise on the cube drawn on the screen. |
+| `learn.drill.choose.screenAbout` | It's ready now. Turn it with your finger. | Under the button for the cube on the screen. |
+| `learn.drill.choose.own` | My own cube | Button: practise on the person's real cube. |
+| `learn.drill.choose.ownAbout` | Start with it solved. I'll help you set it up. | Under the button for the person's own cube. 'It' is their cube. The app speaks as 'I'. |
+| `learn.drill.useScreen` | Use the cube on the screen | Button: switch to the cube drawn on the screen. |
+| `learn.drill.useOwn` | Use my own cube | Button: switch to the person's real cube. |
+| `learn.drill.screenOnly` | This one is only on the screen. | Under the practice of the last lesson, which is only done on the cube on the screen. |
+| `learn.drill.solvedFirst.title` | Is your cube solved? | Heading before practising on a real cube: it has to be solved first. |
+| `learn.drill.solvedFirst.body` | Every side should be all one colour. | Under 'Is your cube solved?'. What solved means. |
+| `learn.drill.solvedFirst.yes` | Yes, it's solved | Button under 'Is your cube solved?'. |
+| `learn.drill.solvedFirst.no` | No, help me solve it | Button under 'Is your cube solved?'. The app will give the turns. |
+| `learn.drill.turns.setUp` | Set it up | Small heading above the turns that mix up a solved cube a little, to make something to practise. |
+| `learn.drill.turns.setUp.body` | These turns mix it up a little, so there's something to do. | Under 'Set it up'. 'It' is the cube. |
+| `learn.drill.turns.showMe` | Here's how | Small heading above the turns that show how to do the practice. |
+| `learn.drill.turns.solveIt` | Let's solve your cube | Small heading above the turns that solve the person's real cube. |
+| `learn.drill.turns.getThere` | Getting your cube ready | Small heading above the turns that bring the person's cube to where a lesson starts. |
+| `learn.drill.turns.making` | This part: %1 | Under the heading, while turns bring the cube to where a lesson starts. %1 is the title of the earlier lesson these turns redo. |
+| `learn.drill.onScreen` | On the screen | Small heading above one turn: make it on the cube drawn on the screen. |
+| `learn.drill.onYours` | On your own cube | Small heading above one turn: make it on the real cube in your hands. |
+| `learn.drill.turnOf` | Turn %1 of %2 | Which turn this is. %1 and %2 are numbers. |
+| `learn.drill.next` | Next | Button: the person has made the turn on their real cube, show the next one. |
+| `learn.drill.back` | Back one | Button: go back to the turn before. |
+| `learn.drill.doItForMe` | Do it for me | Button: the app makes this turn on the cube on the screen. |
+| `learn.drill.looksDifferent` | My cube looks different | Button: the person's real cube does not match the picture. The camera looks at it again. |
+| `learn.drill.turns.swipe` | Swipe the cube, or press Do it for me. | Under a turn to make on the cube on the screen. Use the same words as learn.drill.doItForMe. |
+| `learn.drill.turns.pressNext` | Make the turn, then press Next. | Under a turn to make on the real cube, with no camera watching. Use the same word as learn.drill.next. |
+| `learn.drill.turns.onceMore` | Good. Turn it the same way once more. | A turn that is made twice has been made once. |
+| `learn.drill.turns.different` | That was a different turn. Turn it back. | Said when the person turned something other than what was asked on the cube on the screen. The next instruction shows how to undo it. |
+| `learn.drill.turnRound` | First, turn your whole cube round. | Said before a turn when the person must hold their real cube another way up. How to hold it follows. |
+| `learn.drill.turnedRound` | I turned the whole cube round for you. | Said when the app has turned the cube on the screen to face another way. |
+| `learn.drill.hold` | Hold your cube with %1 on top and %2 facing you. | How to hold the real cube. %1 and %2 are colours, as colour.word.* has them. |
+| `learn.drill.holdPicture` | Hold your cube so it looks like the picture. | How to hold a 2x2 cube, which has no middle squares to name sides by. |
+| `learn.drill.picture` | A picture of your cube | Under a drawing of the person's real cube. It cannot be turned by touching it. |
+| `learn.drill.picture.copy` | Turn yours like this | Under a drawing of the person's real cube, which shows which way to turn it. 'Yours' is the person's cube. |
+| `learn.drill.picture.solved` | A solved cube | Under a drawing of a solved cube. |
+| `learn.drill.yourCube` | Your cube | A label on the camera picture. |
+| `learn.drill.camera.starting` | Starting the camera... | While the camera opens. |
+| `learn.drill.camera.show` | Show your cube to the camera. Or just press Next. | Under a turn, while the camera cannot see the cube. Use the same word as learn.drill.next. |
+| `learn.drill.camera.watching` | I can see your cube. Make the turn. | Under a turn, while the camera sees the cube. The app speaks as 'I'. |
+| `learn.drill.camera.hidden` | I can't see this turn. Make it, then press Next. | The camera cannot see this particular turn. Use the same word as learn.drill.next. |
+| `learn.drill.camera.wrongWay` | You turned it the wrong way. Turn it back. | The camera saw the right side of the cube turned, but the wrong way. |
+| `learn.drill.camera.wrongSide` | You turned a different side. Turn it back. | The camera saw another side of the cube turned. |
+| `learn.drill.camera.mismatch` | Your cube doesn't look like the picture. Hold it the same way. | What the camera sees does not match the drawing of the cube. |
+| `learn.drill.scan.title` | Show me your cube | Heading while the camera reads all six sides of the cube. |
+| `learn.drill.scan.body` | Hold your cube up to the camera. Show it one flat side. | How to show the cube to the camera. The same words as learn.check.looking.first. |
+| `learn.drill.scan.next` | Got it! Now turn your cube. Show a different side. | After the camera has read a side of the cube. The same words as learn.check.looking.next. |
+| `learn.drill.scan.corner` | Nearly done! Tip your cube so the camera can see two sides. | Asked when the six sides could be more than one cube. The same words as learn.check.looking.twoSides. |
+| `learn.drill.scan.progress` | Sides seen: %1 of 6 | How many of the cube's six sides the camera has read. %1 is a number. The same words as learn.check.looking.sides. |
+| `learn.drill.scan.unreadable` | I couldn't read your cube. Let's try again. | The camera's reading made no sense. |
+| `learn.drill.scan.noCamera` | I can't use the camera. | The camera could not be started, or was not allowed. |
+| `learn.drill.try.title` | Your turn | Small heading: now the person tries the practice themselves. |
+| `learn.drill.try.own` | Do it on your own cube. Take your time. | Practising on a real cube. |
+| `learn.drill.use.lift` | Use the Lift. | Under what to do in a practice: which memorised run of turns helps. The lift is its name; use it as learn.pattern.*.name has it. |
+| `learn.drill.use.slide` | Use the Slide. | Under what to do in a practice: which memorised run of turns helps. The slide is its name; use it as learn.pattern.*.name has it. |
+| `learn.drill.use.door` | Use the Door. | Under what to do in a practice: which memorised run of turns helps. The door is its name; use it as learn.pattern.*.name has it. |
+| `learn.drill.use.fish` | Use the Fish. | Under what to do in a practice: which memorised run of turns helps. The fish is its name; use it as learn.pattern.*.name has it. |
+| `learn.drill.use.chase` | Use the Chase. | Under what to do in a practice: which memorised run of turns helps. The chase is its name; use it as learn.pattern.*.name has it. |
+| `learn.drill.use.twist` | Use the Twist. | Under what to do in a practice: which memorised run of turns helps. The twist is its name; use it as learn.pattern.*.name has it. |
+| `learn.drill.didIt` | I did it! | Button: the person says they have done it. |
+| `learn.drill.showHow` | Show me how | Button: the app gives the turns one at a time. |
+| `learn.drill.undo` | Undo | Button: takes back the last turn made on the cube on the screen. |
+| `learn.drill.different` | A new one | Button: swaps this practice for another one. |
+| `learn.drill.goal.daisy` | Bring the white edge piece up to the top. | What to do in this practice (the daisy lesson). An edge piece has two colours. Word it as learn.check.nearly.edgeOne does. |
+| `learn.drill.goal.daisyOwn` | Bring the white edge piece up to the top. Then put it back down. | As learn.drill.goal.daisy, on a real cube, which should end up solved again. |
+| `learn.drill.goal.whiteCross` | Send the white petal down. Match its colour first. | What to do in this practice (the white cross). A petal is a white edge on top, from the daisy. |
+| `learn.drill.goal.corner` | Put the white corner back in its space. | What to do in this practice. A corner is a piece with three colours. |
+| `learn.drill.goal.middle` | Put the edge piece back in the middle layer. | What to do in this practice (the middle layer). |
+| `learn.drill.goal.yellowCross` | Make a yellow cross on top. | What to do in this practice (the yellow cross). |
+| `learn.drill.goal.matchEdges` | Make all the colours on your cross match. | What to do in this practice: the colour on the side of each top edge matches the middle square below it. |
+| `learn.drill.goal.placeCorners` | Put all the top corners in the right places. | What to do in this practice. A corner is in its place even if it is twisted. |
+| `learn.drill.goal.twist` | Twist the corners until your cube is solved. | What to do in this practice (the last lesson). |
+| `learn.drill.solved.title` | You did it! | Heading when a practice is done. |
+| `learn.drill.solved.cube` | Your cube is solved! | Heading when the app has helped the person solve their cube. |
+| `learn.drill.solved.more` | Want to try another one? | Under 'You did it!'. |
+| `learn.drill.solved.ask` | Is your cube solved again? Is every side one colour? | Under 'You did it!' on a real cube, before another practice. |
+| `learn.drill.solved.yes` | Yes! Give me another | Button: the cube is solved, start another practice. |
+| `learn.drill.solved.no` | No, help me solve it | Button: the cube is not solved. |
+| `learn.drill.solved.again` | Another one | Button: another practice. |
+| `learn.drill.comeBack.heading` | Get ready | Heading along the top when a lesson needs a cube that is partly solved and the person's is not. |
+| `learn.drill.comeBack.title` | Your cube isn't ready for this yet | Heading when the lesson needs a cube that is further along than the person's. |
+| `learn.drill.comeBack.first` | That's OK! Start with the lesson “%1”. | %1 is the title of the earlier lesson the cube still needs. The same words as learn.check.notReady.first. |
+| `learn.drill.comeBack.body` | Your cube needs some other steps first. That's OK! | As learn.drill.comeBack.first, when the app does not know the person's cube. The same words as learn.check.notReady.body. |
+| `learn.drill.comeBack.startsLike` | This lesson starts like this | Under a drawing of how the cube should look at the start of the lesson. |
+| `learn.drill.fromUnderneath` | (seen from underneath) | Added after the words under a drawing that shows the cube from below. |
+| `learn.drill.comeBack.takeMe` | Take me there | Button: the app gives the turns, one at a time, until the person's cube is ready for the lesson. |
+| `learn.drill.comeBack.takeMeAbout` | I tell you every turn. | Under 'Take me there'. The app speaks as 'I'. |
+| `learn.drill.comeBack.warmUp` | Warm up | Button: the person does the earlier lessons again themselves. |
+| `learn.drill.comeBack.warmUpAbout` | You do the earlier steps again. | Under 'Warm up'. |
+| `learn.drill.comeBack.otherWays` | Other ways to get ready | Button in Help, when the cube is not ready for the lesson: offers warming up, being taken there, or the cube on the screen. |
+| `learn.drill.comeBack.screenAbout` | It's already set up for you. | Under the button for the cube on the screen: it is ready for the lesson. |
+| `learn.drill.warmUp.step` | Warm-up %1 of %2 | Which earlier step this is. %1 and %2 are numbers. |
+| `learn.drill.warmUp.body` | Do it on your own cube. Then press I did it! | Under an earlier step to do again. Use the same words as learn.drill.didIt. |
+| `learn.drill.warmUp.picture` | Make yours look like this | Under a drawing of how the cube should look after this step. |
+| `learn.drill.ready.title` | Your cube is ready! | Heading when the person's cube is ready for the lesson. |
+| `learn.drill.ready.body` | Now try this lesson: %1. | %1 is the lesson's title. |
+| `learn.drill.ready.start` | Start the lesson | Button: closes this and shows the lesson. |
 
 #### `store`
 

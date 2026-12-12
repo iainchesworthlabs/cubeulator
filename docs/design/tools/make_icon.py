@@ -24,11 +24,18 @@ TOKENS = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))["color"]
 TURN = math.radians(20)   # how far round the top layer is
 
 
-def icon(size, *, dark=False, detail=True, mono=False, background=True, scale=1.0):
+# The two sides that face the viewer, by cube colour (tokens.json "cube"): left, right.
+SIDES = ("blue", "green")
+
+
+def icon(size, *, dark=False, detail=True, mono=False, background=True, scale=1.0, sides=None):
     theme = "dark" if dark else "light"
     paper, ink, red = TOKENS["paper"][theme], TOKENS["ink"][theme], TOKENS["accent"][theme]
+    cube = json.loads((ROOT / "tokens.json").read_text(encoding="utf-8"))["cube"]
+    left, right = (cube[name]["value"] for name in (sides or SIDES))
     if mono:
         paper, ink, red = "none", "#000000", "#000000"
+        left = right = "none"
     u = size * 0.125 * scale
     h = math.cos(math.radians(30)) * u
     cx, top = size / 2, size / 2 - 3 * u
@@ -58,8 +65,8 @@ def icon(size, *, dark=False, detail=True, mono=False, background=True, scale=1.
     # The two lower layers: the cut face on top, then the right and front sides.
     # In one colour the cut face stays open, or it merges with the layer above it.
     out.append(poly([p(0, 0, 1), p(3, 0, 1), p(3, 3, 1), p(0, 3, 1)], "none" if mono else ink))
-    out.append(poly([p(3, 0, 1), p(3, 3, 1), p(3, 3, 3), p(3, 0, 3)], paper))
-    out.append(poly([p(0, 3, 1), p(3, 3, 1), p(3, 3, 3), p(0, 3, 3)], paper))
+    out.append(poly([p(3, 0, 1), p(3, 3, 1), p(3, 3, 3), p(3, 0, 3)], right))
+    out.append(poly([p(0, 3, 1), p(3, 3, 1), p(3, 3, 3), p(0, 3, 3)], left))
     if detail:
         for n in (1, 2):
             out.append(line(p(3, n, 1), p(3, n, 3)))
@@ -68,8 +75,8 @@ def icon(size, *, dark=False, detail=True, mono=False, background=True, scale=1.
         out.append(line(p(0, 3, 2), p(3, 3, 2)))
 
     # The top layer, turned. Two of its sides face the viewer.
-    out.append(poly([turned(3, 0, 0), turned(3, 3, 0), turned(3, 3, 1), turned(3, 0, 1)], paper))
-    out.append(poly([turned(0, 3, 0), turned(3, 3, 0), turned(3, 3, 1), turned(0, 3, 1)], paper))
+    out.append(poly([turned(3, 0, 0), turned(3, 3, 0), turned(3, 3, 1), turned(3, 0, 1)], right))
+    out.append(poly([turned(0, 3, 0), turned(3, 3, 0), turned(3, 3, 1), turned(0, 3, 1)], left))
     if detail:
         for n in (1, 2):
             out.append(line(turned(3, n, 0), turned(3, n, 1)))

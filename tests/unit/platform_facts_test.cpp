@@ -3,6 +3,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "controllers/platform_facts.hpp"
+#include "interfaces/platform_info.hpp"
 
 #include <QString>
 #include <QStringList>
@@ -26,4 +27,12 @@ TEST_CASE("The platform names families for Japanese and Chinese", "[platform]") 
 TEST_CASE("The platform offers at least one graphics backend", "[platform]") {
     const cube::app::PlatformFacts facts;
     REQUIRE_FALSE(facts.graphicsBackends().isEmpty());
+}
+
+// These tests are built for the desktops only, where teaching mode behaves as on
+// a family's device and keeps its records in a file.
+TEST_CASE("A computer is a family's device, and its files are there next time", "[platform]") {
+    const auto info = cube::platform::platform_info::current();
+    CHECK(info.device_kind == cube::platform::platform_info::DeviceKind::family);
+    CHECK(info.files_survive_restart);
 }

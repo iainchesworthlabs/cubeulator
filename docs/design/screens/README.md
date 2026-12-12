@@ -63,3 +63,10 @@ wins and the prototype is wrong.
 | Licences | [licences.md](licences.md) | experience | Built, as `LicencesScreen.qml`, from the notices the build generates |
 | Privacy | [privacy.md](privacy.md) | experience | Not built |
 | Help | [help.md](help.md) | experience | Not built |
+| Learn: who's learning | [learners.md](learners.md) | experience | Teaching mode, built |
+| Learn: the path | [learn.md](learn.md) | experience | Teaching mode, built; reached from Home |
+| Learn: a lesson | [lesson.md](lesson.md) | experience | Teaching mode, built; its check, help and practice are being built |
+| Learn: check my cube | [check.md](check.md) | scan | Not built |
+| Learn: help | [hint.md](hint.md) | experience | Not built |
+| Learn: practise this | [drill.md](drill.md) | experience | Not built |
+| Learn: coming back | [comeback.md](comeback.md) | experience | Not built |

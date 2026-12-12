@@ -323,7 +323,9 @@ endif()
 function(cn_qt_file_key out token)
     get_filename_component(n "${token}" NAME)
     string(TOLOWER "${n}" n)
-    string(REGEX REPLACE "\.(lib|a|dylib|dll|framework|so(\.[0-9]+)*)$" "" n "${n}")
+    # Two backslashes: with one, CMake drops it and the dot matches any character,
+    # which cut the "ia" off a macOS framework called QtMultimedia.
+    string(REGEX REPLACE "\\.(lib|a|dylib|dll|framework|so(\\.[0-9]+)*)$" "" n "${n}")
     string(REGEX REPLACE "^lib" "" n "${n}")
     string(REGEX REPLACE "_(arm64-v8a|armeabi-v7a|x86_64|x86)$" "" n "${n}")
     set(${out} "${n}" PARENT_SCOPE)

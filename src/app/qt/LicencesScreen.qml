@@ -97,7 +97,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTrId("licences.title")
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -131,7 +131,7 @@ Rectangle {
                         width: parent.width - Theme.space4 * 2
                         text: qsTrId("licences.intro")
                         wrapMode: Text.Wrap
-                        font.family: Theme.fontHeading; font.pixelSize: 14
+                        font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                         color: Theme.inkMuted(0.7)
                     }
                 }
@@ -181,7 +181,7 @@ Rectangle {
                     width: parent.width
                     text: root.current ? (root.current.own === true ? qsTrId("licences.own") : root.current.name) : ""
                     wrapMode: Text.Wrap
-                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
                     color: Theme.ink
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
@@ -198,7 +198,7 @@ Rectangle {
                         return version === "" ? root.current.licence : version + " · " + root.current.licence;
                     }
                     wrapMode: Text.WrapAnywhere
-                    font.family: Theme.fontMono; font.pixelSize: 13
+                    font.family: Theme.fontMono; font.pixelSize: Theme.px(13)
                     color: Theme.inkMuted(0.7)
                 }
             }
@@ -233,7 +233,7 @@ Rectangle {
                         cursorVisible: false
                         wrapMode: TextEdit.Wrap
                         text: root.current ? root.current.text : ""
-                        font.family: Theme.fontMono; font.pixelSize: 12
+                        font.family: Theme.fontMono; font.pixelSize: Theme.px(12)
                         color: Theme.ink
                         selectionColor: Theme.accent
                         LayoutMirroring.enabled: false
@@ -285,7 +285,7 @@ Rectangle {
                 width: parent.width
                 text: qsTrId("licences.unavailable.title")
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -294,7 +294,7 @@ Rectangle {
                 width: parent.width
                 text: qsTrId("licences.unavailable.body").arg(AboutInfo.sourceUrl)
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                 color: Theme.inkMuted(0.7)
             }
         }

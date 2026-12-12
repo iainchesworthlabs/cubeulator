@@ -68,6 +68,11 @@ it are the reason, on iOS and macOS: `permission.system.camera`, supplied
 through `Info.plist` in every language. Android's prompt takes no reason,
 which is why this screen comes first.
 
+The iPhone and iPad build also carries a reason for the microphone,
+`permission.system.microphone`. The app never asks for it, so nobody sees
+it: the App Store wants it because the library that reads lessons aloud
+could record.
+
 ## States
 
 ### `permission.ask`

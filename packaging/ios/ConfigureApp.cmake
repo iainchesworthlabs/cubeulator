@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Iain Chesworth
 # SPDX-License-Identifier: GPL-3.0-or-later
-# iOS: makes <target> an iPhone application bundle with its Info.plist, icon and
+# iOS: makes <target> an iPhone and iPad application bundle with its Info.plist, icon and
 # (when given a team and a profile) its code signature.
 #
 # Included by cube_platform_deploy_qt_runtime() in
@@ -13,14 +13,15 @@ include(DesktopPackaging)
 
 # --- the bundle and its Info.plist --------------------------------------------
 cube_string_from_inventory("permission.system.camera" CUBEULATOR_CAMERA_USAGE_DESCRIPTION)
+cube_string_from_inventory("permission.system.microphone" CUBEULATOR_MICROPHONE_USAGE_DESCRIPTION)
 set(CUBEULATOR_BUNDLE_ID "${CUBEULATOR_APP_ID}")
 set(CUBEULATOR_BUNDLE_NAME "${CUBEULATOR_APP_DISPLAY_NAME}")
 set(CUBEULATOR_BUNDLE_EXECUTABLE "${CUBEULATOR_APP_DISPLAY_NAME}")
 # iOS takes X.Y.Z only; the pre-release label stays in the file name of the IPA.
 set(CUBEULATOR_BUNDLE_SHORT_VERSION "${PROJECT_VERSION}")
 set(CUBEULATOR_BUNDLE_BUILD "${CUBEULATOR_IOS_BUILD_NUMBER}")
-# The camera text in each language the app has it in, for the system's own prompt:
-# <language>.lproj/InfoPlist.strings, written at configure time like the assets.
+# The prompt texts in each language the app has them in, for the system's own
+# prompts: <language>.lproj/InfoPlist.strings, written at configure time like the assets.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 set(_lproj_dir "${CMAKE_BINARY_DIR}/packaging/ios/lproj")
 execute_process(
@@ -56,8 +57,8 @@ set_target_properties(${target} PROPERTIES
     # otherwise invent com.yourcompany.<name>), and the profile is matched on it.
     MACOSX_BUNDLE_GUI_IDENTIFIER "${CUBEULATOR_BUNDLE_ID}"
     XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "${CUBEULATOR_BUNDLE_ID}"
-    # iPhone only for now (1); the iPad is 2.
-    XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1"
+    # iPhone (1) and iPad (2).
+    XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1,2"
     # The icon set Info.plist.in's CFBundleIconName names; without this Xcode
     # has nothing to compile that slot from and the home screen shows a blank.
     XCODE_ATTRIBUTE_ASSETCATALOG_COMPILER_APPICON_NAME "AppIcon")
@@ -84,6 +85,15 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
 set(_assets "${_assets_dir}/Assets.xcassets")
 target_sources(${target} PRIVATE "${_assets}")
 set_source_files_properties("${_assets}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+
+# --- Apple's privacy manifest ---------------------------------------------------
+# The App Store refuses an upload that uses a "required reason" API (Qt and the C++
+# library do, and Qt is static here) without declaring why. It sits at the root of
+# the bundle; verify_ipa.sh checks that it got there.
+set(_privacy "${PROJECT_SOURCE_DIR}/packaging/ios/PrivacyInfo.xcprivacy")
+target_sources(${target} PRIVATE "${_privacy}")
+set_source_files_properties("${_privacy}" PROPERTIES MACOSX_PACKAGE_LOCATION "")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_privacy}")
 
 # --- code signing --------------------------------------------------------------
 # Both empty for the unsigned compile check, which needs no Apple account; the

@@ -38,6 +38,7 @@ set(CUBEULATOR_PLATFORM_QT_ARCH_DIRS gcc_64)
 set(CUBEULATOR_PLATFORM_NOTICES_DIR "share/doc/cubeulator")
 
 set(CUBEULATOR_PLATFORM_SOURCES
+    platform/detail/accessibility_none.cpp
     platform/linux/camera_linux.cpp
     platform/linux/graphics_probe_linux.cpp
     platform/linux/paths_linux.cpp
@@ -45,6 +46,10 @@ set(CUBEULATOR_PLATFORM_SOURCES
     platform/posix/capture_thread_scope_posix.cpp
     platform/posix/crash_handler_posix.cpp
     platform/detail/vulkan_probe.cpp)
+
+# Read aloud speaks through Qt TextToSpeech (qt/learn/speech/files.cmake), so
+# the platform has no speech code of its own.
+set(CUBEULATOR_PLATFORM_SPEECH_SOURCES "")
 
 # The Direct3D 11 Tracy GPU backend, built into cube::lib when Tracy is on.
 set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/posix/tracy_gpu_direct3d_none.cpp)

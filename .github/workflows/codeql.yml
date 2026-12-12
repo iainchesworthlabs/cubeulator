@@ -81,13 +81,13 @@ jobs:
       # save harmlessly).
       - name: Set up vcpkg
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@e15f14812b7446517252d6677abf755698d57986 # v0.1.18
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
         with:
           cache-key-suffix: x64-linux
 
       - name: Install CMake 4 + Ninja
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: lukka/get-cmake@a89e43e22a96abafcd7a62db652a65ecd33052c9 # v4.4.4
+        uses: lukka/get-cmake@a1a8216777d3cbbf5602c73b9ddd3e98257ecdc4 # v4.5.1
         with:
           cmakeVersion: "4.4.2"
           ninjaVersion: "1.13.2"
@@ -104,16 +104,27 @@ jobs:
         if: ${{ steps.changed.outputs.code == 'true' }}
         run: sudo apt-get install -y libx11-dev libgl1-mesa-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxext-dev
 
+      # The build legs' Qt, version and action pin (and so their Qt cache):
+      # without it the app and its tests are not compiled, and CodeQL reads
+      # only what is compiled.
+      - name: Install Qt (prebuilt)
+        if: ${{ steps.changed.outputs.code == 'true' }}
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: "6.12.0"
+          modules: "qtquick3d qtshadertools"
+          cache: true
+
       # Sanitizers disabled: CodeQL's build tracer sets its own LD_PRELOAD for
       # the whole build step, which collides with ASan needing to be first in
       # the preload chain. CodeQL is pure static analysis and gets nothing
       # from ASan/UBSan being enabled here.
-      - name: Configure (library + platform only, no Qt app)
+      - name: Configure
         if: ${{ steps.changed.outputs.code == 'true' }}
         run: >
           cmake --preset linux-gcc-debug
           -DCMAKE_CXX_COMPILER=g++-16
-          -DCUBEULATOR_BUILD_APP=OFF
+          -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
           -DCUBEULATOR_ENABLE_SANITIZERS=OFF
 
       # Initialised AFTER the configure step above, which is where vcpkg builds
@@ -127,7 +138,7 @@ jobs:
       # 380 "high" alerts in the vcpkg checkout's buildtrees/ that no one here can fix.
       - name: Initialize CodeQL
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: cpp
           build-mode: manual
@@ -138,13 +149,21 @@ jobs:
       # (CMake's compiler checks), which a configure that is only re-read from
       # the cache does not do - with the tracer started after the one and only
       # configure, "CodeQL could not process any code written in C/C++".
+      #
+      # No module scan: for C++23 sources CMake compiles with GCC's
+      # -fmodules-ts, and CodeQL's extractor skips every file compiled with it
+      # while the run still passes (run 48668433712, 2026-12-10: 144 compiles
+      # and a source archive of 22 KiB). The project uses no C++ modules. It
+      # belongs on this configure, the one the build runs from: --fresh drops
+      # whatever the first one cached.
       - name: Configure again under the tracer
         if: ${{ steps.changed.outputs.code == 'true' }}
         run: >
           cmake --fresh --preset linux-gcc-debug
           -DCMAKE_CXX_COMPILER=g++-16
-          -DCUBEULATOR_BUILD_APP=OFF
+          -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
           -DCUBEULATOR_ENABLE_SANITIZERS=OFF
+          -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 
       - name: Build
         if: ${{ steps.changed.outputs.code == 'true' }}
@@ -152,7 +171,7 @@ jobs:
 
       - name: Perform CodeQL Analysis
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: "/language:cpp"
 
@@ -163,4 +182,4 @@ jobs:
       - name: Save vcpkg binaries
         if: ${{ steps.changed.outputs.code == 'true' && (always()) }}
         continue-on-error: true
-        uses: iainchesworthlabs/icl-common-infra/actions/save-vcpkg-cache@e15f14812b7446517252d6677abf755698d57986 # v0.1.18
+        uses: iainchesworthlabs/icl-common-infra/actions/save-vcpkg-cache@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40

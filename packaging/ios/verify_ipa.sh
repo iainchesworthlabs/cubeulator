@@ -9,12 +9,14 @@
 #
 #   * Info.plist is valid, names the identifier, the executable, the version, the
 #     icon set and the camera usage text (a program that asks for the camera
-#     without it is ended by iOS), and says it is an iPhone program;
+#     without it is ended by iOS), and says it is an iOS program;
+#   * it runs on the iPhone and the iPad, and allows the iPad all four orientations
+#     (App Store Connect refuses an iPad app without them);
 #   * with --store: it was built with the iOS 26 SDK or later, which App Store Connect
 #     requires of an upload;
 #   * Info.plist has a build number and declares that the app uses no encryption beyond
 #     the system's (ITSAppUsesNonExemptEncryption), as TestFlight asks;
-#   * the compiled asset catalogue (the icon) is in the bundle;
+#   * the compiled asset catalogue (the icon) and Apple's privacy manifest are in the bundle;
 #   * the executable is for arm64 and links nothing outside the system: Qt is
 #     static on iOS, so a link to a Qt framework or to a path on the build
 #     machine means the wrong kit was used;
@@ -35,7 +37,7 @@ while [ $# -gt 0 ]; do
     --version) version="${2:?}"; shift 2 ;;
     --signed) signed=true; shift ;;
     --store) store=true; shift ;;
-    -h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "verify_ipa.sh: unknown argument '$1'" >&2; exit 2 ;;
     *) target="$1"; shift ;;
   esac
@@ -69,10 +71,19 @@ key() { /usr/libexec/PlistBuddy -c "Print :$1" "$plist" 2>/dev/null || true; }
 [ "$(key CFBundleIdentifier)" = "$bundle_id" ] || fail "CFBundleIdentifier is '$(key CFBundleIdentifier)'"
 [ "$(key CFBundleExecutable)" = "$executable" ] || fail "CFBundleExecutable is '$(key CFBundleExecutable)'"
 [ -n "$(key NSCameraUsageDescription)" ] || fail "Info.plist has no NSCameraUsageDescription"
+[ -n "$(key NSMicrophoneUsageDescription)" ] || fail "Info.plist has no NSMicrophoneUsageDescription (the App Store wants it)"
 [ "$(key CFBundleIconName)" = "AppIcon" ] || fail "CFBundleIconName is '$(key CFBundleIconName)'"
 [ -n "$(key UILaunchScreen)" ] || fail "Info.plist has no UILaunchScreen (iOS would run the program in a legacy window)"
 [ "$(key DTPlatformName)" = "iphoneos" ] || fail "DTPlatformName is '$(key DTPlatformName)'; this is not a device build"
 [ -n "$(key MinimumOSVersion)" ] || fail "Info.plist has no MinimumOSVersion"
+families="$(key UIDeviceFamily)"
+for family in 1 2; do
+  grep -Eq "^[[:space:]]*$family$" <<< "$families" || fail "UIDeviceFamily lacks $family (1 is the iPhone, 2 the iPad)"
+done
+ipad_orientations="$(key 'UISupportedInterfaceOrientations~ipad')"
+for orientation in Portrait PortraitUpsideDown LandscapeLeft LandscapeRight; do
+  grep -Eq "UIInterfaceOrientation$orientation$" <<< "$ipad_orientations" || fail "the iPad orientations lack $orientation (App Store Connect refuses the upload)"
+done
 if $store; then
   sdk="$(key DTPlatformVersion)"
   case "${sdk%%.*}" in
@@ -85,13 +96,15 @@ fi
 if [ -n "$version" ]; then
   [ "$(key CFBundleShortVersionString)" = "$version" ] || fail "CFBundleShortVersionString is '$(key CFBundleShortVersionString)', expected $version"
 fi
-echo "    Info.plist: identifier, executable, version, icon, camera text, launch screen, iOS $(key MinimumOSVersion) or later"
+echo "    Info.plist: identifier, executable, version, icon, camera text, launch screen, iPhone and iPad, iOS $(key MinimumOSVersion) or later"
 
-for required in "$app/$executable" "$app/Assets.car"; do
+for required in "$app/$executable" "$app/Assets.car" "$app/PrivacyInfo.xcprivacy"; do
   [ -e "$required" ] || fail "missing ${required#"$app"/}"
 done
 ls -d "$app"/*.lproj > /dev/null 2>&1 || fail "no <language>.lproj folder: the camera text is not translated"
-echo "    executable, asset catalogue, translations"
+plutil -lint "$app/PrivacyInfo.xcprivacy" > /dev/null || fail "PrivacyInfo.xcprivacy is not a valid property list"
+[ "$(/usr/libexec/PlistBuddy -c "Print :NSPrivacyTracking" "$app/PrivacyInfo.xcprivacy" 2>/dev/null)" = "false" ] || fail "PrivacyInfo.xcprivacy does not say the app does no tracking"
+echo "    executable, asset catalogue, privacy manifest, translations"
 
 archs="$(lipo -archs "$app/$executable" 2>/dev/null || true)"
 [ "$archs" = "arm64" ] || fail "the executable is for '$archs', expected arm64"

@@ -31,12 +31,19 @@ Item {
     property bool trailingSlot: false
     property string leadingIcon: ""
     property bool block: false // fill width; label flush-left instead of centered
+    // The caller draws what is on the button, as its children: nothing of the
+    // label or its icons is drawn here. `text` is still what the button is
+    // called.
+    property bool ownContent: false
     // The widest the button may be, for one that is as wide as its label (a
     // chip in a row). A label that does not fit wraps onto another line and
     // the button grows taller; it is never cut off or run past the edge. -1:
     // as wide as the label, as before. A block button is as wide as it is
     // given, and wraps the same way.
     property real maxWidth: -1
+    // How far the label follows the device's text size. As far as everything
+    // else does, unless the screen has a row that has to stay one row.
+    property real textScale: Theme.textScale
 
     readonly property bool hasTrailing: root.trailingIcon !== "" || root.trailingSlot
     readonly property real chrome: (root.leadingIcon ? 26 : 0) + (root.hasTrailing ? 26 : 0) + Theme.space6
@@ -63,7 +70,10 @@ Item {
     // variant); this is what a screen reader hears.
     property bool checkable: false
     property bool checked: false
-    // Over the camera picture, where the focus ring takes the overlay's colours.
+    // Over the camera picture, where the focus ring takes the overlay's colours,
+    // and a secondary button has the dark plate and light label of the scan
+    // screen's other overlays: the theme's ink on a clear button cannot be read
+    // against a picture.
     property bool overCamera: false
 
     signal clicked()
@@ -71,6 +81,9 @@ Item {
     readonly property bool primary: variant === "primary"
     readonly property bool secondary: variant === "secondary"
     readonly property bool ghost: variant === "ghost"
+    readonly property bool plated: root.overCamera && root.secondary
+    // The label and icons of a button that is not filled with the accent.
+    readonly property color plainInk: root.plated ? "#F3F2F2" : Theme.ink
 
     // `enabled` is Item's own (this used to shadow it with a property of its
     // own, which left the item itself enabled): a disabled button is out of the
@@ -98,11 +111,13 @@ Item {
         id: face
         anchors.fill: parent
         color: !root.enabled ? Theme.surface
-             : root.primary ? (mouse.pressed ? Theme.accent700 : (mouse.containsMouse ? Theme.accent600 : Theme.accent))
+             : root.primary ? (mouse.pressed ? Theme.accentFillPress : (mouse.containsMouse ? Theme.accentFillHover : Theme.accentFill))
+             : root.plated ? Qt.rgba(0.08, 0.075, 0.07, mouse.containsMouse ? 0.9 : 0.78)
              : root.secondary ? (mouse.containsMouse ? Theme.inkMuted(0.07) : "transparent")
              : (mouse.containsMouse ? Qt.rgba(0.925, 0.188, 0.075, 0.10) : "transparent")
         border.width: (!root.enabled || root.secondary) ? 1 : 0
-        border.color: root.enabled ? Theme.divider : Theme.outline
+        border.color: !root.enabled ? Theme.outline
+                    : root.plated ? Qt.rgba(1, 1, 1, 0.35) : Theme.divider
     }
 
     // Which one is chosen, when it is switched off and the red that says so is
@@ -120,6 +135,7 @@ Item {
 
     Row {
         id: content
+        visible: !root.ownContent
         anchors.verticalCenter: parent.verticalCenter
         anchors.left: root.block ? parent.left : undefined
         anchors.leftMargin: root.block ? Theme.space4 : 0
@@ -131,18 +147,21 @@ Item {
             name: root.leadingIcon
             width: 16; height: 16
             anchors.verticalCenter: parent.verticalCenter
-            color: !root.enabled ? Theme.inkDisabled : (root.ghost ? Theme.accent : Theme.ink)
+            color: !root.enabled ? Theme.inkDisabled : (root.ghost ? Theme.accentOnPage : root.plainInk)
         }
 
         Text {
             id: label
+            // A button that is an icon alone (it has an accessibleName) has no
+            // label to keep room for, and the icon is centred.
+            visible: root.text !== ""
             text: root.text
             font.family: Theme.fontHeading
             font.weight: Font.ExtraBold
-            font.pixelSize: 14
+            font.pixelSize: Math.round(14 * root.textScale)
             anchors.verticalCenter: parent.verticalCenter
             color: !root.enabled ? Theme.inkDisabled
-                 : root.primary ? Theme.paper : (root.ghost ? Theme.accent : Theme.ink)
+                 : root.primary ? Theme.accentInk : (root.ghost ? Theme.accentOnPage : root.plainInk)
             // As wide as it is, up to the room the button leaves it; past that
             // it wraps, at a word if it can and inside a word if it must, so
             // that nothing is ever wider than the box. (Before the button has
@@ -164,7 +183,7 @@ Item {
                 visible: root.trailingIcon !== ""
                 anchors.fill: parent
                 name: root.trailingIcon
-                color: !root.enabled ? Theme.inkDisabled : (root.primary ? Theme.paper : Theme.ink)
+                color: !root.enabled ? Theme.inkDisabled : (root.primary ? Theme.accentInk : root.plainInk)
             }
         }
     }
@@ -176,14 +195,22 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         anchors.right: parent.right
         anchors.rightMargin: Theme.space4
-        color: !root.enabled ? Theme.inkDisabled : (root.primary ? Theme.paper : Theme.ink)
+        color: !root.enabled ? Theme.inkDisabled : (root.primary ? Theme.accentInk : root.plainInk)
     }
 
     FocusRing { overCamera: root.overCamera }
 
+    // A finger needs 44 points each way to hit (Apple's minimum), and several
+    // buttons are drawn smaller than that where a screen has little room: what
+    // takes a press reaches past the edge of those, without changing how any of
+    // them looks.
     MouseArea {
         id: mouse
         anchors.fill: parent
+        anchors.topMargin: -Math.max(0, (44 - root.height) / 2)
+        anchors.bottomMargin: anchors.topMargin
+        anchors.leftMargin: -Math.max(0, (44 - root.width) / 2)
+        anchors.rightMargin: anchors.leftMargin
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()

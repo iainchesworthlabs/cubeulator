@@ -18,8 +18,8 @@ Rectangle {
     // Entering the screen says what it is, and Esc is "Not now".
     focus: true
     Component.onCompleted: forceActiveFocus()
-    Keys.onEscapePressed: AppState.goLaunch()
-    Keys.onBackPressed: AppState.goLaunch()
+    Keys.onEscapePressed: AppState.declinePermission()
+    Keys.onBackPressed: AppState.declinePermission()
     Accessible.role: Accessible.Pane
     Accessible.name: root.titleWords
     // The answer to the system's prompt arrives while the person is looking at
@@ -46,7 +46,7 @@ Rectangle {
             property string label: ""
             spacing: 10
             Icon { name: "check"; color: Theme.detected; width: 18; height: 18; strokeWidth: 2.4 }
-            Text { text: label; font.family: Theme.fontHeading; font.pixelSize: 13; width: root.wide ? 280 : 220; wrapMode: Text.WordWrap; color: Theme.ink }
+            Text { text: label; font.family: Theme.fontHeading; font.pixelSize: Theme.px(13); width: root.wide ? 280 : 220; wrapMode: Text.WordWrap; color: Theme.ink }
         }
     }
 
@@ -66,7 +66,7 @@ Rectangle {
         Text {
             id: narrowTitle
             text: root.denied ? qsTrId("permission.refused.title") : qsTrId("permission.title")
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 25; color: Theme.ink
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(25); color: Theme.ink
             width: parent.width; wrapMode: Text.WordWrap
             Accessible.role: Accessible.Heading
             Accessible.name: text
@@ -74,7 +74,7 @@ Rectangle {
         Text {
             id: narrowBody
             text: root.denied ? qsTrId("permission.refused.body") : qsTrId("permission.body")
-            font.family: Theme.fontHeading; font.pixelSize: 14; color: Theme.ink
+            font.family: Theme.fontHeading; font.pixelSize: Theme.px(14); color: Theme.ink
             width: parent.width; wrapMode: Text.WordWrap
         }
         Column {
@@ -116,7 +116,7 @@ Rectangle {
             AppButton {
                 width: parent.width; height: 40; variant: "ghost"
                 objectName: "permission.notNow"; text: qsTrId("permission.notNow")
-                onClicked: AppState.goLaunch()
+                onClicked: AppState.declinePermission()
             }
         }
     }
@@ -139,15 +139,17 @@ Rectangle {
             }
             Text {
                 text: root.denied ? qsTrId("permission.refused.title") : qsTrId("permission.title")
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 32; color: Theme.ink
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(32); color: Theme.ink
+                fontSizeMode: Text.HorizontalFit; minimumPixelSize: 24
                 width: parent.width - parent.padding * 2; wrapMode: Text.WordWrap
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
             }
             Text {
                 text: root.denied ? qsTrId("permission.refused.body") : qsTrId("permission.body")
-                font.family: Theme.fontHeading; font.pixelSize: 15; color: Theme.ink
-                width: 380; wrapMode: Text.WordWrap
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(15); color: Theme.ink
+                // 380 where the pane has it; an iPad mini held upright does not.
+                width: Math.min(380, parent.width - parent.padding * 2); wrapMode: Text.WordWrap
             }
             // A Flow, not a Row: three buttons whose labels run to 40% more in
             // another language are wider than this pane, and in a right-to-left
@@ -163,7 +165,7 @@ Rectangle {
                     onClicked: CameraPermission.request()
                 }
                 AppButton { visible: root.denied; height: 46; variant: "ghost"; objectName: "permission.openSettings"; text: qsTrId("common.openDeviceSettings"); onClicked: CameraPermission.openSettings() }
-                AppButton { height: 46; variant: "secondary"; objectName: "permission.notNow"; text: qsTrId("permission.notNow"); onClicked: AppState.goLaunch() }
+                AppButton { height: 46; variant: "secondary"; objectName: "permission.notNow"; text: qsTrId("permission.notNow"); onClicked: AppState.declinePermission() }
             }
         }
 

@@ -19,6 +19,8 @@ PlatformInfo current() {
                 "Source Han Sans SC",
                 "WenQuanYi Micro Hei",
             },
+        // Taken for a phone: nothing here tells a tablet apart yet.
+        .device_kind = DeviceKind::one_person,
     };
 }
 

@@ -75,12 +75,17 @@ set(CUBEULATOR_PLATFORM_QT_ARCH_DIRS "")
 set(CUBEULATOR_PLATFORM_NOTICES_DIR ".")
 
 set(CUBEULATOR_PLATFORM_SOURCES
+    platform/detail/accessibility_none.cpp
     platform/web/camera_web.cpp
     platform/web/paths_web.cpp
     platform/web/platform_info_web.cpp
     platform/posix/capture_thread_scope_posix.cpp
     platform/posix/crash_handler_posix.cpp
     platform/posix/graphics_probe_none.cpp)
+
+# Qt's WebAssembly kit has no speech module, so reading aloud uses the page's
+# own speech (qt/learn/speech/files.cmake compiles this instead of Qt's).
+set(CUBEULATOR_PLATFORM_SPEECH_SOURCES platform/web/speech_web.cpp)
 
 # The Direct3D 11 Tracy GPU backend, built into cube::lib when Tracy is on.
 set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/posix/tracy_gpu_direct3d_none.cpp)
@@ -103,8 +108,10 @@ set(CUBEULATOR_PLATFORM_HARDENING OFF)
 # to the main thread. As a link flag of the static library it reaches the app's
 # link line. profile_web.js is the page's half of the profiling export
 # (profile_web.cpp, compiled into the app itself: see
-# cube_platform_deploy_qt_runtime), and settings_web.js the page's half of
-# keeping settings across a reload (settings_web.cpp, likewise).
+# cube_platform_deploy_qt_runtime), settings_web.js the page's half of keeping
+# settings across a reload (settings_web.cpp, likewise), speech_web.js the
+# page's half of reading aloud (speech_web.cpp), and back_web.js the page's half
+# of the browser's Back button (back_web.cpp, compiled into the app too).
 #
 # A diagnostics build (docs/profiling.md, docs/testing.md) adds to that:
 #   - with the recorder behind the zone macros (CUBEULATOR_ENABLE_PROFILE_RECORDER)
@@ -116,9 +123,11 @@ set(CUBEULATOR_PLATFORM_HARDENING OFF)
 #     carry.
 set(CUBEULATOR_PLATFORM_LINK_LIBRARIES
     -fexceptions
+    "--js-library=${CUBEULATOR_PLATFORM_DIR}/back_web.js"
     "--js-library=${CUBEULATOR_PLATFORM_DIR}/camera_web.js"
     "--js-library=${CUBEULATOR_PLATFORM_DIR}/profile_web.js"
-    "--js-library=${CUBEULATOR_PLATFORM_DIR}/settings_web.js")
+    "--js-library=${CUBEULATOR_PLATFORM_DIR}/settings_web.js"
+    "--js-library=${CUBEULATOR_PLATFORM_DIR}/speech_web.js")
 if(CUBEULATOR_ENABLE_PROFILE_RECORDER)
     list(APPEND CUBEULATOR_PLATFORM_LINK_LIBRARIES "--profiling-funcs")
 endif()
@@ -172,10 +181,11 @@ endfunction()
 # characters the catalogues use; tools/fonts/subset_cjk.py) are compiled in
 # under :/fonts, where main.cpp registers every font it finds.
 #
-# And the profiling export (window.cubeulatorProfile, docs/profiling.md) and
-# the settings flush. Both go straight onto the application target rather than
-# into the platform library: nothing in the app refers to them, and an object
-# file in a static library that nothing refers to is not linked.
+# And the profiling export (window.cubeulatorProfile, docs/profiling.md), the
+# settings flush and the browser's Back button (back_web.cpp). All go straight
+# onto the application target rather than into the platform library: nothing in
+# the app refers to them, and an object file in a static library that nothing
+# refers to is not linked.
 #
 # The settings flush (settings_web.cpp) is a contract with shared code, not an
 # interface: QML `Settings` objects write a change half a second after it is
@@ -189,6 +199,7 @@ endfunction()
 # tests/web/specs/settings.spec.mjs: a reload straight after a click.
 function(cube_platform_deploy_qt_runtime target qml_dir)
     target_sources(${target} PRIVATE
+        "${PROJECT_SOURCE_DIR}/src/app/platform/web/back_web.cpp"
         "${PROJECT_SOURCE_DIR}/src/app/platform/web/profile_web.cpp"
         "${PROJECT_SOURCE_DIR}/src/app/platform/web/settings_web.cpp")
     if(CUBEULATOR_WEB_TEST_DRIVER)
@@ -215,9 +226,11 @@ function(cube_platform_deploy_qt_runtime target qml_dir)
         COMMENT "Staging the page shell next to ${target}.js"
         VERBATIM)
     set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS
+        "${CUBEULATOR_PLATFORM_DIR}/back_web.js"
         "${CUBEULATOR_PLATFORM_DIR}/camera_web.js"
         "${CUBEULATOR_PLATFORM_DIR}/profile_web.js"
         "${CUBEULATOR_PLATFORM_DIR}/settings_web.js"
+        "${CUBEULATOR_PLATFORM_DIR}/speech_web.js"
         "${CUBEULATOR_PLATFORM_DIR}/driver_web.js")
 endfunction()
 

@@ -36,11 +36,17 @@ Item {
     Accessible.name: root.title
     Accessible.description: root.body
 
+    // To a screen reader the screen beneath is not there either: without this,
+    // VoiceOver can be swiped past the dialog to what it covers, and press it.
     onOpenChanged: {
-        if (open)
+        if (open) {
             forceActiveFocus();
-        else if (restoreFocusTo)
-            restoreFocusTo.forceActiveFocus();
+            ScreenReader.hideBehind(root);
+        } else {
+            ScreenReader.showBehind(root);
+            if (restoreFocusTo)
+                restoreFocusTo.forceActiveFocus();
+        }
     }
 
     Keys.onEscapePressed: root.kept()
@@ -85,7 +91,7 @@ Item {
                 width: parent.width
                 text: root.title
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
                 color: Theme.ink
                 Accessible.ignored: true
             }
@@ -94,7 +100,7 @@ Item {
                 width: parent.width
                 text: root.body
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                 color: Theme.inkMuted(0.7)
                 Accessible.ignored: true
             }

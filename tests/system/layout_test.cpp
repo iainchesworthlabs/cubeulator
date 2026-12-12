@@ -37,7 +37,8 @@ struct Screen {
 constexpr Screen kScreens[] = {
     {"launch", false},   {"permission", false}, {"scan", false},     {"solve", true},
     {"settings", false}, {"history", false},    {"complete", false}, {"solution", true},
-    {"about", false},    {"licences", false},
+    {"about", false},    {"licences", false},   {"learners", false}, {"learn", false},
+    {"lesson", false},
 };
 
 // Puts `screen` up the way the tests that cannot walk to it do.
@@ -100,7 +101,8 @@ TEST_CASE("only one layout's controls are on show at a time", "[system][layout]"
         App& app = App::fresh();
         app.resize(layout == Layout::wide ? cube::systest::kDesktop : cube::systest::kPhone);
 
-        for (const char* name : {"launch.startScan", "launch.settings", "launch.language"}) {
+        for (const char* name :
+             {"launch.startScan", "launch.learn", "launch.settings", "launch.language"}) {
             INFO("control " << name);
             const auto all = app.find_all(name);
             CHECK(all.size() == 2);
@@ -113,34 +115,34 @@ TEST_CASE("only one layout's controls are on show at a time", "[system][layout]"
     }
 }
 
-TEST_CASE("every control on every screen is inside the window, bar the known few",
-          "[system][layout]") {
+TEST_CASE("every control on every screen is inside the window", "[system][layout]") {
     // The failure this catches is a footer pushed below the fold on a short
     // window, or a column wider than a phone. It looks at where each control
     // is, not how it looks.
     //
-    // The complete screen still has it, found by this case (plan, "What was
-    // found": "phone layouts sized by subtraction"): both buttons are below
-    // a 1280x800 window. It is listed here as it is, so a new overflow fails
-    // and so does the day this one is fixed. The permission screen had it
-    // too, on a phone, until the translations work rebuilt it; this case
-    // said so by failing. Owner: experience lane, E3a on the kit.
-    const std::set<std::string> known = {
-        "complete.review @ 1280x800",
-        "complete.scanAnother @ 1280x800",
-    };
+    // The complete screen had it (both buttons below a 1280x800 window, and
+    // far below an iPad's) and so had the permission screen, on a phone.
 
     struct Size {
         const char* what;
         QSize size;
     };
     const std::vector<Size> sizes = {
-        {"small phone", {375, 667}}, {"phone", {390, 844}},   {"just narrow", {719, 640}},
-        {"just wide", {720, 640}},   {"desktop", {900, 640}}, {"large", {1280, 800}},
+        {"small phone", {375, 667}},
+        {"phone", {390, 844}},
+        {"just narrow", {719, 640}},
+        {"just wide", {720, 640}},
+        {"desktop", {900, 640}},
+        {"large", {1280, 800}},
+        // The iPad, in points: the mini and the two larger sizes, upright and sideways.
+        {"iPad mini", {744, 1133}},
+        {"iPad mini sideways", {1133, 744}},
+        {"11-inch iPad", {834, 1210}},
+        {"13-inch iPad", {1032, 1376}},
+        {"13-inch iPad sideways", {1376, 1032}},
     };
 
     std::set<std::string> overflowing;
-    std::set<std::string> on_show;
     for (const Screen& screen : kScreens) {
         // The screen is brought up once and the window is taken through the
         // sizes: bringing a screen up is what costs on a software renderer
@@ -167,7 +169,6 @@ TEST_CASE("every control on every screen is inside the window, bar the known few
                     (app.control_key(control) + " @ " + QString::number(size.size.width()) + "x" +
                      QString::number(size.size.height()))
                         .toStdString();
-                on_show.insert(key);
                 const QRect box = control->mapRectToScene(control->boundingRect()).toAlignedRect();
                 if (!window.contains(box)) {
                     overflowing.insert(key);
@@ -180,21 +181,8 @@ TEST_CASE("every control on every screen is inside the window, bar the known few
     }
 
     for (const std::string& key : overflowing) {
-        INFO("a control outside the window that is not in the known list: " << key);
-        CHECK(known.count(key) == 1);
-    }
-    for (const std::string& key : known) {
-        // Only the ones this platform put on show at all, and only said, not
-        // failed: the list is of controls that overflow somewhere, and was
-        // written from the Windows and Linux fonts. A control that fits on
-        // macOS is a control that fits there, not a fix; the day it fits on
-        // every platform it comes off the list.
-        if (on_show.count(key) == 1 && overflowing.count(key) == 0) {
-            WARN(
-                "fits in its window on this platform; remove it from the known list when it does "
-                "on all of them: "
-                << key);
-        }
+        INFO("a control outside the window: " << key);
+        CHECK(false);
     }
 }
 
@@ -271,6 +259,9 @@ TEST_CASE("the solve screen keeps its cube clear of the camera preview and the m
         {"just wide", {720, 640}},
         {"the desktop's", {900, 640}},
         {"large", {1280, 800}},
+        {"an iPad mini", {744, 1133}},
+        {"a 13-inch iPad", {1032, 1376}},
+        {"a 13-inch iPad sideways", {1376, 1032}},
     };
 
     // The words as they are now, and then as long as the camera's get: in

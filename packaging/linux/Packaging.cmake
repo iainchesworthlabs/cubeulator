@@ -45,10 +45,12 @@ if(CUBEULATOR_DPKG_DEB_EXECUTABLE)
     set(CPACK_DEBIAN_PACKAGE_MAINTAINER "${CPACK_PACKAGE_VENDOR}")
     set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS OFF)
     set(CPACK_DEBIAN_PACKAGE_DEPENDS
-        "libc6, libstdc++6, libgcc-s1, libgl1, libegl1, libfontconfig1, libfreetype6, libglib2.0-0, libdbus-1-3, libx11-6, libx11-xcb1, libxcb1, libxkbcommon0, libxkbcommon-x11-0, libxcb-cursor0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-randr0, libxcb-render-util0, libxcb-render0, libxcb-shape0, libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxcb-xkb1, libxcb-xinerama0, libopengl0, libgssapi-krb5-2")
+        "libc6, libstdc++6, libgcc-s1, libgl1, libegl1, libfontconfig1, libfreetype6, libglib2.0-0, libdbus-1-3, libx11-6, libx11-xcb1, libxcb1, libxkbcommon0, libxkbcommon-x11-0, libxcb-cursor0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-randr0, libxcb-render-util0, libxcb-render0, libxcb-shape0, libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxcb-xkb1, libxcb-xinerama0, libopengl0, libgssapi-krb5-2, libpulse0, libspeechd2")
     # Japanese and Chinese text is drawn with the system's font
     # (docs/design/platforms.md, "Fonts"); a minimal install has none.
-    set(CPACK_DEBIAN_PACKAGE_RECOMMENDS "fonts-noto-cjk")
+    # Read aloud speaks through speech-dispatcher; without it there is no
+    # voice, and the app shows no speaker buttons.
+    set(CPACK_DEBIAN_PACKAGE_RECOMMENDS "fonts-noto-cjk, speech-dispatcher")
 endif()
 
 find_program(CUBEULATOR_RPMBUILD_EXECUTABLE rpmbuild)
@@ -62,9 +64,9 @@ if(CUBEULATOR_RPMBUILD_EXECUTABLE)
     # no automatic requires or provides, and an explicit list instead.
     set(CPACK_RPM_PACKAGE_AUTOREQPROV OFF)
     set(CPACK_RPM_PACKAGE_REQUIRES
-        "libxcb, libxkbcommon, libxkbcommon-x11, mesa-libGL, mesa-libEGL, fontconfig, freetype, dbus-libs, glib2, libX11, libX11-xcb, xcb-util-cursor, xcb-util-image, xcb-util-keysyms, xcb-util-renderutil, xcb-util-wm, libglvnd-opengl, krb5-libs")
+        "libxcb, libxkbcommon, libxkbcommon-x11, mesa-libGL, mesa-libEGL, fontconfig, freetype, dbus-libs, glib2, libX11, libX11-xcb, xcb-util-cursor, xcb-util-image, xcb-util-keysyms, xcb-util-renderutil, xcb-util-wm, libglvnd-opengl, krb5-libs, pulseaudio-libs, speech-dispatcher-libs")
     # RPM has no "recommends" field in CPack; a soft suggestion.
-    set(CPACK_RPM_PACKAGE_SUGGESTS "google-noto-sans-cjk-fonts")
+    set(CPACK_RPM_PACKAGE_SUGGESTS "google-noto-sans-cjk-fonts, speech-dispatcher")
     set(CPACK_RPM_DEBUGINFO_PACKAGE OFF)
     # The directories the desktop owns are not ours to claim.
     set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION

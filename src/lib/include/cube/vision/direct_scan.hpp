@@ -218,8 +218,15 @@ struct ScannedCubeN {
 };
 
 // Which way the named sides were put together into a cube (or not).
+//
+// A 2x2 has no centres, and its sides often fit mirror images of cubes as well as
+// cubes. Where its colour names are sure - the colours measure one against another as
+// their names say, and no sticker sits near a second colour - only the real cubes are
+// weighed, each once however many ways up the sides fit it. Where they are not, a
+// mirror image may be the cube in the hand with two colours named the wrong way round,
+// and everything is weighed.
 enum class AssemblyPath : std::uint8_t {
-    // The naming makes exactly one cube.
+    // The naming makes exactly one cube (a 2x2 with sure names: exactly one real one).
     single_candidate,
     // It makes several, and the corner reads fit one of them better than any
     // other.
@@ -346,7 +353,8 @@ struct ScanDiagnosis {
 //   - several cubes: the names, the corner reads (any added or replaced), and
 //     what each of the six colours measured, which the corner reads are
 //     fitted in. Those must be within this many Lab units (plain Euclidean) of
-//     what they were at the last assembly.
+//     what they were at the last assembly. A 2x2 is assembled afresh as well
+//     when its names become sure or stop being (AssemblyPath).
 inline constexpr float kRejudgeLabDistance = 1.0F;
 
 // Accumulates reads over one scan and reports the sides seen so far and,
@@ -421,7 +429,8 @@ public:
     [[nodiscard]] std::vector<Side> sides() const;
 
     // The cube, once six captured sides make exactly one physically valid
-    // cube. face_capture_incomplete until six sides are in;
+    // cube (see AssemblyPath for a 2x2). face_capture_incomplete until six
+    // sides are in;
     // no_valid_cube_detected or invalid_cube_state while they do not yet
     // make one (a misread side, or the same side captured twice), and
     // ambiguous_scan when they make more than one and the corner reads so
@@ -443,6 +452,24 @@ public:
     // costs plus copying the answer out, and nothing in the app calls it
     // unless a developer has asked (docs/diagnostics.md).
     [[nodiscard]] ScanDiagnosis diagnose() const;
+    // Every cube the six sides could be, as their colours are named now: one
+    // when the scan has it, several while it is ambiguous_scan. For a caller
+    // that can answer without knowing which, as a lesson's check can when all
+    // of them get the same answer; the scan itself needs one, and does not use
+    // this. A cube the sides fit several ways up is listed each way, even when
+    // the scan has settled on it.
+    //
+    // A 2x2 has no centres, so its sides also fit as mirror images of cubes,
+    // which no real cube is. Those are left out where the names are sure
+    // (AssemblyPath). Where they are not, they are listed too: one may be the
+    // cube in the hand with two colours named the wrong way round, so a list
+    // that holds a cube no one could be holding says nothing sure of any of
+    // them.
+    //
+    // Empty when there is nothing sound to say: fewer than six sides, a naming
+    // that makes no cube (the scan's own repairs are left to the scan), or more
+    // cubes than can all be listed. It costs a diagnose() and one more assembly.
+    [[nodiscard]] std::vector<nxn::NCube> candidates() const;
 
 private:
     struct Group {
@@ -461,8 +488,10 @@ private:
         // were named in.
         std::array<std::vector<model::FacetColor>, 6> names{};
         // What each colour measured, and the corner reads there were: what
-        // choosing among several cubes rests on.
+        // choosing among several cubes rests on. A 2x2's rests as well on
+        // whether its names were sure.
         SessionColours colours{};
+        bool names_sure = false;
         std::uint64_t corner_revision = 0;
         AssemblyTrace trace;
         CubeError error = CubeError::invalid_cube_state;
@@ -506,6 +535,14 @@ private:
     mutable std::optional<FailedAssembly> failed_;
     mutable std::size_t assemblies_ = 0;
     std::optional<cv::Point2f> previous_centre_;
+    // The side the frame before was counted for and what it read, while the
+    // lattice has held still since: the next read continues it (count_read).
+    // Broken by any frame that is not a steady square-on read.
+    struct Chain {
+        std::size_t group = 0;
+        std::vector<cv::Vec3f> lab;
+    };
+    std::optional<Chain> chain_;
     // Where each side's centre was in the previous corner frame, for the rule
     // that a side counts only if it has held still.
     std::vector<cv::Point2f> previous_corner_centres_;

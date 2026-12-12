@@ -58,6 +58,14 @@ namespace cube::test {
     return {};
 }
 
+// Whether room() draws a bare wall instead. For pictures that a person looks
+// at (the screenshot tour), which the blocks of colour spoil. Tests of the
+// reader leave it off: a cube is harder to find in a cluttered room.
+[[nodiscard]] inline bool& bare_wall() {
+    static bool bare = false;
+    return bare;
+}
+
 // A cluttered room: mid-grey with noise and a scatter of coloured boxes, so
 // the reader has to pick the lattice out of something.
 //
@@ -71,7 +79,14 @@ namespace cube::test {
 [[nodiscard]] inline cv::Mat room(cv::Size size) {
     cv::Mat frame(size, CV_8UC3, cv::Scalar(96, 104, 110));
     cv::RNG rng(1234);
-    for (int i = 0; i < 40; ++i) {
+    // A bare wall has no blocks of colour, only a little more light at the top.
+    if (bare_wall()) {
+        for (int row = 0; row < size.height; ++row) {
+            const double light = 1.2 - 0.4 * row / size.height;
+            frame.row(row).setTo(cv::Scalar(96 * light, 104 * light, 110 * light));
+        }
+    }
+    for (int i = 0; i < (bare_wall() ? 0 : 40); ++i) {
         const int top = rng.uniform(0, size.height);
         const int left = rng.uniform(0, size.width);
         const int height = rng.uniform(8, size.height / 5);
@@ -173,6 +188,18 @@ struct Drawing {
         const cv::Vec3f value = bgr(0, 0) * 255.0F;
         return cv::Scalar(cv::saturate_cast<uchar>(value(0)), cv::saturate_cast<uchar>(value(1)),
                           cv::saturate_cast<uchar>(value(2)));
+    };
+    return drawing;
+}
+
+// A cube whose orange is as dark as its red. Their hues still tell them apart, but not
+// surely enough for a 2x2's mirror images to be left out (vision::AssemblyPath), so a 2x2
+// whose sides fit several ways stays open under it.
+[[nodiscard]] inline Drawing dark_orange_drawing() {
+    Drawing drawing;
+    drawing.paint = [](solver::Color colour) {
+        return colour == solver::Color::Orange ? cv::Scalar(10, 75, 175)
+                                               : cube::test::paint(colour);
     };
     return drawing;
 }

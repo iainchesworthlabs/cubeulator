@@ -11,6 +11,8 @@ ApplicationWindow {
     visible: true
     title: qsTrId("app.name")
     color: Theme.paper
+    // VoiceOver's two-finger gestures (ScreenReader.hpp).
+    Component.onCompleted: ScreenReader.install(root)
 
     Loader {
         id: screens
@@ -36,6 +38,9 @@ ApplicationWindow {
             case "licences": return licencesScreen;
             case "complete": return completeScreen;
             case "solution": return solutionScreen;
+            case "learners": return learnersScreen;
+            case "learn": return learnScreen;
+            case "lesson": return lessonScreen;
             default: return launchScreen;
             }
         }
@@ -97,6 +102,9 @@ ApplicationWindow {
     Component { id: aboutScreen; AboutScreen {} }
     Component { id: licencesScreen; LicencesScreen {} }
     Component { id: completeScreen; CompleteScreen {} }
+    Component { id: learnersScreen; LearnersScreen {} }
+    Component { id: learnScreen; LearnScreen {} }
+    Component { id: lessonScreen; LessonScreen {} }
     Component {
         id: solutionScreen
         SolutionScreen {

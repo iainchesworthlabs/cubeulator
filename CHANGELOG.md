@@ -12,6 +12,50 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0-rc.2] - 2026-12-11
+
+The second release candidate for 1.0.0, and the first with **Learn**, a new mode that teaches you to solve the 3x3 and the 2x2 yourself. Cubeulator also runs on the iPad now, follows the text size you set on an iPhone or iPad, and works with VoiceOver the way other apps do. You can leave a solve part-way and come back to it, and the scan copes better with a partly solved cube and with changing light.
+
+### Added
+
+- **Learn to solve the cube yourself.** A new **Learn** button on the home screen teaches the 3x3 and the 2x2 one step
+  at a time, until you can solve them from memory. Each lesson shows what to aim for, checks your cube with the camera,
+  gives help a little at a time when you are stuck, and offers a short practice. It can read the lessons aloud, and on an
+  iPad or a computer several people can share it, each with their own picture card. The lessons are in English for now.
+- **The words follow your iPhone's or iPad's text size.** Make text larger in the device's settings and Cubeulator's
+  grows with it, up to about a third larger than usual. With *Differentiate Without Colour* on, the colours screen and the
+  colour squares beside a turn also show a shape for each colour, and with *Increase Contrast* on, faint text and lines
+  are drawn darker.
+- **Cubeulator runs on the iPad.** It works upright or sideways, as well as on the iPhone.
+- **You can leave a solve part-way.** The new cross at the top of the solve screen
+  (or <kbd>Esc</kbd>, or Back on Android) returns to the start screen. If you have
+  made a turn and history is on, **History** carries the solve on from where you
+  left it.
+
+### Changed
+
+- **The app icon has a blue side and a green side.** The cube in the icon had a red top and two white sides, which read as one blank slab at small sizes. The two sides are now two of the app's own cube colours, so the icon is easy to tell apart on a home screen or in a list. The drawing is the same.
+- **Text is easier to read and controls are easier to hit.** The red of buttons and headings is a little deeper and the
+  grey text darker, so that both stand out from the page. Small buttons take a tap just outside their edges, and a
+  setting's switch can be tapped anywhere on its line.
+- **More 2x2 scans finish from the six sides alone.** A 2x2 has no centre pieces, so its six sides can often be put together in more than one way, and the camera asked to see a corner as well. Many of those ways are mirror images that no real cube can be. Cubeulator now leaves them out, so it more often has your cube as soon as it has seen the sixth side, a solved 2x2 included. When the light makes colours hard to tell apart, red and orange above all, it still asks rather than guess.
+
+### Fixed
+
+- **The buttons on the scan screen can be read.** In the light appearance, Cancel, Start over and the size buttons were dark text straight over the camera picture. They now have a dark backing.
+- **The list of cameras catches up when you allow the camera while it is still loading.** In the browser the cameras' real names are given only once you have allowed the camera, and the app reads the list again then. If you allowed it while the first read was still going, the second read was lost, so Settings and the **Switch camera** button could keep "Back camera" and "Front camera" instead of your cameras. The app now keeps that request and reads the list once more as soon as the first read ends, with the camera you chose still chosen. A read that never finishes is given up on after a minute, so **Look again** works again instead of Settings saying "Looking for cameras…" for ever.
+- **VoiceOver works the way it does in other iPhone apps.** A two-finger scrub goes back, and a two-finger double tap
+  makes the next turn of a solve. A question such as *Delete this solve?* now keeps VoiceOver inside it, turns in the
+  solution are announced as buttons, and Smart Invert no longer changes the colours of the cube.
+- **Buttons and choices that are switched off can be read, in the light and dark themes alike.** They used to be faded, and the Slow, Normal and Fast chips under "Auto-rotate when idle" were faded twice, once as a row and once each, so their words were hard to make out when it is off, and a switched-off button that was red or filled hardly showed at all. Every one is now a plain grey button with a clear outline, whatever its kind and wherever it is, Start over on the scan screen included; the choice that is selected keeps a second ring inside its outline, so you can still tell which one it is; and the chips are whole again when Auto-rotate is on.
+- **A partly solved cube scans, and a cube held still stays on its side.** Two sides that have the same eight stickers around different centres, such as one with a green centre and one with a blue centre, are now told apart instead of being read as one, so the scan no longer waits for a sixth side it has already swallowed. And a side that you hold still while the light on it changes, from a hand tilting it or a lamp, no longer counts as a second and then a third side.
+- **Narrow and tall windows lay out properly.** On an iPad held upright, text no longer runs out of its column and the buttons on the Solved screen stay on screen.
+- **The browser's Back button goes back a screen.** In the browser, Back now takes you to where you just were in the
+  app, closing whatever is open on top first, instead of leaving the page or doing nothing. On the home screen it leaves
+  the page, as before.
+
+> **Pre-release.** A second release candidate, because Learn is new and large. Learn has been checked by automated tests and tried by the author in a browser, not on a phone: its read-aloud and its camera check have not been tried on a real device. It is in English only, its screens do not yet follow the text size of an iPhone or iPad, and on a small phone the practice cube is cramped and the turn buttons cover part of it. The other eight languages are machine-made first drafts that no fluent reader has been through. The Windows files are test-signed with a certificate that only the author's machines trust, and the macOS and Linux packages are not signed by Apple or by a Linux vendor, so SmartScreen and Gatekeeper will ask before they run; the GPG signatures, attestations and SBOMs are how to check them instead.
+
 ## [1.0.0-rc.1] - 2026-11-25
 
 The first release candidate for 1.0.0. The app can now be used from the keyboard, gives a screen reader names and announcements, follows a device's request for less motion, and says every word of its scan and solve screens in the language you chose. About and Licences can be opened on the iPhone, allowing the camera there takes you on to the scan, and cancelling a scan as the camera opens lets go of the camera. It is also the first release made by the organisation's shared release workflow, signed with the organisation's key.

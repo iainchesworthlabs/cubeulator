@@ -389,6 +389,13 @@ Rectangle {
             AppState.screen = "complete";
     }
 
+    // Gives the solve up for now, and goes Home. It asks nothing
+    // (docs/design/brief.md, D5): the history already has a solve that has been
+    // started, at the turn it has reached, and carries it on from there.
+    function leaveSolve() {
+        AppState.goLaunch();
+    }
+
     // Hands are on the cube, not the mouse.
     focus: true
     Component.onCompleted: {
@@ -415,6 +422,9 @@ Rectangle {
     Keys.onSpacePressed: next()
     Keys.onReturnPressed: next()
     Keys.onLeftPressed: previous()
+    Keys.onEscapePressed: leaveSolve()
+    // Android's back key.
+    Keys.onBackPressed: leaveSolve()
 
     // ---- header -------------------------------------------------------------
     Item {
@@ -425,7 +435,8 @@ Rectangle {
         // Every move is named for a side as held this way; without it the
         // moves mean nothing.
         Text {
-            anchors.left: parent.left; anchors.leftMargin: Theme.space3
+            // The button that leaves the solve is at this edge.
+            anchors.left: parent.left; anchors.leftMargin: quit.width + 2 * Theme.space1
             anchors.right: progress.left
             // Wide, the way-out button sits between this and the count.
             anchors.rightMargin: Theme.space3 + (root.wide ? leave.width + Theme.space3 : 0)
@@ -434,7 +445,7 @@ Rectangle {
             // One line, or two for a language that needs them: the header is tall enough.
             wrapMode: Text.WordWrap; maximumLineCount: 2
             elide: Text.ElideRight
-            font.family: Theme.fontMono; font.pixelSize: 12; color: Theme.ink
+            font.family: Theme.fontMono; font.pixelSize: Theme.px(12); color: Theme.ink
         }
         Text {
             id: progress
@@ -442,9 +453,24 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: (root.wide ? AppState.elapsedLabel() + " · " : "")
                 + SolveController.moveIndex + "/" + SolveController.totalMoves
-            font.family: Theme.fontMono; font.pixelSize: 13; color: Theme.ink
+            font.family: Theme.fontMono; font.pixelSize: Theme.px(13); color: Theme.ink
         }
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 2; color: Theme.divider }
+    }
+
+    // The way out of the solve altogether. Not part of the header, so that it can
+    // sit over the cover that is up while a solution is worked out: that is a wait
+    // a person may want out of too.
+    AppButton {
+        id: quit
+        objectName: "solve.leave"
+        anchors.left: parent.left; anchors.leftMargin: Theme.space1
+        y: (header.height - height) / 2
+        z: 1
+        width: 40; height: 40
+        variant: "ghost"; leadingIcon: "cross"
+        accessibleName: qsTrId("solve.menu.leave")
+        onClicked: root.leaveSolve()
     }
 
     // ---- the cube -----------------------------------------------------------
@@ -486,7 +512,11 @@ Rectangle {
         // Every size has the preview: the cube in the hand, with a dot on each sticker of the
         // side the camera has found. (Only a 3x3 is followed from it, see cameraWords.)
         readonly property bool cameraOn: AppState.solveCamera
-        readonly property real insetWidth: root.wide ? 184 : 124
+        // Wide, the preview is 184, but gives way down to 124 where the stage
+        // is too narrow for it and the words beside it (an iPad mini held
+        // upright): squeezed, the words run to more lines than they are given.
+        readonly property real insetWidth: root.wide
+            ? Math.max(124, Math.min(184, width - labelMax - 3 * corner)) : 124
         readonly property real insetHeight: Math.round(insetWidth * 3 / 4)
         // The label's column, and the words wrap in it. Room is kept for
         // the words at three lines, the most there are of them at this
@@ -494,7 +524,7 @@ Rectangle {
         readonly property real labelMax: 220
         readonly property real labelWidth: Math.max(0, Math.min(labelMax,
             width - (cameraOn ? insetWidth : 0) - 3 * corner))
-        readonly property real wordsLineHeight: 14
+        readonly property real wordsLineHeight: Theme.px(14)
         readonly property real wordsRoom: 3 * wordsLineHeight
         readonly property real cornersBottom: corner + Math.max(
             cameraOn ? insetHeight : 0,
@@ -596,13 +626,13 @@ Rectangle {
             Text {
                 text: qsTrId("solve.stageOf").arg(root.digits(root.stagePosition + 1)).arg(root.digits(root.stageCount))
                 font.capitalization: Font.AllUppercase
-                color: Theme.accent; font.family: Theme.fontHeading; font.pixelSize: 11; font.letterSpacing: 1.4
+                color: Theme.accentOnPage; font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); font.letterSpacing: 1.4
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
             }
             Text {
                 text: SolveController.atEnd ? qsTrId("complete.title") : SolveController.currentMoveNotation
-                font.family: Theme.fontMono; font.pixelSize: root.wide ? 30 : 22; font.letterSpacing: 1
+                font.family: Theme.fontMono; font.pixelSize: root.wide ? Theme.px(30) : 22; font.letterSpacing: 1
                 color: Theme.ink
             }
             // The move in words: which side, named by where it is and by the
@@ -618,13 +648,14 @@ Rectangle {
             // they are given.
             Row {
                 opacity: root.moveWords !== "" ? 1 : 0
-                height: root.threeByThree ? 20 : 36
+                height: Theme.px(root.threeByThree ? 20 : 36)
                 spacing: Theme.space2
                 Rectangle {
                     y: 3
                     width: 14; height: 14
                     color: root.colorHex(root.moveColor)
                     border.width: 1; border.color: Theme.divider
+                    ColourMark { colour: root.moveColor }
                 }
                 Text {
                     width: Math.max(0, stage.labelWidth - 14 - Theme.space2)
@@ -634,7 +665,7 @@ Rectangle {
                     wrapMode: Text.Wrap
                     elide: Text.ElideRight
                     fontSizeMode: Text.Fit; minimumPixelSize: 10
-                    font.family: Theme.fontHeading; font.pixelSize: 14; font.weight: Font.DemiBold
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(14); font.weight: Font.DemiBold
                     color: Theme.ink
                 }
             }
@@ -656,27 +687,31 @@ Rectangle {
             maximumLineCount: 3
             elide: Text.ElideRight
             lineHeight: stage.wordsLineHeight; lineHeightMode: Text.FixedHeight
-            font.family: Theme.fontHeading; font.pixelSize: 11
+            font.family: Theme.fontHeading; font.pixelSize: Theme.px(11)
             color: HeldCube.sight === "unknown" || HeldCube.sight === "wrong"
-                ? Theme.accent : Theme.inkMuted(0.75)
+                ? Theme.accentOnPage : Theme.inkMuted(0.75)
         }
 
         // That the cube can be picked up and looked round is not obvious
         // from a cube that is busy showing a move.
         Text {
-            visible: root.wide
+            // What a note beside it leaves. Where that is too little to set a word in
+            // (an iPad mini held upright), the note is what matters and the hint goes.
+            readonly property real room: parent.width - 2 * Theme.space4
+                - Math.max(mistakeNote.visible ? mistakeNote.width : 0,
+                           viewNote.visible ? viewNote.width : 0) - Theme.space2
+            readonly property bool fits: room >= 80
+            visible: root.wide && fits
             anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: Theme.space4
             // The notes are laid out from the left in either direction, so the hint keeps to the
             // right in either. Beside a note it takes the room the note leaves and wraps, rather
             // than lie over it.
             LayoutMirroring.enabled: false
-            width: Math.min(implicitWidth, parent.width - 2 * Theme.space4
-                            - Math.max(mistakeNote.visible ? mistakeNote.width : 0,
-                                       viewNote.visible ? viewNote.width : 0) - Theme.space2)
+            width: fits ? Math.min(implicitWidth, room) : implicitWidth
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignRight
             text: qsTrId("solve.hint.drag")
-            font.family: Theme.fontHeading; font.pixelSize: 11
+            font.family: Theme.fontHeading; font.pixelSize: Theme.px(11)
             color: Theme.inkMuted(0.5)
         }
 
@@ -909,14 +944,14 @@ Rectangle {
                 spacing: 2
                 Text {
                     text: root.mistakeTitle
-                    font.family: Theme.fontHeading; font.pixelSize: 14; font.weight: Font.ExtraBold
-                    color: Theme.accent
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(14); font.weight: Font.ExtraBold
+                    color: Theme.accentOnPage
                 }
                 Text {
                     width: parent.width
                     text: root.mistakeWords
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 12
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                     color: Theme.ink
                 }
                 AppButton {
@@ -945,14 +980,14 @@ Rectangle {
                 spacing: 2
                 Text {
                     text: root.viewNoteWords
-                    font.family: Theme.fontHeading; font.pixelSize: 14; font.weight: Font.ExtraBold
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(14); font.weight: Font.ExtraBold
                     color: Theme.ink
                 }
                 Text {
                     text: qsTrId("solve.view.note")
                     wrapMode: Text.WordWrap
                     width: Math.min(implicitWidth, notes.width - 2 * Theme.space3)
-                    font.family: Theme.fontHeading; font.pixelSize: 12
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                     color: Theme.inkMuted(0.75)
                 }
             }
@@ -986,9 +1021,10 @@ Rectangle {
             // No range yet while the solve is still running.
             readonly property bool isDone: range !== undefined && SolveController.moveIndex >= range.endIndex
             width: ListView.view ? ListView.view.width : 320
-            height: isCurrent ? (detailCol.implicitHeight + Theme.space3 * 2) : 56
+            height: isCurrent ? (detailCol.implicitHeight + Theme.space3 * 2) : Theme.px(56)
             color: isCurrent ? Theme.accent100 : "transparent"
-            opacity: isDone ? 0.5 : 1.0
+            // Faded, with its tick, but not so far that it cannot be read.
+            opacity: isDone && !Theme.highContrast ? 0.75 : 1.0
 
             // A list of the stages: the title, what it asks of the person once it
             // is the one being worked on, and which one that is. (The tick and the
@@ -1012,15 +1048,16 @@ Rectangle {
 
                 Rectangle {
                     width: 30; height: 30
-                    color: isCurrent ? Theme.accent : "transparent"
+                    color: isCurrent ? Theme.accentFill : "transparent"
                     border.width: isCurrent ? 0 : 1
                     border.color: Theme.divider
                     Text {
                         anchors.centerIn: parent
                         text: isDone ? "✓" : (idx + 1).toString().padStart(2, "0")
                         font.family: Theme.fontMono
-                        font.pixelSize: 13
-                        color: isCurrent ? Theme.paper : (isDone ? Theme.neutral600 : Theme.ink)
+                        font.pixelSize: Theme.px(13)
+                        color: isCurrent ? Theme.accentInk : Theme.ink
+                        Accessible.ignored: true
                     }
                 }
 
@@ -1030,21 +1067,24 @@ Rectangle {
                     spacing: 4
                     Text {
                         text: copy ? copy.title : ""
-                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
+                        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(15)
                         color: Theme.ink
+                        width: parent.width; wrapMode: Text.WordWrap
+                        Accessible.ignored: true
                     }
                     Text {
                         visible: isCurrent
                         text: copy ? copy.detail : ""
-                        font.family: Theme.fontHeading; font.pixelSize: 12
+                        font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                         color: Theme.inkMuted(0.6)
                         width: parent.width; wrapMode: Text.WordWrap
+                        Accessible.ignored: true
                     }
                     Text {
                         visible: isCurrent
                         text: SolveController.currentMoveNotation
-                        font.family: Theme.fontMono; font.pixelSize: 13
-                        color: Theme.accent700
+                        font.family: Theme.fontMono; font.pixelSize: Theme.px(13)
+                        color: Theme.accentOnPage
                     }
                 }
             }
@@ -1090,6 +1130,9 @@ Rectangle {
                 x: Theme.space3; y: Theme.space3
                 width: parent.width - 2 * Theme.space3
                 showNote: root.wide
+                // Narrow, the three have to stay on one line: a second line
+                // takes its height from the cube.
+                maxTextScale: root.wide ? Theme.maxTextScale : 1.0
                 // A big cube is reduced to a 3x3 first; the methods are for that 3x3.
                 core: SolveController.size >= 4
                 current: SolveController.method
@@ -1158,7 +1201,7 @@ Rectangle {
                     width: parent.width
                     text: qsTrId("solve.skipToCore.note")
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.pixelSize: 12
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
                     color: Theme.inkMuted(0.6)
                 }
             }
@@ -1175,7 +1218,7 @@ Rectangle {
                 padding: Theme.space3
                 text: qsTrId("solve.stages")
                 font.capitalization: Font.AllUppercase
-                font.family: Theme.fontHeading; font.pixelSize: 11; font.letterSpacing: 1.4
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(11); font.letterSpacing: 1.4
                 color: Theme.inkMuted(0.6)
             }
             Rectangle { width: parent.width; height: 2; color: Theme.divider }
@@ -1216,11 +1259,11 @@ Rectangle {
 
                 Text {
                     text: root.currentCopy ? root.currentCopy.title : ""
-                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20; color: Theme.ink
+                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20); color: Theme.ink
                 }
                 Text {
                     text: root.currentCopy ? root.currentCopy.detail : ""
-                    font.family: Theme.fontHeading; font.pixelSize: 13
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                     color: Theme.inkMuted(0.6)
                     width: parent.width; wrapMode: Text.WordWrap
                 }
@@ -1337,7 +1380,7 @@ Rectangle {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTrId("solve.solving")
-                font.family: Theme.fontHeading; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                 color: Theme.ink
             }
         }

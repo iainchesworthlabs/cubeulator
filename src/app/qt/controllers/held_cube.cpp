@@ -109,6 +109,18 @@ HeldCube::HeldCube(DirectScan& scan, SolveController& solve, QObject* parent)
     });
 }
 
+void HeldCube::setActive(bool active) {
+    if (active == active_) {
+        return;
+    }
+    active_ = active;
+    // As when the camera stops: the hold stands, what was made of the frames
+    // so far does not.
+    forget();
+    matched_this_move_ = false;
+    setSight(Sight::None);
+}
+
 void HeldCube::setHold(const Hold& hold) {
     if (!cube::solver::is_valid(hold) || hold == hold_) {
         return;
@@ -664,6 +676,9 @@ void HeldCube::updateMoveHidden() {
 
 void HeldCube::onFrameWatched() {
     CUBE_ZONE_SCOPED_N("held_cube.on_frame_watched");
+    if (!active_) {
+        return;
+    }
     const std::optional<cube::vision::SideRead>& read = scan_.read();
     const std::optional<cube::vision::SessionColours> colours = scan_.colours();
     // What is read is a side of the size of the cube being solved: a read of any other size

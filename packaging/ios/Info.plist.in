@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Info.plist for Cubeulator.app on an iPhone. Configured by
+  Info.plist for Cubeulator.app on an iPhone or iPad. Configured by
   packaging/ios/ConfigureApp.cmake (@VARIABLES@); Xcode then adds the keys that
   come from the SDK and the target (DTPlatformName, MinimumOSVersion,
   UIDeviceFamily, the compiled icon).
@@ -12,6 +12,11 @@
   <language>.lproj/InfoPlist.strings that make_infoplist_strings.py writes
   from the app's catalogues (iOS reads them in the language of the device),
   and CFBundleLocalizations lists those languages.
+
+  NSMicrophoneUsageDescription (`permission.system.microphone`) is there
+  because reading lessons aloud links Qt Multimedia, whose code can record, and
+  the App Store can refuse such an upload without the key. The app never asks
+  for the microphone, so nobody is shown the text.
 
   CFBundleShortVersionString is the plain X.Y.Z (iOS accepts no label), and
   CFBundleVersion is the build number: the workflow passes its run number, so
@@ -53,6 +58,8 @@
     <string>public.app-category.utilities</string>
     <key>NSCameraUsageDescription</key>
     <string>@CUBEULATOR_CAMERA_USAGE_DESCRIPTION@</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>@CUBEULATOR_MICROPHONE_USAGE_DESCRIPTION@</string>
     <key>NSHumanReadableCopyright</key>
     <string>@CUBEULATOR_COPYRIGHT@</string>
     <key>ITSAppUsesNonExemptEncryption</key>
@@ -72,6 +79,15 @@
     <key>UISupportedInterfaceOrientations</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <!-- An iPad app shares the screen with other apps, and App Store Connect
+         refuses an upload that does that without all four orientations. -->
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
         <string>UIInterfaceOrientationLandscapeLeft</string>
         <string>UIInterfaceOrientationLandscapeRight</string>
     </array>

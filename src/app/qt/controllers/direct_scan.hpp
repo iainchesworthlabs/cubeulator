@@ -227,6 +227,11 @@ public:
     }
     [[nodiscard]] bool corrected() const noexcept { return corrected_colours_.has_value(); }
 
+    // Every cube the six sides read so far could be (SideScan::candidates), for
+    // a caller that can answer without knowing which: a lesson's check, while the
+    // scan is ambiguous. Nothing about the scan changes by asking.
+    [[nodiscard]] std::vector<cube::nxn::NCube> candidates() const { return scan_.candidates(); }
+
     // A person has put the cube this scan made right, by hand (ColourEntry), and is to
     // solve it as they have put it. `as_read` is the stickers as the scan had them and
     // `as_corrected` as they are now, numbered as cube::nxn::NCube numbers them. The

@@ -14,6 +14,7 @@
 # selected once in cmake/Platform.cmake. Nothing in this file tests the OS.
 # ---------------------------------------------------------------------------
 add_library(cube_platform
+    interfaces/accessibility.hpp
     interfaces/camera.hpp
     interfaces/crash_handler.hpp
     interfaces/paths.hpp
@@ -186,11 +187,14 @@ if(CUBEULATOR_BUILD_APP)
             qt/TurnArrow.qml
             qt/FocusRing.qml
             qt/Announcer.qml
+            qt/ColourMark.qml
         SOURCES
             qt/CameraPermission.hpp
             qt/CameraPermission.cpp
             qt/SystemTheme.hpp
             qt/SystemTheme.cpp
+            qt/ScreenReader.hpp
+            qt/ScreenReader.cpp
             qt/CubeNModel.hpp
             qt/CubeNModel.cpp
             qt/CubeNGeometry.hpp
@@ -275,6 +279,18 @@ if(CUBEULATOR_BUILD_APP)
     # (Windows runs windeployqt; macOS has no equivalent wired yet - see the
     # fragments).
     cube_platform_deploy_qt_runtime(cube_app "${CMAKE_CURRENT_SOURCE_DIR}/qt")
+endif()
+
+# ---------------------------------------------------------------------------
+# Teaching mode (docs/design/teaching/plan.md). Each folder under qt/learn/
+# belongs to one package of the plan and lists its own files in its own
+# files.cmake - C++ onto cube_app_controllers, QML onto cube_app_qml - so that a
+# package adds files without editing this one.
+# ---------------------------------------------------------------------------
+if(CUBEULATOR_BUILD_APP)
+    foreach(_part IN ITEMS common cards path art speech cube check help drill)
+        include("${CMAKE_CURRENT_SOURCE_DIR}/qt/learn/${_part}/files.cmake")
+    endforeach()
 endif()
 
 # ---------------------------------------------------------------------------
