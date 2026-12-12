@@ -23,13 +23,18 @@ Rectangle {
             jump.restart();
     }
 
-    color: screenCube ? Theme.detected : Theme.accent
+    color: screenCube ? Theme.detected : Theme.accentFill
     implicitHeight: Math.max(compact ? 52 : 64, words.implicitHeight + 2 * Theme.space2)
 
     Accessible.role: Accessible.StaticText
     Accessible.name: title + ". " + line
 
+    // What is drawn and written on the band: the ink that goes with its fill, in
+    // both themes (the picture is painted, so it is painted again when it changes).
+    readonly property color ink: Theme.accentInk
+
     onScreenCubeChanged: picture.requestPaint()
+    onInkChanged: picture.requestPaint()
     Component.onCompleted: arrive()
 
     // A cube on a screen, or a cube held in a hand.
@@ -44,7 +49,7 @@ Rectangle {
             ctx.reset();
             ctx.clearRect(0, 0, width, height);
             ctx.scale(width / 44, height / 44);
-            ctx.strokeStyle = "#FFFFFF";
+            ctx.strokeStyle = Theme.accentInk;
             ctx.lineWidth = 2.5;
             ctx.lineJoin = "round";
             ctx.lineCap = "round";
@@ -97,8 +102,8 @@ Rectangle {
             width: parent.width
             text: root.title
             wrapMode: Text.WordWrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 19
-            color: "#FFFFFF"
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(19)
+            color: Theme.accentInk
             Accessible.ignored: true
         }
         Text {
@@ -106,8 +111,8 @@ Rectangle {
             width: parent.width
             text: root.line
             wrapMode: Text.WordWrap
-            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 14
-            color: "#FFFFFF"
+            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(14)
+            color: Theme.accentInk
             Accessible.ignored: true
         }
     }

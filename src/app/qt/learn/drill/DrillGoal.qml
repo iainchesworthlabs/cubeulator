@@ -33,7 +33,7 @@ Item {
         width: Math.min(implicitWidth, parent.width - 2 * Theme.space2)
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13
+        font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(13)
         color: Theme.inkMuted(0.75)
         text: goal.fromBelow ? root.label + " " + qsTrId("learn.drill.fromUnderneath") : root.label
     }

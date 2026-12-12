@@ -76,7 +76,7 @@ Item {
                 width: parent.width
                 text: root.title
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -87,7 +87,7 @@ Item {
                 text: root.guidance
                 wrapMode: Text.WordWrap
                 lineHeight: 1.15
-                font.family: Theme.fontHeading; font.pixelSize: 17
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(17)
                 color: Theme.ink
             }
             Text {
@@ -96,7 +96,7 @@ Item {
                 width: parent.width
                 text: qsTrId("learn.help.scan.count").arg(HelpWords.digits(DirectScan.sidesRead))
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                 color: Theme.inkMuted(0.75)
             }
 

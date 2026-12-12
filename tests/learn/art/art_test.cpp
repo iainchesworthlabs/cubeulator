@@ -797,6 +797,42 @@ TEST_CASE("every drawing and picture paints, with nothing to say to the log", "[
     }
 }
 
+// Differentiate Without Colour (iOS), as Theme.colourMarks says it: a shape on each
+// sticker that is not white (ColourMark.qml puts the same ones on the other
+// screens), drawn into the canvas by art_cube.js.
+TEST_CASE("a drawing carries a mark on its stickers when the device asks not to rely on colour",
+          "[qml][learn][art]") {
+    render_in_software();
+    const Setting still("motion", "reduced");
+    QObject& theme = singleton("Theme");
+    struct Restore {
+        QObject& theme;
+        QVariant before;
+        ~Restore() { theme.setProperty("colourMarks", before); }
+    };
+    const Restore restore{theme, theme.property("colourMarks")};
+    for (const char* drawing : {"whiteCross", "crossWrong", "pieces", "courseDone"}) {
+        INFO(drawing);
+        REQUIRE(theme.setProperty("colourMarks", false));
+        const auto art = lesson_art(drawing);
+        const QImage plain = picture_of(*art, kKeyColour);
+        REQUIRE(theme.setProperty("colourMarks", true));
+        const QImage marked = picture_of(*art, kKeyColour);
+        REQUIRE(plain.size() == marked.size());
+        int changed = 0;
+        for (int y = 0; y < plain.height(); ++y) {
+            for (int x = 0; x < plain.width(); ++x) {
+                changed += plain.pixel(x, y) != marked.pixel(x, y) ? 1 : 0;
+            }
+        }
+        // Several shapes of some hundreds of pixels each.
+        CHECK(changed > 300);
+        // And put away, the drawing is as it was.
+        REQUIRE(theme.setProperty("colourMarks", false));
+        CHECK(picture_of(*art, kKeyColour) == plain);
+    }
+}
+
 TEST_CASE("a name or a number there is no picture for draws nothing", "[qml][learn][art]") {
     render_in_software();
     const auto art = lesson_art("nothingByThisName");

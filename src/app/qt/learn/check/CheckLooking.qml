@@ -107,7 +107,7 @@ Item {
                 text: root.title
                 wrapMode: Text.WordWrap
                 color: "#F3F2F2"
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
             }
@@ -117,7 +117,7 @@ Item {
                 text: CheckWords.looking
                 wrapMode: Text.WordWrap
                 color: "#F3F2F2"
-                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 18
+                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(18)
             }
             Text {
                 visible: root.roomForTip
@@ -125,7 +125,7 @@ Item {
                 text: qsTrId("learn.check.looking.tip")
                 wrapMode: Text.WordWrap
                 color: "#D9D6D4"
-                font.family: Theme.fontHeading; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
             }
         }
     }
@@ -220,7 +220,7 @@ Item {
                 text: root.sidesWords
                 wrapMode: Text.WordWrap
                 color: Theme.ink
-                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(14)
             }
             Chips {
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -267,7 +267,7 @@ Item {
                 text: root.title
                 wrapMode: Text.WordWrap
                 color: Theme.ink
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 24
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(24)
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
             }
@@ -277,7 +277,7 @@ Item {
                 text: CheckWords.looking
                 wrapMode: Text.WordWrap
                 color: Theme.ink
-                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 18
+                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(18)
             }
             Text {
                 visible: root.roomForTip
@@ -285,7 +285,7 @@ Item {
                 text: qsTrId("learn.check.looking.tip")
                 wrapMode: Text.WordWrap
                 color: Theme.inkMuted(0.7)
-                font.family: Theme.fontHeading; font.pixelSize: 15
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
             }
             Text {
                 objectName: root.takeover ? "" : "check.sides"
@@ -293,7 +293,7 @@ Item {
                 text: root.sidesWords
                 wrapMode: Text.WordWrap
                 color: Theme.ink
-                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(14)
             }
         }
 
@@ -325,7 +325,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: goal.item ? goal.item.viewWords : ""
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 13
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                 color: Theme.inkMuted(0.65)
                 Accessible.ignored: true
             }
