@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | `ci.yml` | `clang-format`, `clang-tidy` and the `platform-isolation` check; build + test matrix (Linux/macOS/Windows, release only), system tests (Linux, under Xvfb), Android build (Qt/QML app, release only), Web build (the same app as WebAssembly, release only), iOS build-only (release only), coverage gate; a wall-time performance leg that only a manual run can name | Yes on `main`; on `develop` as each check goes green | Yes, the required legs only |
 | `fuzz.yml` | The mutation runs of the fuzz harnesses ([Fuzz tests](testing.md#fuzz-tests)): 60 seconds each on a push to `develop`, 10 minutes each every night with the corpus carried on in the Actions cache. The replay of the seeds and regressions is not here: ctest runs it, and the `clang-tidy` leg of `ci.yml` runs it on every pull request. A night that fails before any harness ran (a download, a package, the build) opens the `nightly-analysis` issue too, and says so rather than that a harness crashed | No | No |
-| `release.yml` | On a version tag on a commit of `develop`: builds the desktop packages (an installer for Windows, a disk image for macOS, a `.deb` and an `.rpm` for Linux), the web build's zip and the iPhone app (to TestFlight), makes the SBOMs, and hands the packages to the shared `release-publish.yml` of `icl-common-infra`, which, once the owner approves the `release` environment, writes `SHA512SUMS`, signs with the organisation's GPG key, attests, reads the attestations back, and creates the GitHub Release with notes rendered from `CHANGELOG.md` ([Cutting a release](releasing.md)); a final release then fast-forwards `main` with the release bot. The Windows files are test-signed when the variable `SIGN_WINDOWS` is `test`. Run by hand it is a rehearsal: it builds everything and publishes nothing. A PR that changes it, `tag-release.yml`, `packaging/check-package.sh` or `tools/release/` runs only the release tools' self-test | N/A (tags and manual runs) | No |
+| `release.yml` | On a version tag on a commit of `develop`: builds the desktop packages (an installer for Windows, a disk image for macOS, a `.deb` and an `.rpm` for Linux), the web build's zip and the iPhone app (to TestFlight), makes the SBOMs, and hands the packages to the shared `release-publish.yml` of `icl-common-infra`, which writes `SHA512SUMS`, signs with the organisation's GPG key, attests, reads the attestations back, and creates the GitHub Release with notes rendered from `CHANGELOG.md` ([Cutting a release](releasing.md)); a final release then fast-forwards `main` with the release bot. The Windows files are test-signed when the variable `SIGN_WINDOWS` is `test`. Run by hand it is a rehearsal: it builds everything and publishes nothing. A PR that changes it, `tag-release.yml`, `packaging/check-package.sh` or `tools/release/` runs only the release tools' self-test | N/A (tags and manual runs) | No |
 | `nightly.yml` | Every evening (UTC), against the tip of `develop`: the whole of `ci.yml` with every leg including `perf` and `web-perf`, read job by job; the library under ASan + UBSan and under TSan; the Qt app under ASan + UBSan; clang-tidy over `src/app`. Opens one `nightly` issue when something that gates is red, closes it when a night is green ([Nightly](#nightly)) | No (an issue, never a check) | No |
 | `spike-sweep.yml` | Mondays: a `spike/*` branch whose tip is 30 days old is tagged `archive/spike-<name>` and deleted ([Investigations](investigations/README.md)). Run by hand it is a dry run unless `dry_run` is unticked | N/A (schedule and manual runs) | No |
 | `tag-release.yml` | Run by hand on `develop` (*Tag a release*, with the version): checks that the version, the changelog and the tag agree (`tools/release/check_release.py --tag`), refuses a tag that exists, and creates `v<version>` on the tip of `develop` with the release bot's token, so that the tag starts `release.yml` (a tag made with the workflow's own token would not) | N/A (manual runs) | No |
@@ -16,7 +16,7 @@
 | `zizmor.yml` | Lints the workflow YAML itself | No (visible only) | No |
 | `scorecard.yml` | OpenSSF Scorecard supply-chain health score. Publishes only from a run on `main` (push, weekly, or a branch-protection change), so the README badge reads "invalid repo path" until the first release has merged ([Cutting a release](releasing.md#preparing-the-release), step 10) | No (badge/score) | No |
 | `docs.yml` | The company site's pages of Cubeulator, <https://iainchesworthlabs.com/cubeulator/> ([The Cubeulator pages](#the-cubeulator-pages)). A pull request builds the pages with `--strict` and puts a preview at `_preview/cubeulator/pr-<n>/`, removed when the pull request closes. A push to the branch `site` builds the pages, takes the web app (built with `.github/actions/web-build`, the same action `ci.yml`'s Web leg uses, only when something it is built from changed) and publishes both: the app under `/cubeulator/app/` | N/A (pull requests and pushes to `site`) | No |
-| `publish-site.yml` | A push to `develop` that changes a page or another site file (or by hand): lists what would change, waits for the owner's approval of the environment `site-release`, then pushes one commit of site files only to the branch `site`, which starts the publication of `docs.yml` ([Publishing the site between releases](#publishing-the-site-between-releases)). It is the shared workflow of the same name in `icl-common-infra` | N/A (pushes to `develop` that change site files, and manual runs) | No |
+| `publish-site.yml` | A push to `develop` that changes a page or another site file (or by hand): lists what would change, then pushes one commit of site files only to the branch `site`, which starts the publication of `docs.yml` ([Publishing the site between releases](#publishing-the-site-between-releases)). It is the shared workflow of the same name in `icl-common-infra` | N/A (pushes to `develop` that change site files, and manual runs) | No |
 | `dependabot-auto-merge.yml` | Enables auto-merge on Dependabot's minor/patch PRs for GitHub Actions and pip | No (acts on Dependabot PRs only) | No |
 | `cache-hygiene.yml` | Prunes the Actions cache quota: closed PRs' and deleted branches' entries, superseded vcpkg and Qt generations ([below](#the-vcpkg-binary-cache)) | No (acts on the cache only) | No |
 
@@ -334,14 +334,14 @@ site's checks and their tests. `*` stays within one folder name and `**` crosses
 
 1. `plan` compares the site paths of the pushed commit with the site paths of `site` and writes the files that would change into the job
    summary (A added, M changed, D deleted). When nothing differs it says so and the run ends.
-2. `release` runs in the environment `site-release` and, when the environment has a required reviewer, waits there until the owner approves
-   it. Then it makes one commit with `scripts/publish_site.py build`: the tree of `site` with each file under a site path replaced by its
+2. `release` runs in the environment `site-release`, which has no required reviewer, so it does not wait. It makes one commit
+   with `scripts/publish_site.py build`: the tree of `site` with each file under a site path replaced by its
    version in the pushed commit (a site file that the pushed commit no longer has is deleted), and `site` as its only parent. Nothing else
    is touched. It pushes the commit to `site`, never forced, so the push is a fast-forward or it fails.
 3. The push starts `docs.yml`, which builds and deploys.
 
 Runs go one at a time, in the order of the pushes, and a run that is waiting is not cancelled by a later one. Each run publishes the site
-files of the commit that started it, so approve the newest run when there is more than one. A run whose commit is already in the history of
+files of the commit that started it. A run whose commit is already in the history of
 `site` (a release was cut after it) publishes nothing. To publish the same commit again, re-run the Docs run of the push to `site`.
 
 **A change to the pages goes up without a full CI.** A pull request that touches only pages, the guide, the theme, the site's checks or its
@@ -360,19 +360,12 @@ app again, which is slow and correct. A page that depends on a change to the app
 action `.github/actions/web-build` takes effect at the next release, not at the next publish.
 
 **The environment `site-release`.** The workflows name it and the owner creates it, because a pull request does not change repository
-settings. Without a required reviewer the environment does not wait, and the workflow publishes at once. This makes it, with the owner as
-the reviewer:
+settings. It has no required reviewer: what `develop` holds has been through the merge queue, so the merge is the decision and the
+workflow publishes at once. This makes it:
 
 ```powershell
-$id = gh api user --jq .id
-$body = ConvertTo-Json -Compress -Depth 5 -InputObject @{ reviewers = @(@{ type = "User"; id = [int]$id }); deployment_branch_policy = $null }
-$file = Join-Path $env:TEMP "site-release.json"
-[System.IO.File]::WriteAllText($file, $body, (New-Object System.Text.UTF8Encoding($false)))
-gh api --method PUT repos/iainchesworthlabs/cubeulator/environments/site-release --input $file
-Remove-Item $file
+gh api --method PUT repos/iainchesworthlabs/cubeulator/environments/site-release
 ```
-
-Approve a waiting run in Actions (*Publish the site*, *Review deployments*) or in the GitHub mobile app.
 
 ## Nightly
 

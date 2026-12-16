@@ -7,8 +7,8 @@ workflow is `.github/workflows/release.yml`, which hands the packages to the sha
 `icl-common-infra`, as the other projects of the family do; the tools are in `tools/release/`; what is in the packages is
 [Packaging the desktop app](packaging.md).
 
-A release is a deliberate human step: the tag is the owner's, and the publish job waits for the owner to approve the
-`release` environment ([Branch protection](branch-protection.md)).
+A release is a deliberate human step, and the tag is that step: only the owner and the release bot can make it
+([Branch protection](branch-protection.md)). Nothing after the tag waits for an approval.
 
 ## The shape of a release
 
@@ -22,7 +22,7 @@ feature/* bugfix/* ──PR──▶ merge queue ──▶ develop
               Release: verify, build five platforms,     3. release.yml
               the iPhone app to TestFlight, the SBOMs
                                               ▼
-              you approve the `release` environment      4. release-publish.yml: SHA-512 sums, GPG, attestations,
+              the builds are green                       4. release-publish.yml: SHA-512 sums, GPG, attestations,
                                               ▼             the GitHub Release
               final releases only: the bot              5. `main` fast-forwards to the tag
               fast-forwards `main`
@@ -257,7 +257,7 @@ python tools/release/render_release_notes.py --version 0.1.0-beta.1 \
 3. **Rehearse.** Run the [rehearsal](#the-rehearsal) from `develop` after the preparing PR has merged, and read what it
    produced. For a final release, also cut a release candidate first (`1.0.0-rc.1`, a pre-release, through steps 2 to 6
    with the version `1.0.0-rc.1`): it is the only way to see the signing, the attestations, the TestFlight upload and the
-   `release` approval work on the real thing, and it can be deleted afterwards. A candidate does not move `main`.
+   publish job work on the real thing, and it can be deleted afterwards. A candidate does not move `main`.
 4. **Tag it.** Actions → **Tag a release** → *Run workflow*, branch `develop`, `version` = `1.0.0`. It checks that the
    version, the changelog and the tag agree, refuses a tag that exists, and makes `v1.0.0` on the tip of `develop` with the
    release bot's token. Look at the tip first: it is the commit that is released, and the green gate in step 1 is asked of it again before
@@ -273,8 +273,8 @@ python tools/release/render_release_notes.py --version 0.1.0-beta.1 \
 5. **Watch the `Release` workflow.** `Verify the release` is quick; the three desktop builds, the web build and the
    iPhone app are the long ones (a cold vcpkg cache is longest on Windows), then the SBOMs. The iPhone app goes to
    TestFlight as soon as it is built, before anything is published.
-6. **Approve the release.** The `Publish` job waits on the `release` environment: approve it in the run (Actions, the
-   run, *Review deployments*, or the GitHub mobile app) when the builds are green. It then writes `SHA512SUMS`, signs
+6. **The release publishes itself.** The `Publish` job starts when the builds are green; its `release` environment has
+   no required reviewer, so it does not wait. It writes `SHA512SUMS`, signs
    everything with the release key and checks the signatures against `docs/signing-key.asc`, attests the build
    provenance and the SBOMs and reads the attestations back, renders the notes and creates the release (a pre-release
    if the version has a label). It refuses to publish if any of that fails. Look at the release: the notes, the five
@@ -338,7 +338,7 @@ the publish job, which needs a tag:
 | the iPhone app | built, and Apple validates it (untick `ios` to leave it out) | built and uploaded to TestFlight |
 | SPDX and CycloneDX SBOMs from the build's inventories | yes | yes |
 | the commit is green on CI, CodeQL, OSV-Scanner and Zizmor | reported, not enforced (a rehearsal branch is rarely green) | enforced |
-| `SHA512SUMS`, GPG signatures, attestations and the read-back, the notes, the release, `main` | **no** | yes, after you approve |
+| `SHA512SUMS`, GPG signatures, attestations and the read-back, the notes, the release, `main` | **no** | yes |
 
 What it leaves is one artifact per package in the run (`release-windows-x64`, `release-macos-arm64`, `release-linux-x64`,
 `release-web`, `release-sbom`): the exact files a release would attach, unsigned by the release key. Download the installer,
@@ -443,7 +443,6 @@ The workflow refuses, with the reason in the log, when:
 | `Tag a release` finds that the tag exists already | it refuses, and makes nothing |
 | An organisation secret of the signing key is missing, or a signature does not verify against `docs/signing-key.asc` | the publish job says which |
 | A package has no attestation that verifies, or an SBOM attested for it is not the file released | the publish job reads them back |
-| Nobody approves the `release` environment | the publish job waits |
 
 ## If a release has to be undone
 
@@ -457,8 +456,9 @@ decides.
 - **The shared publish workflow.** Signing, attestation, the SBOM read-back and the release are the same steps for every
   project of the family, so they live in `icl-common-infra`. The project's part is what only it can do: build its five
   packages and the iPhone app, make its SBOMs from the build's own inventory, and write its notes.
-- **The approval is the gate.** Nothing is published until the owner approves the `release` environment, after the builds
-  are green; a draft release on top of that would be a second click for the same decision.
+- **The tag is the gate.** Only the owner and the release bot can make a `v*` tag, and the release is published only when
+  every build and check of that tag is green; an approval of the `release` environment on top of that would be a second
+  click for the same decision.
 - **The tag is made by a bot, on request.** The owner can be anywhere: `Tag a release` is a button, and the bot's token is
   what lets a tag start a workflow and what the `tags` ruleset allows.
 - **`main` only ever receives a released commit, by fast-forward.** A force is not possible, so a `main` that is not an
