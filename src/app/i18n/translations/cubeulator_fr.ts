@@ -5575,5 +5575,15 @@ F1 ouvre l’aide.</translation>
         <extracomment>Caption on the screenshot of the finishing screen.</extracomment>
         <translation>Résolu</translation>
     </message>
+    <message id="store.caption.7">
+        <source>Learn to solve it yourself</source>
+        <extracomment>Caption on the store screenshot of Learn, the path of lessons. Learn is the mode that teaches a person to solve the cube.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message id="store.caption.8">
+        <source>Short lessons with pictures</source>
+        <extracomment>Caption on the store screenshot of one lesson of Learn, with the drawings of the cube in it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

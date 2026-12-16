@@ -16,11 +16,14 @@
 #include "scan_script.hpp"
 
 #include "app_runtime.hpp"
+#include "learn/cards/learner_store.hpp"
+#include "learn/path/learn_controller.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 
 #include <cube/nxn/cube.hpp>
 #include <cube/solver/solver.hpp>
+#include <cube/teach/teach.hpp>
 
 #include <QColor>
 #include <QFileInfo>
@@ -398,6 +401,31 @@ void tour_layout(const std::string& layout) {
         tour.shoot("solution-big-middle");
         app.click("solution.back");
         REQUIRE(app.wait_for([&]() { return app.screen() == "complete"; }));
+
+        // Learn: the path of someone who has made a start, and the lesson that is next, with
+        // its drawings. The learner is put back as the other cases expect to find it.
+        {
+            using cube::app::LearnController;
+            auto& learn = app.runtime().controllers().learn;
+            auto& store = app.runtime().controllers().learners;
+            cube::teach::Learner learner = store.currentLearner();
+            const cube::teach::Learner before = learner;
+            learner.ticked = (1U << LearnController::Meet3) | (1U << LearnController::Daisy);
+            learner.last = static_cast<cube::teach::LessonId>(LearnController::Daisy);
+            store.update(learner);
+            learn.endCelebration();
+            learn.setCourse(LearnController::Cube3);
+            app.go("learn");
+            REQUIRE(app.wait_for([&]() { return app.screen() == "learn"; }));
+            tour.shoot("learn-path");
+            REQUIRE(app.wait_for([&]() { return app.find("learn.row3") != nullptr; }));
+            app.pump(150);
+            app.click("learn.row3");
+            REQUIRE(app.wait_for([&]() { return app.screen() == "lesson"; }));
+            tour.shoot("learn-lesson");
+            learn.endCelebration();
+            store.update(before);
+        }
         app.go("launch");
 
         for (const QString& path : tour.written) {
@@ -417,9 +445,9 @@ void tour_layout(const std::string& layout) {
         }
     }
 
-    // Twenty-eight pictures a variant, two variants a layout.
+    // Thirty pictures a variant, two variants a layout.
     CHECK(variants == 2);
-    CHECK(all.size() == 28 * variants);
+    CHECK(all.size() == 30 * variants);
 }
 
 }  // namespace

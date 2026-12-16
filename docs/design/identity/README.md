@@ -110,6 +110,8 @@ said.
 | 4 | `solve.stage-done`, with the explanation | See what each stage is for | That you can learn from it |
 | 5 | `solve.move`, dark theme, marks visible | Colours you can tell apart | Dark theme; the marks |
 | 6 | `complete.default` | Solved | The ending |
+| 7 | the path of Learn, two lessons done | Learn to solve it yourself | That the app teaches, and does not only solve |
+| 8 | a lesson of Learn, with its drawings | Short lessons with pictures | What a lesson is like |
 
 Sizes to capture, from one tour by setting the window size:
 
