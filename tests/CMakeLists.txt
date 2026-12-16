@@ -335,6 +335,7 @@ if(CUBEULATOR_BUILD_APP)
         unit/disabled_contrast_test.cpp
         unit/entry_screen_test.cpp
         unit/licences_screen_test.cpp
+        unit/showpiece_view_test.cpp
         unit/solve_camera_inset_test.cpp
         unit/solve_screen_gallery_test.cpp
         unit/solve_screen_nxn_test.cpp
