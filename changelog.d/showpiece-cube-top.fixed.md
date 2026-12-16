@@ -1,1 +1,0 @@
-**The cube on the start screen and in Settings is seen from above.** It had been tipped away from you, so that it showed the dark underside as it spun. It now shows the top, the front and the right side all the way round, and dragging it down brings the top towards you.
