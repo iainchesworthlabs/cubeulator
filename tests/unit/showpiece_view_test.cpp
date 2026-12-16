@@ -20,6 +20,7 @@
 #include <QQmlComponent>
 #include <QQmlEngine>
 #include <QQuickItem>
+#include <QSizeF>
 #include <QString>
 
 #include <algorithm>
@@ -45,17 +46,37 @@ namespace {
     return item;
 }
 
-// Every Cube3DView under `screen`: the items that can say which way their
-// sides face.
+// Every Cube3DView on `screen`, found among the items on show (a Loader's item is
+// one of those, and no QObject child of the screen): the items that can say
+// which way their sides face.
 [[nodiscard]] std::vector<QQuickItem*> cubes_in(QQuickItem& screen) {
     std::vector<QQuickItem*> cubes;
-    for (QQuickItem* item : screen.findChildren<QQuickItem*>()) {
+    std::vector<QQuickItem*> look{&screen};
+    while (!look.empty()) {
+        QQuickItem* item = look.back();
+        look.pop_back();
         if (item->metaObject()->indexOfMethod("sideDirections()") >= 0) {
             cubes.push_back(item);
         }
+        const auto children = item->childItems();
+        look.insert(look.end(), children.begin(), children.end());
     }
     return cubes;
 }
+
+// The screen at a size, with its cubes made: the launch screen makes them after its
+// first frame, and each screen makes only the one its layout has room for.
+[[nodiscard]] std::vector<QQuickItem*> cubes_at(QQuickItem& screen, double width, double height) {
+    screen.setSize(QSizeF(width, height));
+    if (screen.metaObject()->indexOfProperty("menuDrawn") >= 0) {
+        screen.setProperty("menuDrawn", true);
+    }
+    REQUIRE(wait_for([&]() { return !cubes_in(screen).empty(); }));
+    return cubes_in(screen);
+}
+
+constexpr double kNarrow = 390;
+constexpr double kWide = 1000;
 
 // Lets the cube finish settling into its viewpoint before it is read.
 void settle(QQuickItem* cube) {
@@ -108,31 +129,30 @@ TEST_CASE("a cube left at its default tilt shows the top, the front and the righ
 
 TEST_CASE("the launch screen's cube shows the top, the front and the right side",
           "[qml][showpiece]") {
-    const auto screen = load("LaunchScreen");
-    const auto cubes = cubes_in(*screen);
-    // One for the narrow layout and one for the wide.
-    REQUIRE(cubes.size() == 2);
-    for (QQuickItem* cube : cubes) {
-        check_top_front_and_right_in_view(cube);
+    // The narrow layout's cube and the wide layout's.
+    for (const double width : {kNarrow, kWide}) {
+        const auto screen = load("LaunchScreen");
+        const auto cubes = cubes_at(*screen, width, 700);
+        REQUIRE(cubes.size() == 1);
+        check_top_front_and_right_in_view(cubes.front());
     }
 }
 
 TEST_CASE("the launch screen's cube keeps the top in view as it spins", "[qml][showpiece]") {
-    const auto screen = load("LaunchScreen");
-    const auto cubes = cubes_in(*screen);
-    REQUIRE(cubes.size() == 2);
-    for (QQuickItem* cube : cubes) {
-        check_top_stays_in_view_while_spinning(cube);
+    for (const double width : {kNarrow, kWide}) {
+        const auto screen = load("LaunchScreen");
+        const auto cubes = cubes_at(*screen, width, 700);
+        REQUIRE(cubes.size() == 1);
+        check_top_stays_in_view_while_spinning(cubes.front());
     }
 }
 
 TEST_CASE("the settings preview's cube shows the top, the front and the right side",
           "[qml][showpiece]") {
+    // Only the wide layout has the preview.
     const auto screen = load("SettingsScreen");
-    const auto cubes = cubes_in(*screen);
-    REQUIRE_FALSE(cubes.empty());
-    for (QQuickItem* cube : cubes) {
-        check_top_front_and_right_in_view(cube);
-        check_top_stays_in_view_while_spinning(cube);
-    }
+    const auto cubes = cubes_at(*screen, kWide, 700);
+    REQUIRE(cubes.size() == 1);
+    check_top_front_and_right_in_view(cubes.front());
+    check_top_stays_in_view_while_spinning(cubes.front());
 }
