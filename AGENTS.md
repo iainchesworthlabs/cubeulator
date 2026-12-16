@@ -34,7 +34,7 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
 - C++23, extensions off. The standard for all projects is
   [`docs/standard.md`](https://github.com/iainchesworthlabs/icl-common-infra/blob/develop/docs/standard.md) in
   `icl-common-infra`. This repository keeps the conventions it already had, which the standard allows:
-  - Format: the repository's `.clang-format`. Run `clang-format` (23.1.3 is the CI version) on the `.cpp` and `.hpp`
+  - Format: the repository's `.clang-format`. Run `clang-format` (23.1.5 is the CI version) on the `.cpp` and `.hpp`
     files you changed. `.clang-tidy` is checked by CI over everything but the Qt app.
   - Names: [CONTRIBUTING](docs/CONTRIBUTING.md#code-style) lists them, and `.clang-tidy` checks them. The code that QML
     sees under `src/app` is `camelCase`.
