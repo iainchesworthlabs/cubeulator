@@ -505,6 +505,12 @@ Rectangle {
                     active: root.wide
                     sourceComponent: Cube3DView {
                         width: 280; height: 280
+                        // Top, front and right side, however far round it has spun, and a drag
+                        // tips it towards the viewer from wherever it has got to.
+                        homeRotation: Qt.vector3d(0, 0, 0)
+                        viewPitch: 24
+                        viewYaw: -32
+                        dragTurnsView: true
                         shaderStyle: SettingsState.shaderStyleIndex
                         autoRotate: SettingsState.cubeAutoRotate
                         autoRotateSpeed: SettingsState.rotateSpeedValue
