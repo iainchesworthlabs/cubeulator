@@ -1,1 +1,0 @@
-**Learn's lessons read properly in Hebrew, Arabic and Yiddish.** In the lessons that show the pieces of the cube and the cases to look for, the words beside each drawing were given no room and drew over each other. The drawing now takes the side the language starts from, and the words fill the rest.
