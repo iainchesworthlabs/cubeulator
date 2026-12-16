@@ -765,6 +765,55 @@ TEST_CASE("a strip reads left to right and then down, and is never mirrored", "[
     }
 }
 
+// A drawing is not mirrored; the place it takes is. In a screen that reads right to left a drawing
+// set at the leading edge is at the right, with the words anchored beside it on its other side
+// (its box was once anchored at the left in every language, which left those words a width of
+// less than nothing), and what is drawn in it still reads from the left.
+TEST_CASE(
+    "a drawing in a mirrored screen sits at the screen's leading edge and is not itself mirrored",
+    "[qml][learn][art]") {
+    const auto screen = create(QStringLiteral(
+        "import QtQuick\nimport Cubeulator\n"
+        "Item { width: 600; height: 200\n"
+        "  LayoutMirroring.enabled: true\n"
+        "  LayoutMirroring.childrenInherit: true\n"
+        "  LessonArt { id: art; objectName: 'art'; drawing: 'fish'; width: 320; height: 200\n"
+        "    anchors.left: parent.left }\n"
+        "  Item { id: words; objectName: 'words'; height: 10\n"
+        "    anchors.left: art.right; anchors.right: parent.right } }"));
+    const auto find = [&](const char* name) {
+        auto* item = screen->findChild<QQuickItem*>(QString::fromLatin1(name));
+        REQUIRE(item != nullptr);
+        return item;
+    };
+    QQuickItem* art = find("art");
+    const QQuickItem* words = find("words");
+    // The drawing is at the right, and the words take the room to its left.
+    CHECK(art->x() == 280.0);
+    CHECK(words->x() == 0.0);
+    CHECK(words->width() == 280.0);
+
+    // What is drawn in it is not mirrored: the strip's turns go on from the left.
+    std::vector<QQuickItem*> cells;
+    std::vector<QQuickItem*> look{art};
+    while (!look.empty()) {
+        QQuickItem* item = look.back();
+        look.pop_back();
+        if (item->objectName() == QLatin1String("art.turn")) {
+            cells.push_back(item);
+        }
+        const auto children = item->childItems();
+        look.insert(look.end(), children.begin(), children.end());
+    }
+    REQUIRE(cells.size() == 8);
+    std::ranges::sort(cells, {},
+                      [](const QQuickItem* cell) { return cell->property("index").toInt(); });
+    for (std::size_t i = 1; i < cells.size(); ++i) {
+        const bool same_row = cells[i]->y() == cells[i - 1]->y();
+        CHECK((same_row ? cells[i]->x() > cells[i - 1]->x() : cells[i]->y() > cells[i - 1]->y()));
+    }
+}
+
 TEST_CASE("every drawing and picture paints, with nothing to say to the log", "[qml][learn][art]") {
     render_in_software();
     const Setting still("motion", "reduced");

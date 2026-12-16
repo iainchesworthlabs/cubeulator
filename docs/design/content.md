@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-1091 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+1093 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -1423,6 +1423,8 @@ Review the solution.
 | `store.caption.4` | See what each stage is for | Caption on the screenshot of a stage change. |
 | `store.caption.5` | Colours you can tell apart | Caption on the screenshot showing the marks on cube colours, in the dark theme. |
 | `store.caption.6` | Solved | Caption on the screenshot of the finishing screen. |
+| `store.caption.7` | Learn to solve it yourself | Caption on the store screenshot of Learn, the path of lessons. Learn is the mode that teaches a person to solve the cube. |
+| `store.caption.8` | Short lessons with pictures | Caption on the store screenshot of one lesson of Learn, with the drawings of the cube in it. |
 <!-- strings:end -->
 
 ### Still to write

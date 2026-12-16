@@ -152,7 +152,7 @@ public:
     std::vector<Color> facelets(geometry.facelet_count());
     for (const Face face : cube::solver::kAllFaces) {
         const QVariantList names = colours.value(letter(face)).toList();
-        REQUIRE(names.size() == size * size);
+        REQUIRE(names.size() == static_cast<qsizetype>(size) * size);
         for (int row = 0; row < size; ++row) {
             for (int col = 0; col < size; ++col) {
                 const bool mirrored = face == Face::R || face == Face::B;

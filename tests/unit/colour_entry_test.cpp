@@ -420,7 +420,7 @@ TEST_CASE("a side described for a bigger cube takes that many letters",
     for (const int size : {2, 4, 5, 7}) {
         entry.begin(size);
         INFO("size " << size);
-        const QString letters(size * size, QLatin1Char('y'));
+        const QString letters(static_cast<qsizetype>(size) * size, QLatin1Char('y'));
         CHECK(entry.describeSide("D", letters).value("ok").toBool());
         CHECK(entry.paintedOn("D") == size * size);
         CHECK_FALSE(entry.describeSide("D", letters + "y").value("ok").toBool());
