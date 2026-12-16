@@ -913,6 +913,35 @@ TEST_CASE("Teaching mode's screens hold English, the words they were written in"
     holds_the_teaching_layout_in("en");
 }
 
+// The same screens in every other language, at the usual size of type. Teaching mode's words
+// are English in each of them until the translation lanes reach it, and the layout is the
+// language's own all the same: mirrored in Hebrew, Arabic and Yiddish, with the face of
+// Japanese and Chinese, and with the pseudo-locale's longer words.
+TEST_CASE("Teaching mode's screens hold the pseudo-locale, 40% longer than the English",
+          "[i18n][screen][teaching][pseudo]") {
+    holds_the_teaching_layout_in("xx");
+}
+
+TEST_CASE("Teaching mode's screens hold German, French and Spanish",
+          "[i18n][screen][teaching][latin]") {
+    for (const char* language : {"de", "fr", "es"}) {
+        holds_the_teaching_layout_in(language);
+    }
+}
+
+TEST_CASE("Teaching mode's screens hold Japanese and Chinese", "[i18n][screen][teaching][cjk]") {
+    for (const char* language : {"ja", "zh_CN"}) {
+        holds_the_teaching_layout_in(language);
+    }
+}
+
+TEST_CASE("Teaching mode's screens hold Hebrew, Arabic and Yiddish, mirrored",
+          "[i18n][screen][teaching][rtl-real]") {
+    for (const char* language : {"he", "ar", "yi"}) {
+        holds_the_teaching_layout_in(language);
+    }
+}
+
 TEST_CASE("every converted screen holds the pseudo-locale without cutting a string off",
           "[i18n][screen][pseudo]") {
     holds_the_layout_in("xx");

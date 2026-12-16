@@ -47,26 +47,35 @@ Item {
 
     implicitWidth: wide ? 320 : 160
     implicitHeight: 160
-    // A picture of the cube is never mirrored in a right-to-left language.
-    LayoutMirroring.enabled: false
+    // The drawing is never mirrored in a right-to-left language (the item below), but
+    // the place it takes is: this item follows the screen's direction, so that what
+    // is anchored to its sides goes on the side the screen reads towards. An item that
+    // switched mirroring off for itself would be anchored at its left in Hebrew too,
+    // and the words set beside it would be given a width of less than nothing.
     LayoutMirroring.childrenInherit: true
     Accessible.ignored: true
 
-    Loader {
+    Item {
         anchors.fill: parent
-        sourceComponent: {
-            switch (root.scene.kind) {
-            case "cube":
-            case "net":
-                return single;
-            case "row":
-                return row;
-            case "strip":
-                return strip;
-            case "celebration":
-                return celebration;
+        LayoutMirroring.enabled: false
+        LayoutMirroring.childrenInherit: true
+
+        Loader {
+            anchors.fill: parent
+            sourceComponent: {
+                switch (root.scene.kind) {
+                case "cube":
+                case "net":
+                    return single;
+                case "row":
+                    return row;
+                case "strip":
+                    return strip;
+                case "celebration":
+                    return celebration;
+                }
+                return null;
             }
-            return null;
         }
     }
 
