@@ -877,6 +877,16 @@ void holds_the_layout_in(const char* language) {
     }
     holds_the_layout_of(language, {"HistoryScreen"});
     {
+        // The solve left part-way is offered on Home, on a card above the two
+        // choices: the title, "turn 12 of ...", and its two buttons.
+        REQUIRE(t::controllers().history.carryOnId() != 0);
+        Screen screen("LaunchScreen", 900, 640);
+        REQUIRE(screen.item_named(QStringLiteral("launch.resumeCard")) != nullptr);
+        REQUIRE(screen.item_named(QStringLiteral("launch.carryOn")) != nullptr);
+        REQUIRE(screen.item_named(QStringLiteral("launch.discard")) != nullptr);
+    }
+    holds_the_layout_of(language, {"LaunchScreen"});
+    {
         // Switched off: with the rows still kept, a notice above the list; and
         // with none, the notice is the whole screen.
         const KeepOff off;

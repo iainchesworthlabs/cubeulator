@@ -16,6 +16,7 @@ took (*98 turns · 00:10*). An unfinished row shows *Unfinished · turn 3 of 96*
 ## What a row does
 
 - **The newest unfinished solve** continues from the turn it reached. The
+  start screen also offers it, on an **Unfinished solve** card. The
   camera is off for this solve. In this session you did not scan the cube, so
   the camera has no scan to compare with the solution. Use **Next turn** and
   **Previous** to go through the turns. If the cube and the solution do not

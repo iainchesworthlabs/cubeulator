@@ -121,6 +121,10 @@ namespace {
 const std::vector<StateDef>& state_inventory() {
     static const std::vector<StateDef> own = {
         {"launch", "idle", [](App& a) { return a.screen() == "launch"; }, ""},
+        {"launch", "unfinished-solve",
+         [](App& a) { return a.screen() == "launch" && on_show(a, "launch.resumeCard"); }, ""},
+        {"launch", "confirm-discard",
+         [](App& a) { return a.screen() == "launch" && on_show(a, "launch.discardDialog"); }, ""},
 
         {"permission", "asking", [](App& a) { return a.screen() == "permission"; }, ""},
         {"permission", "denied",

@@ -339,6 +339,119 @@ TEST_CASE("a solve can be left part-way, and carried on from the history", "[sys
     }
 }
 
+TEST_CASE("Home offers a solve that was left part-way: carry it on, or throw it away",
+          "[system][solve][history]") {
+    const Layout layout = GENERATE(Layout::wide, Layout::narrow);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = App::fresh(App::Start::elsewhere);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        app.resize(size_for(layout));
+        auto& solve = app.runtime().solve();
+        auto& history = app.runtime().history();
+        history.clear();
+
+        // Some item of this name is on show (the other layout's is hidden).
+        const auto shown = [&app](const char* object_name) {
+            for (QQuickItem* item : app.find_all(object_name)) {
+                if (item->isVisible()) {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        // Nothing is unfinished, so there is no card.
+        app.go("launch");
+        app.settle();
+        CHECK_FALSE(shown("launch.resumeCard"));
+
+        // A solve left at its second turn.
+        solve.solveCube(cube::systest::scramble(23));
+        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+        const int turns = solve.totalMoves();
+        solve.nextMove();
+        solve.nextMove();
+        REQUIRE(history.count() == 1);
+        REQUIRE(history.carryOnId() != 0);
+        app.go("launch");
+        app.settle();
+
+        // The card says what it is and how far it got, and its two buttons come
+        // first in the tab order, ahead of the two choices.
+        CHECK(shown("launch.resumeCard"));
+        CHECK(shown("launch.carryOn"));
+        CHECK(shown("launch.discard"));
+        CHECK(app.find_text("Unfinished solve") != nullptr);
+        CHECK(app.find_text(QStringLiteral("Turn 2 of %1").arg(turns)) != nullptr);
+        app.screen_item()->forceActiveFocus();
+        app.key(Qt::Key_Tab);
+        CHECK(app.focus_name() == "launch.carryOn");
+        app.key(Qt::Key_Tab);
+        CHECK(app.focus_name() == "launch.discard");
+        app.key(Qt::Key_Tab);
+        CHECK(app.focus_name() == "launch.startScan");
+
+        // Carry on goes to the solve at the turn reached, with the camera off:
+        // nothing was scanned this session to match it against.
+        app.click("launch.carryOn");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
+        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+        app.settle();
+        CHECK(solve.moveIndex() == 2);
+        CHECK_FALSE(app.app_state().property("solveCamera").toBool());
+        CHECK(history.count() == 1);
+
+        // Leaving again keeps the card.
+        app.click("solve.leave");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
+        app.settle();
+        CHECK(shown("launch.resumeCard"));
+
+        // Discard asks first, and the safe choice leaves the solve be.
+        CHECK_FALSE(shown("launch.discardDialog"));
+        app.click("launch.discard");
+        CHECK(shown("launch.discardDialog"));
+        CHECK(app.find_text("Discard this solve?") != nullptr);
+        CHECK(history.count() == 1);
+        app.click("launch.discardDialog.keep");
+        CHECK_FALSE(shown("launch.discardDialog"));
+        CHECK(shown("launch.resumeCard"));
+        CHECK(history.count() == 1);
+
+        // Discarding it takes the card and the solve's place in the history.
+        app.click("launch.discard");
+        app.click("launch.discardDialog.confirm");
+        CHECK_FALSE(shown("launch.discardDialog"));
+        CHECK(history.count() == 0);
+        CHECK(history.carryOnId() == 0);
+        CHECK_FALSE(shown("launch.resumeCard"));
+        CHECK(app.screen_item()->property("announcement").toString() == "Solve deleted.");
+        // Scan a cube and Learn are as they were.
+        CHECK(shown("launch.startScan"));
+        CHECK(shown("launch.learn"));
+
+        // A solve that was finished is not offered: it has nowhere to carry on.
+        solve.solveCube(cube::systest::scramble(24));
+        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+        while (!solve.atEnd()) {
+            solve.nextMove();
+        }
+        app.go("complete");
+        app.go("launch");
+        app.settle();
+        REQUIRE(history.count() == 1);
+        CHECK_FALSE(shown("launch.resumeCard"));
+        history.clear();
+        REQUIRE(app.app_state().setProperty("solveCamera", true));
+
+        const auto warnings = cube::systest::take_qml_warnings();
+        for (const auto& warning : warnings) {
+            UNSCOPED_INFO(warning.where.toStdString() << ": " << warning.message.toStdString());
+        }
+        CHECK(warnings.empty());
+    }
+}
+
 TEST_CASE("cancelling mid-scan returns to launch and lets go of the camera", "[system][scan]") {
     App& app = App::fresh();
     auto& scan = app.runtime().directScan();

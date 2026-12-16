@@ -15,12 +15,11 @@
 > nothing), and a camera view that steps the solution on by itself, says which
 > turn was made wrong, and says when the cube and the picture part (the camera
 > follows a bigger cube's turns too, but cannot see a layer behind the side in
-> view, and then waits for **Next turn**). Not built: the hold step, the pause
-> menu and its sheets (the cross stands in for its **Leave this solve**), the
-> stage check, timer mode, the 96-high buttons, the three-line instruction
-> block, notation, sound, **Carry on** on Home (a solve that was left is carried
-> on from History, and goes straight to its turn, with no camera), and keeping
-> the screen awake. For a screen reader the screen is a pane named by the hold line,
+> view, and then waits for **Next turn**). Not built: the hold step (a solve
+> that was left is carried on from Home or History and goes straight to its turn,
+> with no camera), the pause menu and its sheets (the cross stands in for its
+> **Leave this solve**), the stage check, timer mode, the 96-high buttons, the
+> three-line instruction block, notation, sound, and keeping the screen awake. For a screen reader the screen is a pane named by the hold line,
 > the cube a graphic named by the turn in words (`solve.a11y.cube`), and each
 > turn is announced with its place in the solve, the stage first when it changes,
 > and what the camera makes of the cube beside it (the turn's direction is
@@ -47,7 +46,7 @@ length. So: two targets a knuckle can hit, type twice the usual size, a
 screen that stays awake, and nothing small anywhere.
 
 Entered from: `scan.complete`, `review.working`, **Carry on** on Home or
-in History (the app has it in History only).
+in History (the app goes straight to the turn, with no hold step).
 
 ## Advancing a turn with both hands full
 

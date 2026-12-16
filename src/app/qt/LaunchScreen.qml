@@ -25,6 +25,88 @@ Rectangle {
         function onFrameSwapped() { root.menuDrawn = true; }
     }
 
+    // The solve that was left part-way, if there is one: the newest unfinished
+    // one in the history, which is the only one that can be carried on
+    // (SolveHistory.carryOnId, 0 when there is none). The card offers it above
+    // the two choices, in both layouts.
+    readonly property bool hasUnfinished: SolveHistory.carryOnId !== 0
+    readonly property var unfinished:
+        hasUnfinished ? SolveHistory.entry(SolveHistory.carryOnId) : ({})
+    // The dialog that asks before the solve is thrown away, and what a screen
+    // reader is told once it has been.
+    property bool confirmingDiscard: false
+    property string announcement: ""
+
+    // The card of an unfinished solve (docs/design/screens/home.md,
+    // home.resume): what it is and how far it got, in the mono face, then
+    // Carry on and Discard. It says what was pressed and leaves the doing to
+    // the screen (an inline component does not see the ids around it).
+    component ResumeCard: Rectangle {
+        id: card
+        // The turn reached and the number of turns, for the line beneath the title.
+        property int turn: 0
+        property int turns: 0
+        signal carryOn()
+        signal discard()
+
+        implicitHeight: cardColumn.implicitHeight + 2 * Theme.space3
+        height: implicitHeight
+        color: Theme.surface
+        border.width: 2
+        border.color: Theme.divider
+
+        Accessible.role: Accessible.Grouping
+        Accessible.name: qsTrId("home.resume.title")
+        Accessible.description: cardBody.text
+
+        Column {
+            id: cardColumn
+            anchors.left: parent.left; anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: Theme.space3
+            spacing: Theme.space2
+
+            Text {
+                width: parent.width
+                text: qsTrId("home.resume.title")
+                wrapMode: Text.Wrap
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(17)
+                color: Theme.ink
+                Accessible.ignored: true
+            }
+            Text {
+                id: cardBody
+                width: parent.width
+                // In the reader's own digits.
+                text: qsTrId("home.resume.body")
+                    .arg(Qt.locale(Qt.uiLanguage).toString(card.turn))
+                    .arg(Qt.locale(Qt.uiLanguage).toString(card.turns))
+                wrapMode: Text.Wrap
+                font.family: Theme.fontMono; font.pixelSize: Theme.px(13)
+                color: Theme.inkMuted(0.7)
+                Accessible.ignored: true
+            }
+            Flow {
+                width: parent.width
+                spacing: Theme.space2
+                AppButton {
+                    objectName: "launch.carryOn"
+                    variant: "primary"
+                    text: qsTrId("common.carryOn")
+                    maxWidth: parent.width
+                    onClicked: card.carryOn()
+                }
+                AppButton {
+                    objectName: "launch.discard"
+                    variant: "ghost"
+                    text: qsTrId("home.resume.discard")
+                    maxWidth: parent.width
+                    onClicked: card.discard()
+                }
+            }
+        }
+    }
+
     // One of the two things the app is for: solving the cube for you, and
     // teaching you to. The two are the same size and the same red, each with a
     // picture, its name and a line about it; everything else on this screen is
@@ -177,6 +259,14 @@ Rectangle {
             width: parent.width
             spacing: Theme.space2
 
+            ResumeCard {
+                width: parent.width
+                objectName: "launch.resumeCard"
+                visible: root.hasUnfinished
+                turn: root.unfinished.turn || 0; turns: root.unfinished.turns || 0
+                onCarryOn: AppState.resumeSolve(SolveHistory.carryOnId)
+                onDiscard: root.confirmingDiscard = true
+            }
             Choice {
                 width: parent.width
                 objectName: "launch.startScan"
@@ -278,6 +368,7 @@ Rectangle {
                 readonly property real headlineRoom:
                     footer.y - appName.y - appName.height - 2 * Theme.space2
                     - gap.height - wideScan.height - wideLearn.height - wideMore.height - 4 * spacing
+                    - (wideResume.visible ? wideResume.height + spacing : 0)
                 Text {
                     text: qsTrId("app.tagline")
                     color: Theme.ink
@@ -295,10 +386,24 @@ Rectangle {
                     height: Math.min(implicitHeight, Math.max(0, hero.headlineRoom))
                     fontSizeMode: Text.VerticalFit
                     minimumPixelSize: 28
+                    // Left out where not even the smallest size holds it: a short
+                    // window with the card of an unfinished solve on it, or a
+                    // long translation at a large text size. The buttons come
+                    // first; the name above says what the app is.
+                    visible: contentHeight <= height + 0.5
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
                 }
                 Item { id: gap; width: 1; height: Theme.space2 }
+                ResumeCard {
+                    id: wideResume
+                    objectName: "launch.resumeCard"
+                    width: Math.min(420, parent.width)
+                    visible: root.hasUnfinished
+                    turn: root.unfinished.turn || 0; turns: root.unfinished.turns || 0
+                    onCarryOn: AppState.resumeSolve(SolveHistory.carryOnId)
+                    onDiscard: root.confirmingDiscard = true
+                }
                 Choice {
                     id: wideScan
                     width: Math.min(420, parent.width)
@@ -369,6 +474,35 @@ Rectangle {
                     LayoutMirroring.childrenInherit: true
                 }
             }
+        }
+    }
+
+    // What a screen reader is told once the card has gone: the list changes
+    // under it, so there is no control left to carry the news.
+    Announcer {
+        objectName: "launch.announcement"
+        message: root.announcement
+        // Said again if it is the same twice: each is news.
+        repeatAfter: 0
+    }
+
+    // Last, so that it is over everything. The safe choice leaves the solve be.
+    ConfirmDialog {
+        objectName: "launch.discardDialog"
+        open: root.confirmingDiscard
+        restoreFocusTo: root
+        title: qsTrId("home.discard.title")
+        body: qsTrId("home.discard.body")
+        keepText: qsTrId("home.discard.keep")
+        confirmText: qsTrId("home.resume.discard")
+        onKept: root.confirmingDiscard = false
+        onConfirmed: {
+            // The solve and its place in the history go together: there is
+            // nothing left to carry on, and none to look back at.
+            SolveHistory.remove(SolveHistory.carryOnId);
+            root.confirmingDiscard = false;
+            root.announcement = "";  // so that the same news twice is two changes
+            root.announcement = qsTrId("history.a11y.deleted");
         }
     }
 }
