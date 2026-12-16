@@ -182,7 +182,7 @@ tour's dark picture does not show them, so it is left out until the tour does. S
 name) carries the caption "Solved", the same word as its own heading. The camera picture in shots 2 and 3 is the
 tour's drawn stand-in room, a grey wall with coloured rectangles. Regenerate them with
 `tools/store/make_screenshots.py` (the script's own header says how). Look at every picture before uploading: the
-tour is checked for being written and not blank, not for being right. Two things to look at on 2026-12-16: the first shot (the start screen) shows the 3D cube as `develop` draws it, tipped away from the viewer, so retake it after the pull request that shows the cube from above has merged; and in shot 8 the caption under the second drawing is cut off by the buttons, as the lesson is scrolled.
+tour is checked for being written and not blank, not for being right. One thing to look at on 2026-12-16: in shot 8 the caption under the second drawing is cut off by the buttons, as the lesson is scrolled. The first shot (the start screen) was retaken after the pull request that shows the cube from above had merged, so it shows the top of the cube.
 
 **The order to upload them in** is 1, 7, 8, 2, 3, 4, 6: the start screen, the two shots of Learn, then the scan, the solve and the finish. The first three are the ones that show in a search.
 
