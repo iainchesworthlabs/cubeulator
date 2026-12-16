@@ -66,6 +66,8 @@ SHOTS = [
     (3, "solve-middle", "light"),
     (4, "solution-start", "light"),
     (6, "complete", "light"),
+    (7, "learn-path", "light"),
+    (8, "learn-lesson", "light"),
 ]
 
 # name: (the tour's layout, the picture's size, the caption's size as a part of the width)

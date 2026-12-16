@@ -14,8 +14,8 @@ licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https:/
 | iPad | The build is for the iPhone and the iPad. The layout is tested at iPad sizes on a desktop; **nobody has run it on an iPad** |
 | Icon | One 1024 px icon from `docs/design/identity/icon.svg`, now a red top with a blue and a green side (it had two white sides). `packaging/make_platform_icons.py --ios-assets` makes the catalogue |
 | Privacy manifest | `packaging/ios/PrivacyInfo.xcprivacy`, in the bundle root; `verify_ipa.sh` checks it is there. **Not yet seen by Apple**: the first upload after this change tells whether a reason code is missing |
-| Listing text | Below |
-| Screenshots | Five each for the 6.3-inch iPhone, the 6.9-inch iPhone and the iPad, in `docs/store/screenshots/` (see [Screenshots](#screenshots)) |
+| Listing text | Below. It now names Learn (Teaching Mode), which ships in 1.0.0 (decided 2026-12-10). **Not yet checked against the official ASD-STE100 dictionary**: the owner holds that copy (see the note under the description) |
+| Screenshots | Seven each for the 6.3-inch iPhone, the 6.9-inch iPhone and the iPad, in `docs/store/screenshots/`, retaken on 2026-12-16 with two for Learn (see [Screenshots](#screenshots)) |
 | Header and search images | `docs/store/creative/` (see [Header and search images](#header-and-search-images)) |
 | App Store Connect record | Made by the account holder (the *Apps*, **New App** step in [iPhone build: signing and releasing](ios-signing.md)) |
 
@@ -34,8 +34,8 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 | --- | --- |
 | **Name** (10) | Cubeulator |
 | **Subtitle** (27) | Scan. Solve. In your hands. |
-| **Promotional text** (155) | Show your cube to the camera. Then follow the instructions, one turn at a time, until you solve it. The app is free. It needs no account and sends no data. |
-| **Keywords** (92) | cube,puzzle,solver,solve,3x3,2x2,4x4,5x5,scan,camera,speedcube,algorithm,beginner,CFOP,learn |
+| **Promotional text** (166) | Show your cube to the camera. Follow the instructions, one turn at a time. Or learn to solve the cube yourself, with short lessons. The app is free and sends no data. |
+| **Keywords** (99) | cube,puzzle,solver,solve,3x3,2x2,4x4,5x5,scan,camera,speedcube,beginner,CFOP,learn,lessons,tutorial |
 | **Primary category** | Utilities (the build's `LSApplicationCategoryType` is already `public.app-category.utilities`) |
 | **Secondary category** | Education |
 | **Price** | Free, no in-app purchases |
@@ -49,7 +49,7 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 ### Description
 
 ```text
-Cubeulator solves your 3×3 cube puzzle. It shows you each turn, one at a time.
+Cubeulator solves your 3×3 cube puzzle. It shows you each turn, one at a time. It also teaches you to solve the cube yourself.
 
 Show the 6 sides of your cube to the camera. Cubeulator reads the colours and makes sure that the cube can exist. Then it calculates the solution.
 
@@ -72,12 +72,23 @@ FOLLOW THE SOLUTION
 • If you turn the wrong side, the app tells you which side.
 • After you finish, you can review the full solution, one turn at a time.
 
+LEARN TO SOLVE IT YOURSELF
+Learn is a mode that teaches you to solve the cube from memory. It is for people of about 8 years and older.
+• Short lessons with large pictures teach one skill at a time. They start with the white cross and end with the last layer.
+• There is one course for the 3×3 cube and one for the 2×2 cube.
+• Try each skill with your own cube. Then tap “Check my cube”. The camera looks at your cube and tells you if the skill is done.
+• If you need help, tap “Help”. It gives you a hint, then the idea, then the exact turns.
+• Practice drills and memory tricks help you to remember each skill.
+• The app can read a lesson aloud.
+• Many people can learn on one iPad. Each person has a picture and keeps their own place. There are no accounts.
+• Learn is in English for now. The other screens are in 9 languages.
+
 OTHER SIZES
 Cubeulator also solves 2×2, 4×4 and 5×5 cubes. You can scan them, paste a scramble from a timer or a puzzle website, or paint the colours.
 
 DEVICES AND DISPLAY
 • For iPhone and iPad.
-• 9 languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish.
+• 9 languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish. The lessons of Learn are in English for now.
 • Light and dark appearance, and 3 styles for the 3D cube.
 • The colours also have marks. You can identify them without colour vision.
 • The app obeys the Reduce Motion setting of your device.
@@ -93,8 +104,10 @@ Cubeulator is an independent project. It is not affiliated with the owner of any
 The promotional text, the description, the release notes and the review notes are in Simplified Technical English,
 by the rules in [Writing the site pages](site-style.md). The subtitle is the app's own tagline and stays as it is.
 
-Before pasting, check two things against the build that is being submitted: the Reduce Motion line (the app follows
-the device's request "where Qt can read it"), and the languages line (8 of the 9 are machine-assisted translations).
+**The words follow STE, but the dictionary has not checked them.** The promotional text, the description, the release notes and the review notes follow the rules in [Writing the site pages](site-style.md). That page says that the official ASD-STE100 specification and dictionary are not in the repository. A licensed copy or a checker is needed to confirm each word, and the owner supplies it. Until then, a word that the dictionary does not allow can still be in the text.
+
+Before pasting, check three things against the build that is being submitted: the Reduce Motion line (the app follows
+the device's request "where Qt can read it"), and the languages line (8 of the 9 are machine-assisted translations), and the lines about Learn: Learn is in English only (its strings have no translation yet; `python tools/i18n/strings_to_ts.py --status` shows the count), and the line about read aloud is true only where the device has a system voice.
 The description does not claim VoiceOver support: the app's accessibility is checked by automated tests and has not
 been tried with VoiceOver (see [Accessibility](accessibility.md)). Add the claim only after trying it on a phone.
 
@@ -104,6 +117,7 @@ been tried with VoiceOver (see [Accessibility](accessibility.md)). Add the claim
 This is the first release on the App Store.
 
 • The app has a new icon.
+• Learn is new. It teaches you to solve the 3×3 cube and the 2×2 cube, one short lesson at a time.
 • You can use the full app with a keyboard and a screen reader.
 • The app obeys the Reduce Motion setting of your device.
 • All the words on the scan and solve screens are in your language.
@@ -123,6 +137,8 @@ If you do not have a cube, you can see the solve screen as follows:
 3. Type a scramble, for example: R U R' U' F2 D
 4. Tap “Solve it”.
 The solve screen then shows the 3D cube and the moves.
+
+Learn is a mode that teaches the solution. To see it, tap “Learn to solve it” on the start screen. It needs no account. In a lesson, tap “I've done it” to go on without the camera.
 
 The source code is public under the GPL: https://github.com/iainchesworthlabs/cubeulator
 To see the licence and the third-party notices in the app, tap Settings, About, Licences.
@@ -144,7 +160,8 @@ analytics, no crash upload and no tracking. `NSPrivacyTracking` is `false` in th
 | Sign-in required | No |
 | Government or health apps, news, kids category | No |
 | Export compliance, US/France | None beyond the above |
-| Availability | All countries and regions, the owner's choice. Release it manually after approval ("Manually release this version") so the day is chosen |
+| Availability | All countries and regions, mainland China included (the owner's choice, 2026-12-10). Release it manually after approval ("Manually release this version") so the day is chosen |
+| China: ICP filing number | Leave the field blank (the owner's decision). Apple's own page for the account says whether it is needed for a free app |
 
 ## Screenshots
 
@@ -158,15 +175,16 @@ images). A set for the 6.9-inch iPhone is optional.
 | iPhone 6.9-inch (optional) | `docs/store/screenshots/iphone-6.9/` |
 | iPad 13-inch (required) | `docs/store/screenshots/ipad-13/` |
 
-The six shots and their captions are the table in [Identity](design/identity/README.md#store-screenshots)
+The shots and their captions are the table in [Identity](design/identity/README.md#store-screenshots)
 (captions are `store.caption.*` in `docs/design/strings.json`). They come from the screenshot tour, with a drawn cube
-as the camera picture: **no camera frame of a real room or a person is ever used.** There are **five** shots, not six:
-the sixth caption, "Colours you can tell apart", is about the marks on the cube colours in the dark theme, and the
-tour's dark picture does not show them, so it is left out until the tour does. The solved picture (shot 6 in the file
+as the camera picture: **no camera frame of a real room or a person is ever used.** There are **seven** shots, numbered 1 to 4 and 6 to 8. The caption "Colours you can tell apart" (number 5) is about the marks on the cube colours in the dark theme, and the
+tour's dark picture does not show them, so it is left out until the tour does. Shots 7 and 8 are Learn's path and one lesson, with the captions "Learn to solve it yourself" and "Short lessons with pictures" (`store.caption.7` and `store.caption.8`). The solved picture (shot 6 in the file
 name) carries the caption "Solved", the same word as its own heading. The camera picture in shots 2 and 3 is the
 tour's drawn stand-in room, a grey wall with coloured rectangles. Regenerate them with
 `tools/store/make_screenshots.py` (the script's own header says how). Look at every picture before uploading: the
-tour is checked for being written and not blank, not for being right.
+tour is checked for being written and not blank, not for being right. Two things to look at on 2026-12-16: the first shot (the start screen) shows the 3D cube as `develop` draws it, tipped away from the viewer, so retake it after the pull request that shows the cube from above has merged; and in shot 8 the caption under the second drawing is cut off by the buttons, as the lesson is scrolled.
+
+**The order to upload them in** is 1, 7, 8, 2, 3, 4, 6: the start screen, the two shots of Learn, then the scan, the solve and the finish. The first three are the ones that show in a search.
 
 ## Header and search images
 
