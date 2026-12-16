@@ -640,7 +640,7 @@ TEST_CASE("a bigger cube is marked for the preview and is held as the camera see
         for (const Hold& hold : all_holds()) {
             session.look_away();
             session.show(session.now(), hold, kFramesToTrust);
-            CHECK(session.scan.stickerPoints().size() == size * size);
+            CHECK(session.scan.stickerPoints().size() == static_cast<qsizetype>(size) * size);
             CHECK(session.held.hold() == hold);
             CHECK(session.held.sight() == "matched");
         }
