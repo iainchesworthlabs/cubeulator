@@ -157,8 +157,12 @@ You can stop before the cube is solved. Press the cross at the top left of the
 screen. You can also press <kbd>Esc</kbd>, or **Back** on Android. Cubeulator
 returns to the start screen and does not ask you first.
 
-To continue later, open [History](history.md) and select the solve. The camera
-is off for a solve that you continue.
+To continue later, look at the start screen. It shows an **Unfinished solve**
+card with the turn that you reached, for example *Turn 24 of 62*. Press
+**Carry on** to go back to that turn. You can also open [History](history.md)
+and select the solve. The camera is off for a solve that you continue.
+
+To delete the solve, press **Discard** on the card. Cubeulator asks you first.
 
 Cubeulator keeps the solve only if you made at least one move, and
 **Keep a history of solves** is on.
