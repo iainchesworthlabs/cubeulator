@@ -3,13 +3,21 @@ template: marketing.html
 layout: prose
 title: What's new
 title_tag: "What's new in Cubeulator"
-description: "What each Cubeulator version changed. The latest is 1.0.0-rc.2, a release candidate for 1.0."
+description: "What each Cubeulator version changed. The latest is 1.0.0-rc.3, a release candidate for 1.0."
 ---
 # What's new
 
-The latest version is **1.0.0-rc.2** of 11 December 2026. It is a release candidate for 1.0. Download it from the
+The latest version is **1.0.0-rc.3** of 17 December 2026. It is a release candidate for 1.0. Download it from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
 [changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md) is the full record, with every change.
+
+## 1.0.0-rc.3 (17 December 2026)
+
+This is the third release candidate for 1.0. It mends Learn, and the cube on the start screen.
+
+- **Learn follows the settings of your iPhone or iPad.** Its words grow with the text size you set. Red words are darker. Every button is at least 44 points across. VoiceOver does not reach the path under an open menu. With *Differentiate Without Colour* on, the drawings of the cube show a shape on each colour.
+- **Learn reads properly in Hebrew, Arabic and Yiddish.** The words beside a drawing no longer draw over each other.
+- **The cube on the start screen and in Settings is seen from above.** It showed the dark underside before.
 
 ## 1.0.0-rc.2 (11 December 2026)
 
