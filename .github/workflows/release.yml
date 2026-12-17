@@ -215,7 +215,7 @@ jobs:
       # the action, which would otherwise save the vcpkg tool on a rehearsal
       # started from develop.
       - name: Set up vcpkg
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@8d68306e433d0002757ffd59bfd820b18aa6fe5c # v0.1.41
         with:
           cache-key-suffix: ${{ matrix.triplet }}
           cache-write: "false"
@@ -232,7 +232,7 @@ jobs:
       # .github/toolchain-versions.json.
       - name: Install GCC 16 (Linux)
         if: runner.os == 'Linux'
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-gcc@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-gcc@8d68306e433d0002757ffd59bfd820b18aa6fe5c # v0.1.41
 
       # The update is this step's own: setup-gcc runs none when it installs GCC
       # from its package cache, and the lists the runner image carries go stale.
@@ -350,7 +350,7 @@ jobs:
       # package keeps the name docs and checks use, whatever the mode; the notes say what it is.
       - name: Sign the program (Windows)
         if: ${{ runner.os == 'Windows' }}
-        uses: iainchesworthlabs/icl-common-infra/actions/sign-windows@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+        uses: iainchesworthlabs/icl-common-infra/actions/sign-windows@8d68306e433d0002757ffd59bfd820b18aa6fe5c # v0.1.41
         with:
           mode: ${{ vars.SIGN_WINDOWS || 'false' }}
           files: build/${{ matrix.preset }}/bin/Cubeulator.exe
@@ -369,7 +369,7 @@ jobs:
 
       - name: Sign the installer (Windows)
         if: ${{ runner.os == 'Windows' }}
-        uses: iainchesworthlabs/icl-common-infra/actions/sign-windows@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+        uses: iainchesworthlabs/icl-common-infra/actions/sign-windows@8d68306e433d0002757ffd59bfd820b18aa6fe5c # v0.1.41
         with:
           mode: ${{ vars.SIGN_WINDOWS || 'false' }}
           files: Cubeulator-${{ needs.verify.outputs.version }}-windows-x64.exe
@@ -393,7 +393,7 @@ jobs:
 
       - name: Check the glibc the package needs (Linux)
         if: runner.os == 'Linux'
-        uses: iainchesworthlabs/icl-common-infra/actions/check-glibc-floor@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+        uses: iainchesworthlabs/icl-common-infra/actions/check-glibc-floor@8d68306e433d0002757ffd59bfd820b18aa6fe5c # v0.1.41
         with:
           folder: ${{ runner.temp }}/deb
 
@@ -481,7 +481,7 @@ jobs:
 
       # Read-only, as the desktop legs: see there.
       - name: Set up vcpkg
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@8d68306e433d0002757ffd59bfd820b18aa6fe5c # v0.1.41
         with:
           cache-key-suffix: wasm32-emscripten-threads
           cache-write: "false"
@@ -610,7 +610,7 @@ jobs:
       contents: write
       id-token: write
       attestations: write
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/release-publish.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/release-publish.yml@8d68306e433d0002757ffd59bfd820b18aa6fe5c # v0.1.41
     with:
       generate-sbom: false
       spdx-sbom: Cubeulator-${{ needs.verify.outputs.version }}.spdx.json
@@ -633,7 +633,7 @@ jobs:
     needs: [publish]
     if: ${{ !cancelled() && github.ref_type == 'tag' && needs.publish.result == 'success' }}
     permissions: {}
-    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-move.yml@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+    uses: iainchesworthlabs/icl-common-infra/.github/workflows/site-move.yml@8d68306e433d0002757ffd59bfd820b18aa6fe5c # v0.1.41
     secrets:
       RELEASE_BOT_APP_ID: ${{ secrets.RELEASE_BOT_APP_ID }}
       RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
