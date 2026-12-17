@@ -8,13 +8,26 @@
 > **History** (the list of solves), a language button and **Settings** (both open
 > Settings), and, on the wide layout only, the headline. Not built: the lede
 > (the two choices say what they do), Enter colours by hand
-> (hand entry is reached through *Another size of cube*), Help, the
-> unfinished-solve card (an unfinished solve is carried on from History
-> instead), the camera notices and **Look again**, the short layout and the size
-> classes (one layout change, at 720 wide). Its `objectName`s are `launch.*`
-> (`launch.startScan`, `launch.other`, `launch.solveHistory`, `launch.language`,
-> `launch.settings`), not the `home.*` below, and unlike the spec it has a
-> language button and a History button that is secondary, not ghost.
+> (hand entry is reached through *Another size of cube*), Help, the camera
+> notices and **Look again**, the short layout and the size classes (one layout
+> change, at 720 wide). Its `objectName`s are `launch.*` (`launch.startScan`,
+> `launch.other`, `launch.solveHistory`, `launch.language`, `launch.settings`),
+> not the `home.*` below, and unlike the spec it has a language button and a
+> History button that is secondary, not ghost.
+>
+> **The unfinished-solve card is built** (`home.resume`: `launch.resumeCard`,
+> `launch.carryOn`, `launch.discard`, and the dialog `launch.discardDialog`
+> with `.keep` and `.confirm`). It shows whenever the history holds an
+> unfinished solve that can be carried on, which is the newest one. It sits
+> above the two choices, in both layouts, and its buttons come first in the Tab
+> order. **Carry on** goes straight to the solve at the turn reached, with no
+> camera, as the row in History does (`solve.hold-resume` is not built).
+> **Discard** asks first, and then deletes the solve from the history too, so
+> it leaves no unfinished row behind. A screen reader is told "Solve deleted."
+> Where the spec says **Scan a cube** is drawn secondary while the card shows,
+> the app keeps both choices as they are: they are the same size and the same
+> red in every state (*Two things, and then the rest*), and **Carry on** is
+> the card's own primary button.
 
 Lane: experience. Replaces `LaunchScreen.qml`.
 
@@ -139,7 +152,8 @@ card sits between the lede and the actions.
 - The card: `home.resume.title` in bold, `home.resume.body` beneath in the
   mono face ("Turn 24 of 62"), **Carry on** and **Discard**.
 - **Carry on** is primary. While the card shows, **Scan a cube** is drawn
-  as a secondary button so that there is still one primary action.
+  as a secondary button so that there is still one primary action. (Built
+  differently: see the note at the top.)
 - **Carry on**: to `solve.hold-resume`.
 - **Discard**: to `home.confirm-discard`.
 

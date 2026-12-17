@@ -6,8 +6,8 @@
 > 5×5 is listed with its size, a finished one opens its solution, an unfinished
 > one is carried on, and Settings has **Keep a history of solves** and **Clear
 > history**. Esc and the back key go back. What is not yet is under **Status:
-> built** below; there is no unfinished-solve card on Home, so History is the
-> only way to carry on.
+> built** below. The unfinished solve is also offered on Home, by a card
+> ([home.md](home.md)); History is the other way to carry it on.
 
 Lane: experience. New. In the first release by the maintainer's decision of
 2026-10-13; the "Solve history" button on Home did nothing before.
