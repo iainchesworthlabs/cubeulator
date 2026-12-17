@@ -69,7 +69,7 @@ Item {
                 visible: root.someoneNew
                 anchors.centerIn: parent
                 text: "+"
-                font.family: Theme.fontHeading; font.pixelSize: root.artSize * 0.7
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(root.artSize * 0.7)
                 color: Theme.ink
                 Accessible.ignored: true
             }
@@ -80,7 +80,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             font.family: Theme.fontHeading; font.weight: Font.ExtraBold
-            font.pixelSize: root.large ? 20 : 16
+            font.pixelSize: Theme.px(root.large ? 20 : 16)
             color: Theme.ink
             Accessible.ignored: true
         }
@@ -90,7 +90,7 @@ Item {
             text: root.detail
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
-            font.family: Theme.fontHeading; font.pixelSize: root.large ? 15 : 13
+            font.family: Theme.fontHeading; font.pixelSize: Theme.px(root.large ? 15 : 13)
             color: Theme.inkMuted(0.7)
             Accessible.ignored: true
         }

@@ -12,6 +12,21 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0-rc.3] - 2026-12-17
+
+The third release candidate for 1.0.0. It is the second with **Learn**, and it fixes what the first tries of Learn on an iPad and in other languages showed: Learn now follows the text size and the other accessibility settings of an iPhone or iPad, its lessons read properly in Hebrew, Arabic and Yiddish, and the cube on the start screen and in Settings is seen from above.
+
+### Changed
+
+- **Learn follows the settings you set on an iPhone or iPad.** The words in Learn grow with the text size you set on the device, as the rest of the app does. Red words and the red parts of the path are darker, so they are easier to read. Every button takes a press at least 44 points across. While the menu on the path is open, VoiceOver does not reach the path under it. And when *Differentiate Without Colour* is on, the drawings of the cube carry a shape on each colour.
+
+### Fixed
+
+- **Learn's lessons read properly in Hebrew, Arabic and Yiddish.** In the lessons that show the pieces of the cube and the cases to look for, the words beside each drawing were given no room and drew over each other. The drawing now takes the side the language starts from, and the words fill the rest.
+- **The cube on the start screen and in Settings is seen from above.** It had been tipped away from you, so that it showed the dark underside as it spun. It now shows the top, the front and the right side all the way round, and dragging it down brings the top towards you.
+
+> **Pre-release.** A third release candidate. Learn follows the device's settings now, but that has been checked by automated tests and by the author in a browser, not with a real screen reader, at the largest text size or on an iPad: those are the first things to try from TestFlight. Learn's read-aloud and its camera check have not been tried on a real device, and Learn is in English only. The other eight languages are machine-made first drafts that no fluent reader has been through. The Windows files are test-signed with a certificate that only the author's machines trust, and the macOS and Linux packages are not signed by Apple or by a Linux vendor, so SmartScreen and Gatekeeper will ask before they run; the GPG signatures, attestations and SBOMs are how to check them instead.
+
 ## [1.0.0-rc.2] - 2026-12-11
 
 The second release candidate for 1.0.0, and the first with **Learn**, a new mode that teaches you to solve the 3x3 and the 2x2 yourself. Cubeulator also runs on the iPad now, follows the text size you set on an iPhone or iPad, and works with VoiceOver the way other apps do. You can leave a solve part-way and come back to it, and the scan copes better with a partly solved cube and with changing light.

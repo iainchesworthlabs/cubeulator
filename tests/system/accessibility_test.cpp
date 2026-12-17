@@ -23,6 +23,8 @@
 
 #include "app_runtime.hpp"
 #include "i18n/language_manager.hpp"
+#include "learn/check/lesson_check.hpp"
+#include "learn/path/learn_controller.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
@@ -42,6 +44,7 @@
 
 #include <functional>
 #include <map>
+#include <optional>
 #include <vector>
 
 namespace {
@@ -152,24 +155,56 @@ struct Stand {
     return false;
 }
 
+// What a place that is "asking" has up over the screen: the dialog (or the menu's
+// sheet), and the start of the names of the buttons in it.
+struct Asking {
+    const char* dialog;
+    const char* buttons;
+};
+
+[[nodiscard]] std::optional<Asking> asking_of(const QString& where) {
+    if (!where.contains("asking")) {
+        return std::nullopt;
+    }
+    if (where.startsWith("learn, ") && where.contains("menu")) {
+        return Asking{"learn.menuSheet", "learn.menu."};
+    }
+    if (where.startsWith("learn, ")) {
+        return Asking{"learn.startAgainDialog", "learn.startAgainDialog."};
+    }
+    if (where.startsWith("learners, ")) {
+        return Asking{"learners.removeDialog", "learners.removeDialog."};
+    }
+    return Asking{"history.deleteDialog", "history.deleteDialog."};
+}
+
 void expect_every_control_is_named(App& app, const QString& where) {
     INFO("on " << where.toStdString() << " in the " << cube::systest::to_string(app.layout())
                << " layout");
     const Tree tree = accessibility_tree(app);
 
-    // The screen itself is a pane with a name: entering it says what it is.
     QQuickItem* screen = app.screen_item();
     REQUIRE(screen != nullptr);
-    const auto pane = tree.find(screen);
-    REQUIRE(pane != tree.end());
-    CHECK(pane->second.role == QAccessible::Pane);
-    CHECK_FALSE(pane->second.name.trimmed().isEmpty());
 
     // A dialog hides the screen under it from a reader, headings and controls
-    // alike, so that what is listed then is the dialog's own.
-    const QQuickItem* dialog =
-        where.contains("asking") ? app.find("history.deleteDialog") : nullptr;
-    CHECK((dialog != nullptr) == where.contains("asking"));
+    // alike, so that what is listed then is the dialog's own. One that is a
+    // child of the screen (the history's) leaves the screen's own pane to say
+    // where it is; one that covers the whole window (a sheet put in the window's
+    // content item, as the path's menu is) covers the screen's pane too.
+    const std::optional<Asking> asking = asking_of(where);
+    const QQuickItem* dialog = asking ? app.find(asking->dialog) : nullptr;
+    CHECK((dialog != nullptr) == asking.has_value());
+    const bool covers_the_pane = dialog != nullptr && dialog->parentItem() != screen;
+
+    // The screen itself is a pane with a name: entering it says what it is.
+    const auto pane = tree.find(screen);
+    if (covers_the_pane) {
+        CHECK(pane == tree.end());
+    } else {
+        REQUIRE(pane != tree.end());
+        CHECK(pane->second.role == QAccessible::Pane);
+        CHECK_FALSE(pane->second.name.trimmed().isEmpty());
+    }
 
     // And it has a heading the reader can jump to.
     int headings = 0;
@@ -321,22 +356,96 @@ void each_screen(App& app, const std::function<void(const QString&)>& visit) {
     app.key(Qt::Key_Escape);
     wait_for_screen(app, "launch");
 
-    // Learn: the path, a lesson under it, and who is learning.
+    // Learn: the path, its menu and the question the menu asks, a lesson under it
+    // with each panel that goes over it, the lesson that is two pages, and the
+    // celebration; and who is learning, with a card to pick a picture for, and
+    // the question that taking one away asks.
+    auto& controllers = app.runtime().controllers();
     app.click("launch.learn");
     wait_for_screen(app, "learn");
     visit("learn");
+    app.click("learn.menu");
+    app.pump(120);
+    visit("learn, asking what the menu offers");
+    app.key(Qt::Key_Escape);
+    app.pump(80);
+    app.click("learn.menu");
+    app.pump(120);
+    app.click("learn.menu.startAgain");
+    app.pump(120);
+    visit("learn, asking whether to start again");
+    app.key(Qt::Key_Escape);
+    app.pump(80);
+    controllers.learn.setCourse(cube::app::LearnController::Cube2);
+    app.pump(80);
+    visit("learn, the 2x2 course");
+    controllers.learn.setCourse(cube::app::LearnController::Cube3);
+    app.pump(80);
+
     QMetaObject::invokeMethod(&app.app_state(), "openLesson", Q_ARG(QVariant, QVariant(1)));
     wait_for_screen(app, "lesson");
     visit("lesson");
+    app.click("lesson.help");
+    app.pump(120);
+    visit("lesson, help");
+    app.key(Qt::Key_Escape);
+    app.pump(80);
+    app.click("lesson.drill");
+    app.pump(120);
+    visit("lesson, practising");
+    app.key(Qt::Key_Escape);
+    app.pump(80);
+    app.click("lesson.check");
+    REQUIRE(app.wait_for([&]() {
+        return controllers.lessonCheck.answer() == cube::app::LessonCheck::Looking &&
+               app.runtime().directScan().running();
+    }));
+    app.pump(80);
+    visit("lesson, checking");
+    app.key(Qt::Key_Escape);
+    app.pump(80);
+    wait_for_screen(app, "lesson");
+    controllers.learn.tick(cube::app::LearnController::Daisy);
+    app.pump(120);
+    visit("lesson, celebrating");
+    controllers.learn.endCelebration();
+    app.pump(80);
+    app.key(Qt::Key_Escape);
+    wait_for_screen(app, "learn");
+    QMetaObject::invokeMethod(&app.app_state(), "openLesson", Q_ARG(QVariant, QVariant(0)));
+    wait_for_screen(app, "lesson");
+    visit("lesson, the first page of meeting the cube");
+    app.click("lesson.try");
+    app.pump(120);
+    visit("lesson, turning the cube");
+    app.key(Qt::Key_Escape);
+    app.pump(80);
     app.key(Qt::Key_Escape);
     wait_for_screen(app, "learn");
     app.key(Qt::Key_Escape);
     wait_for_screen(app, "launch");
+    controllers.learners.forgetEveryone();
+
     app.go("learners");
     app.pump(80);
     visit("learners");
+    app.click("learners.notMe");
+    app.pump(120);
+    visit("learners, choosing a picture");
+    app.click("learners.cancel");
+    app.pump(120);
+    controllers.learners.add(3, QStringLiteral("Ada"));
+    app.go("learners");
+    app.pump(120);
+    visit("learners, cards");
+    app.click("learners.remove2");
+    app.pump(120);
+    visit("learners, asking whether to remove a card");
+    app.key(Qt::Key_Escape);
+    app.pump(80);
     app.key(Qt::Key_Escape);
     wait_for_screen(app, "launch");
+    controllers.learners.forgetEveryone();
 
     // History: empty, then with a solve in it, and the question it asks.
     app.click("launch.solveHistory");
@@ -443,12 +552,21 @@ TEST_CASE("Tab reaches every control on every screen", "[system][accessibility][
 
         each_screen(app, [&](const QString& where) {
             // A dialog has its own focus, which stays inside it: that is its test.
-            if (where.contains("asking")) {
+            if (const auto asking = asking_of(where)) {
+                // It goes round the buttons of the dialog that can be pressed, and
+                // no further: not out to the screen behind it.
+                const QQuickItem* dialog = app.find(asking->dialog);
+                REQUIRE(dialog != nullptr);
+                int buttons = 0;
+                for (QQuickItem* control : app.visible_controls()) {
+                    buttons += dialog->isAncestorOf(control) && control->isEnabled() ? 1 : 0;
+                }
                 const QStringList round = tab_round(app, 10, false);
                 INFO("Tab stopped on: " << round.join(", ").toStdString());
-                CHECK(round.size() == 2);
+                CHECK(round.size() == buttons);
+                CHECK(round.size() >= 2);
                 for (const QString& name : round) {
-                    CHECK(name.startsWith("history.deleteDialog."));
+                    CHECK(name.startsWith(asking->buttons));
                 }
                 return;
             }

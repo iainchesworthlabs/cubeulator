@@ -26,7 +26,7 @@ Rectangle {
         y: Theme.space3
         width: parent.width - Theme.space4 - Theme.space3
         wrapMode: Text.WordWrap
-        font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 16
+        font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(16)
         color: Theme.ink
     }
 }

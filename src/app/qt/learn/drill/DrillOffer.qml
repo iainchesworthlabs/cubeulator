@@ -55,7 +55,7 @@ DrillPage {
             width: parent ? parent.width : 0
             horizontalAlignment: Text.AlignHCenter
             look: "small"
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             text: qsTrId("learn.drill.comeBack.takeMeAbout")
         },
         AppButton {
@@ -71,7 +71,7 @@ DrillPage {
             width: parent ? parent.width : 0
             horizontalAlignment: Text.AlignHCenter
             look: "small"
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             text: qsTrId("learn.drill.comeBack.warmUpAbout")
         },
         AppButton {
@@ -87,7 +87,7 @@ DrillPage {
             width: parent ? parent.width : 0
             horizontalAlignment: Text.AlignHCenter
             look: "small"
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             text: qsTrId("learn.drill.comeBack.screenAbout")
         }
     ]

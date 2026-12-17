@@ -77,7 +77,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: CheckWords.piece
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 14
+                font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(14)
                 color: Theme.ink
             }
             Text {
@@ -87,7 +87,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: CheckWords.hold
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.pixelSize: 13
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                 color: Theme.inkMuted(0.7)
             }
         }
@@ -135,7 +135,7 @@ Item {
                 horizontalAlignment: root.unseen ? Text.AlignHCenter : Text.AlignLeft
                 text: CheckWords.heading
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 28
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(28)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -147,7 +147,7 @@ Item {
                 text: CheckWords.message
                 wrapMode: Text.WordWrap
                 lineHeight: 1.15
-                font.family: Theme.fontHeading; font.pixelSize: 19
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(19)
                 color: Theme.ink
             }
             Text {
@@ -158,7 +158,7 @@ Item {
                 text: CheckWords.more
                 wrapMode: Text.WordWrap
                 lineHeight: 1.15
-                font.family: Theme.fontHeading; font.pixelSize: 17
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(17)
                 color: Theme.inkMuted(0.75)
             }
             SpeakButton {

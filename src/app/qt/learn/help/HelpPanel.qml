@@ -132,7 +132,7 @@ Rectangle {
                   : LessonHelp.onScreen ? qsTrId("learn.help.cube.screen")
                                         : qsTrId("learn.help.cube.yours")
             wrapMode: Text.WordWrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 18
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(18)
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text

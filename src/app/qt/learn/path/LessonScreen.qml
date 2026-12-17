@@ -195,7 +195,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: root.titleWords
             wrapMode: Text.Wrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
@@ -217,8 +217,8 @@ Rectangle {
             text: Learn.course === Learn.Cube3 ? qsTrId("learn.course.cube3") : qsTrId("learn.course.cube2")
             wrapMode: Text.WordWrap
             font.capitalization: Font.AllUppercase
-            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13; font.letterSpacing: 1.3
-            color: Theme.accent
+            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(13); font.letterSpacing: 1.3
+            color: Theme.accentOnPage
             Accessible.role: Accessible.Heading
             Accessible.name: text
         }
@@ -320,7 +320,7 @@ Rectangle {
                     horizontalAlignment: Text.AlignHCenter
                     text: goal.item ? goal.item.viewWords : ""
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 14
+                    font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(14)
                     color: Theme.inkMuted(0.75)
                 }
             }

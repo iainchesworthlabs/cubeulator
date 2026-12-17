@@ -23,8 +23,8 @@ Column {
     component Eyebrow: Text {
         wrapMode: Text.WordWrap
         font.capitalization: Font.AllUppercase
-        font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13; font.letterSpacing: 1.3
-        color: Theme.accent
+        font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(13); font.letterSpacing: 1.3
+        color: Theme.accentOnPage
         Accessible.role: Accessible.Heading
         Accessible.name: text
     }
@@ -32,12 +32,12 @@ Column {
     component Body: Text {
         wrapMode: Text.WordWrap
         lineHeight: 1.25
-        font.family: Theme.fontHeading; font.pixelSize: 18
+        font.family: Theme.fontHeading; font.pixelSize: Theme.px(18)
         color: Theme.ink
     }
     component Strong: Text {
         wrapMode: Text.WordWrap
-        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 19
+        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(19)
         color: Theme.ink
     }
 
@@ -56,7 +56,7 @@ Column {
         Strong {
             width: parent.width - 22 - Theme.space2
             text: qsTrId("learn.lesson.ticked")
-            font.pixelSize: 16
+            font.pixelSize: Theme.px(16)
         }
     }
 
@@ -65,7 +65,7 @@ Column {
         visible: text !== ""
         width: parent.width
         text: LessonText.make(root.lesson)
-        font.pixelSize: 23
+        font.pixelSize: Theme.px(23)
         lineHeight: 1.15
     }
 
@@ -97,7 +97,7 @@ Column {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Theme.space1
-                    Strong { width: parent.width; text: kind.modelData.name; font.pixelSize: 22 }
+                    Strong { width: parent.width; text: kind.modelData.name; font.pixelSize: Theme.px(22) }
                     Body { width: parent.width; text: kind.modelData.line }
                 }
             }
@@ -138,7 +138,7 @@ Column {
                             width: 24; height: 24
                             name: "chevron-right"
                             strokeWidth: 3.5
-                            color: Theme.accent
+                            color: Theme.accentOnPage
                         }
                     }
                     Column {
@@ -154,7 +154,7 @@ Column {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
                             text: side.modelData.words
-                            font.pixelSize: 16
+                            font.pixelSize: Theme.px(16)
                         }
                     }
                 }
@@ -186,7 +186,7 @@ Column {
                 width: 28; height: 28
                 name: "cross"
                 strokeWidth: 3.5
-                color: Theme.accent
+                color: Theme.accentOnPage
             }
             Body {
                 id: wrongWords
@@ -297,7 +297,7 @@ Column {
                                 width: Math.floor((turnList.width - (turnList.columns - 1) * turnList.columnSpacing)
                                                   / turnList.columns)
                                 text: root.digits(index + 1) + ". " + modelData
-                                font.pixelSize: 17
+                                font.pixelSize: Theme.px(17)
                             }
                         }
                     }
@@ -310,7 +310,7 @@ Column {
                             id: trick
                             width: parent.width - 4 - Theme.space3
                             text: LessonText.patternTrick(card.modelData)
-                            font.pixelSize: 17
+                            font.pixelSize: Theme.px(17)
                         }
                     }
                 }
@@ -376,7 +376,7 @@ Column {
                         Text {
                             anchors.centerIn: parent
                             text: root.digits(step.index + 1)
-                            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 15
+                            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(15)
                             color: Theme.ink
                             Accessible.ignored: true
                         }
@@ -437,7 +437,7 @@ Column {
                     anchors.right: parent.right; anchors.rightMargin: Theme.space3
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Theme.space2
-                    Strong { width: parent.width; text: shape.modelData.name; font.pixelSize: 17 }
+                    Strong { width: parent.width; text: shape.modelData.name; font.pixelSize: Theme.px(17) }
                     Body { width: parent.width; text: shape.modelData.todo }
                 }
             }

@@ -140,7 +140,7 @@ Rectangle {
                   : LessonDrill.onScreen ? qsTrId("learn.drill.cube.screen")
                                          : qsTrId("learn.drill.cube.yours")
             wrapMode: Text.WordWrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 18
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(18)
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text

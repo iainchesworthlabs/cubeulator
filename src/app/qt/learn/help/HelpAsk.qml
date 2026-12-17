@@ -80,7 +80,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 text: root.title
                 wrapMode: Text.WordWrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 26
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(26)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -92,7 +92,7 @@ Item {
                 text: root.body
                 wrapMode: Text.WordWrap
                 lineHeight: 1.2
-                font.family: Theme.fontHeading; font.pixelSize: 17
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(17)
                 color: Theme.ink
             }
         }

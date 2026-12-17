@@ -82,9 +82,16 @@ Item {
         Accessible.role: Accessible.Dialog
         Accessible.name: qsTrId("common.more")
 
+        // To a screen reader the path beneath is not there either: without this,
+        // VoiceOver can be swiped past the menu to what it covers, and press it
+        // (ConfirmDialog does the same).
         onVisibleChanged: {
-            if (visible)
+            if (visible) {
                 forceActiveFocus();
+                ScreenReader.hideBehind(sheet);
+            } else {
+                ScreenReader.showBehind(sheet);
+            }
         }
         Keys.onEscapePressed: root.close()
         Keys.onBackPressed: root.close()

@@ -210,21 +210,21 @@ DrillPage {
                 objectName: "drill.where"
                 width: parent.width
                 look: "eyebrow"
-                color: root.onScreen ? Theme.detected : Theme.accent
+                color: root.onScreen ? Theme.detected : Theme.accentOnPage
                 text: root.onScreen ? qsTrId("learn.drill.onScreen") : qsTrId("learn.drill.onYours")
             }
             DrillText {
                 objectName: "drill.turn"
                 width: parent.width
                 look: "strong"
-                font.pixelSize: 22
+                font.pixelSize: Theme.px(22)
                 text: DrillWords.turn(LessonDrill.turn)
             }
             DrillText {
                 objectName: "drill.progress"
                 width: parent.width
                 look: "small"
-                font.pixelSize: 13
+                font.pixelSize: Theme.px(13)
                 text: qsTrId("learn.drill.turnOf").arg(DrillWords.digits(Math.min(LessonDrill.turnNumber,
                                                                                   LessonDrill.turnCount)))
                     .arg(DrillWords.digits(LessonDrill.turnCount))

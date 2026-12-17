@@ -33,7 +33,8 @@ public:
     Q_INVOKABLE void install(QQuickWindow* window);
 
     // Takes everything under `modal`'s parent, except `modal` itself, out of the
-    // accessibility tree, until showBehind(modal).
+    // accessibility tree, until showBehind(modal). A `modal` put in the window's
+    // content item (a sheet over the whole window) takes everything in the window.
     Q_INVOKABLE void hideBehind(QQuickItem* modal);
     Q_INVOKABLE void showBehind(QQuickItem* modal);
 

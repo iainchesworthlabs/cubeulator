@@ -28,7 +28,9 @@ Canvas {
         "moving": "#FFD3CB",
         "space": Theme.effectiveDark ? "#0E0D0D" : "#201E1D",
         "arrow": Theme.accent,
-        "halo": "#FFFFFF"
+        "halo": "#FFFFFF",
+        // A shape on each sticker, for a person who cannot tell the colours apart (ColourMark).
+        "marks": Theme.colourMarks
     })
 
     onSceneChanged: requestPaint()

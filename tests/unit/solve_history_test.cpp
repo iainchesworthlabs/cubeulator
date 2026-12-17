@@ -794,8 +794,8 @@ TEST_CASE("a cube of another size is kept with its size and its solution", "[qt]
         const QJsonObject entry = value.toObject();
         if (entry.contains("size")) {
             ++with_size;
-            CHECK(entry.value("cube").toString().size() ==
-                  6 * entry.value("size").toInt() * entry.value("size").toInt());
+            const qsizetype size = entry.value("size").toInt();
+            CHECK(entry.value("cube").toString().size() == 6 * size * size);
             CHECK(entry.value("moves").isString());
         } else {
             CHECK(entry.value("cube").toString().size() == 54);

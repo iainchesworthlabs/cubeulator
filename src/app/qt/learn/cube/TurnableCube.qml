@@ -735,9 +735,9 @@ Item {
             text: root.words
             wrapMode: Text.WordWrap
             fontSizeMode: Text.Fit
-            minimumPixelSize: 10
+            minimumPixelSize: Theme.px(10)
             font.family: Theme.fontHeading
-            font.pixelSize: root.shownMove !== "" ? 17 : 13
+            font.pixelSize: Theme.px(root.shownMove !== "" ? 17 : 13)
             font.weight: root.shownMove !== "" ? Font.ExtraBold : Font.Normal
             color: root.shownMove !== "" ? Theme.ink : Theme.inkMuted(0.7)
             // A reader is told each turn as it is made, and the cube says how
@@ -849,7 +849,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: qsTrId("learn.cube.buttons.title")
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 16
+                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(16)
                     color: Theme.ink
                     Accessible.role: Accessible.Heading
                     Accessible.name: text

@@ -165,6 +165,81 @@ function polygon(ctx, points) {
     ctx.closePath();
 }
 
+// Whether a sticker of a scene is drawn in its own colour, and not greyed (the
+// ones that do not matter here), pinked (about to move) or left empty.
+function showsItsColour(s) {
+    return !s.look || s.look === "colour";
+}
+
+// The shape that says which colour a sticker is, for a person who cannot tell
+// the six apart by hue: a ring on yellow, a slash on orange, a plus on red, a
+// dot on green, a bar on blue, and white left plain. The same marks as
+// ColourMark.qml puts on the stickers of the other screens, drawn here because
+// a sticker of a drawing is not an item. `corners` are the sticker's four
+// corners on the page, in the order of square(); `colour` is its name. Drawn
+// only when palette.marks is true (the device asks for it: Theme.colourMarks).
+//
+// The shapes are laid out in the sticker's own square (-1 to 1 across and
+// down), so that a sticker seen at a slant carries a slanted mark, and are
+// drawn as paths of page points: not by turning the canvas, whose transform
+// does not compose with the one a drawing has already set.
+function mark(ctx, corners, colour, palette) {
+    if (!palette.marks)
+        return;
+    var shape = { Yellow: "ring", Orange: "slash", Red: "plus", Green: "dot", Blue: "bar" }[colour];
+    if (shape === undefined)
+        return;
+    var c0 = corners[0], c1 = corners[1], c2 = corners[2], c3 = corners[3];
+    // The half-widths of the sticker across and down, and its middle.
+    var ux = ((c1[0] - c0[0]) + (c2[0] - c3[0])) / 4, uy = ((c1[1] - c0[1]) + (c2[1] - c3[1])) / 4;
+    var vx = ((c3[0] - c0[0]) + (c2[0] - c1[0])) / 4, vy = ((c3[1] - c0[1]) + (c2[1] - c1[1])) / 4;
+    var mx = (c0[0] + c1[0] + c2[0] + c3[0]) / 4, my = (c0[1] + c1[1] + c2[1] + c3[1]) / 4;
+    var reach = Math.min(Math.sqrt(ux * ux + uy * uy), Math.sqrt(vx * vx + vy * vy));
+    if (!(reach > 0))
+        return;
+    function at(x, y) {
+        return [mx + ux * x + vx * y, my + uy * x + vy * y];
+    }
+    // Half the sticker across, and a stroke a quarter of that, and never a hairline.
+    var size = 1;
+    var stroke = Math.max(0.24, 1.5 / reach);
+    // A bar `w` by `h` through the middle, turned `turn` radians.
+    function bar(w, h, turn) {
+        var cos = Math.cos(turn), sin = Math.sin(turn);
+        polygon(ctx, [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(function (p) {
+            return at(p[0] * cos - p[1] * sin, p[0] * sin + p[1] * cos);
+        }));
+        ctx.fill();
+    }
+    function circle(radius) {
+        var points = [];
+        for (var i = 0; i < 24; ++i)
+            points.push(at(radius * Math.cos(i * Math.PI / 12), radius * Math.sin(i * Math.PI / 12)));
+        polygon(ctx, points);
+    }
+    var ink = colour === "Red" || colour === "Blue" ? "#FFFFFF" : "#201E1D";
+    ctx.save();
+    ctx.setLineDash([]);
+    ctx.fillStyle = ink;
+    ctx.strokeStyle = ink;
+    if (shape === "dot") {
+        circle(size / 2);
+        ctx.fill();
+    } else if (shape === "ring") {
+        circle((size - stroke) / 2);
+        ctx.lineWidth = stroke * reach;
+        ctx.stroke();
+    } else if (shape === "bar") {
+        bar(size, stroke, 0);
+    } else if (shape === "plus") {
+        bar(size, stroke, 0);
+        bar(stroke, size, 0);
+    } else {
+        bar(size * 1.3, stroke, -Math.PI / 4);
+    }
+    ctx.restore();
+}
+
 function line(ctx, points) {
     ctx.beginPath();
     ctx.moveTo(points[0][0], points[0][1]);
@@ -317,9 +392,12 @@ function paintCube(ctx, width, height, scene, palette) {
             c = [c[0] + b.offset[0], c[1] + b.offset[1], c[2] + b.offset[2]];
             if (!eye.sees(NORMALS[s.face], c))
                 return;
-            polygon(ctx, square(c, s.face, 0.425).map(page));
+            var corners = square(c, s.face, 0.425).map(page);
+            polygon(ctx, corners);
             ctx.fillStyle = fillFor(s);
             ctx.fill();
+            if (showsItsColour(s))
+                mark(ctx, corners, s.colour, palette);
         });
     });
 
@@ -429,6 +507,11 @@ function paintNet(ctx, width, height, scene, palette) {
         rect(p[0] - 0.425, p[1] - 0.425, 0.85, 0.85);
         ctx.fillStyle = s.look === "grey" ? palette.grey : palette[s.colour];
         ctx.fill();
+        if (showsItsColour(s)) {
+            var x0 = cx + (p[0] - 0.425) * unit, x1 = cx + (p[0] + 0.425) * unit;
+            var y0 = cy + (p[1] - 0.425) * unit, y1 = cy + (p[1] + 0.425) * unit;
+            mark(ctx, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], s.colour, palette);
+        }
     });
 
     // A frame round each side's pair that matches.

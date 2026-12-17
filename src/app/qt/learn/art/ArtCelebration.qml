@@ -19,11 +19,14 @@ Canvas {
 
     readonly property var colours: [Theme.faceD, Theme.faceF, Theme.faceL, Theme.faceB, Theme.faceR]
     readonly property bool dark: Theme.effectiveDark
+    // A shape on each sticker of the cube, where the device asks for one (ColourMark).
+    readonly property bool marks: Theme.colourMarks
 
     onCourseChanged: requestPaint()
     onCubeSizeChanged: requestPaint()
     onProgressChanged: requestPaint()
     onDarkChanged: requestPaint()
+    onMarksChanged: requestPaint()
     onWidthChanged: requestPaint()
     onHeightChanged: requestPaint()
 
@@ -152,7 +155,8 @@ Canvas {
         const palette = {
             "Yellow": Theme.faceD, "White": Theme.faceU, "Green": Theme.faceF, "Blue": Theme.faceB,
             "Orange": Theme.faceL, "Red": Theme.faceR,
-            "body": root.dark ? "#0E0D0D" : "#201E1D", "edge": root.dark ? "#8C8988" : "#201E1D"
+            "body": root.dark ? "#0E0D0D" : "#201E1D", "edge": root.dark ? "#8C8988" : "#201E1D",
+            "marks": root.marks
         };
         Cube.paintCube(ctx, 54 * grow, 58 * grow, cube, palette);
         ctx.restore();

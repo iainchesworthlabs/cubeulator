@@ -95,8 +95,8 @@ Grid {
                 anchors.verticalCenter: parent.verticalCenter
                 text: button.text
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 13
-                color: button.primary ? Theme.paper : Theme.ink
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(13)
+                color: button.primary ? Theme.accentInk : Theme.ink
                 // The button says it.
                 Accessible.ignored: true
             }
@@ -107,7 +107,7 @@ Grid {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 18; height: 18
                 kind: root.cube.arrowFor(button.modelData)
-                color: button.primary ? Theme.paper : Theme.ink
+                color: button.primary ? Theme.accentInk : Theme.ink
             }
         }
     }

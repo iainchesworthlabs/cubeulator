@@ -160,7 +160,7 @@ Rectangle {
                 : root.pickingOwn ? qsTrId("learn.cards.pickPicture")
                 : qsTrId("learn.cards.title")
             wrapMode: Text.Wrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
@@ -249,7 +249,7 @@ Rectangle {
                     : qsTrId("learn.cards.welcome.upTo").arg(LessonText.title(LearnerStore.current.upTo))
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
-                font.family: Theme.fontHeading; font.pixelSize: 18
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(18)
                 color: Theme.ink
             }
 

@@ -72,7 +72,7 @@ Rectangle {
                 text: root.headline
                 wrapMode: Text.WordWrap
                 font.family: Theme.fontHeading; font.weight: Font.ExtraBold
-                font.pixelSize: root.wholeCourse ? 38 : 32
+                font.pixelSize: Theme.px(root.wholeCourse ? 38 : 32)
                 color: Theme.ink
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -83,7 +83,7 @@ Rectangle {
                 text: root.line
                 wrapMode: Text.WordWrap
                 lineHeight: 1.2
-                font.family: Theme.fontHeading; font.pixelSize: 17
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(17)
                 color: Theme.inkMuted(0.75)
             }
 
@@ -95,7 +95,7 @@ Rectangle {
                 text: root.cubeNews
                 wrapMode: Text.WordWrap
                 lineHeight: 1.2
-                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+                font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
                 color: Theme.ink
             }
 

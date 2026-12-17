@@ -56,7 +56,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: qsTrId("learn.path.title")
             wrapMode: Text.Wrap
-            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 22
+            font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(22)
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
@@ -160,16 +160,16 @@ Rectangle {
                     text: root.upNext >= 0 ? qsTrId("learn.path.upNext") : root.courseWords
                     wrapMode: Text.WordWrap
                     font.capitalization: Font.AllUppercase
-                    font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13
+                    font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(13)
                     font.letterSpacing: 1.3
-                    color: Theme.accent
+                    color: Theme.accentOnPage
                 }
                 Text {
                     objectName: "learn.upNext"
                     width: parent.width
                     text: root.upNext >= 0 ? LessonText.title(root.upNext) : root.doneWords
                     wrapMode: Text.WordWrap
-                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 34
+                    font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(34)
                     color: Theme.ink
                     Accessible.role: Accessible.Heading
                     Accessible.name: text
@@ -181,7 +181,7 @@ Rectangle {
                         : LessonText.make(root.upNext) || LessonText.steps(root.upNext)[0] || ""
                     wrapMode: Text.WordWrap
                     lineHeight: 1.2
-                    font.family: Theme.fontHeading; font.pixelSize: 18
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(18)
                     color: Theme.inkMuted(0.8)
                 }
 
@@ -240,7 +240,7 @@ Rectangle {
                     text: root.aboutWords
                     wrapMode: Text.WordWrap
                     lineHeight: 1.2
-                    font.family: Theme.fontHeading; font.pixelSize: 14
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(14)
                     color: Theme.inkMuted(0.65)
                 }
             }

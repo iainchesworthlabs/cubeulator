@@ -352,12 +352,12 @@ Item {
     component Body: Text {
         wrapMode: Text.WordWrap
         lineHeight: 1.2
-        font.family: Theme.fontHeading; font.pixelSize: 17
+        font.family: Theme.fontHeading; font.pixelSize: Theme.px(17)
         color: Theme.ink
     }
     component Strong: Text {
         wrapMode: Text.WordWrap
-        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: 20
+        font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(20)
         color: Theme.ink
     }
     // A few words on a picture, saying what it is.
@@ -375,8 +375,8 @@ Item {
             anchors.centerIn: parent
             width: Math.min(implicitWidth, parent.width - 2 * Theme.space2)
             horizontalAlignment: Text.AlignHCenter
-            fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9
-            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 13
+            fontSizeMode: Text.HorizontalFit; minimumPixelSize: Theme.px(9)
+            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(13)
             color: Theme.ink
         }
     }
@@ -393,7 +393,7 @@ Item {
             x: Theme.space4; y: Theme.space2
             width: parent.width - Theme.space4 - Theme.space3
             wrapMode: Text.WordWrap
-            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: 15
+            font.family: Theme.fontHeading; font.weight: Font.Bold; font.pixelSize: Theme.px(15)
             color: Theme.ink
         }
     }
@@ -443,8 +443,8 @@ Item {
                         Text {
                             width: parent.width
                             text: HelpWords.digits(layer.index + 1) + ". " + layers.names[layer.index]
-                            fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9
-                            font.family: Theme.fontHeading; font.pixelSize: 13
+                            fontSizeMode: Text.HorizontalFit; minimumPixelSize: Theme.px(9)
+                            font.family: Theme.fontHeading; font.pixelSize: Theme.px(13)
                             font.weight: layer.here ? Font.ExtraBold : Font.Normal
                             color: layer.here ? Theme.ink : Theme.inkMuted(0.6)
                             Accessible.ignored: true
@@ -518,19 +518,19 @@ Item {
                         wrapMode: Text.WordWrap
                         font.capitalization: Font.AllUppercase
                         font.family: Theme.fontHeading; font.weight: Font.Bold
-                        font.pixelSize: 13; font.letterSpacing: 1.2
-                        color: root.onScreen ? Theme.detected : Theme.accent
+                        font.pixelSize: Theme.px(13); font.letterSpacing: 1.2
+                        color: root.onScreen ? Theme.detected : Theme.accentOnPage
                     }
                     Strong {
                         objectName: "help.turn"
                         width: parent.width
-                        font.pixelSize: 24
+                        font.pixelSize: Theme.px(24)
                         text: root.showing ? HelpWords.turn(LessonHelp.turn) : ""
                     }
                     Body {
                         objectName: "help.progress"
                         width: parent.width
-                        font.pixelSize: 13
+                        font.pixelSize: Theme.px(13)
                         color: Theme.inkMuted(0.7)
                         text: root.patternWords !== "" ? root.progressWords + " · " + root.patternWords
                                                        : root.progressWords
@@ -541,7 +541,7 @@ Item {
                 objectName: "help.status"
                 visible: root.showing && !root.problem
                 width: parent.width
-                font.pixelSize: 15
+                font.pixelSize: Theme.px(15)
                 text: root.statusWords
             }
             // The camera has been closed since it read the cube: it can watch
@@ -551,7 +551,7 @@ Item {
                 visible: root.showing && !root.onScreen && !root.following
                          && !LessonHelp.cameraRefused
                 width: parent.width
-                font.pixelSize: 15
+                font.pixelSize: Theme.px(15)
                 color: Theme.inkMuted(0.75)
                 text: qsTrId("learn.help.camera.offer")
             }
@@ -577,7 +577,7 @@ Item {
                 visible: root.done
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                font.pixelSize: 28
+                font.pixelSize: Theme.px(28)
                 text: qsTrId("learn.help.done.title")
                 Accessible.role: Accessible.Heading
                 Accessible.name: text
@@ -627,12 +627,12 @@ Item {
                     spacing: 2
                     Strong {
                         width: parent.width
-                        font.pixelSize: 17
+                        font.pixelSize: Theme.px(17)
                         text: HelpWords.pattern !== "" ? LessonText.patternName(HelpWords.pattern) : ""
                     }
                     Body {
                         width: parent.width
-                        font.pixelSize: 15
+                        font.pixelSize: Theme.px(15)
                         // One turn to a line, numbered, as the lesson lists them.
                         text: HelpWords.pattern === "" ? "" : LessonText.patternTurns(HelpWords.pattern)
                             .map((turn, i) => HelpWords.digits(i + 1) + ". " + turn).join("
@@ -640,7 +640,7 @@ Item {
                     }
                     Body {
                         width: parent.width
-                        font.pixelSize: 15
+                        font.pixelSize: Theme.px(15)
                         color: Theme.inkMuted(0.75)
                         text: HelpWords.pattern !== "" ? LessonText.patternTrick(HelpWords.pattern) : ""
                     }
@@ -652,7 +652,7 @@ Item {
                 objectName: "help.warning"
                 visible: root.showing && LessonHelp.pattern === "twist"
                 width: parent.width
-                font.pixelSize: 15
+                font.pixelSize: Theme.px(15)
                 color: Theme.inkMuted(0.75)
                 text: LessonText.warning(Learn.TwistCorners3)
             }
@@ -663,7 +663,7 @@ Item {
                                          || (root.showing && root.holdFirst === ""
                                              && !root.heldAnotherWay))
                 width: parent.width
-                font.pixelSize: 15
+                font.pixelSize: Theme.px(15)
                 color: Theme.inkMuted(0.75)
                 text: HelpWords.hold
             }
@@ -673,7 +673,7 @@ Item {
                 visible: (root.pointing || root.explaining) && LessonHelp.canFollow
                          && !LessonHelp.cameraRefused
                 width: parent.width
-                font.pixelSize: 15
+                font.pixelSize: Theme.px(15)
                 color: Theme.inkMuted(0.75)
                 text: qsTrId("learn.help.camera.staysOn")
             }
@@ -681,7 +681,7 @@ Item {
                 objectName: "help.notLikeThis"
                 visible: root.pointing && !root.onScreen
                 width: parent.width
-                font.pixelSize: 15
+                font.pixelSize: Theme.px(15)
                 color: Theme.inkMuted(0.75)
                 text: qsTrId("learn.help.notLikeThis")
             }
