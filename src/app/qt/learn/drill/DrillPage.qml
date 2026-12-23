@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// A page of Practise this or Coming back: a picture (a cube, the camera), the
+// A page of Practice or Coming back: a picture (a cube, the camera), the
 // words, and the buttons at the bottom under the thumbs. Narrow, the picture is
 // above the words; wide (`beside`), it is beside them. Without a picture the words
 // are in the middle. The words scroll if they must; the buttons never do.

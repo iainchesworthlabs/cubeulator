@@ -224,10 +224,10 @@ TEST_CASE("a cube is scanned and solved, from launch to the last move", "[system
         app.click("solve.next");
         REQUIRE(app.wait_for([&]() { return solve.atEnd(); }, 15'000));
 
-        // The last step is Finish, and it leads to the complete screen.
+        // The last step is Complete, and it leads to the complete screen.
         next = app.find("solve.next");
         REQUIRE(next != nullptr);
-        CHECK(next->property("text").toString() == "Finish");
+        CHECK(next->property("text").toString() == "Complete");
         app.click("solve.next");
         REQUIRE(app.wait_for([&]() { return app.screen() == "complete"; }));
         CHECK(app.find("complete.scanAnother") != nullptr);
@@ -661,7 +661,7 @@ TEST_CASE("start over forgets the sides read and keeps scanning", "[system][scan
     start_scan_from_launch(app);
 
     // Nothing read yet: there is nothing to start over from.
-    QQuickItem* start_over = app.find_button("Start over");
+    QQuickItem* start_over = app.find_button("Start again");
     REQUIRE(start_over != nullptr);
     CHECK_FALSE(start_over->property("enabled").toBool());
 
@@ -676,7 +676,7 @@ TEST_CASE("start over forgets the sides read and keeps scanning", "[system][scan
     FakeCamera::instance().clear_script();
     cube::systest::show_empty_room();
     app.pump(150);
-    app.click_button("Start over");
+    app.click_button("Start again");
     REQUIRE(app.wait_for([&]() { return scan.sidesRead() == 0; }));
     CHECK(app.screen() == "scan");
     CHECK(scan.running());
@@ -697,9 +697,9 @@ TEST_CASE("a camera that will not start is explained, and can be left", "[system
     CHECK_FALSE(scan.running());
     CHECK(scan.cameraError() == "the camera could not be started");
     CHECK(scan.cameraErrorCode() == "startFailed");
-    CHECK(app.find_text("Camera unavailable") != nullptr);
+    CHECK(app.find_text("Camera not available") != nullptr);
     // The reason is shown to the person, not only logged.
-    CHECK(app.find_text("the camera could not be started") != nullptr);
+    CHECK(app.find_text("the camera did not start") != nullptr);
     app.settle();
     CHECK_FALSE(app.grab().isNull());
 
@@ -709,7 +709,7 @@ TEST_CASE("a camera that will not start is explained, and can be left", "[system
     // The next attempt is not poisoned by the last.
     start_scan_from_launch(app);
     CHECK(scan.cameraError().isEmpty());
-    CHECK(app.find_text("Camera unavailable") == nullptr);
+    CHECK(app.find_text("Camera not available") == nullptr);
 }
 
 TEST_CASE("a camera that will not start can be asked for again from the scan screen",
@@ -727,15 +727,15 @@ TEST_CASE("a camera that will not start can be asked for again from the scan scr
     REQUIRE(app.wait_for([&]() { return !scan.cameraError().isEmpty() && !scan.starting(); }));
     REQUIRE(app.wait_for([&]() { return app.find("scan.retry") != nullptr; }));
     CHECK(scan.cameraErrorCode() == "notFound");
-    CHECK(app.find_text("no camera device was found") != nullptr);
+    CHECK(app.find_text("there is no camera device") != nullptr);
 
-    // The way on is on the screen, in the place Start over has when there is a
+    // The way on is on the screen, in the place Start again has when there is a
     // camera - nothing is running to start over from - and it fits: inside the
     // window and clear of Cancel.
     QQuickItem* retry = app.find("scan.retry");
     REQUIRE(retry != nullptr);
     CHECK(retry->property("text").toString() == qtTrId("common.tryAgain"));
-    CHECK(app.find_button("Start over") == nullptr);
+    CHECK(app.find_button("Start again") == nullptr);
     QQuickItem* cancel = app.find_button("Cancel");
     REQUIRE(cancel != nullptr);
     // A button just made visible is at the row's origin until the row has laid
@@ -765,8 +765,8 @@ TEST_CASE("a camera that will not start can be asked for again from the scan scr
     CHECK(scan.cameraError().isEmpty());
     CHECK(scan.cameraErrorCode().isEmpty());
     CHECK(app.find("scan.retry") == nullptr);
-    CHECK(app.find_text(QStringLiteral("Starting the camera") + QChar(0x2026)) != nullptr);
-    CHECK(app.find_text("Camera unavailable") == nullptr);
+    CHECK(app.find_text(QStringLiteral("Wait for the camera") + QChar(0x2026)) != nullptr);
+    CHECK(app.find_text("Camera not available") == nullptr);
     REQUIRE(app.wait_for([&]() { return !scan.cameraError().isEmpty() && !scan.starting(); }));
     REQUIRE(app.wait_for([&]() { return app.find("scan.retry") != nullptr; }));
     CHECK(scan.cameraError() == "the camera could not be started");
@@ -783,8 +783,8 @@ TEST_CASE("a camera that will not start can be asked for again from the scan scr
     CHECK(camera.capturing());
     CHECK(camera.starts() == 1);
     CHECK(app.find("scan.retry") == nullptr);
-    CHECK(app.find_text("Camera unavailable") == nullptr);
-    QQuickItem* start_over = app.find_button("Start over");
+    CHECK(app.find_text("Camera not available") == nullptr);
+    QQuickItem* start_over = app.find_button("Start again");
     REQUIRE(start_over != nullptr);
     CHECK_FALSE(start_over->property("enabled").toBool());
     // And it is a working scan: a side is read.

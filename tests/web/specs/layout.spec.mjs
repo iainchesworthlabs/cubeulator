@@ -41,7 +41,7 @@ for (const layout of LAYOUTS) {
       await app.page.evaluate(() => window.__fakeCamera.deny('NotAllowedError'));
       await app.click('launch.startScan');
       await app.waitForScreen('scan');
-      await expect.poll(async () => (await app.texts()).includes('Camera unavailable')).toBe(true);
+      await expect.poll(async () => (await app.texts()).includes('Camera not available')).toBe(true);
       expect(await app.cutOff()).toEqual([]);
 
       await app.page.evaluate(() => window.__fakeCamera.deny(null));

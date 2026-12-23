@@ -841,7 +841,7 @@ void LessonHelp::judgeCandidates() {
         parts_.camera.use() != LessonCamera::Scan) {
         return;
     }
-    // As Check my cube judges them: the one cube they are, if they differ only
+    // As Cube check judges them: the one cube they are, if they differ only
     // in how it is held; or that every one of them has the lesson made.
     const std::vector<NCube> cubes = parts_.scan.candidates();
     const auto found = examine(cubes, lesson_);

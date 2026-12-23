@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// What Check my cube found: the cube with what matters lit, the words, and what
+// What Cube check found: the cube with what matters lit, the words, and what
 // to do about it. Narrow, the cube is above the words; wide (`beside`), the
 // words are beside a large cube, as on the lesson. The buttons stay at the
 // bottom, under the thumbs, and the words scroll if they must. Every answer has

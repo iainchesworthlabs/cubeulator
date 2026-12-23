@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Check my cube: the screens and states the reach gate wants seen (reach.hpp).
+// Cube check: the screens and states the reach gate wants seen (reach.hpp).
 // It is a panel over the lesson, so its states are the lesson screen's.
 
 #include "reach.hpp"

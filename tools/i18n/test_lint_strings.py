@@ -137,7 +137,7 @@ class Allowlist(unittest.TestCase):
     def test_normalisation_matches_a_literal_to_its_id(self):
         index = lint.english_index()
         self.assertEqual(index.get(lint._norm("Back")), "common.back")
-        self.assertEqual(index.get(lint._norm("Looking for cameras…")), "settings.camera.finding")
+        self.assertEqual(index.get(lint._norm("Wait for the cameras…")), "settings.camera.finding")
 
 
 if __name__ == "__main__":

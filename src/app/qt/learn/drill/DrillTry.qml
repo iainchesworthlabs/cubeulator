@@ -5,7 +5,7 @@ import Cubeulator
 
 // Have a go: one thing to do, on the cube on screen or the learner's own. On
 // screen the app sees the cube and says when it is done; on their own cube they
-// say so. Either way, Show me how is there.
+// say so. Either way, Show the turns is there.
 DrillPage {
     id: root
 

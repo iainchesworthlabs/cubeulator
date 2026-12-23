@@ -767,7 +767,7 @@ TEST_CASE("the whole journey is made by keyboard alone",
         app.press_focused(Qt::Key_Return);
         wait_for_screen(app, "complete");
 
-        // Complete: Tab goes to Review the solution, then Scan another cube.
+        // Complete: Tab goes to Look at the solution again, then Scan a different cube.
         CHECK(app.focus_item() == app.screen_item());
         app.key(Qt::Key_Tab);
         CHECK(app.focus_name() == "complete.review");
@@ -799,7 +799,7 @@ TEST_CASE("the whole journey is made by keyboard alone",
         app.key(Qt::Key_Escape);
         wait_for_screen(app, "complete");
 
-        // And round again: Tab twice, Enter on Scan another cube.
+        // And round again: Tab twice, Enter on Scan a different cube.
         app.key(Qt::Key_Tab);
         app.key(Qt::Key_Tab);
         REQUIRE(app.focus_name() == "complete.scanAnother");
@@ -1037,11 +1037,13 @@ TEST_CASE("a camera that will not start is said at once, and interrupts",
     app.click("launch.startScan");
     wait_for_screen(app, "scan");
     REQUIRE(app.wait_for([&]() { return !scan.cameraError().isEmpty() && !scan.starting(); }));
+    // What is said is the screen's own words, not the library's English in cameraError.
+    const QString reason = qtTrId("scan.camera.error.startFailed");
     INFO("said: " << Listening::everything().toStdString());
-    REQUIRE(app.wait_for([&]() { return Listening::said(scan.cameraError()); }, 5000));
+    REQUIRE(app.wait_for([&]() { return Listening::said(reason); }, 5000));
     bool interrupted = false;
     for (const Said& one : g_said) {
-        if (one.message.contains(scan.cameraError())) {
+        if (one.message.contains(reason)) {
             interrupted = one.politeness == QAccessible::AnnouncementPoliteness::Assertive;
         }
     }
@@ -1146,7 +1148,7 @@ TEST_CASE("what the solve says of a turn is said in the app's language",
 
         // What the sentence is made of is not the English.
         const QString sentence = qtTrId("solve.a11y.move");
-        CHECK(sentence != "%1, %2 as you look at that side.");
+        CHECK(sentence != "%1, %2 when you look at that side.");
         CHECK(qtTrId("dir.cw") != "clockwise");
 
         const QString expected =
@@ -1154,7 +1156,7 @@ TEST_CASE("what the solve says of a turn is said in the app's language",
                 .arg(qtTrId(solve.currentMoveTurns() == 1 ? "dir.cw" : "dir.ccw"));
         const QString speech = screen->property("moveSpeech").toString();
         CHECK(speech == expected);
-        CHECK_FALSE(speech.contains("as you look at that side"));
+        CHECK_FALSE(speech.contains("when you look at that side"));
         CHECK_FALSE(speech.contains("clockwise"));
         REQUIRE_FALSE(speech.isEmpty());
 

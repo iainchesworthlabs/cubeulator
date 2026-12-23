@@ -9,14 +9,14 @@ Lane: experience. About a minute on one skill, optional, and it can be left at a
 moment ([the design](../teaching/README.md#practise-this)). Nothing is counted,
 ticked or asked for.
 
-Entered from: **Practise this** on a lesson, and **Use the cube on the screen**
+Entered from: **Practice** on a lesson, and **Use the cube on the screen**
 when [coming back](comeback.md).
 
 ## The words
 
 For someone of about eight who has never solved a cube: short sentences, one
 thing to do in each, everyday words, and the same words as
-[Check my cube](check.md) for the same things. A turn is a whole instruction,
+[Cube check](check.md) for the same things. A turn is a whole instruction,
 "Turn the right side up", with its arrow. Which cube is meant is always said: the one on
 the screen, or the one in the learner's hand.
 
@@ -67,19 +67,19 @@ held another way round, the words say so first.
 | The cube on screen | `TurnableCube` | `learn.cube.*` | `drill.cube` |
 | The picture of their cube | not to be turned, and labelled | `learn.drill.picture`, `learn.drill.picture.*` | `drill.pictureCube`, `drill.pictureTag` |
 | What to do | heading, the goal in a sentence and the move to use | `learn.drill.try.*`, `learn.drill.goal.*`, `learn.drill.use.*`, `learn.drill.screenOnly` | `drill.goal`, `drill.how`, `drill.move` |
-| Show me how | button | `learn.drill.showHow` | `drill.showHow` |
-| I did it! | button, on their own cube | `learn.drill.didIt` | `drill.didIt` |
+| Show the turns | button | `learn.drill.showHow` | `drill.showHow` |
+| It is done! | button, on their own cube | `learn.drill.didIt` | `drill.didIt` |
 | Undo | button, on screen | `learn.drill.undo` | `drill.undo` |
 | A new one | button, on screen | `learn.drill.different` | `drill.another` |
 | Use my own cube / the cube on the screen | buttons to switch | `learn.drill.useOwn`, `learn.drill.useScreen` | `drill.useOwn`, `drill.useScreen` |
 | The turn | arrow, which cube, the instruction and which turn it is | `learn.say.*`, `learn.drill.onScreen`, `learn.drill.onYours`, `learn.drill.turnOf` | `drill.turn`, `drill.where`, `drill.progress` |
 | What the turns are for | small heading and a line | `learn.drill.turns.*` | `drill.heading`, `drill.about`, `drill.status` |
 | Something to put right | tinted note | `learn.drill.turns.different`, `learn.drill.camera.*`, `learn.drill.turnRound`, `learn.drill.turnedRound` | `drill.problem`, `drill.turnRound` |
-| Next / Do it for me | button, primary | `learn.drill.next`, `learn.drill.doItForMe` | `drill.next` |
+| Next / Do it automatically | button, primary | `learn.drill.next`, `learn.drill.doItForMe` | `drill.next` |
 | Back one | button | `learn.drill.back` | `drill.back` |
 | The camera | the picture, with a dot on each sticker found; where the device asks for no colour alone, a ring until the side counts | `learn.drill.yourCube` | `drill.camera` |
 | What to do for the camera | heading, a line and the sides seen | `learn.drill.scan.*` | `drill.body`, `drill.progress` |
-| My cube looks different / Try again | button: read the cube afresh | `learn.drill.looksDifferent`, `common.tryAgain` | `drill.lookAgain` |
+| The cube is different / Try again | button: read the cube afresh | `learn.drill.looksDifferent`, `common.tryAgain` | `drill.lookAgain` |
 | You did it | tick, heading and a line | `learn.drill.solved.*` | `drill.heading`, `drill.body` |
 | Another one | button, primary | `learn.drill.solved.again` | `drill.another` |
 | Back to the lesson | button, under You did it | `learn.drill.close` | `drill.finish` |
@@ -88,7 +88,7 @@ held another way round, the words say so first.
 
 ### `drill.choose`
 
-**Practise this**, except for a Twist lesson, which goes straight to
+**Practice**, except for a Twist lesson, which goes straight to
 `drill.on-screen`. Two buttons: the cube on this screen, or my own cube.
 
 ### `drill.on-screen`
@@ -99,7 +99,7 @@ how** puts it back as it started and gives the turns. **Undo** takes back a turn
 
 ### `drill.show-me`
 
-The turns, one at a time, on the cube on screen. **Do it for me** makes the turn;
+The turns, one at a time, on the cube on screen. **Do it automatically** makes the turn;
 **Back one** takes it back.
 
 ### `drill.solved-first`
@@ -120,7 +120,7 @@ says so, with **Try again** and the cube on the screen instead.
 
 ### `drill.real-cube`
 
-The same situation in the hand: **I did it!** or **Show me how**.
+The same situation in the hand: **It is done!** or **Show the turns**.
 
 ### `drill.solved`
 

@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// Check my cube (docs/design/screens/check.md): the learner shows the camera
+// Cube check (docs/design/screens/check.md): the learner shows the camera
 // their cube and the app says how they got on. It fills the lesson under the top
 // bar while AppState.lessonPanel is "check".
 //
@@ -36,7 +36,7 @@ Rectangle {
     function goBack() {
         AppState.closeLessonPanel();
     }
-    // "I've done it": the camera is not needed to learn.
+    // "It is done": the camera is not needed to learn.
     function takeTheirWord() {
         Learn.tick(LessonCheck.lesson);
         AppState.closeLessonPanel();
