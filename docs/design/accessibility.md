@@ -144,9 +144,12 @@ Checked against `src/app/qt`, `tests/system/accessibility_test.cpp` and
   Without Colour; `Theme.colourMarks`, `ColourMark.qml`): on the colours
   screen's stickers and palette and the swatch beside a turn on the solve and
   solution screens; on the stickers of Teaching mode's drawings of the cube, which
-  are painted (`learn/art/art_cube.js` draws the same shapes); and the scan's dots are a ring while a side is only seen and
-  a disc while it counts. Not on the 3D cube, the scan chips (they are the
-  colours the camera measured, which have no names until the scan is complete)
+  are painted (`learn/art/art_cube.js` draws the same shapes). The scan's dots
+  are a ring while a side is only seen and a disc while it counts, and so are
+  those on the camera in Teaching mode's check, help and practice panels
+  (`learn/common/CameraDot.qml`). Not on the 3D cube, the chips of the sides
+  read, on the scan screen or in those panels (they are the colours the camera
+  measured, which have no names until the scan is complete)
   or the history. The design has them on by default with a switch in Settings;
   that is not built.
 - **Words and filled buttons in the tokens' reds, teal and amber**

@@ -52,14 +52,12 @@ Item {
             // counts.
             Repeater {
                 model: root.cubeInView ? root.size * root.size : 0
-                delegate: Rectangle {
+                delegate: CameraDot {
                     required property int index
-                    readonly property point where: view.at(root.points[index] ?? Qt.point(0, 0))
-                    width: 14; height: 14; radius: 7
-                    x: where.x - width / 2
-                    y: where.y - height / 2
-                    color: DirectScan.reading ? "#3FE05A" : "#FFD21F"
-                    border.color: "#141312"; border.width: 2
+                    objectName: "check.dot"
+                    size: 14
+                    where: view.at(root.points[index] ?? Qt.point(0, 0))
+                    good: DirectScan.reading
                 }
             }
             // A corner of the cube: a dot on each sticker of each side of it,

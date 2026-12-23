@@ -83,7 +83,7 @@ By lesson, and in the words of `learn.check.*`:
 | part | component | string | objectName |
 |---|---|---|---|
 | Check my cube | button on the lesson | `learn.check.title` | `lesson.check` |
-| Camera | the picture, with a dot on each sticker found | `scan.a11y.preview` | `check.camera` |
+| Camera | the picture, with a dot on each sticker found; where the device asks for no colour alone, a ring until the side counts | `scan.a11y.preview` | `check.camera` |
 | What to do | under the heading while it looks, with what to do if nothing happens | `learn.check.looking.*` | `check.guidance` |
 | Sides seen | a count, and six places filled as sides are read | `learn.check.looking.sides`, `scan.a11y.chipEmpty`, `scan.a11y.chipRead` | `check.sides` |
 | What the lesson makes (wide) | 3D cube, as on the lesson, with its caption | `learn.lesson.goal`, `learn.lesson.goalUnderneath` | `check.goal` |

@@ -77,7 +77,7 @@ held another way round, the words say so first.
 | Something to put right | tinted note | `learn.drill.turns.different`, `learn.drill.camera.*`, `learn.drill.turnRound`, `learn.drill.turnedRound` | `drill.problem`, `drill.turnRound` |
 | Next / Do it for me | button, primary | `learn.drill.next`, `learn.drill.doItForMe` | `drill.next` |
 | Back one | button | `learn.drill.back` | `drill.back` |
-| The camera | the picture, with a dot on each sticker found | `learn.drill.yourCube` | `drill.camera` |
+| The camera | the picture, with a dot on each sticker found; where the device asks for no colour alone, a ring until the side counts | `learn.drill.yourCube` | `drill.camera` |
 | What to do for the camera | heading, a line and the sides seen | `learn.drill.scan.*` | `drill.body`, `drill.progress` |
 | My cube looks different / Try again | button: read the cube afresh | `learn.drill.looksDifferent`, `common.tryAgain` | `drill.lookAgain` |
 | You did it | tick, heading and a line | `learn.drill.solved.*` | `drill.heading`, `drill.body` |
