@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Iain Chesworth
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Remove an AI tool's footer from a pull request description, a comment or a review.
+"""Remove an AI tool's footer from an issue, a pull request description, a comment or a review.
 
     python3 tools/ci/remove_tool_footers.py     # in tool-footers.yml, for the event that started it
 
@@ -9,7 +9,7 @@ Only lines at the very start and the very end are candidates: a footer, a hidden
 link, and the rule drawn above them. A mention inside the text is reported and left for a person,
 because removing it could change what the text says. A comment that holds nothing else is deleted.
 
-This never fails for a comment: a run for a comment reports on the tip of develop, and a red check
+This fails only for a pull request: a run for an issue or a comment reports on the tip of develop, and a red check
 there would stop a release (docs/releasing.md).
 """
 
@@ -79,6 +79,8 @@ def clean(text: str) -> str:
 
 def target(event_name: str, event: dict, repo: str) -> tuple[str, str, bool] | None:
     """The API path of the text, the method that changes it, and whether an empty one is deleted."""
+    if event_name == "issues":
+        return f"repos/{repo}/issues/{event['issue']['number']}", "PATCH", False
     if event_name == "issue_comment":
         return f"repos/{repo}/issues/comments/{event['comment']['id']}", "PATCH", True
     if event_name == "pull_request_review_comment":
@@ -114,7 +116,7 @@ def handle(event_name: str, event: dict, repo: str, call=api) -> list[str]:
     text = call(path).get("body") or ""
     cleaned = clean(text)
     if cleaned != text:
-        if cleaned.strip() or event_name == "pull_request":
+        if cleaned.strip() or event_name in ("issues", "pull_request"):
             call(path, method, cleaned)
             print(f"removed a tool's footer from {path}")
         elif delete_when_empty:
