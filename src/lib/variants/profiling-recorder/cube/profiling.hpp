@@ -47,6 +47,7 @@ inline constexpr bool to_recorder = true;
 }
 inline void start() noexcept {}
 inline void stop() noexcept {}
+inline void listen_again() noexcept {}
 
 inline void app_info(std::string_view text) {
     ::cube::profile::Recorder::global().add_app_info(text);

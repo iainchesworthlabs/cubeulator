@@ -280,39 +280,6 @@ TEST_CASE("the diagnostics switches work from Settings, and every screen says wh
     }
 }
 
-TEST_CASE("the profiler switch is for the next start, and says so",
-          "[system][settings][profiler]") {
-    const Layout layout = GENERATE(Layout::wide, Layout::narrow);
-    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
-        App& app = App::fresh();
-        app.resize(layout == Layout::wide ? cube::systest::kDesktop : cube::systest::kPhone);
-        auto& profiler = app.runtime().controllers().profiler;
-        open_settings(app);
-
-        if (!profiler.available()) {
-            // A build with no Tracy client, as the store's is, offers nothing.
-            CHECK(app.find("settings.profiler") == nullptr);
-            return;
-        }
-        const bool before = profiler.enabled();
-        CHECK(app.find("settings.profilerRestart") == nullptr);
-
-        app.click("settings.profiler");
-        REQUIRE(app.wait_for([&]() { return profiler.enabled() != before; }));
-        app.settle();
-        CHECK(app.find_text(qtTrId("settings.dev.profiler.restart")) != nullptr);
-        CHECK(cube::app::ProfilerSwitch::saved(QSettings()) == !before);
-        // Nothing starts in the running app: this process has no profiler.
-        CHECK(app.find("settings.profilerAddress") == nullptr);
-        app.shot(QString("profiler-switched-%1").arg(cube::systest::to_string(layout)));
-
-        app.click("settings.profiler");
-        REQUIRE(app.wait_for([&]() { return profiler.enabled() == before; }));
-        app.settle();
-        CHECK(app.find("settings.profilerRestart") == nullptr);
-    }
-}
-
 TEST_CASE("a control that is switched off is drawn in the switched-off style, and not faded",
           "[system][settings]") {
     // AppButton draws itself as a plain grey plate when it is disabled, and the speed chips are

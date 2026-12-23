@@ -6,6 +6,7 @@
 #include "reach.hpp"
 
 #include "app_runtime.hpp"
+#include "controllers/profiler_switch.hpp"
 #include "i18n/language_manager.hpp"
 #include "test_platform.hpp"
 
@@ -21,6 +22,7 @@
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QSGRendererInterface>
+#include <QStringList>
 #include <QStyleHints>
 #include <QVariant>
 #include <QtTest/QTest>
@@ -28,6 +30,7 @@
 #include <cstdio>
 #include <filesystem>
 #include <stdexcept>
+#include <utility>
 
 namespace cube::systest {
 
@@ -257,6 +260,10 @@ void App::reset(Start start, Scene3D scene) {
     // switches leaves it as it found it.
     runtime_->controllers().diagnostics.setFramesEnabled(false);
     runtime_->controllers().diagnostics.setEnabled(false);
+    // Nobody has found the Developer screen, or pressed its switches; and what
+    // they start is a stand-in, so that no case opens a port.
+    app_state_->setProperty("versionPresses", 0);
+    reset_profiler();
     mark("settings");
     // Putting the method back solves on from the cube in hand; let that land
     // here, not part-way through the next case.
@@ -659,6 +666,22 @@ void App::resize(QSize size) {
             5000);
     }
     pump(60);
+}
+
+void App::reset_profiler() {
+    profiler_starts_ = 0;
+    auto& profiler = runtime_->controllers().profiler;
+    auto hooks = cube::app::program_profiler();
+    hooks.start = [this]() { ++profiler_starts_; };
+    hooks.started = [this]() { return profiler_starts_ > 0; };
+    hooks.connected = []() { return false; };
+    hooks.listen_again = []() {};
+    hooks.addresses = []() { return QStringList{QStringLiteral("192.0.2.78:8086")}; };
+    profiler.setProfiler(std::move(hooks));
+    profiler.setWaitNextLaunch(false);
+    if (profiler.enabled()) {
+        profiler.setEnabled(false);
+    }
 }
 
 void App::reset_language() {

@@ -172,6 +172,29 @@ TEST_CASE("the saved setting outranks the build's default and nothing else",
             startup_decision{.enabled = true, .source = switch_source::setting});
 }
 
+TEST_CASE("the saved request to wait starts the profiler and waits, at the setting's rank",
+          "[profiling][session]") {
+    constexpr startup_decision waits{
+        .enabled = true, .source = switch_source::setting, .wait = true};
+    // Whatever the saved switch says, or if nobody has touched it.
+    REQUIRE(decide_startup(false, nullptr, {}, std::nullopt, true) == waits);
+    REQUIRE(decide_startup(false, nullptr, {}, false, true) == waits);
+    REQUIRE(decide_startup(true, "maybe", {}, true, true) == waits);
+    REQUIRE_FALSE(decide_startup(false, nullptr, {}, true, false).wait);
+
+    // The environment and the command line are obeyed as they are, wait and all.
+    constexpr std::array<std::string_view, 1> profile{"--profile"};
+    constexpr std::array<std::string_view, 1> no_profile{"--no-profile"};
+    REQUIRE(decide_startup(false, "0", {}, true, true) ==
+            startup_decision{.enabled = false, .source = switch_source::environment});
+    REQUIRE(decide_startup(false, "1", {}, true, true) ==
+            startup_decision{.enabled = true, .source = switch_source::environment});
+    REQUIRE(decide_startup(false, nullptr, profile, true, true) ==
+            startup_decision{.enabled = true, .source = switch_source::command_line});
+    REQUIRE(decide_startup(false, nullptr, no_profile, true, true) ==
+            startup_decision{.enabled = false, .source = switch_source::command_line});
+}
+
 TEST_CASE("wait asks for the application to hold for a profiler", "[profiling][session]") {
     // The environment's "wait" and the --profile-wait flag both start the
     // profiler and ask to wait for a client; nothing else asks to wait.

@@ -351,6 +351,15 @@ void each_screen(App& app, const std::function<void(const QString&)>& visit) {
     visit("licences");
     app.key(Qt::Key_Escape);
     wait_for_screen(app, "about");
+    // Developer, once About lists it (developer_test.cpp presses the version).
+    app.app_state().setProperty("versionPresses", 5);
+    app.pump(80);
+    visit("about, with the developer row");
+    app.click("about.developer");
+    wait_for_screen(app, "developer");
+    visit("developer");
+    app.key(Qt::Key_Escape);
+    wait_for_screen(app, "about");
     app.key(Qt::Key_Escape);
     wait_for_screen(app, "settings");
     app.key(Qt::Key_Escape);

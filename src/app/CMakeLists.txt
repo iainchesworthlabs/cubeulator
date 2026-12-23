@@ -56,7 +56,7 @@ target_link_libraries(cube_platform
 # android-clang and ios-device-release included, builds this block.
 # ---------------------------------------------------------------------------
 if(CUBEULATOR_BUILD_APP)
-    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Concurrent Quick Qml Gui QuickControls2 Quick3D ShaderTools QmlCore)
+    find_package(Qt6 6.5 REQUIRED COMPONENTS Core Concurrent Network Quick Qml Gui QuickControls2 Quick3D ShaderTools QmlCore)
     qt_standard_project_setup(REQUIRES 6.5)
 
     # The module's QML files sit in qt/, below the module's own directory, so
@@ -101,6 +101,8 @@ if(CUBEULATOR_BUILD_APP)
         qt/controllers/scan_reading.hpp
         qt/controllers/scan_reading.cpp
         qt/controllers/held_cube.cpp
+        qt/controllers/network_addresses.hpp
+        qt/controllers/network_addresses.cpp
         qt/controllers/platform_facts.hpp
         qt/controllers/platform_facts.cpp
         qt/controllers/profiler_switch.hpp
@@ -128,6 +130,9 @@ if(CUBEULATOR_BUILD_APP)
             Qt6::Core
             Qt6::Concurrent
             Qt6::Quick
+            # Only to read this device's own addresses (network_addresses.cpp).
+            # Qt Qml links it already.
+            Qt6::Network
         PRIVATE
             cube::warnings
             cube::hardening
@@ -183,7 +188,9 @@ if(CUBEULATOR_BUILD_APP)
             qt/HistoryScreen.qml
             qt/AboutScreen.qml
             qt/LicencesScreen.qml
+            qt/DeveloperScreen.qml
             qt/ListRow.qml
+            qt/Toggle.qml
             qt/ConfirmDialog.qml
             qt/SolutionScreen.qml
             qt/TurnArrow.qml

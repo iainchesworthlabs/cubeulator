@@ -107,6 +107,9 @@ public:
     [[nodiscard]] QObject& settings_state() noexcept { return *settings_state_; }
     [[nodiscard]] QObject& theme() noexcept { return *theme_; }
     [[nodiscard]] Reach& reach() noexcept { return *reach_; }
+    // How often a switch has started the profiler since the last reset. The app
+    // under test has a stand-in for it, which opens no port.
+    [[nodiscard]] int profiler_starts() const noexcept { return profiler_starts_; }
 
     // AppState.screen: launch | permission | scan | solve | settings | complete.
     [[nodiscard]] QString screen() const;
@@ -189,6 +192,7 @@ public:
     // English, left to right, and no saved choice: the baseline a test starts
     // from, whatever a case did with the language.
     void reset_language();
+    void reset_profiler();
     // The scene graph's graphics API ("OpenGL", "Direct3D11", "Software"...).
     [[nodiscard]] QString graphics_api() const;
     // The window as rendered, in device pixels.
@@ -208,6 +212,7 @@ private:
     QTemporaryDir diagnostics_dir_;
     std::unique_ptr<cube::app::AppRuntime> runtime_;
     bool full_3d_ = false;
+    int profiler_starts_ = 0;
     QQuickWindow* window_ = nullptr;
     QObject* app_state_ = nullptr;
     QObject* settings_state_ = nullptr;

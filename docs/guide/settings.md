@@ -10,7 +10,7 @@ when Settings opens.
   ![The Settings screen with a 3D cube beside the list. The list has Camera, Solving, Appearance, Language, History, Cube style and Cube motion. The Motion row is in Appearance. Clear history and the three speeds of Cube motion are greyed out.](img/settings-wide-light.webp#only-light){ loading=lazy }
   ![The Settings screen with a 3D cube beside the list. The list has Camera, Solving, Appearance, Language, History, Cube style and Cube motion. The Motion row is in Appearance. Clear history and the three speeds of Cube motion are greyed out.](img/settings-wide-dark.webp#only-dark){ loading=lazy }
   <figcaption>The top of Settings in a desktop window. The list continues below
-  with Rendering, About and the Developer rows. You can scroll the list.</figcaption>
+  with Rendering, About and the rows for developers. You can scroll the list.</figcaption>
 </figure>
 
 ## What is there
@@ -29,7 +29,6 @@ when Settings opens.
 | **About Cubeulator** | Shows the name, the version, the maker, the licence and the address of the source code. It also has a row for the [licences](#about-and-licences). On a Mac, it is in the Help menu. | |
 | **Show frame rate** | Shows a small counter over the 3D cube. It is for people who measure performance. | No |
 | **Write diagnostics to a file**, **Also keep camera frames**, **Snapshot now** | These are for people who find faults in a scan. They write what the scan reads and decides to a file on your device. They are off each time the app starts. See [Privacy](../privacy.md#developer-recording-and-diagnostics). | No |
-| **Profile with Tracy** | This is for people who measure performance. The next time Cubeulator starts, it starts a profiler too. A program on the same computer can then connect to it. The phone, tablet and browser versions do not have this switch. See [Privacy](../privacy.md#developer-recording-and-diagnostics). | Yes |
 
 A wide window also has a **Test turn** button under the cube. The button turns
 a random layer. Use it to see the cube style.
@@ -56,6 +55,23 @@ Each row has the name of the component and the licence that the component uses.
 The components are the libraries, the parts of Qt, and the typefaces Archivo and
 IBM Plex Mono. Press a row to read its copyright notice and licence in full.
 The same notices are in the installed package, in `THIRD-PARTY-NOTICES.txt`.
+
+### Developer
+
+This screen is for people who measure how fast the app runs. To see it, open
+**About Cubeulator** and press the version number 5 times. You can also press it
+with <kbd>Space</kbd>, <kbd>Enter</kbd> or a screen reader. A **Developer** row
+then appears. It goes away when you close the app.
+
+| Switch | What it does | Kept for next time? |
+| --- | --- | --- |
+| **Profile with Tracy** | Starts a profiler immediately, and each time you open the app. The screen shows the address that the Tracy program must connect to. After you turn the switch off, the profiler stops when you close the app. | Yes |
+| **Wait for Tracy** | The next time you open the app, it starts the profiler and waits up to 10 seconds for Tracy. Use it to record how the app starts. | One time |
+
+On a computer, only a program on the same computer can connect. On an iPhone or
+an iPad, any computer on the same network can connect while the profiler is on.
+The Android and browser versions have no profiler. See
+[Privacy](../privacy.md#developer-recording-and-diagnostics).
 
 These texts are legal texts. They are in the words of their authors. They are not
 translated, and they run left to right in every language. You can scroll them

@@ -53,6 +53,7 @@ const std::vector<ScreenDef>& screen_inventory() {
         {"history", "HistoryScreen.qml", ""},
         {"about", "AboutScreen.qml", ""},
         {"licences", "LicencesScreen.qml", ""},
+        {"developer", "DeveloperScreen.qml", ""},
         {"entry", "EntryScreen.qml", ""},
         {"colours", "ColoursScreen.qml", ""},
         {"complete", "CompleteScreen.qml", ""},
@@ -238,6 +239,9 @@ const std::vector<StateDef>& state_inventory() {
         {"history", "off",
          [](App& a) { return a.screen() == "history" && !a.runtime().history().keep(); }, ""},
         {"about", "default", [](App& a) { return a.screen() == "about"; }, ""},
+        {"about", "developer-listed",
+         [](App& a) { return a.screen() == "about" && on_show(a, "about.developer"); }, ""},
+        {"developer", "default", [](App& a) { return a.screen() == "developer"; }, ""},
         {"licences", "list",
          [](App& a) {
              QQuickItem* item = a.screen_item();

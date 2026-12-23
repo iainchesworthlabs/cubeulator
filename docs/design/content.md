@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-1096 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+1105 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -416,6 +416,7 @@ Review the solution.
 | `permission.refused.body` | Cubeulator cannot scan without the camera. You can allow it in your device's settings, or enter the colours by hand. | Body. |
 | `permission.askAgain` | Ask again | Button. Tries the system prompt once more. |
 | `permission.system.camera` | Cubeulator uses the camera to read the colours on your cube. Pictures stay on this device. | The reason shown by iOS and macOS inside their own permission prompt (NSCameraUsageDescription). One or two sentences. |
+| `permission.system.network` | The profiler lets a computer on this network read how long Cubeulator takes to do things. It sends times and details of this device. Nothing goes to the internet. Cubeulator works the same without it. | The reason shown by iOS inside its own permission prompt (NSLocalNetworkUsageDescription). It is shown only when somebody has turned on Profile with Tracy on the Developer screen. |
 | `permission.system.microphone` | Cubeulator does not record sound. Sound is only used to read lessons aloud. | The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud. |
 
 #### `scan`
@@ -760,9 +761,6 @@ Review the solution.
 | `settings.dev.diagnostics` | Write diagnostics to a file | Developer builds only. A switch in Settings. While it is on, the app writes what it reads and decides - colours, how they were named, how the cube was put together - to a file a developer can open while the app runs. Off at every start. |
 | `settings.dev.diagnosticsFrames` | Also keep camera frames | Developer builds only. A switch in Settings, under the diagnostics switch; it only takes effect while that one is on. The frames show whatever the camera sees, which can be a person. |
 | `settings.dev.diagnosticsSnapshot` | Snapshot now | Developer builds only. A button in Settings. Writes the scan and the solve as they stand, in one record, to the diagnostics file. |
-| `settings.dev.profiler` | Profile with Tracy | Developer builds only. A switch in Settings. While it is on, the app starts the Tracy profiler each time it opens, so that a developer can measure it. Tracy is the name of a program; keep it. |
-| `settings.dev.profiler.listening` | Tracy can connect to %1 | Developer builds only. A line under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086. Tracy is the name of a program; keep it. |
-| `settings.dev.profiler.restart` | Restart Cubeulator for this to apply. | Developer builds only. A line under the Profile with Tracy switch, shown when it has been changed since the app opened. |
 | `settings.dev.testTurn` | Test turn | Developer builds only. Button in Settings, under the 3D cube: turns one layer of it at random so that the cube's drawing can be checked. |
 | `settings.dev.fps` | FPS %1 | Developer builds only. The frame rate in the corner of the window while Show frame rate (settings.dev.stats) is on. %1 is the number of frames drawn in the last second. FPS is frames per second; keep the letters unless your language has its own short form. |
 
@@ -791,6 +789,22 @@ Review the solution.
 | `about.copyDetails` | Copy details for a bug report | Row in About. Puts a block of text on the clipboard. |
 | `about.copyDetails.note` | Text only: the version, this device and the app's settings. No picture, and nothing about your cube. | Note under the row. Must stay true of every build. |
 | `about.copied` | Copied | Replaces the button's label for two seconds after either copy, and is announced to a screen reader. |
+
+#### `developer`
+
+| key | English | note for translators |
+|---|---|---|
+| `developer.title` | Developer | Title of the screen under About for people who work on the app, and the row in About that leads to it. The row is not shown until the version has been pressed five times. A screen reader says it when the row appears. |
+| `developer.profiler` | Profile with Tracy | Developer screen. A switch. It starts the Tracy profiler at once, and each time the app opens, so that a developer can measure the app. Tracy is the name of a program; keep it. |
+| `developer.profiler.note.local` | When this is on, Tracy on this computer can read how long Cubeulator takes to do things. Nothing goes to the internet. | Developer screen. Under the Profile with Tracy switch while it is off, on a computer. Tracy is the name of a program; keep it. |
+| `developer.profiler.note.network` | When this is on, Tracy on a computer on the same network can read how long Cubeulator takes to do things. It can also read details of this device. Nothing goes to the internet. | Developer screen. Under the Profile with Tracy switch while it is off, on an iPhone or an iPad. Tracy is the name of a program; keep it. |
+| `developer.profiler.listening` | Tracy can connect to %1 | Developer screen. Under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086, or two of them with a comma between. Tracy is the name of a program; keep it. |
+| `developer.profiler.connected` | Tracy is connected. | Developer screen. Under the Profile with Tracy switch, while a computer is measuring the app. Tracy is the name of a program; keep it. |
+| `developer.profiler.offline` | This device is not on a network. | Developer screen. Under the Profile with Tracy switch, when the app is being profiled and no computer can connect, because the phone or tablet has no Wi-Fi. |
+| `developer.profiler.stopping` | The profiler stops when you close Cubeulator. | Developer screen. Under the Profile with Tracy switch, when it has just been turned off. The profiler cannot stop while the app is open. |
+| `developer.wait` | Wait for Tracy | Developer screen. A switch, explained by the line under it (developer.wait.note). Tracy is the name of a program; keep it. |
+| `developer.wait.note` | The next time you open Cubeulator, it starts the profiler. It waits up to %1 seconds for Tracy to connect, to record the full start. It does this one time. | Developer screen. Under the Wait for Tracy switch. %1 is a number of seconds, 10. Tracy is the name of a program; keep it. |
+| `developer.none` | This build has no profiler. | Developer screen. In place of the switches, in a version of the app that was made without the profiler. |
 
 #### `licences`
 

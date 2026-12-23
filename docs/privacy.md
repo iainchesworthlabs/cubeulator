@@ -15,7 +15,9 @@ Cubeulator does with the picture and what it keeps.
 - The app uses the camera picture **on your device, and nowhere else**.
 - **Cubeulator saves no picture.** It uploads and shares nothing.
 - There is **no account, no telemetry, no crash upload and no update check.**
-  The code that this project wrote for the app has no network calls at all.
+  The app does not use the internet.
+- A tool for developers can send measurements to a computer near you. It is
+  **off until you turn it on**. See [Profiling](#developer-recording-and-diagnostics).
 - The app remembers a few settings and the list of cubes you solved. It keeps
   them on your device.
 
@@ -61,10 +63,10 @@ The file is `%APPDATA%\Cubeulator\solve-history.json` on Windows,
 
 ## Developer recording and diagnostics
 
-Two things can write more to disk than the items above, and one can share how
-fast the app runs with another program on the same computer. All three are for
-people who build and test Cubeulator. They are off unless someone turns them on.
-None of them sends anything to another device.
+Two things can write more to disk than the items above. A third thing can share
+how fast the app runs. All three are for people who build and test Cubeulator.
+They are off unless someone turns them on. Only the third can send data to
+another device, and only from an iPhone or an iPad.
 
 **Recording a scan.** If you set the environment variable `CUBE_SCAN_RECORD_DIR`
 to a folder before the app starts, the app saves the frames of each scan under
@@ -93,11 +95,27 @@ keep camera frames. See
 
 Frames can show the person who holds the cube. Keep each recording private.
 
-**Profiling.** **Settings > Profile with Tracy** starts a profiler with the app,
-from the next start until you turn it off. This switch is in the Windows, macOS
-and Linux versions only. A program on the same computer can connect to the
-profiler and read how long each part of the app takes. No other device can
-connect to it. The profiler gives times, counts and names, and no picture. See
+**Profiling.** Cubeulator includes Tracy, a profiler that measures how fast the
+app runs. It is off by default. While it is off, the app opens no network port
+and sends nothing. To find the switch, open **Settings > About Cubeulator**.
+Press the version number 5 times, then open **Developer**.
+
+**Profile with Tracy** starts the profiler immediately. The profiler then starts
+with the app each time, until you turn the switch off. **Wait for Tracy** starts
+it one time, the next time you open the app. The screen shows the address of the
+profiler.
+
+- **On Windows, macOS and Linux**, only a program on the same computer can
+  connect.
+- **On an iPhone or an iPad**, any computer on the same network can connect while
+  the profiler is on. There is no password. Turn it on only on a network that you
+  trust, and turn it off after you measure.
+
+The program that connects gets times, counts and the names of the tasks of the
+app. It also gets details of the device: the processor, the memory, the version
+of the system, and the names that the system gives for the device and the user.
+It gets no picture. The profiler sends nothing to us, and nothing to the
+internet. The Android and browser versions do not have a profiler. See
 [Profiling](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/profiling.md).
 
 ## In a browser
@@ -109,10 +127,14 @@ settings in its local storage for that site.
 
 ## Permissions
 
-The only permission is the camera. The macOS permission prompt says:
+The app asks for the camera. The permission prompt of macOS and iOS says:
 *Cubeulator uses the camera to read the colours on your cube. Pictures stay on
 this device.* You can withdraw the permission at any time in the privacy
 settings of your system. The scan screen will then say *Camera unavailable*.
+
+An iPhone or an iPad can also ask for the local network. It asks only after you
+turn on **Profile with Tracy**, which the section above describes. The app works
+the same if you do not allow it.
 
 ## Third-party code
 

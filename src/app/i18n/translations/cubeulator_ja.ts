@@ -800,6 +800,11 @@ In your hands.</source>
         <extracomment>The reason shown by iOS and macOS inside their own permission prompt (NSCameraUsageDescription). One or two sentences.</extracomment>
         <translation>Cubeulatorは、キューブの色を読み取るためにカメラを使用します。映像はこのデバイスの外には出ません。</translation>
     </message>
+    <message id="permission.system.network">
+        <source>The profiler lets a computer on this network read how long Cubeulator takes to do things. It sends times and details of this device. Nothing goes to the internet. Cubeulator works the same without it.</source>
+        <extracomment>The reason shown by iOS inside its own permission prompt (NSLocalNetworkUsageDescription). It is shown only when somebody has turned on Profile with Tracy on the Developer screen.</extracomment>
+        <translation>プロファイルを使うと、このネットワークにあるコンピューターが、Cubeulatorの動作にかかる時間を読み取れます。時間の記録とこのデバイスの情報を送信します。インターネットには送信しません。許可しなくても、Cubeulatorは同じように使えます。</translation>
+    </message>
     <message id="permission.system.microphone">
         <source>Cubeulator does not record sound. Sound is only used to read lessons aloud.</source>
         <extracomment>The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud.</extracomment>
@@ -2363,21 +2368,6 @@ In your hands.</source>
         <extracomment>Developer builds only. A button in Settings. Writes the scan and the solve as they stand, in one record, to the diagnostics file.</extracomment>
         <translation>今すぐスナップショットを取る</translation>
     </message>
-    <message id="settings.dev.profiler">
-        <source>Profile with Tracy</source>
-        <extracomment>Developer builds only. A switch in Settings. While it is on, the app starts the Tracy profiler each time it opens, so that a developer can measure it. Tracy is the name of a program; keep it.</extracomment>
-        <translation>Tracyでプロファイルする</translation>
-    </message>
-    <message id="settings.dev.profiler.listening">
-        <source>Tracy can connect to %1</source>
-        <extracomment>Developer builds only. A line under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086. Tracy is the name of a program; keep it.</extracomment>
-        <translation>Tracyは%1に接続できます</translation>
-    </message>
-    <message id="settings.dev.profiler.restart">
-        <source>Restart Cubeulator for this to apply.</source>
-        <extracomment>Developer builds only. A line under the Profile with Tracy switch, shown when it has been changed since the app opened.</extracomment>
-        <translation>この設定は、Cubeulatorを再起動すると有効になります。</translation>
-    </message>
     <message id="settings.dev.testTurn">
         <source>Test turn</source>
         <extracomment>Developer builds only. Button in Settings, under the 3D cube: turns one layer of it at random so that the cube's drawing can be checked.</extracomment>
@@ -2467,6 +2457,61 @@ In your hands.</source>
         <source>Copied</source>
         <extracomment>Replaces the button's label for two seconds after either copy, and is announced to a screen reader.</extracomment>
         <translation>コピーしました</translation>
+    </message>
+    <message id="developer.title">
+        <source>Developer</source>
+        <extracomment>Title of the screen under About for people who work on the app, and the row in About that leads to it. The row is not shown until the version has been pressed five times. A screen reader says it when the row appears.</extracomment>
+        <translation>開発者</translation>
+    </message>
+    <message id="developer.profiler">
+        <source>Profile with Tracy</source>
+        <extracomment>Developer screen. A switch. It starts the Tracy profiler at once, and each time the app opens, so that a developer can measure the app. Tracy is the name of a program; keep it.</extracomment>
+        <translation>Tracyでプロファイルする</translation>
+    </message>
+    <message id="developer.profiler.note.local">
+        <source>When this is on, Tracy on this computer can read how long Cubeulator takes to do things. Nothing goes to the internet.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch while it is off, on a computer. Tracy is the name of a program; keep it.</extracomment>
+        <translation>オンにすると、このコンピューターのTracyが、Cubeulatorの動作にかかる時間を読み取れます。インターネットには送信しません。</translation>
+    </message>
+    <message id="developer.profiler.note.network">
+        <source>When this is on, Tracy on a computer on the same network can read how long Cubeulator takes to do things. It can also read details of this device. Nothing goes to the internet.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch while it is off, on an iPhone or an iPad. Tracy is the name of a program; keep it.</extracomment>
+        <translation>オンにすると、同じネットワークにあるコンピューターのTracyが、Cubeulatorの動作にかかる時間とこのデバイスの情報を読み取れます。インターネットには送信しません。</translation>
+    </message>
+    <message id="developer.profiler.listening">
+        <source>Tracy can connect to %1</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086, or two of them with a comma between. Tracy is the name of a program; keep it.</extracomment>
+        <translation>Tracyは%1に接続できます</translation>
+    </message>
+    <message id="developer.profiler.connected">
+        <source>Tracy is connected.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, while a computer is measuring the app. Tracy is the name of a program; keep it.</extracomment>
+        <translation>Tracyが接続しています。</translation>
+    </message>
+    <message id="developer.profiler.offline">
+        <source>This device is not on a network.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, when the app is being profiled and no computer can connect, because the phone or tablet has no Wi-Fi.</extracomment>
+        <translation>このデバイスはネットワークに接続していません。</translation>
+    </message>
+    <message id="developer.profiler.stopping">
+        <source>The profiler stops when you close Cubeulator.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, when it has just been turned off. The profiler cannot stop while the app is open.</extracomment>
+        <translation>プロファイラーは、Cubeulatorを閉じると停止します。</translation>
+    </message>
+    <message id="developer.wait">
+        <source>Wait for Tracy</source>
+        <extracomment>Developer screen. A switch, explained by the line under it (developer.wait.note). Tracy is the name of a program; keep it.</extracomment>
+        <translation>Tracyを待つ</translation>
+    </message>
+    <message id="developer.wait.note">
+        <source>The next time you open Cubeulator, it starts the profiler. It waits up to %1 seconds for Tracy to connect, to record the full start. It does this one time.</source>
+        <extracomment>Developer screen. Under the Wait for Tracy switch. %1 is a number of seconds, 10. Tracy is the name of a program; keep it.</extracomment>
+        <translation>次にCubeulatorを開くと、プロファイラーを起動し、Tracyが接続するまで最大%1 s待ちます。これで起動の全体を記録できます。この動作は1回だけです。</translation>
+    </message>
+    <message id="developer.none">
+        <source>This build has no profiler.</source>
+        <extracomment>Developer screen. In place of the switches, in a version of the app that was made without the profiler.</extracomment>
+        <translation>このビルドにはプロファイラーがありません。</translation>
     </message>
     <message id="licences.title">
         <source>Licences</source>

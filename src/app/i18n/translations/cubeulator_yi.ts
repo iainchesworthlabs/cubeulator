@@ -800,6 +800,11 @@ In your hands.</source>
         <extracomment>The reason shown by iOS and macOS inside their own permission prompt (NSCameraUsageDescription). One or two sentences.</extracomment>
         <translation>‏Cubeulator באַנוצט די קאַמערע כּדי צו לײענען די פֿאַרבן אױף אײַער קוביע. בילדער בלײַבן אױף דעם אַפּאַראַט.</translation>
     </message>
+    <message id="permission.system.network">
+        <source>The profiler lets a computer on this network read how long Cubeulator takes to do things. It sends times and details of this device. Nothing goes to the internet. Cubeulator works the same without it.</source>
+        <extracomment>The reason shown by iOS inside its own permission prompt (NSLocalNetworkUsageDescription). It is shown only when somebody has turned on Profile with Tracy on the Developer screen.</extracomment>
+        <translation>דאָס מעסטן לאָזט אַ קאָמפּיוטער אין דער נעץ לײענען װי לאַנג Cubeulator דאַרף אױף זײַן אַרבעט. עס שיקט צײַטן און פּרטים װעגן דעם מכשיר. גאָרנישט גײט אַרױס אױף דער אינטערנעץ. מע קען ניצן Cubeulator אױך אָן דעם.</translation>
+    </message>
     <message id="permission.system.microphone">
         <source>Cubeulator does not record sound. Sound is only used to read lessons aloud.</source>
         <extracomment>The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud.</extracomment>
@@ -2372,21 +2377,6 @@ In your hands.</source>
         <extracomment>Developer builds only. A button in Settings. Writes the scan and the solve as they stand, in one record, to the diagnostics file.</extracomment>
         <translation>אַ סנאַפּשאָט איצט</translation>
     </message>
-    <message id="settings.dev.profiler">
-        <source>Profile with Tracy</source>
-        <extracomment>Developer builds only. A switch in Settings. While it is on, the app starts the Tracy profiler each time it opens, so that a developer can measure it. Tracy is the name of a program; keep it.</extracomment>
-        <translation>מעסטן מיט Tracy</translation>
-    </message>
-    <message id="settings.dev.profiler.listening">
-        <source>Tracy can connect to %1</source>
-        <extracomment>Developer builds only. A line under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086. Tracy is the name of a program; keep it.</extracomment>
-        <translation>Tracy קען זיך פֿאַרבינדן מיט %1</translation>
-    </message>
-    <message id="settings.dev.profiler.restart">
-        <source>Restart Cubeulator for this to apply.</source>
-        <extracomment>Developer builds only. A line under the Profile with Tracy switch, shown when it has been changed since the app opened.</extracomment>
-        <translation>עפֿנט Cubeulator װידער כּדי דאָס זאָל גילטן.</translation>
-    </message>
     <message id="settings.dev.testTurn">
         <source>Test turn</source>
         <extracomment>Developer builds only. Button in Settings, under the 3D cube: turns one layer of it at random so that the cube's drawing can be checked.</extracomment>
@@ -2476,6 +2466,61 @@ In your hands.</source>
         <source>Copied</source>
         <extracomment>Replaces the button's label for two seconds after either copy, and is announced to a screen reader.</extracomment>
         <translation>קאָפּירט</translation>
+    </message>
+    <message id="developer.title">
+        <source>Developer</source>
+        <extracomment>Title of the screen under About for people who work on the app, and the row in About that leads to it. The row is not shown until the version has been pressed five times. A screen reader says it when the row appears.</extracomment>
+        <translation>אַנטװיקלער</translation>
+    </message>
+    <message id="developer.profiler">
+        <source>Profile with Tracy</source>
+        <extracomment>Developer screen. A switch. It starts the Tracy profiler at once, and each time the app opens, so that a developer can measure the app. Tracy is the name of a program; keep it.</extracomment>
+        <translation>מעסטן מיט Tracy</translation>
+    </message>
+    <message id="developer.profiler.note.local">
+        <source>When this is on, Tracy on this computer can read how long Cubeulator takes to do things. Nothing goes to the internet.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch while it is off, on a computer. Tracy is the name of a program; keep it.</extracomment>
+        <translation>װען דאָס איז אָנגעצונדן, קען Tracy אױף דעם קאָמפּיוטער לײענען װי לאַנג Cubeulator דאַרף אױף זײַן אַרבעט. גאָרנישט גײט אַרױס אױף דער אינטערנעץ.</translation>
+    </message>
+    <message id="developer.profiler.note.network">
+        <source>When this is on, Tracy on a computer on the same network can read how long Cubeulator takes to do things. It can also read details of this device. Nothing goes to the internet.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch while it is off, on an iPhone or an iPad. Tracy is the name of a program; keep it.</extracomment>
+        <translation>װען דאָס איז אָנגעצונדן, קען Tracy אױף אַ קאָמפּיוטער אין דער זעלבער נעץ לײענען װי לאַנג Cubeulator דאַרף אױף זײַן אַרבעט, און פּרטים װעגן דעם מכשיר. גאָרנישט גײט אַרױס אױף דער אינטערנעץ.</translation>
+    </message>
+    <message id="developer.profiler.listening">
+        <source>Tracy can connect to %1</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086, or two of them with a comma between. Tracy is the name of a program; keep it.</extracomment>
+        <translation>‏Tracy קען זיך פֿאַרבינדן מיט %1</translation>
+    </message>
+    <message id="developer.profiler.connected">
+        <source>Tracy is connected.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, while a computer is measuring the app. Tracy is the name of a program; keep it.</extracomment>
+        <translation>‏Tracy איז פֿאַרבונדן.</translation>
+    </message>
+    <message id="developer.profiler.offline">
+        <source>This device is not on a network.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, when the app is being profiled and no computer can connect, because the phone or tablet has no Wi-Fi.</extracomment>
+        <translation>דער מכשיר איז נישט אין קײן נעץ.</translation>
+    </message>
+    <message id="developer.profiler.stopping">
+        <source>The profiler stops when you close Cubeulator.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, when it has just been turned off. The profiler cannot stop while the app is open.</extracomment>
+        <translation>דאָס מעסטן הערט אױף װען מע פֿאַרמאַכט Cubeulator.</translation>
+    </message>
+    <message id="developer.wait">
+        <source>Wait for Tracy</source>
+        <extracomment>Developer screen. A switch, explained by the line under it (developer.wait.note). Tracy is the name of a program; keep it.</extracomment>
+        <translation>װאַרטן אױף Tracy</translation>
+    </message>
+    <message id="developer.wait.note">
+        <source>The next time you open Cubeulator, it starts the profiler. It waits up to %1 seconds for Tracy to connect, to record the full start. It does this one time.</source>
+        <extracomment>Developer screen. Under the Wait for Tracy switch. %1 is a number of seconds, 10. Tracy is the name of a program; keep it.</extracomment>
+        <translation>דאָס קומעדיקע מאָל װאָס Cubeulator עפֿנט זיך, װעט ער אָנהײבן מעסטן און װאַרטן ביז %1 סעקונדעס אױף Tracy, כּדי דער גאַנצער אָנהײב זאָל װערן פֿאַרשריבן. דאָס געשעט נאָר אײן מאָל.</translation>
+    </message>
+    <message id="developer.none">
+        <source>This build has no profiler.</source>
+        <extracomment>Developer screen. In place of the switches, in a version of the app that was made without the profiler.</extracomment>
+        <translation>אין דער װערסיע איז נישטאָ קײן מעסט־געצײַג.</translation>
     </message>
     <message id="licences.title">
         <source>Licences</source>

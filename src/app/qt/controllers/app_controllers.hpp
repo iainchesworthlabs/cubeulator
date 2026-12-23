@@ -62,7 +62,7 @@ struct AppControllers {
     // What the platform says about itself; QML binds to it instead of
     // testing Qt.platform.os.
     PlatformFacts platform;
-    // Settings > Developer: whether the next launch starts Tracy.
+    // About > Developer: starts Tracy, now and with later launches.
     ProfilerSwitch profiler;
     SolveController solve;
     // How the cube is held while it is solved: the solve screen turns its

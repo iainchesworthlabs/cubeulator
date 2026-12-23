@@ -31,6 +31,7 @@ inline constexpr bool to_recorder = false;
 }
 inline void start() noexcept {}
 inline void stop() noexcept {}
+inline void listen_again() noexcept {}
 
 // The GPU (render-thread) surface, as no-ops: the profiling-tracy_enabled
 // sibling implements these (cube::lib's src/profile/tracy_gpu.cpp); here

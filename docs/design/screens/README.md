@@ -60,6 +60,7 @@ wins and the prototype is wrong.
 | History | [history.md](history.md) | experience | Built, as `HistoryScreen.qml` |
 | Settings | [settings.md](settings.md) | experience | Partly: `SettingsScreen.qml`. Camera, method, theme, language, history, About (desktop and browser) and the developer rows; no marks, text size, motion, sound, notation or Help |
 | About | [about.md](about.md) | experience | Partly: `AboutScreen.qml`, on desktop and in the browser (not on phones). No icon, Privacy row, build line or Copy details |
+| Developer | [developer.md](developer.md) | experience | Yes: `DeveloperScreen.qml`, under About |
 | Licences | [licences.md](licences.md) | experience | Built, as `LicencesScreen.qml`, from the notices the build generates |
 | Privacy | [privacy.md](privacy.md) | experience | Not built |
 | Help | [help.md](help.md) | experience | Not built |

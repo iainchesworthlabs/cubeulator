@@ -73,6 +73,10 @@ The iPhone and iPad build also carries a reason for the microphone,
 it: the App Store wants it because the library that reads lessons aloud
 could record.
 
+It carries a third reason, `permission.system.network`, for the local network. iOS
+can ask for that after somebody turns on **Profile with Tracy** on the
+[Developer](developer.md) screen, and at no other time.
+
 ## States
 
 ### `permission.ask`

@@ -36,6 +36,7 @@ ApplicationWindow {
             case "history": return historyScreen;
             case "about": return aboutScreen;
             case "licences": return licencesScreen;
+            case "developer": return developerScreen;
             case "complete": return completeScreen;
             case "solution": return solutionScreen;
             case "learners": return learnersScreen;
@@ -101,6 +102,7 @@ ApplicationWindow {
     Component { id: historyScreen; HistoryScreen {} }
     Component { id: aboutScreen; AboutScreen {} }
     Component { id: licencesScreen; LicencesScreen {} }
+    Component { id: developerScreen; DeveloperScreen {} }
     Component { id: completeScreen; CompleteScreen {} }
     Component { id: learnersScreen; LearnersScreen {} }
     Component { id: learnScreen; LearnScreen {} }

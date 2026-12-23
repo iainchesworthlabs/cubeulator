@@ -314,6 +314,7 @@ value.
 | Publisher | Iain Chesworth Labs | From `Packaging.cmake`. The copyright line stays in the person's name (`family.md` D1). One variable, `CUBEULATOR_PUBLISHER` in `cmake/AppIdentity.cmake`, read by the version resource, the AppStream developer and CPack |
 | Category | Windows, macOS, iOS: Utilities. Android: Tools. Linux: `Game;LogicGame;` | macOS and Linux are built; on Linux `Utility` was dropped, because two main categories list the app twice in a menu. The rest are proposed |
 | Camera usage string (iOS, macOS) | `permission.system.camera` in `strings.json`, in all nine languages | iOS: an `InfoPlist.strings` for each of the nine, written at configure time. macOS: English only, set in `Info.plist`; the other languages' `InfoPlist.strings` are E5's |
+| Local network usage string (iOS) | `permission.system.network` in `strings.json`, in all nine languages | As the camera's. For the profiler of the [Developer](screens/developer.md) screen, which is all that uses the network |
 | Code signing | Windows: unsigned installers trip SmartScreen. macOS: unsigned apps will not open without a workaround. Both need a certificate | **Open**, for E4a and E6 |
 
 ## Per platform, the things that are easy to miss

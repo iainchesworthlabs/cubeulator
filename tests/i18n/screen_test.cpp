@@ -897,7 +897,7 @@ void holds_the_layout_in(const char* language) {
     t::controllers().history.clear();
     // About, and the notices under it: the list, a notice open (at the longest
     // name), and the notices missing.
-    holds_the_layout_of(language, {"AboutScreen", "LicencesScreen"});
+    holds_the_layout_of(language, {"AboutScreen", "LicencesScreen", "DeveloperScreen"});
     holds_the_layout_of(language, {"LicencesScreen"}, reading_the_longest_name);
     {
         const NoticesMissing missing;
