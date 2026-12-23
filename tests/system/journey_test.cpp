@@ -101,6 +101,9 @@ TEST_CASE("the app opens on the launch screen and draws it", "[system][launch]")
     CHECK(app.find("launch.startScan") != nullptr);
     CHECK(app.find("launch.settings") != nullptr);
 
+    // Nobody's hands are on a cube yet, so the display may dim.
+    CHECK_FALSE(app.runtime().keepAwake().active());
+
     // The camera the app asked for at start-up is the one that was plugged in.
     REQUIRE(app.wait_for([&]() { return !app.runtime().camera().busy(); }));
     CHECK(app.runtime().camera().devices().size() == 1);
@@ -244,6 +247,27 @@ TEST_CASE("a cube is scanned and solved, from launch to the last move", "[system
         }
         CHECK(warnings.empty());
     }
+}
+
+// What the platform does about it is its own (tests/unit/keep_awake_test.cpp and
+// tests/platform/); this holds which screens ask.
+TEST_CASE("the display is kept awake while hands are on the cube", "[system][keepawake]") {
+    App& app = App::fresh(App::Start::elsewhere);
+    auto& solve = app.runtime().solve();
+    const auto& awake = app.runtime().keepAwake();
+
+    app.go("settings");
+    CHECK_FALSE(awake.active());
+    app.go("scan");
+    CHECK(awake.active());
+
+    solve.solveCube(cube::systest::scramble(17));
+    REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+    app.go("solve");
+    CHECK(awake.active());
+
+    app.go("history");
+    CHECK_FALSE(awake.active());
 }
 
 TEST_CASE("the solve screen has a way out that reads the cube again", "[system][solve]") {

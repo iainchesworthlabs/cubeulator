@@ -19,7 +19,7 @@ namespace cube::platform::desktop_shell {
 // There is exactly one definition of each function below per platform,
 // living in platform/<os>/desktop_shell_<os>.cpp, which that platform's
 // fragment adds to the desktop shell library in
-// cube_platform_configure_desktop_shell(). Phones share
+// cube_platform_configure_desktop_shell(). Android and the browser share
 // platform/posix/desktop_shell_mobile.cpp, which does nothing. CMake compiles
 // only the file the platform names, so the shell's own code contains no
 // preprocessor branching and no test of the OS.
@@ -29,7 +29,7 @@ namespace cube::platform::desktop_shell {
 // There is no cross-platform Qt API for this, so each desktop OS has its own
 // implementation - a display-required execution state on Windows, a
 // no-display-sleep power assertion on macOS, the session's inhibit interface
-// on Linux. None of them asks the person for anything.
+// on Linux, the idle timer on iOS. None of them asks the person for anything.
 class KeepAwakeBackend {
 public:
     // Called whenever the platform's answer to acquire() is known, with

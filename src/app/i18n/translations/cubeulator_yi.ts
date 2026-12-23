@@ -2318,9 +2318,9 @@ In your hands.</source>
         <translation>לײַכטנדיקע אָנװײַזונג</translation>
     </message>
     <message id="settings.dev.cubeStyle.cel">
-        <source>Borderlands Cel-Shading</source>
-        <extracomment>Developer builds only. A choice of how the 3D cube is drawn, in Settings: flat colours with a dark outline, like a cartoon. 'Borderlands' is the name of a video game whose look it copies; keep it. 'Cel-shading' is a graphics term.</extracomment>
-        <translation>קאַרטאָן־שײדינג אין סטיל פֿון Borderlands</translation>
+        <source>Comic Cel-Shading</source>
+        <extracomment>Developer builds only. A choice of how the 3D cube is drawn, in Settings: flat colours with a dark outline, like a cartoon. 'Cel-shading' is a graphics term.</extracomment>
+        <translation>קאַרטאָן־שײדינג</translation>
     </message>
     <message id="settings.dev.motion">
         <source>Cube motion</source>
@@ -2416,6 +2416,11 @@ In your hands.</source>
         <source>Free software with the GNU General Public License, version 3. You can also use its source code with a newer version of this licence.</source>
         <extracomment>Do not translate the licence's name. The program is distributed under version 3 only, because it includes Qt Quick 3D; the source code is version 3 or later.</extracomment>
         <translation>פֿרײַע סאָפֿטװאַר אונטער דער GNU General Public License, װערסיע 3. דער מקור־קאָד קען אויך ווערן גענוצט אונטער יעדער שפּעטערדיקער װערסיע.</translation>
+    </message>
+    <message id="about.warranty">
+        <source>This program comes with ABSOLUTELY NO WARRANTY; for details see the licence.</source>
+        <extracomment>The GNU General Public License asks for this notice, in these words. Shown under the licence paragraph on About. Keep it as strong as the English.</extracomment>
+        <translation>די פּראָגראַם קומט אָן שום גאַראַנטיע; פּרטים זענען אין דער ליצענץ.</translation>
     </message>
     <message id="about.source">
         <source>Source code</source>
