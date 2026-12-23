@@ -93,6 +93,10 @@ not know.
 The table is shortened to fit. On screen each turn is the whole sentence
 ("Turn the right side up"), in a numbered list.
 
+A pattern's card also says what it is for (`learn.pattern.*.use`), since the names
+are ours and mean nothing to someone who has not met them. All of them can be
+looked up from any lesson ([Cube words](../screens/lesson.md#cube-words)).
+
 The Slide counts as one pattern with a mirror image, which is why the table has
 seven rows.
 

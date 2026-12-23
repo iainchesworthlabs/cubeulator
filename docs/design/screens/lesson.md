@@ -84,7 +84,7 @@ The first lesson of the 2x2 is one page: its corner, drawn, and three lines.
 
 In this order, each only where the lesson has it: read aloud; that the lesson is
 done; what will be made; the pieces; before and after (the white cross); a
-drawing; why; the move to remember (its name, for each Slide the upside-down T
+drawing; why; the move to remember (its name, what it is for, for each Slide the upside-down T
 that calls for it, a drawing of its turns, the turns in words and the memory
 trick, with the turns listed one to a line); a warning; the numbered steps, one
 action each, some with a drawing; the cases to look for; what to do when stuck; and what to watch out for. The 2x2's
@@ -105,6 +105,25 @@ The drawings (`LessonArt`) say nothing to a screen reader, so each is beside the
 words that say what it shows. In the 2x2 course they are drawn on a 2x2. Read
 aloud says the same words in the same order, with which cube to pick up after the
 title.
+
+## Cube words
+
+What the words in the lessons mean (`CubeWords.qml`). The names of the moves
+(the Lift, the Slide) are this course's own, so a learner cannot look them up
+anywhere else, and one who scrolled past a move's card meets only its name in the
+steps and in Practise.
+
+**Cube words** is in the top bar, and so over Check, Help and Practise as well.
+**Show this move** is under the step that first names a move. The path has
+**Cube words** under the course switch. All of them open one page over the whole
+window, 640 wide at most, and closing it leaves everything beneath as it was.
+
+In order: the moves the lesson uses (the Door with the Lift, which is inside it);
+the parts of the cube; and the other moves of the course on show. The first
+lessons, and the path, have the parts first and then all the moves. A move has the
+card the lesson gives it (`MoveCard.qml`): its name, what it is for, its turns and
+its trick. The 2x2 course leaves out what a 2x2 does not have. Up and Down scroll
+it, and Tab stays in it.
 
 ## The cube
 
@@ -138,7 +157,11 @@ so that Esc still works.
 | Read aloud | speaker button, only where the device has a voice | `learn.speak.*` | `lesson.speak` |
 | Done already | tick and a line | `learn.lesson.ticked` | `lesson.ticked` |
 | Headings | eyebrow | `learn.lesson.why`, `learn.lesson.move`, `learn.lesson.haveAGo`, `learn.lesson.slip` | - |
-| The move | a card for each: name, drawings, turns and trick | `learn.pattern.*` | `lesson.pattern.lift` and so on |
+| The move | a card for each: name, what it is for, drawings, turns and trick | `learn.pattern.*` | `lesson.pattern.lift` and so on |
+| Cube words | button, ghost, in the top bar | `learn.words.title` | `lesson.cubeWords` |
+| Show this move | button, secondary, under the first step that names a move | `learn.words.whatMove` | `lesson.whatMove` |
+| The page of words | a panel over the window: headings, the moves and the parts | `learn.words.*`, `learn.pattern.*`, `learn.lesson.meet3.*` | `words.sheet`, `words.page`; `words.pattern.lift`, `words.word.edge` and so on |
+| Its buttons | Close; read aloud | `common.close`, `learn.speak.*` | `words.close`, `words.speak` |
 | Drawings | 180 square; a case 104 to 144; the turns as many across as can be seen, four at most | - | `lesson.art.daisy` and so on |
 | Try some turns | button, primary, under the pieces | `learn.lesson.meet3.tryIt` | `lesson.try` |
 | The three pieces | button, ghost, on the turning page | `learn.lesson.meet3.pieces` | `lesson.pieces` |
@@ -165,6 +188,11 @@ Which cube, the goal, the words and the buttons, for a lesson not yet done.
 **Check my cube**, **Help** and **Practise this** open their panel over the
 lesson, under the top bar and beside the path; the lesson underneath cannot be
 pressed until it is closed. Back: closes a panel, and otherwise goes to the path.
+
+### `lesson.words`
+
+[Cube words](#cube-words) is open over the lesson. Back, Esc, **Close** and a
+press outside close it, and only it: a panel that was up is still up.
 
 ### `lesson.meet`
 

@@ -136,6 +136,12 @@ Canvas {
             ctx.stroke();
             line(12, 17, 12, 17.01);
             break;
+        case "book":
+            // An open book: two pages from the spine.
+            polyline([[12, 7], [9, 4.5], [2, 4.5], [2, 18], [9, 18], [12, 20.5],
+                      [15, 18], [22, 18], [22, 4.5], [15, 4.5], [12, 7]]);
+            line(12, 7, 12, 20.5);
+            break;
         case "refresh":
             ctx.beginPath();
             ctx.arc(12, 12, 9, -Math.PI / 2, Math.PI * 1.15, false);

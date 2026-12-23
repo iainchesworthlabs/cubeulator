@@ -364,6 +364,7 @@ Teaching mode. Lane: experience. Spec: `screens/lesson.md`.
 | `lesson.meet` | The first lesson of a course: its pieces | **Try some turns** (3x3) > `lesson.turning`. **I've done it** (2x2) > `lesson.celebrating`. Back > `learn.path` |
 | `lesson.turning` | The 3x3's first lesson: one turn at a time on the cube on screen | The two turns, or **I've done it** > `lesson.celebrating`. A different turn: **Undo**, or turn it back. Back or **The three pieces** > `lesson.meet` |
 | `lesson.ticked` | A lesson already done is open | **Next lesson** > the next that is not done. Otherwise as `lesson.default` |
+| `lesson.words` | **Cube words** in the bar, over the lesson or any panel on it; **Show this move** under a step; or **Cube words** on the path | **Close**, a press outside, Esc or Back > where it was opened from |
 | `lesson.celebrating` | A lesson has just been ticked off | **Next** > `lesson.default`. **All lessons** or Back > `learn.path` |
 | `lesson.course-done` | The tick that finished a course | **Try the 2x2** (or the 3x3) > `learn.path`. **All lessons** or Back > `learn.course-done` |
 

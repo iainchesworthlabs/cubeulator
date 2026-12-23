@@ -329,6 +329,106 @@ TEST_CASE("Check, Help and Practise open over a lesson, and back closes them", "
     }
 }
 
+TEST_CASE("Cube words says what a move is, from a step that names one", "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        REQUIRE(QMetaObject::invokeMethod(
+            &app.app_state(), "openLesson",
+            Q_ARG(QVariant, QVariant(static_cast<int>(LearnController::WhiteCorners)))));
+        wait_for_lesson(app, LearnController::WhiteCorners);
+
+        app.click("lesson.whatMove");
+        wait_for_control(app, "words.sheet");
+        // The lesson's own move is first, and is not there twice.
+        const QRectF lift = box_of(app, "words.pattern.lift");
+        CHECK(lift.top() < box_of(app, "words.word.corner").top());
+        CHECK(box_of(app, "words.word.corner").top() < box_of(app, "words.pattern.twist").top());
+        CHECK(text_of(app, "words.use.lift") == qtTrId("learn.pattern.lift.use"));
+
+        // The arrow keys scroll it, and Tab stays in it.
+        QQuickItem* page = app.find("words.page");
+        REQUIRE(page != nullptr);
+        app.key(Qt::Key_Down);
+        CHECK(page->property("contentY").toDouble() > 0);
+        app.key(Qt::Key_Up);
+        CHECK(page->property("contentY").toDouble() == 0);
+        for (int i = 0; i < 4; ++i) {
+            app.key(Qt::Key_Tab);
+            CHECK(app.focus_name().startsWith("words."));
+        }
+        // Read aloud, and to stop (which leaves the learner not read to).
+        app.click("words.speak");
+        app.click("words.speak");
+        app.click("words.close");
+        CHECK(app.find("words.sheet") == nullptr);
+        CHECK(app.screen() == "lesson");
+        expect_no_qml_warnings();
+    }
+}
+
+TEST_CASE("Cube words opens over Help and Practise, and leaves them as they were",
+          "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        REQUIRE(QMetaObject::invokeMethod(
+            &app.app_state(), "openLesson",
+            Q_ARG(QVariant, QVariant(static_cast<int>(LearnController::MiddleLayer)))));
+        wait_for_lesson(app, LearnController::MiddleLayer);
+        for (const char* way : {"lesson.help", "lesson.drill"}) {
+            INFO(way);
+            wait_for_control(app, way);
+            app.click(way);
+            app.pump(150);
+            const QString up = panel(app);
+            REQUIRE_FALSE(up.isEmpty());
+            app.click("lesson.cubeWords");
+            wait_for_control(app, "words.sheet");
+            CHECK(app.find("words.pattern.slideRight") != nullptr);
+            CHECK(app.find("words.pattern.slideLeft") != nullptr);
+            // Esc closes only the words, and then the panel.
+            app.key(Qt::Key_Escape);
+            CHECK(app.find("words.sheet") == nullptr);
+            CHECK(panel(app) == up);
+            app.key(Qt::Key_Escape);
+            CHECK(panel(app).isEmpty());
+        }
+    }
+}
+
+TEST_CASE("Cube words opens from the path, with the words of the course on show",
+          "[system][learn]") {
+    const Layout layout = GENERATE(Layout::narrow, Layout::wide);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = at_path(layout);
+        wait_for_control(app, "learn.cubeWords");
+        app.click("learn.cubeWords");
+        wait_for_control(app, "words.sheet");
+        for (const char* name : {"words.word.centre", "words.word.edge", "words.word.petal",
+                                 "words.pattern.slideRight", "words.pattern.door"}) {
+            INFO(name);
+            CHECK(app.find(name) != nullptr);
+        }
+        app.click("words.close");
+
+        // A 2x2 has only corners and three moves.
+        set_learner(app, 0U, LearnController::Meet2);
+        app.pump(120);
+        app.click("learn.cubeWords");
+        wait_for_control(app, "words.sheet");
+        CHECK(app.find("words.word.corner") != nullptr);
+        CHECK(app.find("words.word.edge") == nullptr);
+        CHECK(app.find("words.word.petal") == nullptr);
+        CHECK(app.find("words.pattern.lift") != nullptr);
+        CHECK(app.find("words.pattern.slideRight") == nullptr);
+        app.key(Qt::Key_Escape);
+        CHECK(app.find("words.sheet") == nullptr);
+        CHECK(app.screen() == "learn");
+    }
+}
+
 TEST_CASE("I've done it ticks the lesson, celebrates and offers the next", "[system][learn]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
@@ -1025,6 +1125,47 @@ TEST_CASE("pictures for a beginner's eyes", "[.clarity-shot]") {
 
         open(LearnController::WhiteCross);
         read_through("white-cross", size.name);
+    }
+}
+
+// Not a test: Cube words and the ways into it. cube_system_tests "[words-shot]"
+TEST_CASE("pictures of Cube words", "[.words-shot]") {
+    const QString prefix = qEnvironmentVariable("CUBE_SHOT_PREFIX", QStringLiteral("words"));
+    App& app = App::fresh(App::Start::elsewhere, App::Scene3D::full);
+    set_learner(app, 0U, LearnController::Meet3);
+    const struct {
+        const char* name;
+        QSize size;
+    } sizes[] = {{"small", {360, 560}}, {"phone", {390, 844}}, {"ipad", {834, 1210}}};
+    for (const auto& size : sizes) {
+        const auto shot = [&](const char* what) {
+            app.park_pointer();
+            app.settle();
+            app.pump(500);
+            app.shot(QStringLiteral("%1-%2-%3").arg(prefix, size.name, what));
+        };
+        app.resize(size.size);
+        app.go("learn");
+        wait_for_control(app, "learn.cubeWords");
+        shot("path");
+        app.click("learn.cubeWords");
+        shot("from-path");
+        app.key(Qt::Key_Escape);
+        REQUIRE(QMetaObject::invokeMethod(
+            &app.app_state(), "openLesson",
+            Q_ARG(QVariant, QVariant(static_cast<int>(LearnController::MiddleLayer)))));
+        wait_for_lesson(app, LearnController::MiddleLayer);
+        shot("lesson");
+        app.reveal("lesson.whatMove");
+        shot("step");
+        app.click("lesson.whatMove");
+        shot("move");
+        app.reveal("words.word.petal");
+        shot("parts");
+        app.key(Qt::Key_Escape);
+        app.click("lesson.drill");
+        shot("practise");
+        app.key(Qt::Key_Escape);
     }
 }
 
