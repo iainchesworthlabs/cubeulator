@@ -562,7 +562,7 @@ Review the solution.
 | `solve.matches` | It is the same | Button. |
 | `solve.differs` | It is different | Button. Opens advice for when the cube and the picture disagree. |
 | `solve.holdLine.hold` | Hold %1 on top, %2 in front | The line across the top of the solve screen until the camera has seen how the cube is held: an instruction. %1 is the colour of the centre of the side on top and %2 the colour of the side facing the person, each as colour.word.*. It is read in a narrow strip and runs to two lines at most, so keep it short; a dash or a colon is fine in place of the commas. |
-| `solve.holdLine.holding` | You hold %1 on top, %2 in front | The same line once the camera has seen how the cube is held: it says what the camera saw, not what to do. %1 and %2 as solve.holdLine.hold. Keep it as short as that one. |
+| `solve.holdLine.holding` | Cube: %1 on top, %2 in front | The same line once the camera has seen how the cube is held: it says what the camera saw, not what to do. %1 and %2 as solve.holdLine.hold. Keep it as short as that one. |
 | `solve.progress` | Turn %1 of %2 | Progress through the solve. Numbers in the reader's own digits. |
 | `solve.stageOf` | Stage %1 of %2 | Which stage of this solution is being worked on, and how many it has: five for Beginner, four for Intermediate, two for Advanced. Shown in small capitals. |
 | `solve.stages` | Stages | Small heading over the list of the stages of the solve, on the wide layout of the solve screen. Shown in capitals by the app; write it in sentence case. |

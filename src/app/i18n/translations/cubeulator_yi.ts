@@ -1446,7 +1446,7 @@ In your hands.</source>
         <translation>האַלט %1 אױבן, %2 פֿאַר אײַך</translation>
     </message>
     <message id="solve.holdLine.holding">
-        <source>You hold %1 on top, %2 in front</source>
+        <source>Cube: %1 on top, %2 in front</source>
         <extracomment>The same line once the camera has seen how the cube is held: it says what the camera saw, not what to do. %1 and %2 as solve.holdLine.hold. Keep it as short as that one.</extracomment>
         <translation>איר האַלט %1 אױבן, %2 פֿאַר אײַך</translation>
     </message>

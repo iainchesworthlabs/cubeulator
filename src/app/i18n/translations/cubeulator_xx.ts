@@ -1446,9 +1446,9 @@ In your hands.</source>
         <translation>[Hõld %1 õn tõp, %2 în frõnt ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="solve.holdLine.holding">
-        <source>You hold %1 on top, %2 in front</source>
+        <source>Cube: %1 on top, %2 in front</source>
         <extracomment>The same line once the camera has seen how the cube is held: it says what the camera saw, not what to do. %1 and %2 as solve.holdLine.hold. Keep it as short as that one.</extracomment>
-        <translation>[Yõû hõld %1 õn tõp, %2 în frõnt ~~~~~ ~~~~~ ~~]</translation>
+        <translation>[Cûbé: %1 õn tõp, %2 în frõnt ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="solve.progress">
         <source>Turn %1 of %2</source>
