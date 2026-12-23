@@ -606,7 +606,7 @@ In your hands.</source>
         <translation>解く</translation>
     </message>
     <message id="entry.scan">
-        <source>Scan it as an alternative</source>
+        <source>Scan the cube</source>
         <extracomment>Button shown when 3×3 is chosen. Goes to the camera.</extracomment>
         <translation>代わりにスキャン</translation>
     </message>
@@ -1436,12 +1436,12 @@ In your hands.</source>
         <translation>合っていません</translation>
     </message>
     <message id="solve.holdLine.hold">
-        <source>Hold %1 on top, %2 at the front</source>
+        <source>Hold %1 on top, %2 in front</source>
         <extracomment>The line across the top of the solve screen until the camera has seen how the cube is held: an instruction. %1 is the colour of the centre of the side on top and %2 the colour of the side facing the person, each as colour.word.*. It is read in a narrow strip and runs to two lines at most, so keep it short; a dash or a colon is fine in place of the commas.</extracomment>
         <translation>%1を上、%2を手前に持つ</translation>
     </message>
     <message id="solve.holdLine.holding">
-        <source>You hold %1 on top, %2 at the front</source>
+        <source>You hold %1 on top, %2 in front</source>
         <extracomment>The same line once the camera has seen how the cube is held: it says what the camera saw, not what to do. %1 and %2 as solve.holdLine.hold. Keep it as short as that one.</extracomment>
         <translation>%1を上、%2を手前に持っています</translation>
     </message>
@@ -1551,7 +1551,7 @@ In your hands.</source>
         <translation>キューブを持ち替えたら、もう一度どれかの面を見せてください</translation>
     </message>
     <message id="solve.camera.holdAny">
-        <source>Hold one side square to the camera. The cube here then turns to agree with your cube</source>
+        <source>Hold one side square to the camera. The cube here turns to agree</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said before the camera has seen the cube held. 'The cube here' is the picture of the cube on the screen, which turns the way the cube in the hand turns. 'Square to' means facing it flat.</extracomment>
         <translation>どの面でもカメラにまっすぐ向けると、ここのキューブが同じ向きに回ります</translation>
     </message>
@@ -1726,12 +1726,12 @@ In your hands.</source>
         <translation>最も少ない回転数で、覚える段階はありません。約20回転。</translation>
     </message>
     <message id="solve.mistake.title.move">
-        <source>That was not the correct move</source>
+        <source>Incorrect move</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Its title when the camera can say which side was turned wrongly. A heading: no full stop.</extracomment>
         <translation>その手ではありません</translation>
     </message>
     <message id="solve.mistake.title.side">
-        <source>That is not the correct side</source>
+        <source>Incorrect side</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Its title when no single turn explains what the camera sees. A heading: no full stop.</extracomment>
         <translation>この面は、ここにあるはずではありません</translation>
     </message>

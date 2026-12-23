@@ -281,7 +281,7 @@ Not part of the 3x3's journey, so it has no state of its own in
 `../journey.md`: the screen is reached from Home by **Different size of cube**
 (`home.other`). It began as the way a cube that is not a 3x3 gets into the
 app before the camera could read one; the camera now reads 2×2 to 5×5 too
-(**Scan it as an alternative**; `../../nxn-app-plan.md`, P2 and P3). One column, at
+(**Scan the cube**; `../../nxn-app-plan.md`, P2 and P3). One column, at
 most 640 wide, scrolling when the window is short:
 
 | part | component | string | objectName |

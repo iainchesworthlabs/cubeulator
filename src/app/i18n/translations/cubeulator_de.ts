@@ -606,7 +606,7 @@ In deinen Händen.</translation>
         <translation>Würfel lösen</translation>
     </message>
     <message id="entry.scan">
-        <source>Scan it as an alternative</source>
+        <source>Scan the cube</source>
         <extracomment>Button shown when 3×3 is chosen. Goes to the camera.</extracomment>
         <translation>Stattdessen scannen</translation>
     </message>
@@ -1441,12 +1441,12 @@ In deinen Händen.</translation>
         <translation>Er passt nicht</translation>
     </message>
     <message id="solve.holdLine.hold">
-        <source>Hold %1 on top, %2 at the front</source>
+        <source>Hold %1 on top, %2 in front</source>
         <extracomment>The line across the top of the solve screen until the camera has seen how the cube is held: an instruction. %1 is the colour of the centre of the side on top and %2 the colour of the side facing the person, each as colour.word.*. It is read in a narrow strip and runs to two lines at most, so keep it short; a dash or a colon is fine in place of the commas.</extracomment>
         <translation>Halte %1 oben, %2 zu dir</translation>
     </message>
     <message id="solve.holdLine.holding">
-        <source>You hold %1 on top, %2 at the front</source>
+        <source>You hold %1 on top, %2 in front</source>
         <extracomment>The same line once the camera has seen how the cube is held: it says what the camera saw, not what to do. %1 and %2 as solve.holdLine.hold. Keep it as short as that one.</extracomment>
         <translation>Du hältst %1 oben, %2 zu dir</translation>
     </message>
@@ -1556,7 +1556,7 @@ In deinen Händen.</translation>
         <translation>Zeige eine Seite erneut, wenn du den Würfel umdrehst</translation>
     </message>
     <message id="solve.camera.holdAny">
-        <source>Hold one side square to the camera. The cube here then turns to agree with your cube</source>
+        <source>Hold one side square to the camera. The cube here turns to agree</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said before the camera has seen the cube held. 'The cube here' is the picture of the cube on the screen, which turns the way the cube in the hand turns. 'Square to' means facing it flat.</extracomment>
         <translation>Halte eine beliebige Seite gerade vor die Kamera, und der Würfel hier dreht sich passend</translation>
     </message>
@@ -1731,12 +1731,12 @@ In deinen Händen.</translation>
         <translation>So wenige Drehungen wie möglich, ohne Phasen zum Lernen. Etwa 20 Drehungen.</translation>
     </message>
     <message id="solve.mistake.title.move">
-        <source>That was not the correct move</source>
+        <source>Incorrect move</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Its title when the camera can say which side was turned wrongly. A heading: no full stop.</extracomment>
         <translation>Das war nicht der richtige Zug</translation>
     </message>
     <message id="solve.mistake.title.side">
-        <source>That is not the correct side</source>
+        <source>Incorrect side</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Its title when no single turn explains what the camera sees. A heading: no full stop.</extracomment>
         <translation>Diese Seite wird nicht erwartet</translation>
     </message>
