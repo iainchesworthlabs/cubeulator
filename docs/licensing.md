@@ -761,7 +761,7 @@ contract (every interactive item has an `objectName` and an accessible name).
 > |---|---|
 > | 1 Name and version | The name and `Version <n>`; not the commit hash (the `about.build` string exists, but the screen's own header says the build line is not built) |
 > | 2 Copyright | Not on About, which says "Made by Iain Chesworth Labs." (the publisher). The Licences screen's first row, Cubeulator, shows `Copyright (C) 2026 Iain Chesworth` |
-> | 3 No warranty | No |
+> | 3 No warranty | Yes, in the words of the table, translated (`about.warranty`) |
 > | 4 Licence grant | Yes, in the words of the 2026-10-30 decision, not the words in the table: "Free software under the GNU General Public License, version 3. Its source code may also be used under any later version." (`about.licence.binary`) |
 > | 5 View the licence | In part: the Licences screen's first row opens the full licence text. About has no button of its own and no gnu.org address |
 > | 6 Source | Yes: a Source code row opens the repository address |

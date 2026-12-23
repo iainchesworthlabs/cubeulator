@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Phones and the browser: the OS (or the browser) owns the window, the screen
+// Android and the browser: the OS (or the browser) owns the window, the screen
 // and the process's identity, so there is nothing for the desktop shell to do.
-// Named by the Android, iOS and web fragments. The screens' request to keep
+// Named by the Android and web fragments. The screens' request to keep
 // the display awake is answered "not held" until the mobile shell implements
 // it (E4b).
 #include "interfaces/desktop_shell.hpp"

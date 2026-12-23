@@ -5,7 +5,7 @@
 > 0.2.0-beta.1; it replaced a small dialog). It is reached from the **About
 > Cubeulator** row in Settings and from the macOS menu bar (in the Help menu,
 > not yet run on a Mac), not over a scan or a solve. It has the name, the
-> version (selectable), the three paragraphs, the **Licences** and **Source
+> version (selectable), the three paragraphs, the no-warranty line, the **Licences** and **Source
 > code** rows and the small print, and Esc goes back. Not built: the icon, the
 > **Privacy** row (there is no Privacy screen), the build line with **Copy**,
 > and **Copy details**. It is reached from Settings on every platform, a phone
@@ -45,6 +45,7 @@ from medium up. A top bar: back and the title.
 | What | `body` | `about.what` | `about.what` |
 | Author | `body` | `about.author` | `about.author` |
 | Licence | `body`, `inkSecondary` | `about.licence.binary` | `about.licence` |
+| No warranty | `body`, `inkSecondary`. The notice the GPL asks for (`../../licensing.md`, 7.1) | `about.warranty` | `about.warranty` |
 | Licences | list row | `about.licences` | `about.licences` |
 | Privacy | list row | `about.privacy` | `about.privacy` |
 | Source code | list row; its value is the address, shown in full so that it can be read and typed. Role: link | `about.source` | `about.source` |

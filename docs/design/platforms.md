@@ -34,8 +34,7 @@ Checked against `src/app`, `packaging/` and `CHANGELOG.md` for 0.2.0-beta.4.
   `permission.ask` first.
 - The bundled Archivo and IBM Plex Mono (below).
 - Not built: back handling (Esc goes back on some screens only; Alt+Left, Cmd+[
-  and the mouse back button do nothing); keep-awake (`KeepAwake` is registered
-  and no screen asks for it); sound; the text-size and reduced-motion helpers;
+  and the mouse back button do nothing); sound; the text-size and reduced-motion helpers;
   the title bar following the app theme; the camera-blocked state.
 
 **iPhone** (0.2.0-beta.1 on; iOS 18 or later;
@@ -52,7 +51,7 @@ Checked against `src/app`, `packaging/` and `CHANGELOG.md` for 0.2.0-beta.4.
   camera's colours and the 3D cube's other looks have not been tried on a phone
   by anyone but the author.
 - Not built: safe-area insets, the shell's back stack and the edge swipe,
-  keep-awake, sound and haptics, text size and reduced motion, About and
+  sound and haptics, text size and reduced motion, About and
   Licences (the Settings row is offered on desktop and in the browser only).
 
 **Android**
@@ -105,7 +104,7 @@ that builds them must check.
 | **Camera permission** | No prompt. Windows can block camera access for desktop apps in its privacy settings: `scan.camera-blocked` | The system prompts on first use. `permission.ask` is shown first to explain | No prompt outside a sandbox. In Flatpak, the camera portal asks |
 | **Insets** | None | None, except full screen on a notched display: keep the top bar below the notch | None |
 | **Window** | Default 960 x 680. Minimum 360 x 560. Size, position and maximised state are remembered; a remembered position that is off every screen is ignored | The same. Full screen is offered (green button, Ctrl+Cmd+F) | The same |
-| **Keep awake** | While the scan or solve screen is showing | The same | The same |
+| **Keep awake** | While the scan, solve or lesson screen is showing | The same | The same |
 | **Sound** | Yes | Yes | Yes |
 | **Haptics** | No | No | No |
 | **Icon** | `.ico` with 16, 20, 24, 32, 40, 48, 64 and 256 px | `.icns`, 16 to 1024 px | `hicolor` theme: one scalable SVG and 48, 64, 128, 256 px PNGs |
@@ -127,7 +126,7 @@ and shows its permission screen and then a scan that cannot start.
 | **Camera permission** | Asked in context, from `permission.ask`. After two refusals Android stops showing its prompt: `permission.refused` offers the system settings | Asked once, from `permission.ask`. After a refusal only the Settings app can change it |
 | **Insets** | Edge to edge. Status bar, navigation bar and display cut-outs are insets | Notch or Dynamic Island, home indicator, and the rounded corners in landscape |
 | **Orientation** | Both. Follows the device | Both. Follows the device; not upside-down on a phone |
-| **Keep awake** | While the scan or solve screen is showing | The same |
+| **Keep awake** | While the scan, solve or lesson screen is showing | The same |
 | **Sound** | Yes; follows the media volume | Yes; silent when the ring switch is off |
 | **Haptics** | Yes | Yes |
 | **Language** | Declares its languages to the system, so the per-app language setting (Android 13 and later) works. The in-app choice also works | Declares its languages, so Settings > Cubeulator > Language works. The in-app choice also works |
@@ -230,9 +229,11 @@ view is told the new size and nothing else.
 
 The screen must not dim or lock while the person's hands are on the cube.
 
-- **On** while `scan` or `solve` is the current screen and the app is in
-  front. **Off** everywhere else, when a sheet has been open for two
-  minutes, and when the app goes to the background.
+- **On** while `scan`, `solve` or `lesson` is the current screen and the app
+  is in front (`Main.qml`). **Off** everywhere else and when the app goes to
+  the background. Not built: off when a sheet has been open for two minutes.
+- Built on Windows, macOS, Linux and iOS. Android and the browser answer "not
+  held".
 - There is no cross-platform Qt API for this *(checked against Qt 6.8.3's
   headers, E4a: there is no public one)*. A `KeepAwake`
   helper, one implementation per platform: a keep-screen-on window flag on

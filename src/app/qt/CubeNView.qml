@@ -27,7 +27,7 @@ import Cubeulator
 // The shader styles cost the single mesh nothing. The mesh's vertices carry the
 // colour of the sticker they belong to, and the styles' materials read it from
 // there (shaders/toon_mesh.frag, cel_mesh.frag) instead of from a uniform per
-// sticker; Borderlands' ink outline is the whole mesh again, a hair larger and
+// sticker; the comic look's ink outline is the whole mesh again, a hair larger and
 // drawn inside out, where the 3x3 draws one per cubie.
 Item {
     id: root
@@ -35,7 +35,7 @@ Item {
     // The side length of a cube nothing paints; a painting brings its own.
     property int size: 3
     // 0 = Physically-Based Realism (default), 1 = Instructional Glow,
-    // 2 = Borderlands Cel-Shading, as for Cube3DView.
+    // 2 = Comic Cel-Shading, as for Cube3DView.
     property int shaderStyle: 0
     property color topColor: Theme.faceU
     property color bottomColor: Theme.faceD
@@ -343,7 +343,7 @@ Item {
             source: "lightprobe/sky.ktx"
         }
 
-        // Borderlands Cel-Shading's vignette and halftone post pass come from
+        // Comic Cel-Shading's vignette and halftone post pass come from
         // ExtendedSceneEnvironment, as on the 3x3. It is only the environment
         // while that style is: drawing with it costs a frame about 0.05 ms of
         // render time and shifts the edges' anti-aliasing even with nothing
@@ -468,7 +468,7 @@ Item {
             property real uGlowStrength: 1.0
             property real uTint: 1.0
         }
-        // Style 2: Borderlands Cel-Shading (cel_mesh.frag, as cel.frag), and the
+        // Style 2: Comic Cel-Shading (cel_mesh.frag, as cel.frag), and the
         // ink round it: the mesh again, a hair larger and drawn inside out, so
         // that only the rim of its back shows past the real one.
         CustomMaterial {
@@ -503,7 +503,7 @@ Item {
             : root.shaderStyle === 2 ? celLifted : plastic
 
         // The three meshes, each drawn by the model that shows it and, in
-        // Borderlands, by its ink as well.
+        // the comic look, by its ink as well.
         CubeNGeometry {
             id: wholeMesh
             model: cubeModel

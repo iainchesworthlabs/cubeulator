@@ -54,6 +54,7 @@ public:
     [[nodiscard]] HeldCube& held() noexcept { return controllers_.held; }
     [[nodiscard]] SolveHistory& history() noexcept { return controllers_.history; }
     [[nodiscard]] AboutInfo& about() noexcept { return controllers_.about; }
+    [[nodiscard]] KeepAwake& keepAwake() noexcept { return desktop_.keepAwake(); }
 
 private:
     // What both constructors do once the members are there.

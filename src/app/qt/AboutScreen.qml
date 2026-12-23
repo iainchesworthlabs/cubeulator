@@ -166,6 +166,14 @@ Rectangle {
                     font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
                     color: Theme.inkMuted(0.7)
                 }
+                Text {
+                    objectName: "about.warranty"
+                    width: parent.width
+                    text: qsTrId("about.warranty")
+                    wrapMode: Text.Wrap
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
+                    color: Theme.inkMuted(0.7)
+                }
 
                 // The rows run to the column's edges, not its margins, as a
                 // list does: they are in the scroller's width, not the body's.

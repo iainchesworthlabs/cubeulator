@@ -2323,9 +2323,9 @@ In deinen Händen.</translation>
         <translation>Leuchtende Anleitung</translation>
     </message>
     <message id="settings.dev.cubeStyle.cel">
-        <source>Borderlands Cel-Shading</source>
-        <extracomment>Developer builds only. A choice of how the 3D cube is drawn, in Settings: flat colours with a dark outline, like a cartoon. 'Borderlands' is the name of a video game whose look it copies; keep it. 'Cel-shading' is a graphics term.</extracomment>
-        <translation>Borderlands-Cel-Shading</translation>
+        <source>Comic Cel-Shading</source>
+        <extracomment>Developer builds only. A choice of how the 3D cube is drawn, in Settings: flat colours with a dark outline, like a cartoon. 'Cel-shading' is a graphics term.</extracomment>
+        <translation>Comic-Cel-Shading</translation>
     </message>
     <message id="settings.dev.motion">
         <source>Cube motion</source>
@@ -2421,6 +2421,11 @@ In deinen Händen.</translation>
         <source>Free software under the GNU General Public License, version 3. Its source code may also be used under any later version.</source>
         <extracomment>Do not translate the licence's name. The program is distributed under version 3 only, because it includes Qt Quick 3D; the source code is version 3 or later.</extracomment>
         <translation>Freie Software unter der GNU General Public License, Version 3. Der Quellcode darf auch unter jeder späteren Version genutzt werden.</translation>
+    </message>
+    <message id="about.warranty">
+        <source>This program comes with ABSOLUTELY NO WARRANTY; for details see the licence.</source>
+        <extracomment>The GNU General Public License asks for this notice, in these words. Shown under the licence paragraph on About. Keep it as strong as the English.</extracomment>
+        <translation>Für dieses Programm besteht KEINERLEI GARANTIE; Einzelheiten stehen in der Lizenz.</translation>
     </message>
     <message id="about.source">
         <source>Source code</source>

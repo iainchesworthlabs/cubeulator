@@ -531,6 +531,12 @@ if(Python3_Interpreter_FOUND)
     set_tests_properties(release_tools_selftest
         PROPERTIES LABELS "release" ENVIRONMENT "PYTHONUTF8=1")
 
+    # What tool-footers.yml takes off a comment or a description, and what it leaves.
+    add_test(NAME tool_footers_selftest
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/ci/remove_tool_footers_test.py")
+    set_tests_properties(tool_footers_selftest
+        PROPERTIES LABELS "ci" ENVIRONMENT "PYTHONUTF8=1")
+
     # The notices generator on a static Qt's link line (the browser build):
     # QML plugin registration objects and resource bundles are linked as
     # objects, and are attributed by where they sit under the Qt prefix.
