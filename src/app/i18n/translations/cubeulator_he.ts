@@ -801,7 +801,7 @@ In your hands.</source>
         <translation>‏Cubeulator משתמש במצלמה כדי לקרוא את הצבעים בקובייה שלכם. התמונות נשארות במכשיר הזה.</translation>
     </message>
     <message id="permission.system.network">
-        <source>The profiler lets a computer on this network read how long Cubeulator takes to do things. It sends times and details of this device. Nothing goes to the internet. Cubeulator works the same without it.</source>
+        <source>The profiler lets a computer on this network measure the speed of Cubeulator. It sends times and data about this device. It does not send data to the internet. The profiler is not necessary to use Cubeulator.</source>
         <extracomment>The reason shown by iOS inside its own permission prompt (NSLocalNetworkUsageDescription). It is shown only when somebody has turned on Profile with Tracy on the Developer screen.</extracomment>
         <translation>המדידה מאפשרת למחשב ברשת הזאת לקרוא כמה זמן לוקחות הפעולות של Cubeulator. נשלחים זמנים ופרטים על המכשיר הזה. שום דבר לא נשלח לאינטרנט. אפשר להשתמש ב־Cubeulator גם בלי ההרשאה הזאת.</translation>
     </message>
@@ -2478,12 +2478,12 @@ In your hands.</source>
         <translation>מדידה עם Tracy</translation>
     </message>
     <message id="developer.profiler.note.local">
-        <source>When this is on, Tracy on this computer can read how long Cubeulator takes to do things. Nothing goes to the internet.</source>
+        <source>When this is on, Tracy on this computer can measure the speed of Cubeulator. It does not send data to the internet.</source>
         <extracomment>Developer screen. Under the Profile with Tracy switch while it is off, on a computer. Tracy is the name of a program; keep it.</extracomment>
         <translation>כשהאפשרות פועלת, Tracy במחשב הזה יכול לקרוא כמה זמן לוקחות הפעולות של Cubeulator. שום דבר לא נשלח לאינטרנט.</translation>
     </message>
     <message id="developer.profiler.note.network">
-        <source>When this is on, Tracy on a computer on the same network can read how long Cubeulator takes to do things. It can also read details of this device. Nothing goes to the internet.</source>
+        <source>When this is on, Tracy on a computer on the same network can measure the speed of Cubeulator. It can also read data about this device. It does not send data to the internet.</source>
         <extracomment>Developer screen. Under the Profile with Tracy switch while it is off, on an iPhone or an iPad. Tracy is the name of a program; keep it.</extracomment>
         <translation>כשהאפשרות פועלת, Tracy במחשב באותה רשת יכול לקרוא כמה זמן לוקחות הפעולות של Cubeulator, וגם פרטים על המכשיר הזה. שום דבר לא נשלח לאינטרנט.</translation>
     </message>
