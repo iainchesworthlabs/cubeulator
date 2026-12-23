@@ -4,7 +4,7 @@ import QtQuick
 import Cubeulator
 
 // One lesson: which cube to use, a picture of what it will look like when it is
-// done, the words, and Check, Help, Practise and I've done it
+// done, the words, and Check, Help, Practise and It is done
 // (docs/design/screens/lesson.md).
 //
 // Across the top, which cube: the learner's own, or the one on the screen.
@@ -14,7 +14,7 @@ import Cubeulator
 // (an iPad held upright). It is one set of items, moved: turning an iPad keeps
 // the cube and the place in the words.
 //
-// "Meet your cube" is two pages: the three kinds of piece, and then turning the
+// "Look at your cube" is two pages: the three kinds of piece, and then turning the
 // cube on the screen (TurnPractice).
 //
 // The panels are files of their own, one package's each, and which is up is
@@ -34,7 +34,7 @@ Rectangle {
 
     readonly property int lesson: Learn.lesson
     readonly property string titleWords: LessonText.title(lesson)
-    // "Meet your cube" and its 2x2: nothing to check, help with or practise.
+    // "Look at your cube" and its 2x2: nothing to check, help with or practise.
     readonly property bool meeting: LessonText.isMeeting(lesson)
     // The first lesson is done by making two turns on the cube on screen,
     // after reading about the pieces.
@@ -372,7 +372,7 @@ Rectangle {
             }
 
             // Under the thumbs: Help and Check at the very bottom, Practise and
-            // I've done it above them. In the first lesson, the way from the
+            // It is done above them. In the first lesson, the way from the
             // pieces to the turning and back.
             Item {
                 id: actions

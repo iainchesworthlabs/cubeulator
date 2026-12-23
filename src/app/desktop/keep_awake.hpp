@@ -15,8 +15,8 @@ namespace cube::app {
 // declared in interfaces/desktop_shell.hpp.
 using KeepAwakeBackend = cube::platform::desktop_shell::KeepAwakeBackend;
 
-// QML-facing switch. Screens that need the display awake - the scan and
-// solve screens, in E3 - set `active`; nothing else is needed.
+// QML-facing switch. Main.qml sets `active` while a screen that needs the
+// display awake is showing (scan, solve and a lesson); nothing else is needed.
 //
 //   active  what the screen asked for.
 //   held    whether the operating system is, right now, keeping the display

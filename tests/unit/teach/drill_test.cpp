@@ -41,7 +41,7 @@ TEST_CASE("every drill can be done with what has been taught", "[teach]") {
     for (const CourseId course : {CourseId::Cube3, CourseId::Cube2}) {
         const int size = cube::teach::cube_size(course);
         LessonId before = lessons_of(course).front();
-        // The first lesson of a course, "Meet your cube", has no drill.
+        // The first lesson of a course, "Look at your cube", has no drill.
         for (const LessonId lesson : lessons_of(course).subspan(1)) {
             const std::vector<cube::teach::Drill> drills = all_drills(lesson);
             INFO("lesson " << static_cast<int>(lesson) << ", " << drills.size() << " drills");

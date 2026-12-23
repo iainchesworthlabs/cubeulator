@@ -10,7 +10,7 @@
 //
 // Five things that used to be here are gone: the solve lane's Finish step now
 // reaches the complete screen, its Rescan is the way out of the solve screen,
-// Review the solution on the complete screen opens the solution (all three
+// Look at the solution again on the complete screen opens the solution (all three
 // journey steps, journey_test.cpp), the History button on Home opens the
 // list of solves kept (history_test.cpp), and the settings screen has a back
 // (Esc and the Back key) and takes keyboard focus on its buttons

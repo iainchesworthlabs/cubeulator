@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Who's learning? and the path's menu, in the real app: every control pressed,
+// Who wants to learn? and the path's menu, in the real app: every control pressed,
 // for each kind of device, in both layouts. The lessons themselves are not
 // driven here: a tick is given to the controller, as the lesson screen's own
 // button would give it.

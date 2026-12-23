@@ -15,7 +15,10 @@ file API reply made up of such objects and holds the rule:
 * an object that follows no known layout stays unresolved (a Qt layout change
   is a failure to look at, not a quiet miss);
 * the browser platform, whose deployedRoots is an empty list, is not warned
-  about a missing list.
+  about a missing list;
+* a library Qt's SBOMs name no file for (TLSF, which Qt Multimedia links on iOS)
+  resolves by its alias;
+* the link line read is that of the configuration being built.
 
 It needs only CMake and the repository (no Qt, no build tree).
 """
@@ -38,14 +41,24 @@ CMAKE = os.environ.get("CMAKE_COMMAND") or shutil.which("cmake")
 QT = ("C:" if os.name == "nt" else "") + "/sim/Qt/6.12.0/wasm_multithread"
 
 
-def run_generator(objects: list[str], platform: str = "web") -> dict:
+def run_generator(
+    objects: list[str],
+    platform: str = "web",
+    *,
+    debug_objects: list[str] | None = None,
+    config: str = "",
+) -> dict:
     """Run the generator over a link line of `objects` (paths under the Qt
-    prefix) and return its third-party-notices.json."""
+    prefix) and return its third-party-notices.json. With `debug_objects` the
+    codemodel lists a Debug configuration first, as Xcode's does, linking those;
+    `config` is the configuration the generator is told to read."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         build = Path(tmp) / "build"
         reply = build / ".cmake" / "api" / "v1" / "reply"
         reply.mkdir(parents=True)
-        tokens = [f"{QT}/{o}" for o in objects]
+        configurations = [("Release", objects)]
+        if debug_objects is not None:
+            configurations.insert(0, ("Debug", debug_objects))
         (reply / "index-1.json").write_text(
             json.dumps({"reply": {"codemodel-v2": {"jsonFile": "codemodel.json"}}}), encoding="utf-8"
         )
@@ -53,16 +66,19 @@ def run_generator(objects: list[str], platform: str = "web") -> dict:
             json.dumps(
                 {
                     "configurations": [
-                        {"name": "Release", "targets": [{"name": "cube_app", "jsonFile": "target.json"}]}
+                        {"name": name, "targets": [{"name": "cube_app", "jsonFile": f"target-{name}.json"}]}
+                        for name, _ in configurations
                     ]
                 }
             ),
             encoding="utf-8",
         )
-        (reply / "target.json").write_text(
-            json.dumps({"link": {"commandFragments": [{"role": "libraries", "fragment": " ".join(tokens)}]}}),
-            encoding="utf-8",
-        )
+        for name, linked in configurations:
+            fragment = " ".join(f"{QT}/{o}" for o in linked)
+            (reply / f"target-{name}.json").write_text(
+                json.dumps({"link": {"commandFragments": [{"role": "libraries", "fragment": fragment}]}}),
+                encoding="utf-8",
+            )
         out = Path(tmp) / "out"
         out.mkdir()
         cmd = [
@@ -74,6 +90,7 @@ def run_generator(objects: list[str], platform: str = "web") -> dict:
             f"-DCUBE_NOTICES_QT_PREFIX={QT}",
             "-DCUBE_NOTICES_QT_VERSION=6.12.0",
             f"-DCUBE_NOTICES_OUT_DIR={out.as_posix()}",
+            f"-DCUBE_NOTICES_CONFIG={config}",
             "-P",
             str(GENERATOR),
         ]
@@ -140,6 +157,21 @@ class StaticQtObjects(unittest.TestCase):
     def test_the_browser_platform_is_a_verified_one(self):
         doc = run_generator(["qml/QtQuick/objects-Release/qtquick2plugin_init/qtquick2plugin_init.cpp.o"])
         self.assertTrue(doc["qtPlatformVerified"])
+
+    def test_a_library_the_sboms_name_no_file_for_resolves_by_its_alias(self):
+        for library in ("libQt6BundledTLSF.a", "libQt6BundledTLSF_debug.a"):
+            with self.subTest(library=library):
+                doc = run_generator([f"lib/{library}"], platform="ios")
+                self.assertEqual(doc["unresolved"], [], doc["unresolved"])
+                self.assertEqual(self.linked(doc)[library], ("qt", "qtmultimedia/BundledTLSF"))
+
+    def test_the_link_line_read_is_that_of_the_configuration_being_built(self):
+        release = ["lib/libQt6BundledTLSF.a"]
+        debug = ["lib/libQt6BundledTLSF_debug.a"]
+        doc = run_generator(release, platform="ios", debug_objects=debug, config="Release")
+        self.assertEqual(list(self.linked(doc)), ["libQt6BundledTLSF.a"])
+        doc = run_generator(release, platform="ios", debug_objects=debug, config="Debug")
+        self.assertEqual(list(self.linked(doc)), ["libQt6BundledTLSF_debug.a"])
 
 
 if __name__ == "__main__":

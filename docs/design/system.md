@@ -181,7 +181,7 @@ Each ratio is light / dark, and each is held to 3:1.
 | `chosen` | The chosen chip: the ring tells it | 3.15 / 3.57 | 3.41 / 3.95 | 3.15 / 3.57 | 3.15 / 3.57 |
 | `primary` | Primary (filled) button | 3.15 / 3.57 | 3.41 / 3.95 | 3.15 / 3.57 | - |
 | `ghost` | Ghost (red label) button | 3.15 / 3.57 | 3.41 / 3.95 | 3.15 / 3.57 | - |
-| `scan` | Any of them over the camera picture (Start over, Cancel) | 3.15 / 3.57 | the picture's | the picture's | - |
+| `scan` | Any of them over the camera picture (Start again, Cancel) | 3.15 / 3.57 | the picture's | the picture's | - |
 
 ### Over the camera
 

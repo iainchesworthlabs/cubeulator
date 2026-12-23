@@ -157,8 +157,18 @@ goes back to the start screen. It does not show a question first.
 
 To continue the solve, look at the start screen. It shows an **Unfinished solve**
 card with the number of the turn, for example *Turn 24 of 62*. Press
-**Continue** to go back to that turn. You can also open [History](history.md)
-and select the solve. The camera is off for a solve that you continue.
+**Continue**. You can also open [History](history.md) and select the solve.
+
+Cubeulator first shows how to hold the cube, and a picture of the cube at that
+turn. Compare your cube with the picture. Drag the picture to see the other
+sides.
+
+- If they are the same, press **It is the same**. The solve continues from that
+  turn.
+- If they are different, press **It is different**. You can then go back one
+  turn and compare again, scan the cube again, or continue.
+
+The camera is off for a solve that you continue.
 
 To delete the solve, press **Discard** on the card. Cubeulator shows a question
 first.

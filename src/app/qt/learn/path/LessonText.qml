@@ -419,7 +419,7 @@ QtObject {
             parts.push(patternName(moves[m]), patternMoves(moves[m]), patternTrick(moves[m]));
         parts.push(warning(lesson));
         parts = parts.concat(steps(lesson));
-        // The yellow cross's heading is only "What to do".
+        // The yellow cross's heading is only "Do these steps".
         if (lesson === Learn.Daisy)
             parts.push(shapesTitle(lesson));
         parts.push(shapesIntro(lesson));

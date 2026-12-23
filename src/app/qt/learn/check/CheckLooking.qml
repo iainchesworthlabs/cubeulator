@@ -3,9 +3,9 @@
 import QtQuick
 import Cubeulator
 
-// Check my cube while the camera reads: the picture, with a dot on each sticker
+// Cube check while the camera reads: the picture, with a dot on each sticker
 // it has found, what to do next, what to do if nothing happens, and the sides
-// seen so far. "I've done it" and "Back to the lesson" are there all along, so
+// seen so far. "It is done" and "Back to the lesson" are there all along, so
 // that nobody is held here by a camera that cannot see their cube.
 //
 // Narrow (`takeover`): the camera takes over, with the words on it and the
@@ -52,14 +52,12 @@ Item {
             // counts.
             Repeater {
                 model: root.cubeInView ? root.size * root.size : 0
-                delegate: Rectangle {
+                delegate: CameraDot {
                     required property int index
-                    readonly property point where: view.at(root.points[index] ?? Qt.point(0, 0))
-                    width: 14; height: 14; radius: 7
-                    x: where.x - width / 2
-                    y: where.y - height / 2
-                    color: DirectScan.reading ? "#3FE05A" : "#FFD21F"
-                    border.color: "#141312"; border.width: 2
+                    objectName: "check.dot"
+                    size: 14
+                    where: view.at(root.points[index] ?? Qt.point(0, 0))
+                    good: DirectScan.reading
                 }
             }
             // A corner of the cube: a dot on each sticker of each side of it,

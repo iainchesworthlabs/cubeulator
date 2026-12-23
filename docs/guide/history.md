@@ -18,7 +18,8 @@ you started. A completed row shows the number of turns and the time of the solve
 ## Functions of a row { #what-a-row-does }
 
 - **The newest unfinished solve** continues from its last turn. The start screen
-  also shows it, on an **Unfinished solve** card. The camera is off for this
+  also shows it, on an **Unfinished solve** card. Cubeulator first asks if your
+  cube [agrees with the picture](solve.md#leaving-a-solve). The camera is off for this
   solve, because it has no scan to compare with the solution. Use **Next turn**
   and **Previous** to go through the turns. If the cube and the solution do not
   agree, scan the cube again.
