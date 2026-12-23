@@ -224,7 +224,7 @@ ms at 9x9 natively and misses 60 fps in a browser from 7x7 (31 fps at 7x7, 20 at
 which a thousand quads leave far inside a frame.
 
 The shader styles cost it nothing it did not already have. Instructional Glow and
-Borderlands Cel-Shading read each sticker's colour from the mesh's vertices
+Comic Cel-Shading read each sticker's colour from the mesh's vertices
 (`shaders/toon_mesh.frag`, `cel_mesh.frag`; the 3x3's `toon.frag` and `cel.frag` take it
 from a uniform per sticker), so a style is a different material on the same meshes and
 changing it rebuilds nothing. Cel-Shading's ink outline is one more model per mesh,
@@ -357,7 +357,7 @@ and says why it is 128 x 128 texels a face and not 512: 1 MB, not 17. Qt then
 does no prefiltering at all.
 
 **The look is kept.** The pictures of the screenshot tour in the three styles
-(Physically-Based Realism, Instructional Glow, Borderlands Cel-Shading), light
+(Physically-Based Realism, Instructional Glow, Comic Cel-Shading), light
 and dark, with the file and with the probe made at run time: at 512 and 256
 texels a face they differ by one level of one channel at most; at 128 by two,
 in under 0.01 % of the picture's pixels, mean 0.02 to 0.04 of 255. A picture
