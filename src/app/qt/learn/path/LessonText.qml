@@ -272,6 +272,88 @@ QtObject {
         }
         return "";
     }
+    // What a move is for, which its name does not say.
+    function patternUse(pattern) {
+        switch (pattern) {
+        case "lift": return qsTrId("learn.pattern.lift.use");
+        case "slideRight": return qsTrId("learn.pattern.slideRight.use");
+        case "slideLeft": return qsTrId("learn.pattern.slideLeft.use");
+        case "door": return qsTrId("learn.pattern.door.use");
+        case "fish": return qsTrId("learn.pattern.fish.use");
+        case "chase": return qsTrId("learn.pattern.chase.use");
+        case "twist": return qsTrId("learn.pattern.twist.use");
+        }
+        return "";
+    }
+    // Whether a step (counted from 0) is where the lesson first asks for its
+    // move by name: "Show this move" goes under it. The yellow cross asks
+    // for the Door in its cases, and has the button after them.
+    function stepNamesMove(lesson, index) {
+        switch (lesson) {
+        case Learn.WhiteCorners:
+        case Learn.WhiteSide2:
+            return index === 5;
+        case Learn.MiddleLayer: return index === 4;
+        case Learn.MatchEdges:
+        case Learn.PlaceCorners3:
+        case Learn.TwistCorners3:
+        case Learn.TwistCorners2:
+            return index === 2;
+        case Learn.PlaceCorners2: return index === 3;
+        }
+        return false;
+    }
+
+    // ---- Cube words ---------------------------------------------------------
+    // The moves whose names a lesson uses. The Door has the Lift inside it.
+    function lessonMoves(lesson) {
+        return lesson === Learn.YellowCross ? ["door", "lift"] : patterns(lesson);
+    }
+    // The rest of the moves of the course on show, in the order it teaches them.
+    function otherMoves(lesson) {
+        const all = Learn.cubeSize === 2 ? ["lift", "chase", "twist"]
+            : ["lift", "slideRight", "slideLeft", "door", "fish", "chase", "twist"];
+        const here = lessonMoves(lesson);
+        return all.filter((move) => here.indexOf(move) < 0);
+    }
+    // The other words the course on show uses, with a drawing where there is
+    // one. A 2x2 has only corners, and no layer in the middle.
+    function words() {
+        const corner = { key: "corner", drawing: "pieceCorner", name: qsTrId("learn.lesson.meet3.corner"),
+                         line: qsTrId("learn.lesson.meet3.cornerLine") };
+        const side = { key: "side", drawing: "", name: qsTrId("learn.words.side"),
+                       line: qsTrId("learn.words.sideLine") };
+        const layer = { key: "layer", drawing: "", name: qsTrId("learn.words.layer"),
+                        line: Learn.cubeSize === 2 ? qsTrId("learn.words.layerLine2")
+                                                   : qsTrId("learn.words.layerLine") };
+        if (Learn.cubeSize === 2)
+            return [corner, side, layer];
+        return [
+            { key: "centre", drawing: "pieceCentre", name: qsTrId("learn.lesson.meet3.centre"),
+              line: qsTrId("learn.lesson.meet3.centreLine") },
+            { key: "edge", drawing: "pieceEdge", name: qsTrId("learn.lesson.meet3.edge"),
+              line: qsTrId("learn.lesson.meet3.edgeLine") },
+            corner, side, layer,
+            { key: "petal", drawing: "daisy", name: qsTrId("learn.words.petal"),
+              line: qsTrId("learn.words.petalLine") }
+        ];
+    }
+    // What read aloud says of it: the lesson's own moves, which it was most
+    // likely opened for, or, where there are none, the parts of the cube.
+    function wordsSpeech(lesson) {
+        var parts = [];
+        const here = lessonMoves(lesson);
+        if (here.length > 0) {
+            parts.push(qsTrId("learn.words.moveLine"));
+            for (const move of here)
+                parts.push(patternName(move), patternUse(move), patternMoves(move), patternTrick(move));
+        } else {
+            for (const word of words())
+                parts.push(word.name, word.line);
+        }
+        return sentences(parts);
+    }
+
     // A turn as it is said everywhere in teaching mode, a whole instruction
     // ("Turn the right side up"): in a lesson, on the turn buttons and in Help.
     // `code` is the side as held and its quarter turns clockwise seen from
@@ -416,7 +498,7 @@ QtObject {
         parts.push(why(lesson));
         var moves = patterns(lesson);
         for (var m = 0; m < moves.length; ++m)
-            parts.push(patternName(moves[m]), patternMoves(moves[m]), patternTrick(moves[m]));
+            parts.push(patternName(moves[m]), patternUse(moves[m]), patternMoves(moves[m]), patternTrick(moves[m]));
         parts.push(warning(lesson));
         parts = parts.concat(steps(lesson));
         // The yellow cross's heading is only "Do these steps".

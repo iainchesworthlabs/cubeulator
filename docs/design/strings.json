@@ -644,26 +644,48 @@
   "learn.say.backTwice": ["Turn the back two times", "A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. A turn made twice, either way."],
 
   "learn.pattern.lift.name": ["The Lift", "Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation."],
+  "learn.pattern.lift.use": ["Use it to move a corner from the top layer down into its space.", "What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud."],
   "learn.pattern.lift.trick": ["Up, left, down, right.", "A memory trick for the pattern."],
 
   "learn.pattern.slideRight.name": ["The Slide to the right", "Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation."],
+  "learn.pattern.slideRight.use": ["Use it to move an edge piece from the top layer down into the middle layer, on the right.", "What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud."],
   "learn.pattern.slideRight.trick": ["First turn the top layer away from the space for the piece.", "A memory trick for the pattern. Read aloud."],
 
   "learn.pattern.slideLeft.name": ["The Slide to the left", "Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation."],
+  "learn.pattern.slideLeft.use": ["Use it to move an edge piece from the top layer down into the middle layer, on the left.", "What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud."],
   "learn.pattern.slideLeft.trick": ["Do the Slide to the right, but in the opposite direction.", "A memory trick for the pattern. Read aloud."],
 
   "learn.pattern.door.name": ["The Door", "Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation."],
+  "learn.pattern.door.use": ["Use it to make the yellow cross on top.", "What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud."],
   "learn.pattern.door.doLift": ["Do the Lift", "The middle step of the Door, in the list of its turns. The Lift is learn.pattern.lift.name. Read aloud."],
   "learn.pattern.door.trick": ["Open the door, do the Lift, close the door.", "A memory trick for the pattern."],
 
   "learn.pattern.fish.name": ["The Fish", "Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation."],
+  "learn.pattern.fish.use": ["Use it to put the yellow edge pieces above the centres of the same colour.", "What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud."],
   "learn.pattern.fish.trick": ["The right side goes up and down. The top layer goes only to the left.", "A memory trick for the pattern. Read aloud."],
 
   "learn.pattern.chase.name": ["The Chase", "Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation."],
+  "learn.pattern.chase.use": ["Use it to move three top corners. The corner at the front, on the right, does not move.", "What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud."],
   "learn.pattern.chase.trick": ["The top layer goes left, right, left, right. Use one hand, then the other.", "A memory trick for the pattern."],
 
   "learn.pattern.twist.name": ["The Twist", "Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation."],
+  "learn.pattern.twist.use": ["Use it to twist the corner at the front, on the right, until yellow is on top.", "What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud."],
   "learn.pattern.twist.trick": ["Down, left, up, right.", "A memory trick for the pattern."],
+
+  "learn.words.title": ["Cube words", "Title of the page that says what the words in the lessons mean, and the button that opens it. A small dictionary. Short: on a phone the button is narrow."],
+  "learn.words.whatMove": ["Show this move", "Button under a step that names a move, such as 'Do the Lift'. Opens Cube words."],
+  "learn.words.here": ["In this lesson", "Small heading in Cube words above the move or moves that the lesson uses."],
+  "learn.words.moves": ["Moves", "Small heading in Cube words above all the moves of the course."],
+  "learn.words.otherMoves": ["Other moves", "Small heading in Cube words above the moves that the lesson does not use."],
+  "learn.words.moveLine": ["A move is a short set of turns. Do turn 1, then turn 2, and continue to the last turn. Cubeulator gives each move a name, because a name is easy to learn. Other guides can use different names.", "In Cube words, above the moves: what a move is, and that the names are this app's own. Read aloud."],
+  "learn.words.parts": ["Parts of the cube", "Small heading in Cube words above centre, edge piece, corner, side, layer and petal."],
+  "learn.words.side": ["Side", "A word explained in Cube words: one of the six sides of the cube."],
+  "learn.words.sideLine": ["A cube has six sides. The right side is the one on the right when you hold the cube.", "Under learn.words.side. Read aloud."],
+  "learn.words.layer": ["Layer", "A word explained in Cube words: the pieces at one height."],
+  "learn.words.layerLine": ["All the pieces at the same height. A cube has a top layer, a middle layer and a bottom layer.", "Under learn.words.layer, for a 3x3. Read aloud."],
+  "learn.words.layerLine2": ["All the pieces at the same height. A 2x2 has a top layer and a bottom layer.", "Under learn.words.layer, for a 2x2. Read aloud."],
+  "learn.words.petal": ["Petal", "A word explained in Cube words, beside a drawing of the daisy: a yellow middle with four white pieces round it."],
+  "learn.words.petalLine": ["A white edge piece on top that touches the yellow centre. Four petals make a daisy.", "Under learn.words.petal. Read aloud."],
 
   "learn.lesson.why": ["Function of this lesson", "Small heading above the sentence saying why a lesson's step matters."],
   "learn.lesson.move": ["The move to learn", "Small heading above the pattern a lesson uses."],

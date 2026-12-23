@@ -32,6 +32,8 @@ const cube::systest::MoreReach kPath{
       ""},
      {"lesson", "shown", [](App& a) { return on_lesson_with_panel(a, false); }, ""},
      {"lesson", "panel-up", [](App& a) { return on_lesson_with_panel(a, true); }, ""},
+     {"lesson", "words",
+      [](App& a) { return a.screen() == "lesson" && a.find("words.sheet") != nullptr; }, ""},
      {"lesson", "celebrating",
       [](App& a) { return celebrating(a) && !a.runtime().controllers().learn.courseDone(); }, ""},
      {"lesson", "course-celebrating",
