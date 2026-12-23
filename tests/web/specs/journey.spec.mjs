@@ -71,8 +71,8 @@ test.describe('scan, solve, finish', () => {
     }
     expect(new Set(faces.map((face) => face[0])).size).toBe(6);
 
-    // The last press is Finish, and the cube is solved: every side one colour.
-    expect((await app.find('solve.next')).text).toBe('Finish');
+    // The last press is Complete, and the cube is solved: every side one colour.
+    expect((await app.find('solve.next')).text).toBe('Complete');
     await app.click('solve.next');
     await app.waitForScreen('complete');
     // The screen's words are drawn a moment after the screen is the one on show.

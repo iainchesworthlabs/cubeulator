@@ -70,7 +70,7 @@ test.describe('?demo=', () => {
         }
         await app.click('solve.next');
       }
-      expect((await app.find('solve.next')).text).toBe('Finish');
+      expect((await app.find('solve.next')).text).toBe('Complete');
       await app.click('solve.next');
       await app.waitForScreen('complete');
 

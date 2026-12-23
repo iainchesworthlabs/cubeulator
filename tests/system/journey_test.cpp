@@ -221,10 +221,10 @@ TEST_CASE("a cube is scanned and solved, from launch to the last move", "[system
         app.click("solve.next");
         REQUIRE(app.wait_for([&]() { return solve.atEnd(); }, 15'000));
 
-        // The last step is Finish, and it leads to the complete screen.
+        // The last step is Complete, and it leads to the complete screen.
         next = app.find("solve.next");
         REQUIRE(next != nullptr);
-        CHECK(next->property("text").toString() == "Finish");
+        CHECK(next->property("text").toString() == "Complete");
         app.click("solve.next");
         REQUIRE(app.wait_for([&]() { return app.screen() == "complete"; }));
         CHECK(app.find("complete.scanAnother") != nullptr);

@@ -67,7 +67,7 @@ test.describe('settings', () => {
     await openSettings(app);
     const note = async () => (await app.find('settings.method.note')).text;
     const beginner = await note();
-    expect(beginner).toMatch(/Layer by layer/);
+    expect(beginner).toMatch(/One layer after the other/);
 
     await app.click('settings.method.2'); // Advanced
     await expect.poll(async () => (await app.singleton('SettingsState')).solveMethod).toBe(2);
