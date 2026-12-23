@@ -1401,24 +1401,24 @@ In your hands.</source>
         <translation>[Hõld thé cûbé lîké thîs ~~~~~ ~~~~]</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
-        <translation>[Yéllõw céntré õn tõp. Gréén céntré fàcîng yõû. Kéép ît thîs wày rõûnd fõr thé whõlé sõlvé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+        <translation>[Yéllõw céntré õn tõp. Gréén céntré àt thé frõnt. Kéép thé cûbé în thîs põsîtîõn fõr thé fûll sõlvé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube must match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
-        <translation>[Yõûr cûbé mûst màtch thé pîctûré. ~~~~~ ~~~~~ ~~~]</translation>
+        <translation>[Yõûr cûbé mûst àgréé wîth thé pîctûré. ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
-        <translation>[Î àm hõldîng ît lîké thîs ~~~~~ ~~~~~]</translation>
+        <translation>[Thé cûbé îs în thîs põsîtîõn ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Does something look wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
-        <translation>[Dõés sõméthîng lõõk wrõng? Chéck thé cõlõûrs ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+        <translation>[Îs à cõlõûr încõrréct? Éxàmîné thé cõlõûrs ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
     </message>
     <message id="solve.holdResume.title">
         <source>Continue from turn %1</source>
@@ -1426,9 +1426,9 @@ In your hands.</source>
         <translation>[Cõntînûé frõm tûrn %1 ~~~~~ ~~~]</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
-        <translation>[Hõld thé cûbé wîth thé yéllõw céntré õn tõp ànd thé gréén céntré tõwàrds yõû. Ît mûst màtch thé pîctûré. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+        <translation>[Hõld thé cûbé wîth thé yéllõw céntré õn tõp ànd thé gréén céntré àt thé frõnt. Ît mûst àgréé wîth thé pîctûré. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="solve.matches">
         <source>It matches</source>
@@ -1636,19 +1636,19 @@ In your hands.</source>
         <translation>[Õût õf stép? Réscàn ~~~~~ ~~~]</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
+        <source>The cube is different from the picture</source>
         <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
-        <translation>[Cûbé ànd pîctûré dõ nõt màtch ~~~~~ ~~~~~ ~~]</translation>
+        <translation>[Thé cûbé îs dîfférént frõm thé pîctûré ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="solve.lost.body">
-        <source>You probably made one turn the wrong way. Try these steps in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
-        <translation>[Yõû prõbàbly màdé õné tûrn thé wrõng wày. Try thésé stéps în õrdér. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+        <translation>[Ît îs põssîblé thàt yõû màdé õné tûrn în thé încõrréct dîréctîõn. Try thésé stéps în séqûéncé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
-        <translation>[Lõõk àt hõw yõû hõld thé cûbé. Thé yéllõw céntré mûst bé õn tõp. Thé gréén céntré mûst fàcé yõû. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+        <translation>[Lõõk àt hõw yõû hõld thé cûbé. Thé yéllõw céntré mûst bé õn tõp. Thé gréén céntré mûst bé àt thé frõnt. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="solve.lost.step2">
         <source>Go back one turn and compare again.</source>
@@ -1656,9 +1656,9 @@ In your hands.</source>
         <translation>[Gõ bàck õné tûrn ànd cõmpàré àgàîn. ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
-        <translation>[Scàn thé cûbé àgàîn. Cubeulator sõlvés ît às ît îs nõw. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+        <translation>[Scàn thé cûbé àgàîn. Cubeulator thén càlcûlàtés à néw sõlûtîõn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="solve.lost.goBack">
         <source>Go back one turn</source>
@@ -1671,9 +1671,9 @@ In your hands.</source>
         <translation>[Scàn thé cûbé àgàîn ~~~~~ ~~~]</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Continue anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
-        <translation>[Cõntînûé ànywày ~~~~~ ~]</translation>
+        <translation>[Cõntînûé ~~~]</translation>
     </message>
     <message id="solve.a11y.menu">
         <source>Pause and options</source>

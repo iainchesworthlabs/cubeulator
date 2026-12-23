@@ -1401,24 +1401,24 @@ In your hands.</translation>
         <translation>Hold the cube like this</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
-        <translation>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</translation>
+        <translation>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube must match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
-        <translation>Your cube must match the picture.</translation>
+        <translation>Your cube must agree with the picture.</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
-        <translation>I am holding it like this</translation>
+        <translation>The cube is in this position</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Does something look wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
-        <translation>Does something look wrong? Check the colours</translation>
+        <translation>Is a colour incorrect? Examine the colours</translation>
     </message>
     <message id="solve.holdResume.title">
         <source>Continue from turn %1</source>
@@ -1426,9 +1426,9 @@ In your hands.</translation>
         <translation>Continue from turn %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
-        <translation>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</translation>
+        <translation>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</translation>
     </message>
     <message id="solve.matches">
         <source>It matches</source>
@@ -1636,19 +1636,19 @@ In your hands.</translation>
         <translation>Out of step? Rescan</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
+        <source>The cube is different from the picture</source>
         <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
-        <translation>Cube and picture do not match</translation>
+        <translation>The cube is different from the picture</translation>
     </message>
     <message id="solve.lost.body">
-        <source>You probably made one turn the wrong way. Try these steps in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
-        <translation>You probably made one turn the wrong way. Try these steps in order.</translation>
+        <translation>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
-        <translation>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</translation>
+        <translation>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</translation>
     </message>
     <message id="solve.lost.step2">
         <source>Go back one turn and compare again.</source>
@@ -1656,9 +1656,9 @@ In your hands.</translation>
         <translation>Go back one turn and compare again.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
-        <translation>Scan the cube again. Cubeulator solves it as it is now.</translation>
+        <translation>Scan the cube again. Cubeulator then calculates a new solution.</translation>
     </message>
     <message id="solve.lost.goBack">
         <source>Go back one turn</source>
@@ -1671,9 +1671,9 @@ In your hands.</translation>
         <translation>Scan the cube again</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Continue anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
-        <translation>Continue anyway</translation>
+        <translation>Continue</translation>
     </message>
     <message id="solve.a11y.menu">
         <source>Pause and options</source>

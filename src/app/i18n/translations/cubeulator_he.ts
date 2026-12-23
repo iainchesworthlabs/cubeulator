@@ -1401,22 +1401,22 @@ In your hands.</source>
         <translation>החזיקו את הקובייה כך</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
         <translation>מרכז צהוב למעלה. מרכז ירוק מולכם. שמרו על הכיוון הזה לאורך כל הפתרון.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube must match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>הקובייה שלכם אמורה להתאים לתמונה.</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
         <translation>הקובייה מוחזקת כך</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Does something look wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>משהו נראה לא נכון? בדקו את הצבעים</translation>
     </message>
@@ -1426,7 +1426,7 @@ In your hands.</source>
         <translation>ממשיכים מסיבוב %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>החזיקו את הקובייה כשהמרכז הצהוב למעלה והמרכז הירוק מולכם. היא אמורה להתאים לתמונה.</translation>
     </message>
@@ -1636,17 +1636,17 @@ In your hands.</source>
         <translation>יצאתם מהסנכרון? סריקה מחדש</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
+        <source>The cube is different from the picture</source>
         <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>הקובייה והתמונה לא מתאימות</translation>
     </message>
     <message id="solve.lost.body">
-        <source>You probably made one turn the wrong way. Try these steps in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
         <translation>כנראה שסיבוב אחד הלך לכיוון הלא נכון. נסו את אלה לפי הסדר.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>בדקו איך אתם מחזיקים אותה: מרכז צהוב למעלה, מרכז ירוק מולכם.</translation>
     </message>
@@ -1656,7 +1656,7 @@ In your hands.</source>
         <translation>חזרו סיבוב אחד אחורה והשוו שוב.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>סרקו את הקובייה שוב. Cubeulator יפתור אותה מהמצב שהיא נמצאת בו עכשיו.</translation>
     </message>
@@ -1671,7 +1671,7 @@ In your hands.</source>
         <translation>סריקת הקובייה שוב</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Continue anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
         <translation>להמשיך בכל זאת</translation>
     </message>

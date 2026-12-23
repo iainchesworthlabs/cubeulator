@@ -230,7 +230,7 @@ Lane: **solve** (proposal for the chrome). Spec: `screens/solve.md`.
 | `solve.working` | The solution is still being worked out when the screen opens. Normally hidden behind `scan.complete` | By itself > `solve.hold`, `solve.already-solved` or `solve.failed` |
 | `solve.failed` | No solution. Should not happen for a valid cube; if it does it is said plainly | **Check the colours** > `review.valid`. **Scan again** > `scan.starting`. **Home** |
 | `solve.already-solved` | The cube that was read is solved | **Scan another cube** > `scan.starting`. **Home** |
-| `solve.hold` | Before the first turn: how to hold the cube, with the cube as scanned | **I am holding it like this** > `solve.move`. **Check the colours** > `review.valid`. Back > `home.resume` |
+| `solve.hold` | Before the first turn: how to hold the cube, with the cube as scanned | **The cube is in this position** > `solve.move`. **Check the colours** > `review.valid`. Back > `home.resume` |
 | `solve.hold-resume` | The same, entered by **Carry on**: says which turn it resumes at and to check the cube matches the picture | **It matches** > `solve.move`. **It does not match** > `solve.lost`. Back > `home.resume` |
 | `solve.move` | One turn is shown. Waiting for the person to make it and advance | Advance > `solve.turning`. Previous > `solve.turning` (reversed). Menu > `solve.menu`. Back > `home.resume` |
 | `solve.move-hint` | `solve.move` for the first turn of a first-ever solve, with a line saying how to advance | As `solve.move` |
@@ -240,7 +240,7 @@ Lane: **solve** (proposal for the chrome). Spec: `screens/solve.md`.
 | `solve.auto` | Timer mode: turns advance at a set pace; a bar counts down | A tap anywhere > `solve.auto-paused`. Stage ends still stop at `solve.stage-done` |
 | `solve.auto-paused` | Timer mode, paused. Also where the app returns to after being in the background | **Carry on** > `solve.auto`. **Previous**. Menu |
 | `solve.menu` | Sheet: **Carry on**, **How to hold the cube**, **My cube does not match**, **Settings**, **Leave this solve** | Each item. Back closes the sheet |
-| `solve.lost` | The cube and the picture disagree. Says what to try, in order | **Go back one turn** > `solve.move`. **Scan the cube again** > `scan.starting` (the new scan replaces this solve). **Continue anyway** > `solve.move` |
+| `solve.lost` | The cube and the picture disagree. Says what to try, in order | **Go back one turn** > `solve.move`. **Scan the cube again** > `scan.starting` (the new scan replaces this solve). **Continue** > `solve.move` |
 
 Entered from: `scan.complete`, `review.working`, `home.resume`,
 `history.list` (an unfinished entry).

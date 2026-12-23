@@ -223,9 +223,9 @@ turn is named for a side *as held this way*, and nothing said so.
 - `solve.hold.title`; `solve.hold.body`; then `solve.hold.match` in
   `inkSecondary`. The picture is the person's own cube, so its pattern can
   be matched even by someone who cannot tell the colours apart.
-- **I am holding it like this**: giant, primary, the only large target.
+- **The cube is in this position**: giant, primary, the only large target.
   To `solve.move` (or `solve.move-hint` the first time, or `solve.auto`).
-- **Does something look wrong? Check the colours**: ghost. To `review.valid`.
+- **Is a colour incorrect? Examine the colours**: ghost. To `review.valid`.
 - Back: to Home; the solve is kept (`home.resume`).
 
 ### `solve.hold-resume`
@@ -347,7 +347,7 @@ The cube and the picture disagree. A sheet: `solve.lost.title`,
 - **Scan the cube again** (primary): to the scan. The new scan replaces
   this solve; the solver starts from wherever the cube now is. This is
   the way out that always works.
-- **Continue anyway** (ghost): closes the sheet.
+- **Continue** (ghost): closes the sheet.
 
 ## Interruptions
 

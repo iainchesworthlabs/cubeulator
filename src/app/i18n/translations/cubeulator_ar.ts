@@ -1421,22 +1421,22 @@ In your hands.</source>
         <translation>أمسك المكعب هكذا</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
         <translation>المركز الأصفر في الأعلى. المركز الأخضر في مواجهتك. أبقِه بهذا الوضع طوال الحل.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube must match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>يجب أن يطابق مكعبك الصورة.</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
         <translation>أنا أمسكه هكذا</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Does something look wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>هل يبدو شيء خاطئًا؟ تحقق من الألوان</translation>
     </message>
@@ -1446,7 +1446,7 @@ In your hands.</source>
         <translation>المتابعة من الدورة %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>أمسك المكعب بحيث يكون المركز الأصفر في الأعلى والمركز الأخضر في مواجهتك. يجب أن يطابق الصورة.</translation>
     </message>
@@ -1656,17 +1656,17 @@ In your hands.</source>
         <translation>فقدت التزامن؟ مسح مرة أخرى</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
+        <source>The cube is different from the picture</source>
         <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>المكعب والصورة لا يتطابقان</translation>
     </message>
     <message id="solve.lost.body">
-        <source>You probably made one turn the wrong way. Try these steps in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
         <translation>ربما اتجهت إحدى الدورات في الاتجاه الخاطئ. جرّب ما يلي بالترتيب.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>تحقق من طريقة إمساكه: المركز الأصفر في الأعلى والمركز الأخضر في مواجهتك.</translation>
     </message>
@@ -1676,7 +1676,7 @@ In your hands.</source>
         <translation>ارجع دورة واحدة وقارن مرة أخرى.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>امسح المكعب مرة أخرى. سيحلّه Cubeulator من وضعه الحالي.</translation>
     </message>
@@ -1691,7 +1691,7 @@ In your hands.</source>
         <translation>مسح المكعب مرة أخرى</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Continue anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
         <translation>المتابعة على أي حال</translation>
     </message>

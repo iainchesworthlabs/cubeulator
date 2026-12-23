@@ -1396,22 +1396,22 @@ In your hands.</source>
         <translation>このようにキューブを持ってください</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
         <translation>黄色の中心を上に、緑の中心を自分に向けます。解いている間ずっと、この向きを保ってください。</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube must match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>キューブが図と同じになっているか確認してください。</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
         <translation>この向きで持っています</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Does something look wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>おかしいですか？色を確認</translation>
     </message>
@@ -1421,7 +1421,7 @@ In your hands.</source>
         <translation>%1回転目から続ける</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>黄色の中心を上に、緑の中心を自分に向けて持ってください。図と同じになっているはずです。</translation>
     </message>
@@ -1631,17 +1631,17 @@ In your hands.</source>
         <translation>ずれた？再スキャン</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
+        <source>The cube is different from the picture</source>
         <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>キューブと図が合っていません</translation>
     </message>
     <message id="solve.lost.body">
-        <source>You probably made one turn the wrong way. Try these steps in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
         <translation>どこかの回転が逆向きだった可能性があります。次の順に試してください。</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>持ち方を確認します。黄色の中心を上に、緑の中心を自分に向けます。</translation>
     </message>
@@ -1651,7 +1651,7 @@ In your hands.</source>
         <translation>1回転戻って、もう一度見比べます。</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>キューブをもう一度スキャンします。Cubeulatorは、今の状態から解き直します。</translation>
     </message>
@@ -1666,7 +1666,7 @@ In your hands.</source>
         <translation>キューブをもう一度スキャン</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Continue anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
         <translation>そのまま続ける</translation>
     </message>

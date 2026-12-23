@@ -402,7 +402,7 @@ TEST_CASE("carrying on asks whether the cube still matches, and says what to try
         // that is the question again.
         carry_on();
         app.click("hold.differs");
-        CHECK(app.find_text("Cube and picture do not match") != nullptr);
+        CHECK(app.find_text("The cube is different from the picture") != nullptr);
         CHECK(app.find("hold.cube") != nullptr);
         CHECK(app.find("hold.matches") == nullptr);
         // Enter does not choose for them.

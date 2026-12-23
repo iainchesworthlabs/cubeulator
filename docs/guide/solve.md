@@ -167,7 +167,7 @@ sides.
 
 - If they are the same, press **It matches**. The solve continues from that turn.
 - If they are different, press **It does not match**. You can then go back one
-  turn and compare again, scan the cube again, or continue anyway.
+  turn and compare again, scan the cube again, or continue.
 
 The camera is off for a solve that you continue.
 

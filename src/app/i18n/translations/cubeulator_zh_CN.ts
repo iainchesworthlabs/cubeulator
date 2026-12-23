@@ -1396,22 +1396,22 @@ In your hands.</source>
         <translation>请这样握住魔方</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
         <translation>黄色中心在上，绿色中心朝向你。整个还原过程中都保持这个方向。</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube must match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>你的魔方应当与图片一致。</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
         <translation>我已这样握好</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Does something look wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>看起来不对？检查颜色</translation>
     </message>
@@ -1421,7 +1421,7 @@ In your hands.</source>
         <translation>从第 %1 步继续</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>请让黄色中心朝上、绿色中心朝向你。魔方应当与图片一致。</translation>
     </message>
@@ -1631,17 +1631,17 @@ In your hands.</source>
         <translation>对不上？重新扫描</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
+        <source>The cube is different from the picture</source>
         <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>魔方与图片不一致</translation>
     </message>
     <message id="solve.lost.body">
-        <source>You probably made one turn the wrong way. Try these steps in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
         <translation>可能有一步转错了方向。请按顺序尝试以下办法。</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>检查握持方式：黄色中心在上，绿色中心朝向你。</translation>
     </message>
@@ -1651,7 +1651,7 @@ In your hands.</source>
         <translation>退回一步，再次对照。</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>重新扫描魔方。Cubeulator 会从它现在的状态重新计算还原步骤。</translation>
     </message>
@@ -1666,7 +1666,7 @@ In your hands.</source>
         <translation>重新扫描魔方</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Continue anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
         <translation>仍然继续</translation>
     </message>

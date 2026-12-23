@@ -1401,22 +1401,22 @@ In your hands.</source>
         <translation>האַלט די קוביע אַזױ</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
         <translation>געלער צענטער אױבן. גרינער צענטער פֿאַר אײַך. האַלט זי אַזױ אַרום די גאַנצע לײזונג.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube must match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>אײַער קוביע דאַרף זײַן װי דאָס בילד.</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
         <translation>איך האַלט זי אַזױ</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Does something look wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>עפּעס זעט אױס פֿאַלש? קוקט איבער די פֿאַרבן</translation>
     </message>
@@ -1426,7 +1426,7 @@ In your hands.</source>
         <translation>גײט װײַטער פֿון דרײ %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>האַלט די קוביע מיטן געלן צענטער אױבן און מיטן גרינעם צענטער פֿאַר אײַך. זי דאַרף זײַן װי דאָס בילד.</translation>
     </message>
@@ -1636,17 +1636,17 @@ In your hands.</source>
         <translation>פֿון טאַקט אַרױס? סקאַנירט נאָך אַ מאָל</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
+        <source>The cube is different from the picture</source>
         <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>די קוביע און דאָס בילד פּאַסן נישט</translation>
     </message>
     <message id="solve.lost.body">
-        <source>You probably made one turn the wrong way. Try these steps in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
         <translation>מסתּמא איז אַ דרײ געגאַנגען אין דער פֿאַלשער ריכטונג. פּרובירט די דאָזיקע אין סדר.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>קוקט װי אַזױ איר האַלט זי: געלער צענטער אױבן, גרינער צענטער פֿאַר אײַך.</translation>
     </message>
@@ -1656,7 +1656,7 @@ In your hands.</source>
         <translation>גײט אַ דרײ צוריק און פֿאַרגלײַכט נאָך אַ מאָל.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>סקאַנירט די קוביע נאָך אַ מאָל. Cubeulator לײזט זי אױף פֿון װוּ זי געפֿינט זיך איצט.</translation>
     </message>
@@ -1671,7 +1671,7 @@ In your hands.</source>
         <translation>סקאַנירט די קוביע נאָך אַ מאָל</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Continue anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
         <translation>װײַטער טראָץ דעם</translation>
     </message>

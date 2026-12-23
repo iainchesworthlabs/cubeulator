@@ -1401,22 +1401,22 @@ Entre vos mains.</translation>
         <translation>Tenez le cube comme ceci</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
         <translation>Centre jaune en haut. Centre vert face à vous. Gardez-le dans ce sens pendant toute la résolution.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube must match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>Votre cube doit ressembler à l’image.</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
         <translation>Je le tiens comme ça</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Does something look wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>Quelque chose cloche ? Vérifier les couleurs</translation>
     </message>
@@ -1426,7 +1426,7 @@ Entre vos mains.</translation>
         <translation>Reprendre à la rotation %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>Tenez le cube avec le centre jaune en haut et le centre vert face à vous. Il doit ressembler à l’image.</translation>
     </message>
@@ -1636,17 +1636,17 @@ Entre vos mains.</translation>
         <translation>Décalé ? Scanner à nouveau</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
+        <source>The cube is different from the picture</source>
         <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>Le cube et l’image ne correspondent pas</translation>
     </message>
     <message id="solve.lost.body">
-        <source>You probably made one turn the wrong way. Try these steps in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
         <translation>Une rotation est probablement partie dans le mauvais sens. Essayez ceci dans l’ordre.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>Vérifiez comment vous le tenez : centre jaune en haut, centre vert face à vous.</translation>
     </message>
@@ -1656,7 +1656,7 @@ Entre vos mains.</translation>
         <translation>Revenez d’une rotation en arrière et comparez à nouveau.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>Scannez à nouveau le cube. Cubeulator le résout à partir de son état actuel.</translation>
     </message>
@@ -1671,7 +1671,7 @@ Entre vos mains.</translation>
         <translation>Scanner à nouveau le cube</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Continue anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
         <translation>Continuer quand même</translation>
     </message>
