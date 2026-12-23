@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Status in 0.2.0-beta.4:** Partly built, as `SettingsScreen.qml`: the camera
 > (a choice, with **Look again**, on desktop and in the browser; the permission
-> state and **Allow camera** on phones), the solve method, the theme (the
+> state and **Let the app use the camera** on phones), the solve method, the theme (the
 > device's, light, dark), the language (the device's, then the nine, applied at
 > once and kept), **Keep a history of solves** and **Clear history** (which asks
 > first), and the **About Cubeulator** row on desktop and in the browser (it
@@ -57,7 +57,7 @@ seen changing.
 | | Motion | choice | Same as this device, Reduced, Full | `settings.motion`, `settings.motion.system`, `settings.motion.reduced`, `settings.motion.full` | `settings.motion` |
 | Solving | Move to the next turn | choice | When I tap, On a timer | `settings.section.solving`, `settings.advance`, `settings.advance.tap`, `settings.advance.timer` | `settings.advance` |
 | | Pace (only when on a timer) | choice | Steady (4 s); Slow (6 s), Quick (2.5 s) | `settings.pace`, `settings.pace.slow`, `settings.pace.steady`, `settings.pace.quick` | `settings.pace` |
-| | Explain each stage | switch, with a note | On | `settings.explain`, `settings.explain.note` | `settings.explain` |
+| | Show the function of each stage | switch, with a note | On | `settings.explain`, `settings.explain.note` | `settings.explain` |
 | | Show cube notation | switch, with a note | Off | `settings.notation`, `settings.notation.note` | `settings.notation` |
 | | Sound | switch | On. Not shown until the sounds exist (`../platforms.md`) | `settings.sound` | `settings.sound` |
 | | Vibration | switch | On. Phones only | `settings.haptics` | `settings.haptics` |
@@ -140,7 +140,7 @@ Android, iOS, macOS: access is allowed. A positive notice,
 ### `settings.camera-refused`
 
 Android, iOS, macOS: access is refused or has not been asked for. A
-caution notice, `settings.camera.refused`, with **Allow camera**
+caution notice, `settings.camera.refused`, with **Let the app use the camera**
 (`permission.allow`), which goes to `permission.ask`.
 
 ### `settings.camera-unsupported`

@@ -22,7 +22,7 @@ Column {
     // pile on a first.
     property bool choosable: true
     // Whether the cube is one that is reduced to a 3x3 first, so that the methods
-    // are for the 3x3 it becomes ("Finish with").
+    // are for the 3x3 it becomes ("Method for the last stages").
     property bool core: false
     // The most the three labels grow with the device's text size.
     property real maxTextScale: Theme.maxTextScale

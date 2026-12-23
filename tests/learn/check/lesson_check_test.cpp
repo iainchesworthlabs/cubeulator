@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Check my cube without its screen: what a finding says of a cube, or of every
+// Cube check without its screen: what a finding says of a cube, or of every
 // cube a scan's six sides could be (check_finding.hpp), and the controller that
 // watches the lessons' camera (LessonCheck). The frames are drawn and handed to
 // the scanner; no camera is opened.

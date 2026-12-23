@@ -56,7 +56,7 @@ because this is the one screen a person may not be able to read.
 
 First launch, before Home has ever been shown.
 
-- **Get started**: records that the screen has been seen, then to
+- **Start**: records that the screen has been seen, then to
   `home.default` (or whichever Home state applies). It is never shown
   again by itself.
 - **Language**: opens `settings.language`. Choosing a language applies it

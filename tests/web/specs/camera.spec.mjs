@@ -21,19 +21,19 @@ test.describe('a camera that cannot be started', () => {
 
       // The scan reports it, in words and as state; it does not sit on a
       // spinner and it does not take the page down.
-      await expect.poll(async () => (await app.texts()).includes('Camera unavailable'),
+      await expect.poll(async () => (await app.texts()).includes('Camera not available'),
         { message: 'a message for the person' }).toBe(true);
       const scan = await app.singleton('DirectScan');
       expect(scan.running).toBe(false);
       expect(scan.starting).toBe(false);
       expect(scan.cameraError).not.toBe('');
 
-      // The way on is on the screen: "Start over" is for a scan with sides in
+      // The way on is on the screen: "Start again" is for a scan with sides in
       // it and gives way to Try again, which asks for the camera as the scan
       // did on entry. Cancel is still there.
       await app.waitFor('scan.retry');
       expect(await app.texts()).toContain('Try again');
-      expect(await app.texts()).not.toContain('Start over');
+      expect(await app.texts()).not.toContain('Start again');
       expect(await app.texts()).toContain('Cancel');
 
       // Asked while the camera is still refused: the same screen again, the
@@ -44,7 +44,7 @@ test.describe('a camera that cannot be started', () => {
         { message: 'Try again asks the browser for the camera' }).toBeGreaterThan(asked);
       await app.waitFor('scan.retry');
       expect((await app.singleton('DirectScan')).cameraError).not.toBe('');
-      expect(await app.texts()).toContain('Camera unavailable');
+      expect(await app.texts()).toContain('Camera not available');
 
       // The camera comes back (the permission is granted, the other program
       // lets go) and Try again gets it, on the screen it is on.
@@ -54,8 +54,8 @@ test.describe('a camera that cannot be started', () => {
       expect((await app.singleton('DirectScan')).cameraError).toBe('');
       expect(await app.screen()).toBe('scan');
       expect(await app.find('scan.retry')).toBeNull();
-      expect(await app.texts()).not.toContain('Camera unavailable');
-      expect(await app.texts()).toContain('Start over');
+      expect(await app.texts()).not.toContain('Camera not available');
+      expect(await app.texts()).toContain('Start again');
       expect(await app.page.evaluate(() => window.__fakeCamera.live())).toBe(true);
     });
   }
@@ -64,7 +64,7 @@ test.describe('a camera that cannot be started', () => {
     await app.page.evaluate(() => window.__fakeCamera.deny('NotAllowedError'));
     await app.click('launch.startScan');
     await app.waitForScreen('scan');
-    await expect.poll(async () => (await app.texts()).includes('Camera unavailable')).toBe(true);
+    await expect.poll(async () => (await app.texts()).includes('Camera not available')).toBe(true);
 
     await app.clickText('Cancel');
     await app.waitForScreen('launch');

@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// The turning in "Meet your cube", on the cube on the screen: one turn is asked
+// The turning in "Look at your cube", on the cube on the screen: one turn is asked
 // for at a time, in words, with an arrow on the cube and its button in red.
 //
 // A different turn is said to be different, and has to be taken back (Undo, or

@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// The camera in Practise this and Coming back: its picture with a dot on each
+// The camera in Practice and Coming back: its picture with a dot on each
 // sticker it has found. While it reads the cube the dots go green as a side
 // counts; while it follows turns, the frame says whether it sees the cube as it
 // should be, and it flashes when it sees a turn made.

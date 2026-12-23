@@ -15,7 +15,7 @@ licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https:/
 | Icon | One 1024 px icon from `docs/design/identity/icon.svg`, now a red top with a blue and a green side (it had two white sides). `packaging/make_platform_icons.py --ios-assets` makes the catalogue |
 | Privacy manifest | `packaging/ios/PrivacyInfo.xcprivacy`, in the bundle root; `verify_ipa.sh` checks it is there. **Not yet seen by Apple**: the first upload after this change tells whether a reason code is missing |
 | Local network text | `NSLocalNetworkUsageDescription`, from `permission.system.network` in `docs/design/strings.json`, in all nine languages. Only the Developer screen's profiler uses the network; `verify_ipa.sh` checks that the text and the profiler are both there ([Profiling](profiling.md#on-an-iphone-or-ipad)) |
-| Listing text | Below. It now names Learn (Teaching Mode), which ships in 1.0.0 (decided 2026-12-10). **Not yet checked against the official ASD-STE100 dictionary**: the owner holds that copy (see the note under the description) |
+| Listing text | Below. It now names Learn (Teaching Mode), which ships in 1.0.0 (decided 2026-12-10). Checked against the ASD-STE100 dictionary, issue 9 (see the note under the description) |
 | Screenshots | Seven each for the 6.3-inch iPhone, the 6.9-inch iPhone and the iPad, in `docs/store/screenshots/`, retaken on 2026-12-16 with two for Learn (see [Screenshots](#screenshots)) |
 | Header and search images | `docs/store/creative/` (see [Header and search images](#header-and-search-images)) |
 | App Store Connect record | Made by the account holder (the *Apps*, **New App** step in [iPhone build: signing and releasing](ios-signing.md)) |
@@ -35,12 +35,12 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 | --- | --- |
 | **Name** (10) | Cubeulator |
 | **Subtitle** (27) | Scan. Solve. In your hands. |
-| **Promotional text** (163) | Show your cube to the camera. Follow the instructions, one turn at a time. Or learn to solve the cube yourself, with short lessons. The app is free and has no ads. |
+| **Promotional text** (166) | Show your cube to the camera. Then do one turn at a time until it is solved. You can also learn to solve the cube, with short lessons. The app is free and has no ads. |
 | **Keywords** (99) | cube,puzzle,solver,solve,3x3,2x2,4x4,5x5,scan,camera,speedcube,beginner,CFOP,learn,lessons,tutorial |
 | **Primary category** | Utilities (the build's `LSApplicationCategoryType` is already `public.app-category.utilities`) |
 | **Secondary category** | Education |
 | **Price** | Free, no in-app purchases |
-| **Copyright** | 2026 Iain Chesworth Labs |
+| **Copyright** | 2026 Iain Chesworth |
 | **Support URL** | `https://iainchesworthlabs.com/cubeulator/support/` |
 | **Marketing URL** | `https://iainchesworthlabs.com/cubeulator/` |
 | **Privacy policy URL** | `https://iainchesworthlabs.com/cubeulator/privacy/` |
@@ -50,62 +50,62 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 ### Description
 
 ```text
-Cubeulator solves your 3×3 cube puzzle. It shows you each turn, one at a time. It also teaches you to solve the cube yourself.
+Cubeulator solves your 3×3 cube puzzle. It shows you each turn, one at a time. You can also learn to solve the cube without the app.
 
-Show the 6 sides of your cube to the camera. Cubeulator reads the colours and makes sure that the cube can exist. Then it calculates the solution.
+Show the 6 sides of your cube to the camera. Cubeulator reads the colours and makes sure that they are correct. Then it calculates the solution.
 
 A 3D cube on the screen shows the layer to turn. A short instruction tells you the direction. When the camera sees your turn, the app goes to the next turn.
 
 SCAN YOUR CUBE
-• Show the 6 sides in any order and in any orientation.
+• Show the 6 sides in all sequences and in all directions.
 • Hold the cube on a corner to show 2 or 3 sides at the same time.
-• If the camera reads a sticker incorrectly, open “Check the colours”. Then paint the sticker with the correct colour.
+• If the camera reads a sticker incorrectly, open “Examine the colours”. Then select the correct colour and tap the sticker.
 
 3 METHODS
-• Beginner: you solve the cube layer by layer, in stages that you can learn. It takes about 100 turns.
-• Intermediate: this is the method of fast solvers. It takes about 50 turns.
-• Advanced: this method uses the fewest turns, about 20.
-• You can change the method at any time. The new solution starts from the position of your cube at that time.
+• Beginner: you solve one layer after the other, in stages that you can learn. The solution has approximately 100 turns.
+• Intermediate: this is the method of fast solvers. The solution has approximately 50 turns.
+• Advanced: this method uses the smallest number of turns, approximately 20.
+• You can change the method during the solve. The new solution starts from the position of your cube at that time.
 
-FOLLOW THE SOLUTION
-• Each stage tells you its purpose in simple words.
-• The 3D cube turns to agree with the way that you hold your cube.
-• If you turn the wrong side, the app tells you which side.
-• After you finish, you can review the full solution, one turn at a time.
+DO THE SOLUTION
+• The app tells you the function of each stage in easy words.
+• The 3D cube turns to agree with the position of your cube.
+• If you turn the incorrect side, the app tells you which side.
+• After the solve is complete, you can look at the full solution again, one turn at a time.
 
-LEARN TO SOLVE IT YOURSELF
-Learn is a mode that teaches you to solve the cube from memory. It is for people of about 8 years and older.
-• Short lessons with large pictures teach one skill at a time. They start with the white cross and end with the last layer.
+LEARN TO SOLVE THE CUBE
+In Learn, you learn to solve the cube from memory. It is for persons with an age of 8 years or more.
+• Short lessons with large pictures show one skill at a time. The first skill is the white cross. The last skill is the top layer.
 • There is one course for the 3×3 cube and one for the 2×2 cube.
-• Try each skill with your own cube. Then tap “Check my cube”. The camera looks at your cube and tells you if the skill is done.
-• If you need help, tap “Help”. It gives you a hint, then the idea, then the exact turns.
-• Practice drills and memory tricks help you to remember each skill.
-• The app can read a lesson aloud.
-• Many people can learn on one iPad. Each person has a picture and keeps their own place. There are no accounts.
-• Learn is in English for now. The other screens are in 9 languages.
+• Try each skill with your cube. Then tap “Cube check”. The camera looks at your cube and tells you if the skill is done.
+• If a skill is not easy, tap “Help”. It shows you the piece, then the procedure, then the correct turns.
+• Practice drills and memory tricks help you to learn each skill.
+• The app can read a lesson to you.
+• Many persons can learn on one iPad. Each person has a picture, and the app keeps the lessons of each person. There are no accounts.
+• At this time, Learn is only in English. The other screens are in 9 languages.
 
 OTHER SIZES
-Cubeulator also solves 2×2, 4×4 and 5×5 cubes. You can scan them, paste a scramble from a timer or a puzzle website, or paint the colours.
+Cubeulator also solves 2×2, 4×4 and 5×5 cubes. You can scan them, enter the colours, or paste a scramble from a timer or a puzzle website.
 
 DEVICES AND DISPLAY
 • For iPhone and iPad.
-• 9 languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish. The lessons of Learn are in English for now.
-• Light and dark appearance, and 3 styles for the 3D cube.
+• 9 languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish. At this time, the lessons of Learn are only in English.
+• Light and dark themes, and 3 styles for the 3D cube.
 • The colours also have marks. You can identify them without colour vision.
 • The app obeys the Reduce Motion setting of your device.
 
 PRIVACY
 • The app reads the camera picture on your device. It does not save the picture or send it.
-• No account, no ads, no tracking and no analytics.
+• There are no accounts, no ads and no analytics. The app does not monitor you.
 • The app is free and open source. The licence notices are in the app. The source code is at github.com/iainchesworthlabs/cubeulator.
 
-Cubeulator is an independent project. It is not affiliated with the owner of any cube trade mark, and no such owner endorses it.
+Cubeulator has no relation to the owners of cube trade marks. These owners did not give approval for the app.
 ```
 
 The promotional text, the description, the release notes and the review notes are in Simplified Technical English,
 by the rules in [Writing the site pages](site-style.md). The subtitle is the app's own tagline and stays as it is.
 
-**The words follow STE, but the dictionary has not checked them.** The promotional text, the description, the release notes and the review notes follow the rules in [Writing the site pages](site-style.md). That page says that the official ASD-STE100 specification and dictionary are not in the repository. A licensed copy or a checker is needed to confirm each word, and the owner supplies it. Until then, a word that the dictionary does not allow can still be in the text.
+**The words are checked against the dictionary of ASD-STE100, issue 9 (2025-01-15).** The dictionary is ASD's copyright and is not in the repository. Words such as "scan", "solve", "scramble" and "sticker" are not in it as approved words. They stay as technical nouns and technical verbs of this subject. When you change this text, check the new words against the dictionary.
 
 Before pasting, check three things against the build that is being submitted: the Reduce Motion line (the app follows
 the device's request "where Qt can read it"), and the languages line (8 of the 9 are machine-assisted translations), and the lines about Learn: Learn is in English only (its strings have no translation yet; `python tools/i18n/strings_to_ts.py --status` shows the count), and the line about read aloud is true only where the device has a system voice.
@@ -118,11 +118,11 @@ been tried with VoiceOver (see [Accessibility](accessibility.md)). Add the claim
 This is the first release on the App Store.
 
 • The app has a new icon.
-• Learn is new. It teaches you to solve the 3×3 cube and the 2×2 cube, one short lesson at a time.
+• Learn is new. You learn to solve the 3×3 cube and the 2×2 cube, one short lesson at a time.
 • You can use the full app with a keyboard and a screen reader.
 • The app obeys the Reduce Motion setting of your device.
 • All the words on the scan and solve screens are in your language.
-• When you permit the camera, the app goes directly to the scan.
+• When you let the app use the camera, it goes directly to the scan.
 ```
 
 ### Review notes (App Review Information)
@@ -130,29 +130,29 @@ This is the first release on the App Store.
 ```text
 Cubeulator has no account and no sign-in. Thus there is no demo account.
 
-The scan screen uses the camera to read the colours of a 3x3 puzzle cube. The solve screen uses the camera to follow your turns. The app analyses each picture in memory. It does not save the pictures or send them. The app does not use the internet, and it sends nothing to us.
+The scan screen uses the camera to read the colours of a 3x3 puzzle cube. The solve screen uses the camera to see your turns. The app examines each picture in memory. It does not save the pictures or send them. The app does not use the internet, and it sends no data to us.
 
 If you do not have a cube, you can see the solve screen as follows:
-1. On the start screen, tap “Another size of cube”.
+1. On the start screen, tap “Different size of cube”.
 2. Tap 3x3.
 3. Type a scramble, for example: R U R' U' F2 D
 4. Tap “Solve it”.
 The solve screen then shows the 3D cube and the moves.
 
-Learn is a mode that teaches the solution. To see it, tap “Learn to solve it” on the start screen. It needs no account. In a lesson, tap “I've done it” to go on without the camera.
+Learn is a mode with lessons for the solution. To see it, tap “Learn to solve it” on the start screen. No account is necessary. In a lesson, tap “It is done” to continue without the camera.
 
-The source code is public under the GPL: https://github.com/iainchesworthlabs/cubeulator
+The source code is public, with the GPL licence: https://github.com/iainchesworthlabs/cubeulator
 To see the licence and the third-party notices in the app, tap Settings, About, Licences.
 
 DEVELOPER TOOL AND LOCAL NETWORK
-The app includes Tracy, an open-source profiler. It measures how fast the app runs. It is off by default, and most people never see it. While it is off, the app opens no network port and sends nothing.
+The app includes Tracy, an open-source profiler for developers. It measures the speed of the app. It is off by default. When it is off, the app opens no network port and sends no data.
 
 To see it:
 1. On the start screen, tap Settings, then About Cubeulator.
-2. Tap the version number 5 times. A Developer row then appears.
+2. Tap the version number 5 times. The app then shows a Developer row.
 3. Tap Developer. Then turn on “Profile with Tracy”.
 
-The screen then shows an address on the local network. The Tracy program on a computer on the same network can connect to that address. The app sends it times, the names of tasks and details of the device. It sends no pictures. This is the only reason that iOS asks for access to the local network. The app works the same if you do not allow it. When you turn the switch off, the profiler stops when you close the app.
+The screen then shows an address on the local network. The Tracy program on a computer on the same network can connect to that address. The app sends it times, the names of tasks and data about the device. It does not send pictures. Only this tool uses the local network, and iOS asks for access when you turn it on. This access is not necessary to use the app. After you turn the switch off, the profiler stops when you close the app.
 ```
 
 ### App Privacy ("nutrition label")
@@ -173,7 +173,7 @@ to us or to a partner. If the app ever sends a measurement to a server, this ans
 | Question | Answer |
 | --- | --- |
 | Encryption | The build says `ITSAppUsesNonExemptEncryption` is `false` (it uses none beyond the system's), so the question is not asked |
-| Content rights | The app contains no third-party content. The fonts and icons are open-licensed and listed in Licences |
+| Content rights | Yes, the app contains third-party content: the open-licensed fonts and icons listed in Licences. The owner has the necessary rights to it |
 | Advertising identifier | No |
 | Sign-in required | No |
 | Government or health apps, news, kids category | No |
@@ -195,8 +195,8 @@ images). A set for the 6.9-inch iPhone is optional.
 
 The shots and their captions are the table in [Identity](design/identity/README.md#store-screenshots)
 (captions are `store.caption.*` in `docs/design/strings.json`). They come from the screenshot tour, with a drawn cube
-as the camera picture: **no camera frame of a real room or a person is ever used.** There are **seven** shots, numbered 1 to 4 and 6 to 8. The caption "Colours you can tell apart" (number 5) is about the marks on the cube colours in the dark theme, and the
-tour's dark picture does not show them, so it is left out until the tour does. Shots 7 and 8 are Learn's path and one lesson, with the captions "Learn to solve it yourself" and "Short lessons with pictures" (`store.caption.7` and `store.caption.8`). The solved picture (shot 6 in the file
+as the camera picture: **no camera frame of a real room or a person is ever used.** There are **seven** shots, numbered 1 to 4 and 6 to 8. The caption "Colours that you can identify" (number 5) is about the marks on the cube colours in the dark theme, and the
+tour's dark picture does not show them, so it is left out until the tour does. Shots 7 and 8 are Learn's path and one lesson, with the captions "Learn to solve the cube" and "Short lessons with pictures" (`store.caption.7` and `store.caption.8`). The solved picture (shot 6 in the file
 name) carries the caption "Solved", the same word as its own heading. The camera picture in shots 2 and 3 is the
 tour's drawn stand-in room, a grey wall with coloured rectangles. Regenerate them with
 `tools/store/make_screenshots.py` (the script's own header says how). Look at every picture before uploading: the
@@ -254,4 +254,4 @@ read on 2026-12-10.
 - **A statement that is not true on the phone.** Every claim in the description is one the guide makes; the ones
   to check on the device are in the note under the description.
 - **The first launch with no camera permission.** The app shows *Camera access is off* and offers Settings; a
-  reviewer who taps *Don't Allow* can still reach the typed route through *Another size of cube*.
+  reviewer who taps *Don't Allow* can still reach the typed route through *Different size of cube*.

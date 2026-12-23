@@ -71,8 +71,8 @@ test.describe('scan, solve, finish', () => {
     }
     expect(new Set(faces.map((face) => face[0])).size).toBe(6);
 
-    // The last press is Finish, and the cube is solved: every side one colour.
-    expect((await app.find('solve.next')).text).toBe('Finish');
+    // The last press is Complete, and the cube is solved: every side one colour.
+    expect((await app.find('solve.next')).text).toBe('Complete');
     await app.click('solve.next');
     await app.waitForScreen('complete');
     // The screen's words are drawn a moment after the screen is the one on show.
@@ -104,7 +104,7 @@ test.describe('scan, solve, finish', () => {
       .toBe(1);
     await app.showRoom();
 
-    await app.clickText('Start over');
+    await app.clickText('Start again');
     await expect.poll(async () => (await app.singleton('DirectScan')).sidesRead).toBe(0);
     expect(await app.screen()).toBe('scan');
   });
@@ -113,7 +113,7 @@ test.describe('scan, solve, finish', () => {
     await scanTheCube(app);
     await app.waitForScreen('solve', 120_000);
 
-    await app.clickText('Out of step? Rescan');
+    await app.clickText('Is it different? Scan again');
     await app.waitForScreen('scan');
     await expect.poll(async () => (await app.singleton('DirectScan')).sidesRead).toBe(0);
   });

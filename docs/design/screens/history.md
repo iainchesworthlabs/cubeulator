@@ -153,8 +153,8 @@ Dialog: `history.delete.title`.
 
 ### `history.confirm-clear`
 
-Dialog: `history.clear.title`, `history.clear.body` ("4 solves will be
-deleted from this device.").
+Dialog: `history.clear.title`, `history.clear.body` ("This deletes 4
+solves from this device.").
 
 - **Keep them**: the safe choice.
 - **Clear**: to `history.empty`. An unfinished solve goes too, and with

@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// Practise this (docs/design/screens/drill.md): about a minute on one skill, on
+// Practice (docs/design/screens/drill.md): about a minute on one skill, on
 // the cube on screen or on a real one. It fills the lesson under the top bar
 // while AppState.lessonPanel is "drill"; it can be left at any moment, with
 // AppState.closeLessonPanel, and nothing is lost.

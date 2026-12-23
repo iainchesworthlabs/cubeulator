@@ -118,7 +118,7 @@ TEST_CASE("History opens from Home, says so when nothing is kept, and goes back"
         CHECK(app.find_text("History") != nullptr);
         // history.empty: the words, the way on, and nothing to clear.
         CHECK(app.find("history.empty") != nullptr);
-        CHECK(app.find_text("No solves yet") != nullptr);
+        CHECK(app.find_text("There are no solves") != nullptr);
         CHECK(app.find("history.list") == nullptr);
         CHECK(app.find("history.off") == nullptr);
         CHECK(app.find("history.clear") == nullptr);
@@ -230,7 +230,7 @@ TEST_CASE("solves are listed newest first, and deleted or cleared only after ask
         app.click("history.clear");
         CHECK(app.find("history.clearDialog") != nullptr);
         CHECK(app.find_text("Clear all history?") != nullptr);
-        CHECK(app.find_text("1 solve will be deleted from this device.") != nullptr);
+        CHECK(app.find_text("This deletes 1 solve from this device.") != nullptr);
         app.click("history.clearDialog.keep");
         CHECK(app.find("history.clearDialog") == nullptr);
         CHECK(history.count() == 1);
@@ -420,7 +420,7 @@ TEST_CASE("Settings can switch history off and clear it, and History says so",
         app.pump(80);
         app.click("settings.clearHistory");
         CHECK(app.find("settings.clearDialog") != nullptr);
-        CHECK(app.find_text("1 solve will be deleted from this device.") != nullptr);
+        CHECK(app.find_text("This deletes 1 solve from this device.") != nullptr);
         app.click("settings.clearDialog.keep");
         CHECK(app.find("settings.clearDialog") == nullptr);
         CHECK(history.count() == 1);

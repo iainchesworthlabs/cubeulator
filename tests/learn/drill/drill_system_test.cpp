@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Practise this, and coming back, in the real app, with every control pressed in
+// Practice, and coming back, in the real app, with every control pressed in
 // both layouts (drill_reach.cpp is what the reach gate wants seen). Pictures of
 // each state are written to the run's screenshot folder.
 
@@ -59,7 +59,7 @@ App& at_lesson(Layout layout, LearnController::Lesson lesson) {
     return app;
 }
 
-// What Check my cube and Help do when a cube is not far enough along.
+// What Cube check and Help do when a cube is not far enough along.
 void open_come_back(App& app) {
     REQUIRE(QMetaObject::invokeMethod(&app.app_state(), "openLessonPanel",
                                       Q_ARG(QVariant, QVariant(QStringLiteral("comeBack")))));
@@ -89,7 +89,7 @@ void picture(App& app, Layout layout, const char* name) {
             .arg(QString::fromLatin1(cube::systest::to_string(layout)), QString::fromLatin1(name)));
 }
 
-// A press of Next (or Do it for me), and the turn landed.
+// A press of Next (or Do it automatically), and the turn landed.
 void press_next(App& app) {
     app.click("drill.next");
     app.pump(60);
@@ -124,8 +124,7 @@ void expect_no_qml_warnings() {
 
 }  // namespace
 
-TEST_CASE("Practise this on the cube on screen: try it, be shown, and again",
-          "[system][learn][drill]") {
+TEST_CASE("Practice on the cube on screen: try it, be shown, and again", "[system][learn][drill]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
         App& app = at_lesson(layout, LearnController::WhiteCorners);
@@ -174,7 +173,7 @@ TEST_CASE("Practise this on the cube on screen: try it, be shown, and again",
         CHECK(app.find("drill.cube")->property("asked").toString() == drill(app).turn());
         CHECK(app.find("learn.cube.arrow") != nullptr);
 
-        // A turn that was not asked for is said, and Do it for me turns it back.
+        // A turn that was not asked for is said, and Do it automatically turns it back.
         const QString asked = drill(app).turn();
         app.key(asked.startsWith(QStringLiteral("L")) ? Qt::Key_R : Qt::Key_L);
         REQUIRE(app.wait_for([&]() { return drill(app).offTrack(); }));
@@ -220,8 +219,7 @@ TEST_CASE("Practise this on the cube on screen: try it, be shown, and again",
     }
 }
 
-TEST_CASE("Practise this on their own cube: set it up, have a go, and again",
-          "[system][learn][drill]") {
+TEST_CASE("Practice on their own cube: set it up, have a go, and again", "[system][learn][drill]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
         App& app = at_lesson(layout, LearnController::MiddleLayer);
@@ -355,7 +353,7 @@ TEST_CASE("the Twist is practised on screen only, and Esc leaves it", "[system][
     }
 }
 
-TEST_CASE("coming back: Take me there reads the cube and walks it to the lesson",
+TEST_CASE("coming back: Show the turns reads the cube and walks it to the lesson",
           "[system][learn][drill]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
@@ -387,7 +385,7 @@ TEST_CASE("coming back: Take me there reads the cube and walks it to the lesson"
     }
 }
 
-TEST_CASE("coming back from Check my cube: the cube it read is walked from at once",
+TEST_CASE("coming back from Cube check: the cube it read is walked from at once",
           "[system][learn][drill]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {

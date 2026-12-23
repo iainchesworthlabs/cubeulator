@@ -329,7 +329,7 @@ TEST_CASE("Check, Help and Practise open over a lesson, and back closes them", "
     }
 }
 
-TEST_CASE("I've done it ticks the lesson, celebrates and offers the next", "[system][learn]") {
+TEST_CASE("It is done ticks the lesson, celebrates and offers the next", "[system][learn]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
         App& app = at_path(layout);
@@ -349,7 +349,7 @@ TEST_CASE("I've done it ticks the lesson, celebrates and offers the next", "[sys
         wait_for_lesson(app, LearnController::WhiteCross);
         CHECK(learn(app).celebrating() == -1);
 
-        // The daisy again, done now: Next lesson where I've done it was.
+        // The daisy again, done now: Next lesson where It is done was.
         app.click("lesson.back");
         wait_for_screen(app, "learn");
         wait_for_control(app, "learn.row2");
@@ -715,7 +715,7 @@ TEST_CASE("the keys turn the first lesson's cube from anywhere on it",
         app.click("lesson.next");
         wait_for_lesson(app, LearnController::Daisy);
 
-        // I've done it does as well.
+        // It is done does as well.
         set_learner(app, 0U, LearnController::Meet3);
         app.go("learn");
         wait_for_control(app, "learn.row1");

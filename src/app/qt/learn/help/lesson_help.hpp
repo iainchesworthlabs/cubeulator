@@ -31,7 +31,7 @@ namespace cube::app {
 // THE CUBE
 //
 // Help is about one cube: the learner's own, as the camera read it
-// (LessonCamera: by Help's own scan, or by Check my cube), or one on screen, set
+// (LessonCamera: by Help's own scan, or by Cube check), or one on screen, set
 // up for the lesson (cube::teach::make_drill). The learner's cube is followed as
 // the turns are made, so that the next step, and the next lesson, need no second
 // scan.
@@ -42,7 +42,7 @@ namespace cube::app {
 // a sticker measures drifts from one opening of the camera to the next
 // (docs/investigations/2026-12-10-teach-partial-check.md). So a panel keeps the
 // camera on from the scan to the last turn (canFollow), and once it has closed -
-// Check my cube closes it, and so does a visit to Settings - the turns are
+// Cube check closes it, and so does a visit to Settings - the turns are
 // counted by Next alone until the cube is read again.
 //
 // Everything QML is given is as the learner holds the cube: Step::up on top and
@@ -217,7 +217,7 @@ public:
     // alone it is a different one each time; a test names it.
     void setDrillSeed(std::uint32_t seed) noexcept { seed_ = seed; }
     // How long help goes on looking at six sides whose colours it cannot be sure
-    // of before it asks to be shown the cube again. As long as Check my cube
+    // of before it asks to be shown the cube again. As long as Cube check
     // waits (LessonCheck::Patience).
     void setPatience(std::chrono::milliseconds patience) noexcept { patience_ = patience; }
     // Forgets the learner's cube, as help does by itself when the lessons'

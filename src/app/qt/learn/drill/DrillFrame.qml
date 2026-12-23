@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// What Practise this and Coming back are both made of. It fills the lesson under
+// What Practice and Coming back are both made of. It fills the lesson under
 // the top bar; AppState.useLessonCamera runs the camera and
 // AppState.closeLessonPanel closes both.
 //

@@ -392,7 +392,7 @@ TEST_CASE("leaving with colours entered asks first, and with none does not", "[q
     screen.click("colours.back");
     CHECK(app_state().property("screen").toString() == "colours");
     CHECK(screen.get("confirmingLeave").toBool());
-    // Keep editing: nothing lost.
+    // Keep the colours: nothing lost.
     REQUIRE(QMetaObject::invokeMethod(&screen.require("colours.discard"), "kept"));
     CHECK_FALSE(screen.get("confirmingLeave").toBool());
     CHECK(entry().touched());

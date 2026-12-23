@@ -24,7 +24,7 @@ Entered from: **About > Privacy**.
 
 ## The promise, and what keeps it true
 
-The permission screen says "No picture is saved, uploaded or shared."
+The permission screen says "The app does not save, upload or share pictures."
 The recovery plan's R4 wanted every failed scan recorded automatically,
 which would have made that false.
 
