@@ -31,7 +31,7 @@ Notes for whoever does step 2:
 * The tour runs at 900x640 (wide) and 390x844 (narrow), light and dark. The
   guide's Settings pictures were taken with the window made about twice as
   tall for that one shot (a scratch edit in tour_test.cpp, like the other two:
-  `app.resize` to 900x1280 wide or 390x1800 narrow and `app.settle()` before
+  `app.resize` to 900x1400 wide or 390x1800 narrow and `app.settle()` before
   `tour.shoot("settings")`, then `app.resize(variant.size)` after it), and
   both are then cropped (CROP_HEIGHT below).
 * A scratch run for the pictures also renames the fake camera in
@@ -93,8 +93,8 @@ USED = [
 # a picture. Both heights move when a row is added to Settings: find them by
 # looking for the first blank rows under the last button to keep.
 CROP_HEIGHT = {
-    ("settings", "wide"): 1197,
-    ("settings", "narrow"): 1680,
+    ("settings", "wide"): 1251,
+    ("settings", "narrow"): 1762,
 }
 
 
