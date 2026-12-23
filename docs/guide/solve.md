@@ -159,14 +159,14 @@ returns to the start screen and does not ask you first.
 
 To continue later, look at the start screen. It shows an **Unfinished solve**
 card with the turn that you reached, for example *Turn 24 of 62*. Press
-**Carry on**. You can also open [History](history.md) and select the solve.
+**Continue**. You can also open [History](history.md) and select the solve.
 
 Cubeulator first shows how to hold the cube, and a picture of the cube at that
 turn. Compare your cube with the picture. Drag the picture to see the other
 sides.
 
-- If they are the same, press **It matches**. The solve continues from that turn.
-- If they are different, press **It does not match**. You can then go back one
+- If they are the same, press **It is the same**. The solve continues from that turn.
+- If they are different, press **It is different**. You can then go back one
   turn and compare again, scan the cube again, or continue.
 
 The camera is off for a solve that you continue.
