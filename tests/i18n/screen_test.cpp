@@ -1788,6 +1788,9 @@ TEST_CASE("About names the app, its version and its publisher; Licences lists wh
               version);
         CHECK(about.item_named(QStringLiteral("about.author"))->property("text").toString() ==
               qtTrId("about.author").arg(t::controllers().about.publisher()));
+        // The GPL's notices: the licence, and that there is no warranty.
+        CHECK(shown.contains(qtTrId("about.licence.binary")));
+        CHECK(shown.contains(qtTrId("about.warranty")));
         CHECK(shown.contains(qtTrId("about.licences")));
         CHECK(shown.contains(qtTrId("about.source")));
         // The address is shown whole, so that it can be read and typed.

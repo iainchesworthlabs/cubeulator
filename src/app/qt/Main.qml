@@ -14,6 +14,15 @@ ApplicationWindow {
     // VoiceOver's two-finger gestures (ScreenReader.hpp).
     Component.onCompleted: ScreenReader.install(root)
 
+    // The display stays on while the person's hands are on the cube, not on the
+    // device (docs/design/platforms.md, "Keep awake"). KeepAwake lets go by
+    // itself when the app is not in front.
+    Binding {
+        target: KeepAwake
+        property: "active"
+        value: ["scan", "solve", "lesson"].includes(AppState.screen)
+    }
+
     Loader {
         id: screens
         anchors.fill: parent

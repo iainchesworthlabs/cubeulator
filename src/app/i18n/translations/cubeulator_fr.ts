@@ -2318,9 +2318,9 @@ Entre vos mains.</translation>
         <translation>Lueur pédagogique</translation>
     </message>
     <message id="settings.dev.cubeStyle.cel">
-        <source>Borderlands Cel-Shading</source>
-        <extracomment>Developer builds only. A choice of how the 3D cube is drawn, in Settings: flat colours with a dark outline, like a cartoon. 'Borderlands' is the name of a video game whose look it copies; keep it. 'Cel-shading' is a graphics term.</extracomment>
-        <translation>Cel-shading façon Borderlands</translation>
+        <source>Comic Cel-Shading</source>
+        <extracomment>Developer builds only. A choice of how the 3D cube is drawn, in Settings: flat colours with a dark outline, like a cartoon. 'Cel-shading' is a graphics term.</extracomment>
+        <translation>Cel-shading façon BD</translation>
     </message>
     <message id="settings.dev.motion">
         <source>Cube motion</source>
@@ -2416,6 +2416,11 @@ Entre vos mains.</translation>
         <source>Free software under the GNU General Public License, version 3. Its source code may also be used under any later version.</source>
         <extracomment>Do not translate the licence's name. The program is distributed under version 3 only, because it includes Qt Quick 3D; the source code is version 3 or later.</extracomment>
         <translation>Logiciel libre sous licence GNU General Public License, version 3. Son code source peut aussi être utilisé sous toute version ultérieure.</translation>
+    </message>
+    <message id="about.warranty">
+        <source>This program comes with ABSOLUTELY NO WARRANTY; for details see the licence.</source>
+        <extracomment>The GNU General Public License asks for this notice, in these words. Shown under the licence paragraph on About. Keep it as strong as the English.</extracomment>
+        <translation>Ce programme est fourni SANS AUCUNE GARANTIE ; pour plus de détails, voir la licence.</translation>
     </message>
     <message id="about.source">
         <source>Source code</source>
