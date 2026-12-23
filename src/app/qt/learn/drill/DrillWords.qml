@@ -4,7 +4,7 @@ pragma Singleton
 import QtQuick
 import Cubeulator
 
-// The words of Practise this and Coming back, from what LessonDrill says, and
+// The words of Practice and Coming back, from what LessonDrill says, and
 // the colours its cube is drawn in. Every id is written out, as an id must be.
 QtObject {
     // A turn as LessonDrill gives it ("R1": the side as held, quarter turns

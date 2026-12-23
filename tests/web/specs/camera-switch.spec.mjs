@@ -160,7 +160,7 @@ test.describe('on a phone held upright', () => {
     },
   });
 
-  test('the three buttons, Switch camera among them, fit across the screen', async ({ app }) => {
+  test('the three buttons, Change camera among them, fit across the screen', async ({ app }) => {
     await startScan(app);
     await app.waitFor('scan.switchCamera');
     await app.settle();

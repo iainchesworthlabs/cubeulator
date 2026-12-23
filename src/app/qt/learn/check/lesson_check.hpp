@@ -83,7 +83,7 @@ public:
 
     // How long a check goes on without getting anywhere before it says it
     // could not see. Generous: a child turning a cube to find the side not yet
-    // shown takes a while, and "I've done it" is on screen all along.
+    // shown takes a while, and "It is done" is on screen all along.
     struct Patience {
         std::chrono::milliseconds for_first_side{30'000};
         std::chrono::milliseconds for_next_side{45'000};

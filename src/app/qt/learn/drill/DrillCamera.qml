@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// The camera in Practise this and Coming back: its picture with a dot on each
+// The camera in Practice and Coming back: its picture with a dot on each
 // sticker it has found. While it reads the cube the dots go green as a side
 // counts; while it follows turns, the frame says whether it sees the cube as it
 // should be, and it flashes when it sees a turn made.
@@ -37,15 +37,11 @@ Rectangle {
         // One dot per sticker of the side in view.
         Repeater {
             model: root.cubeInView ? root.size * root.size : 0
-            delegate: Rectangle {
+            delegate: CameraDot {
                 required property int index
-                readonly property point where: view.at(root.points[index] ?? Qt.point(0, 0))
-                width: 12; height: 12; radius: 6
-                x: where.x - width / 2
-                y: where.y - height / 2
-                color: (root.following ? LessonHeld.sight === "matched" : DirectScan.reading)
-                    ? root.good : "#FFD21F"
-                border.color: "#141312"; border.width: 2
+                objectName: "drill.dot"
+                where: view.at(root.points[index] ?? Qt.point(0, 0))
+                good: root.following ? LessonHeld.sight === "matched" : DirectScan.reading
             }
         }
         // A corner of the cube, which settles a scan that fits two ways: a dot

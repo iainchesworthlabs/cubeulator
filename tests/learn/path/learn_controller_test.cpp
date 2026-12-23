@@ -224,7 +224,7 @@ TEST_CASE("the course is that of whoever is learning", "[learn][path]") {
     const int first = learners.current().value(QStringLiteral("id")).toInt();
     REQUIRE(learn.openLesson(LearnController::Daisy));
 
-    // Someone new starts at the beginning, and does the 2x2.
+    // New person starts at the beginning, and does the 2x2.
     const int second = learners.add(3, QStringLiteral("Sam"));
     REQUIRE(second != 0);
     CHECK(learn.course() == LearnController::Cube3);

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// cube_teach_partial_check: should teaching mode's "Check my cube" ask for only
+// cube_teach_partial_check: should teaching mode's "Cube check" ask for only
 // the sides a lesson needs? (docs/design/teaching, package P7.) A desktop
 // instrument, never shipped.
 //

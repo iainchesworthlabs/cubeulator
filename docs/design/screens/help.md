@@ -55,9 +55,9 @@ it is edited in the same change.
 
 ### `help.topics`
 
-The list, in this order: How it works; Scanning the cube; Entering colours
-by hand; Holding the cube; What the words mean; If the cube does not
-match; Which cubes work; Cube notation; Keyboard.
+The list, in this order: How it works; How to scan the cube; Entering colours
+by hand; How to hold the cube; Words for the turns; If the cube does not
+match; Cubes that you can use; Cube notation; Keyboard.
 
 - **How it works**: to `first-run.revisit`.
 - **Keyboard** is listed only where there is a keyboard: on desktop, and

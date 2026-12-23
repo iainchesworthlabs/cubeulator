@@ -112,9 +112,12 @@ function(cube_add_third_party_notices app_target)
     # beside it) can change without any file in `inputs` changing. The script
     # writes a file only when its content differs, so a no-op run costs
     # nothing downstream.
+    # The configuration is named because Xcode's codemodel lists several: without
+    # it the script reads the first, Debug, whatever is being built.
     add_custom_target(cube_third_party_notices ALL
         COMMAND "${CMAKE_COMMAND}" ${common}
             "-DCUBE_NOTICES_OUT_DIR=${out_dir}"
+            "-DCUBE_NOTICES_CONFIG=$<CONFIG>"
             -P "${PROJECT_SOURCE_DIR}/cmake/ThirdPartyNoticesGenerate.cmake"
         BYPRODUCTS "${json}" "${txt}"
         DEPENDS ${inputs}

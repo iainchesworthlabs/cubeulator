@@ -101,6 +101,9 @@ TEST_CASE("the app opens on the launch screen and draws it", "[system][launch]")
     CHECK(app.find("launch.startScan") != nullptr);
     CHECK(app.find("launch.settings") != nullptr);
 
+    // Nobody's hands are on a cube yet, so the display may dim.
+    CHECK_FALSE(app.runtime().keepAwake().active());
+
     // The camera the app asked for at start-up is the one that was plugged in.
     REQUIRE(app.wait_for([&]() { return !app.runtime().camera().busy(); }));
     CHECK(app.runtime().camera().devices().size() == 1);
@@ -221,10 +224,10 @@ TEST_CASE("a cube is scanned and solved, from launch to the last move", "[system
         app.click("solve.next");
         REQUIRE(app.wait_for([&]() { return solve.atEnd(); }, 15'000));
 
-        // The last step is Finish, and it leads to the complete screen.
+        // The last step is Complete, and it leads to the complete screen.
         next = app.find("solve.next");
         REQUIRE(next != nullptr);
-        CHECK(next->property("text").toString() == "Finish");
+        CHECK(next->property("text").toString() == "Complete");
         app.click("solve.next");
         REQUIRE(app.wait_for([&]() { return app.screen() == "complete"; }));
         CHECK(app.find("complete.scanAnother") != nullptr);
@@ -244,6 +247,27 @@ TEST_CASE("a cube is scanned and solved, from launch to the last move", "[system
         }
         CHECK(warnings.empty());
     }
+}
+
+// What the platform does about it is its own (tests/unit/keep_awake_test.cpp and
+// tests/platform/); this holds which screens ask.
+TEST_CASE("the display is kept awake while hands are on the cube", "[system][keepawake]") {
+    App& app = App::fresh(App::Start::elsewhere);
+    auto& solve = app.runtime().solve();
+    const auto& awake = app.runtime().keepAwake();
+
+    app.go("settings");
+    CHECK_FALSE(awake.active());
+    app.go("scan");
+    CHECK(awake.active());
+
+    solve.solveCube(cube::systest::scramble(17));
+    REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+    app.go("solve");
+    CHECK(awake.active());
+
+    app.go("history");
+    CHECK_FALSE(awake.active());
 }
 
 TEST_CASE("the solve screen has a way out that reads the cube again", "[system][solve]") {
@@ -319,8 +343,11 @@ TEST_CASE("a solve can be left part-way, and carried on from the history", "[sys
             REQUIRE(app.wait_for([&]() { return app.screen() == "history"; }));
             app.pump(80);
             app.click("history.row1");
-            REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
+            REQUIRE(app.wait_for([&]() { return app.screen() == "hold"; }));
             REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+            app.settle();
+            app.click("hold.matches");
+            REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
             app.settle();
             CHECK(solve.moveIndex() == 1);
 
@@ -331,6 +358,127 @@ TEST_CASE("a solve can be left part-way, and carried on from the history", "[sys
         history.clear();
         REQUIRE(app.app_state().setProperty("solveCamera", true));
 
+        const auto warnings = cube::systest::take_qml_warnings();
+        for (const auto& warning : warnings) {
+            UNSCOPED_INFO(warning.where.toStdString() << ": " << warning.message.toStdString());
+        }
+        CHECK(warnings.empty());
+    }
+}
+
+TEST_CASE("carrying on asks whether the cube still matches, and says what to try when it does not",
+          "[system][solve][history]") {
+    const Layout layout = GENERATE(Layout::wide, Layout::narrow);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = App::fresh(App::Start::elsewhere);
+        static_cast<void>(cube::systest::take_qml_warnings());
+        app.resize(size_for(layout));
+        auto& solve = app.runtime().solve();
+        auto& history = app.runtime().history();
+        history.clear();
+
+        // A solve left at its second turn, 90 seconds in.
+        solve.solveCube(cube::systest::scramble(23));
+        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+        app.app_state().setProperty("elapsedSeconds", 90);
+        solve.nextMove();
+        const cube::solver::Cube after_one = solve.currentCube();
+        solve.nextMove();
+        const cube::solver::Cube after_two = solve.currentCube();
+
+        const auto carry_on = [&]() {
+            app.go("launch");
+            app.settle();
+            app.click("launch.carryOn");
+            REQUIRE(app.wait_for([&]() { return app.screen() == "hold"; }));
+            REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+            app.settle();
+        };
+
+        // The turn reached, how to hold the cube, and the two answers.
+        carry_on();
+        CHECK(app.find("hold.cube") != nullptr);
+        CHECK(app.find_text("Continue from turn 2") != nullptr);
+        CHECK(app.find("hold.matches") != nullptr);
+        CHECK(app.find("hold.differs") != nullptr);
+        CHECK(app.find("hold.goBack") == nullptr);
+        CHECK(solve.currentCube() == after_two);
+        // Time spent on the question is not time spent on the solve.
+        app.pump(1300);
+        CHECK(app.app_state().property("elapsedSeconds").toInt() == 90);
+
+        // The cube can be dragged to look round it. Let go, it comes back to how it is
+        // to be held, and the question is still up.
+        QQuickItem* cube = app.find("hold.cube");
+        REQUIRE(cube != nullptr);
+        app.drag(cube, QPoint(60, 20));
+        CHECK(cube->property("dragYaw").toReal() != 0.0);
+        CHECK(app.wait_for([&]() { return cube->property("dragYaw").toReal() == 0.0; }));
+        CHECK(app.screen() == "hold");
+        CHECK(solve.currentCube() == after_two);
+
+        // Back is Home, and the solve is still there.
+        app.click("hold.back");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
+        CHECK(history.carryOnId() != 0);
+
+        // It does not match: what to try, with the picture still up. Back from
+        // that is the question again.
+        carry_on();
+        app.click("hold.differs");
+        CHECK(app.find_text("The cube is different from the picture") != nullptr);
+        CHECK(app.find("hold.cube") != nullptr);
+        CHECK(app.find("hold.matches") == nullptr);
+        // Enter does not choose for them.
+        app.key(Qt::Key_Return);
+        CHECK(app.screen() == "hold");
+        app.key(Qt::Key_Escape);
+        CHECK(app.screen() == "hold");
+        CHECK(app.find("hold.matches") != nullptr);
+
+        // Go back one turn: the cube a turn earlier, to compare again.
+        app.click("hold.differs");
+        app.click("hold.goBack");
+        CHECK(app.find_text("Continue from turn 1") != nullptr);
+        CHECK(solve.moveIndex() == 1);
+        CHECK(solve.currentCube() == after_one);
+        CHECK(history.entries().first().toMap().value("turn").toInt() == 1);
+
+        // At the very start there is no turn to go back to.
+        app.click("hold.differs");
+        app.click("hold.goBack");
+        CHECK(solve.atStart());
+        CHECK(app.find_text("Hold the cube like this") != nullptr);
+        app.click("hold.differs");
+        REQUIRE(app.find("hold.goBack") != nullptr);
+        CHECK_FALSE(app.find("hold.goBack")->isEnabled());
+
+        // Carry on anyway.
+        app.click("hold.carryOn");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
+        app.settle();
+        CHECK(solve.atStart());
+        CHECK_FALSE(app.app_state().property("solveCamera").toBool());
+
+        // The key that makes the next turn says that it matches, too.
+        solve.nextMove();
+        carry_on();
+        app.key(Qt::Key_Space);
+        REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
+        app.settle();
+        CHECK(solve.moveIndex() == 1);
+
+        // Scan the cube again: the scan, with the camera on.
+        carry_on();
+        app.click("hold.differs");
+        app.click("hold.rescan");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "scan"; }));
+        REQUIRE(app.wait_for([&]() { return app.runtime().directScan().running(); }));
+        CHECK(app.app_state().property("solveCamera").toBool());
+        CHECK(history.count() == 1);
+
+        app.go("launch");
+        history.clear();
         const auto warnings = cube::systest::take_qml_warnings();
         for (const auto& warning : warnings) {
             UNSCOPED_INFO(warning.where.toStdString() << ": " << warning.message.toStdString());
@@ -391,9 +539,14 @@ TEST_CASE("Home offers a solve that was left part-way: carry it on, or throw it 
         app.key(Qt::Key_Tab);
         CHECK(app.focus_name() == "launch.startScan");
 
-        // Carry on goes to the solve at the turn reached, with the camera off:
-        // nothing was scanned this session to match it against.
+        // Carry on asks how the cube is held first, and then goes to the solve at
+        // the turn reached, with the camera off: nothing was scanned this session
+        // to match it against.
         app.click("launch.carryOn");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "hold"; }));
+        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
+        app.settle();
+        app.click("hold.matches");
         REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
         REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, kSolveTimeoutMs));
         app.settle();
@@ -508,7 +661,7 @@ TEST_CASE("start over forgets the sides read and keeps scanning", "[system][scan
     start_scan_from_launch(app);
 
     // Nothing read yet: there is nothing to start over from.
-    QQuickItem* start_over = app.find_button("Start over");
+    QQuickItem* start_over = app.find_button("Start again");
     REQUIRE(start_over != nullptr);
     CHECK_FALSE(start_over->property("enabled").toBool());
 
@@ -523,7 +676,7 @@ TEST_CASE("start over forgets the sides read and keeps scanning", "[system][scan
     FakeCamera::instance().clear_script();
     cube::systest::show_empty_room();
     app.pump(150);
-    app.click_button("Start over");
+    app.click_button("Start again");
     REQUIRE(app.wait_for([&]() { return scan.sidesRead() == 0; }));
     CHECK(app.screen() == "scan");
     CHECK(scan.running());
@@ -544,9 +697,9 @@ TEST_CASE("a camera that will not start is explained, and can be left", "[system
     CHECK_FALSE(scan.running());
     CHECK(scan.cameraError() == "the camera could not be started");
     CHECK(scan.cameraErrorCode() == "startFailed");
-    CHECK(app.find_text("Camera unavailable") != nullptr);
+    CHECK(app.find_text("Camera not available") != nullptr);
     // The reason is shown to the person, not only logged.
-    CHECK(app.find_text("the camera could not be started") != nullptr);
+    CHECK(app.find_text("the camera did not start") != nullptr);
     app.settle();
     CHECK_FALSE(app.grab().isNull());
 
@@ -556,7 +709,7 @@ TEST_CASE("a camera that will not start is explained, and can be left", "[system
     // The next attempt is not poisoned by the last.
     start_scan_from_launch(app);
     CHECK(scan.cameraError().isEmpty());
-    CHECK(app.find_text("Camera unavailable") == nullptr);
+    CHECK(app.find_text("Camera not available") == nullptr);
 }
 
 TEST_CASE("a camera that will not start can be asked for again from the scan screen",
@@ -574,15 +727,15 @@ TEST_CASE("a camera that will not start can be asked for again from the scan scr
     REQUIRE(app.wait_for([&]() { return !scan.cameraError().isEmpty() && !scan.starting(); }));
     REQUIRE(app.wait_for([&]() { return app.find("scan.retry") != nullptr; }));
     CHECK(scan.cameraErrorCode() == "notFound");
-    CHECK(app.find_text("no camera device was found") != nullptr);
+    CHECK(app.find_text("there is no camera device") != nullptr);
 
-    // The way on is on the screen, in the place Start over has when there is a
+    // The way on is on the screen, in the place Start again has when there is a
     // camera - nothing is running to start over from - and it fits: inside the
     // window and clear of Cancel.
     QQuickItem* retry = app.find("scan.retry");
     REQUIRE(retry != nullptr);
     CHECK(retry->property("text").toString() == qtTrId("common.tryAgain"));
-    CHECK(app.find_button("Start over") == nullptr);
+    CHECK(app.find_button("Start again") == nullptr);
     QQuickItem* cancel = app.find_button("Cancel");
     REQUIRE(cancel != nullptr);
     // A button just made visible is at the row's origin until the row has laid
@@ -612,8 +765,8 @@ TEST_CASE("a camera that will not start can be asked for again from the scan scr
     CHECK(scan.cameraError().isEmpty());
     CHECK(scan.cameraErrorCode().isEmpty());
     CHECK(app.find("scan.retry") == nullptr);
-    CHECK(app.find_text(QStringLiteral("Starting the camera") + QChar(0x2026)) != nullptr);
-    CHECK(app.find_text("Camera unavailable") == nullptr);
+    CHECK(app.find_text(QStringLiteral("Wait for the camera") + QChar(0x2026)) != nullptr);
+    CHECK(app.find_text("Camera not available") == nullptr);
     REQUIRE(app.wait_for([&]() { return !scan.cameraError().isEmpty() && !scan.starting(); }));
     REQUIRE(app.wait_for([&]() { return app.find("scan.retry") != nullptr; }));
     CHECK(scan.cameraError() == "the camera could not be started");
@@ -630,8 +783,8 @@ TEST_CASE("a camera that will not start can be asked for again from the scan scr
     CHECK(camera.capturing());
     CHECK(camera.starts() == 1);
     CHECK(app.find("scan.retry") == nullptr);
-    CHECK(app.find_text("Camera unavailable") == nullptr);
-    QQuickItem* start_over = app.find_button("Start over");
+    CHECK(app.find_text("Camera not available") == nullptr);
+    QQuickItem* start_over = app.find_button("Start again");
     REQUIRE(start_over != nullptr);
     CHECK_FALSE(start_over->property("enabled").toBool());
     // And it is a working scan: a side is read.

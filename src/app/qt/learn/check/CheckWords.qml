@@ -4,7 +4,7 @@ pragma Singleton
 import QtQuick
 import Cubeulator
 
-// What Check my cube says: LessonCheck's answer, and the camera while it looks,
+// What Cube check says: LessonCheck's answer, and the camera while it looks,
 // in words. Every id is written out, as an id must be. The words themselves are
 // written once, in docs/design/strings.json.
 QtObject {

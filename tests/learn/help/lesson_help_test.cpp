@@ -570,7 +570,7 @@ TEST_CASE("a cube that is not ready for the lesson is said to be, with a way on"
     f.read(scrambled(CourseId::Cube3, 7));
     REQUIRE(f.help.stage() == LessonHelp::NotReady);
     CHECK(f.help.stepLesson() < static_cast<int>(LessonId::MiddleLayer));
-    // Take me there is help from where the cube is.
+    // Show the turns is help from where the cube is.
     f.help.helpFromHere();
     CHECK(f.help.stage() == LessonHelp::WhichPiece);
     f.close();
@@ -656,8 +656,7 @@ TEST_CASE("the whole cube turned during the Twist is said, and put right", "[lea
     }
 }
 
-TEST_CASE("the cube Check my cube worked out is helped with, without another scan",
-          "[learn][help]") {
+TEST_CASE("the cube Cube check worked out is helped with, without another scan", "[learn][help]") {
     Fixture f;
     const NCube checked = cube::teach::make_drill(LessonId::WhiteCorners, 1)->start;
     f.camera.keepCube(checked);

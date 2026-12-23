@@ -313,7 +313,7 @@ TEST_CASE("the web's way in: straight into lesson one, then carry on or start fr
         CHECK(learn().lesson() == LearnController::Daisy);
     }
 
-    // Start fresh asks first, then it is the first visit again.
+    // Start from lesson 1 asks first, then it is the first visit again.
     device.restart_and_open_learn();
     {
         const Loaded who("LearnersScreen");

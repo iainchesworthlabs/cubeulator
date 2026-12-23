@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// A line or two of words on Practise this and Coming back, in one of a few
+// A line or two of words on Practice and Coming back, in one of a few
 // looks, big enough to read with a cube in the hands.
 Text {
     // "title", "strong", "body", "small" or "eyebrow".

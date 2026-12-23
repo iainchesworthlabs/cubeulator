@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
-// Cubes someone learning might hold up when they press "Check my cube": made by
+// Cubes someone learning might hold up when they press "Cube check": made by
 // following the teaching engine's own steps from a scramble, and then going
 // wrong in the ways a beginner does.
 

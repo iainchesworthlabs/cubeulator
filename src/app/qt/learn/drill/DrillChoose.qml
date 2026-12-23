@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// Practise this, first: on which cube? The one on screen, or the one in the
+// Practice, first: on which cube? The one on screen, or the one in the
 // learner's hand. Two buttons, each saying what happens.
 DrillPage {
     id: root
