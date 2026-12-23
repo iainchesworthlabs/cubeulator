@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Check my cube, in the real app with the scripted camera: in through the
+// Cube check, in the real app with the scripted camera: in through the
 // lesson's own button, all four answers in both layouts, with every control
 // pressed, and every way out.
 
@@ -82,7 +82,7 @@ public:
 
     [[nodiscard]] QString panel() { return app_.app_state().property("lessonPanel").toString(); }
 
-    // Presses Check my cube on the lesson and waits for the camera.
+    // Presses Cube check on the lesson and waits for the camera.
     void open_check() {
         press("lesson.check");
         await_camera();
@@ -223,13 +223,13 @@ TEST_CASE("check my cube: Done ticks the lesson and goes back to it", "[system][
         CHECK(lesson.shown("check.back"));
         CHECK(lesson.text("check.sides") == QStringLiteral("Sides seen: 0 of 6"));
         CHECK(lesson.text("check.guidance") ==
-              QStringLiteral("Hold your cube up to the camera. Show it one flat side."));
+              QStringLiteral("Hold your cube near the camera. Show it one flat side."));
 
         cube::systest::show_cube(Cube::solved());
         lesson.expect(LessonCheck::Done);
         CHECK(lesson.text("check.heading") == QStringLiteral("You did it!"));
         CHECK(lesson.text("check.message") ==
-              QStringLiteral("You solved the whole cube. Good work!"));
+              QStringLiteral("You solved the full cube. Good work!"));
         CHECK_FALSE(lesson.shown("check.more"));
         CHECK(lesson.ticked(LearnController::TwistCorners3));
 
@@ -237,7 +237,7 @@ TEST_CASE("check my cube: Done ticks the lesson and goes back to it", "[system][
         CHECK(lesson.said().isEmpty());
         lesson.press("check.speak");
         CHECK(lesson.said() ==
-              QStringList{QStringLiteral("You did it! You solved the whole cube. Good work!")});
+              QStringList{QStringLiteral("You did it! You solved the full cube. Good work!")});
 
         lesson.look_round();
         lesson.press("check.carryOn");
@@ -307,7 +307,7 @@ TEST_CASE("check my cube says when a piece is in the wrong place", "[system][lea
     lesson.expect(LessonCheck::Nearly);
     CHECK(lesson.text("check.message") ==
           QStringLiteral(
-              "One corner is stuck in the wrong place. Take it out. Then put it in again."));
+              "One corner is in an incorrect position. Move it out. Then put it in again."));
     CHECK_FALSE(lesson.shown("check.more"));
     lesson.press("check.back");
     lesson.expect_quiet();
@@ -324,9 +324,9 @@ TEST_CASE("check my cube says the whole cube was turned round, and offers to fix
         lesson.expect(LessonCheck::Nearly);
         CHECK(lesson.text("check.heading") == QStringLiteral("Almost done!"));
         CHECK(lesson.text("check.message") ==
-              QStringLiteral("You turned your whole cube round. Turn only the top layer."));
+              QStringLiteral("You turned your full cube. Turn only the top layer."));
         CHECK(lesson.text("check.more") ==
-              QStringLiteral("This is not a problem. Do you want help to fix it?"));
+              QStringLiteral("This is not a problem. Do you want to see how to correct it?"));
         CHECK(lesson.shown("check.back"));
         CHECK(lesson.shown("check.again"));
         CHECK_FALSE(lesson.shown("check.help"));
@@ -348,7 +348,7 @@ TEST_CASE("check my cube: something earlier came loose, and help is offered",
         CHECK(lesson.text("check.heading") == QStringLiteral("A part came apart"));
         CHECK(lesson.text("check.message") == QStringLiteral("Your white cross came apart."));
         CHECK(lesson.text("check.more") ==
-              QStringLiteral("This is not a problem. Do you want help to fix it?"));
+              QStringLiteral("This is not a problem. Do you want to see how to correct it?"));
         CHECK_FALSE(lesson.shown("check.getReady"));
         lesson.look_round();
 
@@ -377,9 +377,9 @@ TEST_CASE("check my cube: a cube not far enough along is offered a way there",
         lesson.open_check();
         cube::systest::show_cube(cube::systest::scramble(62));
         lesson.expect(LessonCheck::EarlierBroke);
-        CHECK(lesson.text("check.heading") == QStringLiteral("Not ready yet"));
+        CHECK(lesson.text("check.heading") == QStringLiteral("Do a different step first"));
         CHECK(lesson.text("check.message") ==
-              QStringLiteral("Your cube needs some other steps first. This is not a problem."));
+              QStringLiteral("Some other steps are necessary first. This is not a problem."));
         CHECK(lesson.text("check.more").startsWith(QStringLiteral("Start with the lesson ")));
         CHECK_FALSE(lesson.shown("check.putItBack"));
         lesson.press("check.getReady");
@@ -399,10 +399,9 @@ TEST_CASE("check my cube: Couldn't see says what to change, and takes the learne
         FakeCamera::instance().fail_next_start(cube::CubeError::camera_start_failed);
         lesson.press("lesson.check");
         lesson.expect(LessonCheck::Unseen);
-        CHECK(lesson.text("check.heading") == QStringLiteral("I could not see your cube"));
+        CHECK(lesson.text("check.heading") == QStringLiteral("The camera did not see your cube"));
         CHECK(lesson.text("check.message").startsWith(QStringLiteral("The camera did not start.")));
-        CHECK(lesson.text("check.more") ==
-              QStringLiteral(u"Did you already do it? Press “I did it”."));
+        CHECK(lesson.text("check.more") == QStringLiteral(u"Did you do it? Press “It is done”."));
         CHECK_FALSE(lesson.shown("check.stage"));
 
         // One that starts, and sees no cube.
@@ -410,9 +409,9 @@ TEST_CASE("check my cube: Couldn't see says what to change, and takes the learne
         lesson.press("check.tryAgain");
         lesson.expect(LessonCheck::Unseen);
         CHECK(lesson.check().why() == LessonCheck::NothingSeen);
-        CHECK(lesson.text("check.message") ==
-              QStringLiteral(
-                  "Go to a bright place. Hold your cube close to the camera. Then try again."));
+        CHECK(
+            lesson.text("check.message") ==
+            QStringLiteral("Go to a bright area. Hold your cube near the camera. Then try again."));
         CHECK_FALSE(lesson.ticked(LearnController::Daisy));
 
         lesson.press("check.iveDoneIt");
@@ -423,7 +422,7 @@ TEST_CASE("check my cube: Couldn't see says what to change, and takes the learne
     }
 }
 
-TEST_CASE("check my cube: I did it is there while the camera looks", "[system][learn][check]") {
+TEST_CASE("check my cube: It is done is there while the camera looks", "[system][learn][check]") {
     const Layout layout = GENERATE(Layout::narrow, Layout::wide);
     DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
         App& app = App::fresh(App::Start::elsewhere);
@@ -458,9 +457,9 @@ TEST_CASE("check my cube asks again when it cannot tell a 2x2's colours apart",
         show_two_by_two(*solved, cube::test::dark_orange_drawing());
         lesson.expect(LessonCheck::Unseen);
         CHECK(lesson.check().why() == LessonCheck::ColoursAlike);
-        CHECK(
-            lesson.text("check.message") ==
-            QStringLiteral("Some colours looked the same. Go to a bright place. Then try again."));
+        CHECK(lesson.text("check.message") ==
+              QStringLiteral("The camera saw some different colours as the same. Go to a bright "
+                             "area. Then try again."));
         CHECK_FALSE(lesson.ticked(LearnController::TwistCorners2));
         CHECK(lesson.shown("check.iveDoneIt"));
 
@@ -471,7 +470,7 @@ TEST_CASE("check my cube asks again when it cannot tell a 2x2's colours apart",
         show_two_by_two(*solved);
         lesson.expect(LessonCheck::Done);
         CHECK(lesson.text("check.message") ==
-              QStringLiteral("You solved the whole cube. Good work!"));
+              QStringLiteral("You solved the full cube. Good work!"));
         CHECK(lesson.ticked(LearnController::TwistCorners2));
         lesson.press("check.carryOn");
         lesson.expect_quiet();

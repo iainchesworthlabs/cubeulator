@@ -48,7 +48,7 @@ Checked against `src/app/qt`, `tests/system/accessibility_test.cpp` and
   Down change side. A dialog holds Tab inside itself, and the scramble box lets
   Tab leave. Focus that arrives below the fold of a list is scrolled into view.
   Esc goes back on Settings (to where it was opened from), History, the
-  solution, About, Licences, *Another size of cube*, the colours screen and a
+  solution, About, Licences, *Different size of cube*, the colours screen and a
   dialog (its safe choice), is **Not now** on the camera permission screen and
   **Cancel** on the scan screen (it does not ask first). The solve screen steps
   on Space, Enter and the right arrow, and back on the left arrow; the solution
@@ -103,7 +103,7 @@ Checked against `src/app/qt`, `tests/system/accessibility_test.cpp` and
   the plate fade towards the page together, which left a filled button's label
   at 1.7:1 and a ghost's red at 2.4:1. `check_tokens.py` measures every look and
   holds `Theme.qml` and `AppButton.qml` to the tokens, `tests/unit/disabled_contrast_test.cpp`
-  measures the real button in both themes and the scan screen's own Start over,
+  measures the real button in both themes and the scan screen's own Start again,
   and `tests/system/settings_test.cpp` reads the speed chips on the Settings
   screen.
 - **Reduced motion.** `Theme.reducedMotion` is on when Settings > Appearance >
@@ -334,8 +334,8 @@ Rules for every screen:
 | first-run | The headline | - |
 | permission | "Camera access" | After the system prompt: the new title, "Camera access is off", if refused |
 | scan | The status headline, then the guidance | Each change of headline or guidance, politely, with repeats within two seconds dropped. "A side is in view." "Side 3 of 6 read." "Cube read." A camera failure is assertive |
-| review | The title, then the status line | The status line when validity changes: "This is a valid cube", "Too many: red (10)". Not on every sticker |
-| solve | The hold headline and body; then, on the first turn, the turn sentence | Each new turn: "Turn the top a quarter turn to the left." Then, only if asked for (a second action on the instruction), "Turn 12 of 62. White corners, stage 2 of 5." Stage changes: "White cross done. Make sure that your cube matches the picture. Next: White corners." In timer mode the turn is announced as it appears |
+| review | The title, then the status line | The status line when validity changes: "The colours make a correct cube", "Too many: red (10)". Not on every sticker |
+| solve | The hold headline and body; then, on the first turn, the turn sentence | Each new turn: "Turn the top a quarter turn to the left." Then, only if asked for (a second action on the instruction), "Turn 12 of 62. White corners, stage 2 of 5." Stage changes: "White cross done. Make sure that your cube agrees with the picture. Next: White corners." In timer mode the turn is announced as it appears |
 | complete | "Solved. 62 turns. 12 minutes 40 seconds." | - |
 | solution | The title and summary | The turn sentence when the selected turn changes |
 | history | The title, then how many entries | "Deleted." |
@@ -396,9 +396,9 @@ not: the grid is the cube.
 | key | does |
 |---|---|
 | Esc | Cancel (asks first if any side is read) |
-| R | Start over (asks first) |
+| R | Start again (asks first) |
 | M | More |
-| H | Enter the rest by hand |
+| H | Enter the remaining sides by hand |
 
 ### Review and hand entry
 

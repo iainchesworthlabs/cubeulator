@@ -48,14 +48,14 @@ wins and the prototype is wrong.
 
 | screen | file | lane | in 0.2.0-beta.4 |
 |---|---|---|---|
-| Home | [home.md](home.md) | experience | Partly: `LaunchScreen.qml` (`launch.*`). Scan a cube, Another size of cube, History, a language button and Settings; no Enter colours by hand, Help, unfinished-solve card or camera notices |
+| Home | [home.md](home.md) | experience | Partly: `LaunchScreen.qml` (`launch.*`). Scan a cube, Different size of cube, History, a language button and Settings; no Enter colours by hand, Help, unfinished-solve card or camera notices |
 | First run | [first-run.md](first-run.md) | experience | Not built |
 | Permission | [permission.md](permission.md) | experience | Partly: `PermissionScreen.qml`, on phones only (an iPhone reaches a scan from it; Android has no camera backend yet). Desktops, macOS included, and the browser never show it |
-| Scan | [scan.md](scan.md) | scan (proposal) | Partly: `DirectScanScreen.qml`. Dots, corner dots, the status panel, six chips, size buttons, **Check the colours**, **Switch camera**, **Try again**; no dialogs, More sheet, camera picker, stuck hint or hand entry |
+| Scan | [scan.md](scan.md) | scan (proposal) | Partly: `DirectScanScreen.qml`. Dots, corner dots, the status panel, six chips, size buttons, **Examine the colours**, **Change camera**, **Try again**; no dialogs, More sheet, camera picker, stuck hint or hand entry |
 | Review and hand entry | [review.md](review.md) | scan (proposal) | Partly: `ColoursScreen.qml` (`colours.*`), which is the colours screen of 2×2 to 5×5 by hand, and of a misread scan put right. The 3x3 sketch's own states (`review.working`, `review.solve-failed`), its keyboard map and the unfolded overview are not built |
-| Another size of cube | [review.md](review.md#a-cube-of-another-size) | experience | Built: `EntryScreen.qml` (`entry.*`), from Home; it has no state in [journey.md](../journey.md) |
-| Solve | [solve.md](solve.md) | solve (proposal) | Partly: `SolveScreen.qml`. Stepping, the three methods, the camera following the turns, **Check the colours**, **No match? Scan again**; no hold step, pause menu, stage check, timer mode or 96-high buttons |
-| Complete | [complete.md](complete.md) | solve; chrome by experience | Partly: `CompleteScreen.qml`. No Done, no **My cube is not solved** |
+| Different size of cube | [review.md](review.md#a-cube-of-another-size) | experience | Built: `EntryScreen.qml` (`entry.*`), from Home; it has no state in [journey.md](../journey.md) |
+| Solve | [solve.md](solve.md) | solve (proposal) | Partly: `SolveScreen.qml`. Stepping, the three methods, the camera following the turns, **Examine the colours**, **Is it different? Scan again**; no hold step, pause menu, stage check, timer mode or 96-high buttons |
+| Complete | [complete.md](complete.md) | solve; chrome by experience | Partly: `CompleteScreen.qml`. No Done, no **The cube is not solved** |
 | The solution | [solution.md](solution.md) | experience | Built, as `SolutionScreen.qml`, for a cube of any size from 2×2 to 5×5 |
 | History | [history.md](history.md) | experience | Built, as `HistoryScreen.qml` |
 | Settings | [settings.md](settings.md) | experience | Partly: `SettingsScreen.qml`. Camera, method, theme, language, history, About (desktop and browser) and the developer rows; no marks, text size, motion, sound, notation or Help |

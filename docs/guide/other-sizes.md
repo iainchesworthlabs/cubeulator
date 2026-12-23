@@ -93,7 +93,7 @@ The solve screen is the one that you know, with what a bigger cube needs:
 
 The camera follows your turns here when it can see them. See [what is not here
 yet](#what-is-not-here-yet). If your cube and the screen are different, press
-**No match? Scan again**. The button scans the cube again at this size, as the
+**Out of step? Rescan**. The button scans the cube again at this size, as the
 cube is now, and solves it from there. The clock does not stop.
 
 ## Reviewing it

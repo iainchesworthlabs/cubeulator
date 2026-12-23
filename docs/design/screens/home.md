@@ -4,11 +4,11 @@
 > **Status in 0.2.0-beta.4:** Partly built, still as the legacy
 > `LaunchScreen.qml`: the eyebrow, the 3D cube (made a moment after the buttons
 > are drawn), the two choices, **Scan a cube** and **Learn to solve it**
-> (teaching mode, added since, for 1.0), then **Another size of cube** and
+> (teaching mode, added since, for 1.0), then **Different size of cube** and
 > **History** (the list of solves), a language button and **Settings** (both open
 > Settings), and, on the wide layout only, the headline. Not built: the lede
 > (the two choices say what they do), Enter colours by hand
-> (hand entry is reached through *Another size of cube*), Help, the camera
+> (hand entry is reached through *Different size of cube*), Help, the camera
 > notices and **Look again**, the short layout and the size classes (one layout
 > change, at 720 wide). Its `objectName`s are `launch.*` (`launch.startScan`,
 > `launch.other`, `launch.solveHistory`, `launch.language`, `launch.settings`),

@@ -108,7 +108,7 @@ TEST_CASE("History opens from Home, says so when nothing is kept, and goes back"
         CHECK(app.find_text("History") != nullptr);
         // history.empty: the words, the way on, and nothing to clear.
         CHECK(app.find("history.empty") != nullptr);
-        CHECK(app.find_text("No solves yet") != nullptr);
+        CHECK(app.find_text("There are no solves") != nullptr);
         CHECK(app.find("history.list") == nullptr);
         CHECK(app.find("history.off") == nullptr);
         CHECK(app.find("history.clear") == nullptr);

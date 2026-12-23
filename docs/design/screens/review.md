@@ -10,7 +10,7 @@
 > from the scan screen once six sides are in, and from the solve screen for a
 > cube read as valid. The screen before it, for a cube that is not a 3x3
 > (`EntryScreen.qml`; "A cube of another size", below), is built. Hand entry has
-> no button on Home: it is reached from *Another size of cube*, by *Enter the
+> no button on Home: it is reached from *Different size of cube*, by *Enter the
 > colours*. Not built: the sketch's `review.working` and `review.solve-failed`
 > states (Solve goes straight to the solve screen), Ctrl+Enter to solve, its
 > unfolded overview, the Help button, and the `objectName`s of the
@@ -31,7 +31,7 @@ whose camera the build cannot use: an Android phone today, and any phone
 before its camera backend existed (an iPhone's has since 0.2.0-beta.1).
 
 Entered from: Home (**Enter colours by hand**: entering); `scan.conflict`,
-`scan.solve-failed` and `solve.hold` (**Check the colours**: checking);
+`scan.solve-failed` and `solve.hold` (**Examine the colours**: checking);
 `scan.stuck`, `scan.more` and the camera-failure states (entering, with
 any sides already read filled in); Permission.
 
@@ -69,7 +69,7 @@ Then one column, 16 margin, sized to fit the window without scrolling:
    colour's name in bold at the leading side and **Clear this side** at the
    trailing side.
 5. The **status**: a one-line notice.
-6. A row: **Scan instead** (ghost) then **Solve** (primary, taking the rest
+6. A row: **Scan the cube** (ghost) then **Solve** (primary, taking the rest
    of the width). In the thumb zone.
 
 **Short.** Two columns. Leading: the side picker over the side being
@@ -96,7 +96,7 @@ actions.
 | Unfolded cube | 54 small stickers in the shape of a cross. A picture, not a control; hidden from screen readers, who have the side picker. The side being edited is outlined | - | `review.net` |
 | Status | notice; a polite live region | `review.status.*`, `review.centre` | `review.status` |
 | Solve | button, primary, thumb, trailing chevron | `review.solve` | `review.solve` |
-| Scan instead | button, ghost, thumb | `common.scanInstead` | `review.scanInstead` |
+| Scan the cube | button, ghost, thumb | `common.scanInstead` | `review.scanInstead` |
 | Discard dialog | dialog | `review.discard.title`, `review.discard.body`, `review.discard.keep`, `review.discard.confirm` | `review.discardDialog` |
 
 The side being edited, the palette and the unfolded cube **never mirror**.
@@ -110,7 +110,7 @@ the default on entry.
 nine stickers; Space or Enter paints; Backspace unsets. Page Down and Page
 Up change side. Ctrl+Enter (Cmd+Enter) solves when the cube is valid.
 Tab order: side picker (one stop; arrows within), the stickers (one stop;
-arrows within), palette (one stop), Clear, Scan instead, Solve.
+arrows within), palette (one stop), Clear, Scan the cube, Solve.
 
 **Screen reader.** A sticker reads as `review.a11y.sticker`: "Red side,
 row 2, column 3: Blue". The status is announced when validity changes,
@@ -179,18 +179,18 @@ second.
 
 No solution was found for a cube that passed as valid. The status is a
 caution: `review.failed.title`, `review.failed.body`, with **Try again**
-(`common.tryAgain`) and **Scan instead**.
+(`common.tryAgain`) and **Scan the cube**.
 
 ### `review.confirm-discard`
 
-Dialog. Shown when back or **Scan instead** is used after any sticker was
+Dialog. Shown when back or **Scan the cube** is used after any sticker was
 set or changed here.
 
 - **Keep the colours** (`review.discard.keep`): the safe choice.
 - **Discard** (`review.discard.confirm`): to where the screen was opened
   from, or to the scan.
 
-With nothing changed, back and **Scan instead** leave at once.
+With nothing changed, back and **Scan the cube** leave at once.
 
 ## Putting a misread scan right
 
@@ -214,11 +214,11 @@ five ways, and everything else is that screen:
 - **Every change can be taken back.** *Undo*, *Redo* (also Ctrl+Z, Ctrl+Y), and
   *Back to the scan*, which puts every sticker as the camera read it. A drag over
   several stickers is one step. Leaving asks first only when something differs from
-  the scan (`review.discard.*`); *Scan instead* reads *Scan again* and, like Back,
+  the scan (`review.discard.*`); *Scan the cube* reads *Scan again* and, like Back,
   starts a new scan.
 - **Two ways beside tapping a sticker.** *Turn this side* turns the side shown a
   quarter turn clockwise as seen from outside, for a side that came the wrong way up.
-  *Describe this side* opens a box to type the whole side as letters in reading
+  *Type the colours of this side* opens a box to type the whole side as letters in reading
   order (W Y G B O R, `?` for a sticker you cannot tell; rows may be separated with
   `/`, spaces or lines, and an N by N side is N x N letters), prefilled with the side as
   it stands. The letters are fixed, like the letters of a move; the word for each colour
@@ -240,7 +240,7 @@ on only for a valid cube. There is no "solve anyway".
 | Undo, Redo | buttons, ghost | `review.undo`, `review.redo` | `colours.undo`, `colours.redo` |
 | Back to the scan | button, ghost, only here | `review.revert` | `colours.revert` |
 | Turn this side | button, ghost | `review.turnSide` | `colours.turnSide` |
-| Describe this side | button, ghost, opens the box | `review.describe.open` | `colours.describe` |
+| Type the colours of this side | button, ghost, opens the box | `review.describe.open` | `colours.describe` |
 | The box | one line in the mono face, always left to right | `review.describe.help`, `review.describe.field` | `colours.describeText` |
 | Use these, Cancel | buttons | `review.describe.apply`, `common.cancel` | `colours.describeApply`, `colours.describeCancel` |
 | What is wrong with the description | `accent` line | `review.describe.tooFew`, `review.describe.tooMany`, `review.describe.unknownLetter` | `colours.describeError` |
@@ -251,7 +251,7 @@ found out at the solve, so the solve screen has the same button (`solve.checkCol
 `AppState.solveCamera`, `DirectScan.complete` and not `DirectScan.corrected`, so not for a
 typed cube, a scramble, a solve carried on from the history, a cube that has been corrected
 and solved (what the scan read is not that cube any more) or a scan since started over. It is
-a row of its own over the stepping buttons in both layouts, and *No match? Scan again* narrow
+a row of its own over the stepping buttons in both layouts, and *Is it different? Scan again* narrow
 moves up over it: beside that button it did not fit in every language. **Back from there is
 the solve screen**, as it was (the solution is untouched, the camera comes back on it); only
 *Scan again* starts a new scan. Leaving with changes asks first, as always. *Solve* on the
@@ -278,10 +278,10 @@ compare, not as the two candidates (the sketch's "Two cubes that both fit").
 ## A cube of another size
 
 Not part of the 3x3's journey, so it has no state of its own in
-`../journey.md`: the screen is reached from Home by **Another size of cube**
+`../journey.md`: the screen is reached from Home by **Different size of cube**
 (`home.other`). It began as the way a cube that is not a 3x3 gets into the
 app before the camera could read one; the camera now reads 2×2 to 5×5 too
-(**Scan it instead**; `../../nxn-app-plan.md`, P2 and P3). One column, at
+(**Scan it as an alternative**; `../../nxn-app-plan.md`, P2 and P3). One column, at
 most 640 wide, scrolling when the window is short:
 
 | part | component | string | objectName |
@@ -294,7 +294,7 @@ most 640 wide, scrolling when the window is short:
 | What a scramble looks like | one paragraph under the box, replaced by the fault while there is one | `entry.scramble.help` | `entry.scramble.help` |
 | What is wrong | the fault, in `accent`, and the move at fault selected in the box | `entry.error.unknownMove`, `entry.error.layer`, `entry.error.empty`, `entry.error.solved` | `entry.error` |
 | Solve | button, primary, block, trailing chevron. Control+Return in the box does the same | `entry.solve` | `entry.solve` |
-| Scan instead | button, secondary, block, at every size | `entry.scan` | `entry.scan` |
+| Scan the cube | button, secondary, block, at every size | `entry.scan` | `entry.scan` |
 | Enter the colours | button, secondary, block, trailing chevron. Opens the screen below at the size chosen | `common.enterByHand` | `entry.colours` |
 
 **The size is chosen, never read off the scramble or the camera.** Sizes 2 to 5
@@ -362,7 +362,7 @@ sticker to name it by and a 5x5 has 150 stickers to set:
 | Fill this side | button, ghost | `review.fillSide` | `colours.fillSide` |
 | Status | a headline and, when there is one, what is wrong | `review.status.emptyN`, `review.status.partial`, `review.status.miscount`, `review.status.miscountOver`, `review.status.miscountUnder`, `review.status.countItem`, `review.status.impossible`, `review.status.impossibleBody`, `review.status.valid`, `review.fault.noScheme`, `review.fault.centreColours`, `review.fault.unknownPiece`, `review.fault.repeatedPiece`, `review.fault.twistedCorner`, `review.fault.flippedEdge`, `review.fault.swappedPieces` | `colours.status` |
 | Solve | button, primary, block; on only for a cube that is one | `review.solve` | `colours.solve` |
-| Scan instead | button, secondary, at every size; from a scan it reads *Scan again* | `entry.scan`, `common.scanAgain` | `colours.scan` |
+| Scan the cube | button, secondary, at every size; from a scan it reads *Scan again* | `entry.scan`, `common.scanAgain` | `colours.scan` |
 | Discard dialog | dialog | `review.discard.title`, `review.discard.body`, `review.discard.keep`, `review.discard.confirm` | `colours.discard` |
 
 ## Needs from the scan lane

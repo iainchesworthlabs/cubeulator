@@ -34,7 +34,7 @@ void LessonCamera::forget() {
     stop();
     if (std::exchange(used_, false)) {
         // What a lesson read must not stay in the scanner, where the solve
-        // screen's "Check the colours" would find it.
+        // screen's "Examine the colours" would find it.
         scan_.restart();
     }
     if (cube_.has_value()) {

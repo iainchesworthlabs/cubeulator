@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Iain Chesworth
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Teaching mode: Practise this, and coming back. Package P10's
+# Teaching mode: Practice, and coming back. Package P10's
 # (docs/design/teaching/plan.md). Included by tests/CMakeLists.txt, so that a new
 # test file is listed here: controller tests on cube_qt_controller_tests, tests
 # that load QML on cube_qml_tests, and system tests, with the screens and states

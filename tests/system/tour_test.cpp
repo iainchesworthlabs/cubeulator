@@ -172,7 +172,7 @@ void tour_layout(const std::string& layout) {
         cube::systest::show_empty_room();
         REQUIRE(app.wait_for([&]() { return scan.cornerPoints().isEmpty(); }));
         if (scan.sidesRead() > 0) {
-            app.click_button("Start over");
+            app.click_button("Start again");
             REQUIRE(app.wait_for([&]() { return scan.sidesRead() == 0 && !scan.settingUp(); }));
         }
 
@@ -235,7 +235,7 @@ void tour_layout(const std::string& layout) {
         REQUIRE(app.wait_for([&]() { return app.screen() == "complete"; }));
         tour.shoot("complete");
 
-        // And Review the solution opens the solution: as it was scanned, part
+        // And Look at the solution again opens the solution: as it was scanned, part
         // way (put there, as the solve is above: the journey presses the
         // rows) and solved (the End key). Its position is its own, so the
         // solve's stays at its end.
@@ -272,7 +272,7 @@ void tour_layout(const std::string& layout) {
         REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
 
         // A scan that cannot settle: six sides that fit together two ways. What the
-        // scan says, the colours screen that Check the colours leads to (with the
+        // scan says, the colours screen that Examine the colours leads to (with the
         // ways to turn a side that make a cube), and the same screen over a cube the
         // camera read with two stickers it was unsure of.
         const auto patterned = cube::test::patterned_cube();
@@ -326,7 +326,7 @@ void tour_layout(const std::string& layout) {
         REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
         REQUIRE(app.wait_for([&]() { return !scan.running() && !scan.starting(); }));
 
-        // Another size of cube: the entry screen with a 5x5's scramble typed in,
+        // Different size of cube: the entry screen with a 5x5's scramble typed in,
         // the colours screen with the top and front of a 4x4 painted, and the
         // 5x5's solve and review at the first turn of a layer inside the cube.
         const auto type_scramble = [&](const QString& text) {

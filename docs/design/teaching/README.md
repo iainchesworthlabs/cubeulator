@@ -47,7 +47,7 @@ Proposed here and not yet confirmed. Any can be changed without redoing the rest
 
 | # | proposal | why |
 |---|---|---|
-| P1 | A learner can tick a skill with **I did it**, without the camera | No camera, bad light or a stickerless cube should never stop someone learning |
+| P1 | A learner can tick a skill with **It is done**, without the camera | No camera, bad light or a stickerless cube should never stop someone learning |
 | P2 | **No lesson is locked** | It is how a person gets back to their place on a new device, and how someone who already knows half a method starts |
 | P3 | Read aloud is **off until tapped**, then remembered for that learner | A device that starts talking is a surprise |
 | P4 | Drills on a real cube start from a **solved** cube and leave it solved | The set-up is then a few turns, not a second scan |
@@ -60,8 +60,8 @@ Proposed here and not yet confirmed. Any can be changed without redoing the rest
 Home ── Learn ──> (find your place) ──> Path ──> Lesson ──> ✓ ──> next lesson
                                                    │
                                                    ├─ Help (three layers)
-                                                   ├─ Check my cube
-                                                   └─ Practise this (drill)
+                                                   ├─ Cube check
+                                                   └─ Practice (drill)
 ```
 
 ## Finding your place, by device
@@ -70,7 +70,7 @@ Home ── Learn ──> (find your place) ──> Path ──> Lesson ──> 
 |---|---|---|
 | **iPhone** | one person's | Straight to their path. Nothing to choose, no cards. **Start again** is in the menu |
 | **iPad** | a family's | **Who wants to learn?** with picture cards |
-| **Web** | anyone's | The first visit goes straight into lesson one. Coming back in the same browser: **Continue** or **Start from the beginning**. **Add a person** in the menu turns on picture cards |
+| **Web** | anyone's | The first visit goes straight into lesson one. Coming back in the same browser: **Continue** or **Start from lesson 1**. **Add a person** in the menu turns on picture cards |
 | Windows, Mac, Linux | a family's (P5) | As the iPad |
 
 This follows the device, not the window: a narrow window on a computer still
@@ -114,7 +114,7 @@ visitor who hasn't added anyone, have one card that is never shown.)
 - With one card there is nothing to choose: **Continue**, and **Not me**.
 - With several, tap yours. Each card shows the picture, the name if one was
   given, and the lesson it is up to.
-- **Someone new**: pick one of twelve pictures. A name is optional, up to twenty
+- **New person**: pick one of twelve pictures. A name is optional, up to twenty
   characters.
 - A card can be removed, after a confirmation.
 - A card holds: picture, name, which lessons are ticked in each course, the
@@ -124,7 +124,7 @@ visitor who hasn't added anyone, have one card that is never shown.)
 
 ## The path
 
-The course as a line of steps, from "Meet your cube" to "Solved". Ticked,
+The course as a line of steps, from "Look at your cube" to "Solved". Ticked,
 current and not yet done are told apart by shape and words, not colour alone. A
 switch at the top chooses 3x3 or 2x2. Tapping any step opens it.
 
@@ -138,7 +138,7 @@ One screen, with the lesson's words and a picture, and the 3D cube.
 1. **See the goal.** The cube shows what "done" looks like, with the pieces that
    matter in colour and the rest greyed. One line says why.
 2. **Have a go.** The steps stay on screen. The learner turns their own cube.
-3. **Check my cube** (see below), or **I did it**.
+3. **Cube check** (see below), or **It is done**.
 4. **Help**, whenever they want it.
 
 ### Help, in layers
@@ -149,7 +149,7 @@ Each press goes one step further, so the learner still does the thinking.
 |---|---|
 | 1. Which piece | The piece to work on, lit up on the 3D cube |
 | 2. The idea | A sentence and a drawing of what to do with it |
-| 3. Show me | The exact turns, one at a time. The camera follows and says when it sees a different turn |
+| 3. Show me | The correct turns, one at a time. The camera follows and says when it sees a different turn |
 
 Help needs to know what the learner's cube looks like. If the app doesn't know,
 it asks for a scan first, or offers the on-screen cube.
@@ -157,7 +157,7 @@ it asks for a scan first, or offers the on-screen cube.
 The camera cannot see every turn (about one in five on a 3x3 is hidden from the
 way the cube is held). **Next** is always there.
 
-### Check my cube
+### Cube check
 
 The learner shows the camera their cube. The answer is one of:
 
@@ -166,7 +166,7 @@ The learner shows the camera their cube. The answer is one of:
 | **Done** | Ticks the lesson |
 | **Nearly** | Says what is left, and lights up that piece |
 | **Something earlier broke** | Names what came loose, and offers to help put it back |
-| **Couldn't see** | Says what to change (light, distance), and offers **I did it** |
+| **Couldn't see** | Says what to change (light, distance), and offers **It is done** |
 
 Every check is a full six-side scan, which needs no taps: show the cube, any way
 round. Asking for only the sides a lesson needs was tried and dropped. It saved
@@ -185,10 +185,10 @@ have had it since. If a lesson needs a cube that is further along than the one i
 their hand, the app offers three ways forward:
 
 - **Warm up:** do the earlier skills again, with help if wanted.
-- **Take me there:** the app walks them to the start of this lesson, turn by turn.
+- **Show the turns:** the app walks them to the start of this lesson, turn by turn.
 - **Use the on-screen cube**, which is already set up.
 
-## Practise this
+## Practice
 
 An optional drill, about a minute, for one skill. It sets up one situation (a
 corner waiting to go in), the learner solves it, and it sets up another. It can
@@ -238,7 +238,7 @@ a faster method.
 
 | risk | what we do about it |
 |---|---|
-| A scan of some 2x2 cubes cannot say which cube it is, and now and then never finishes | The check answers when every possible cube agrees; **I did it** is always there |
+| A scan of some 2x2 cubes cannot say which cube it is, and now and then never finishes | The check answers when every possible cube agrees; **It is done** is always there |
 | Some languages have no device voice (Yiddish above all) | The speaker button hides |
 | No ready-made speech for the browser build | The browser's own speech, behind the same interface; tried early |
 | The camera misses some turns during "Show me" | **Next** always works |

@@ -15,7 +15,7 @@ Item {
     id: root
 
     property bool beside: false
-    // "I did it", or carrying on from a lesson already done.
+    // "It is done", or carrying on from a lesson already done.
     signal finished()
 
     readonly property int stage: LessonHelp.stage

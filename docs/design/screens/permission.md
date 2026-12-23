@@ -3,7 +3,7 @@
 > [!NOTE]
 > **Status in 0.2.0-beta.4:** Partly built, as `PermissionScreen.qml`, and shown
 > on phones only: the title, the body and the three reassurances
-> (`permission.point1` to `permission.point3`), **Allow camera** (**Try again**
+> (`permission.point1` to `permission.point3`), **Let the app use the camera** (**Try again**
 > after a refusal), **Open device settings** (after a refusal) and **Not now**,
 > named `permission.enable`, `permission.openSettings` and `permission.notNow`.
 > Once access is allowed it goes on to the scan by itself. Esc is **Not now**.
@@ -23,8 +23,8 @@ gives a way on when the answer is no. Shown only where the system asks per
 app: **Android, iOS and macOS**. Windows and Linux never show it; a
 blocked camera there is `scan.camera-blocked`.
 
-Entered from: **Scan a cube** on Home or **Scan another cube** on Complete
-when access is not allowed; **Allow camera** in Settings.
+Entered from: **Scan a cube** on Home or **Scan a different cube** on Complete
+when access is not allowed; **Let the app use the camera** in Settings.
 
 ## Layout
 
@@ -52,7 +52,7 @@ directly under the text. Trailing: `surface` with the decorative cube.
 | Title | `title`, heading level 1 | `permission.title`, `permission.refused.title` | `permission.title` |
 | Body | `body` | `permission.body`, `permission.refused.body` | `permission.body` |
 | Reassurances | A list of three; each check icon is ignored by screen readers | `permission.point1`, `permission.point2`, `permission.point3` | `permission.points` |
-| Allow camera | button, primary, thumb, block | `permission.allow` | `permission.allow` |
+| Let the app use the camera | button, primary, thumb, block | `permission.allow` | `permission.allow` |
 | Open device settings | button, primary, thumb, block | `common.openDeviceSettings` | `permission.openSettings` |
 | Ask again | button, secondary, block | `permission.askAgain` | `permission.askAgain` |
 | Enter colours by hand | button, secondary, block | `common.enterByHand` | `permission.enterByHand` |
@@ -80,7 +80,7 @@ could record.
 Camera access has not been asked for, or was refused and the system will
 still ask.
 
-- **Allow camera**: the system prompt. If allowed, straight to
+- **Let the app use the camera**: the system prompt. If allowed, straight to
   `scan.starting` (or back to Settings if it was opened from there). If
   refused, `permission.refused`.
 - **Enter colours by hand**: to `review.empty`.

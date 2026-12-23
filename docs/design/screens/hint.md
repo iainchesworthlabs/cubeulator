@@ -38,7 +38,7 @@ the one to turn, by swiping, its buttons or the keys U D L R F B.
 ## The cube
 
 Help needs to know what the learner's cube looks like. It uses the cube a lesson
-last read, by Help or by Check my cube, kept up to date as the turns are made, so
+last read, by Help or by Cube check, kept up to date as the turns are made, so
 one scan is enough to go from lesson to lesson. Without one it asks: the camera,
 or a cube on screen set up for the lesson. A 2x2 whose six sides fit more than
 one cube is helped once all it could be comes to the same, but never where the
@@ -51,7 +51,7 @@ What a sticker measures drifts from one opening of the camera to the next
 ([the trial](../../investigations/2026-12-10-teach-partial-check.md)), so the
 camera follows turns only from the scan it is still on. After a scan it stays on,
 saying so, until the turns are made or Help is closed. With a cube read earlier
-(after Check my cube, say, or a visit to Settings) the turns are counted by
+(after Cube check, say, or a visit to Settings) the turns are counted by
 **Next turn** alone, and Help offers to look at the cube again so that the camera
 can watch.
 
@@ -65,14 +65,14 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 | Which cube | bar along the top | `learn.help.cube.*`, `common.help` | `help.which` |
 | Back to the lesson | button, in the bar | `learn.help.close` | `help.close` |
 | Which cube to use | heading and a line | `learn.help.need.*`, `learn.help.unreadable`, `learn.check.unseen.colours` | `help.heading`, `help.body` |
-| Show my cube to the camera | button, primary. It says **Try again** where the colours looked the same | `learn.help.need.scan`, `common.tryAgain` | `help.scan` |
+| Show the cube to the camera | button, primary. It says **Try again** where the colours looked the same | `learn.help.need.scan`, `common.tryAgain` | `help.scan` |
 | Use a cube on the screen | button | `learn.help.need.screen` | `help.screen` |
 | Camera | the picture, with a dot on each sticker found | - | `help.camera` |
 | What to do for the camera | a line, and the sides read | `learn.help.scan.*`, `colour.word.*` | `help.guidance`, `help.sides` |
 | Try again | button, when the camera would not start | `common.tryAgain` | `help.tryAgain` |
 | Not ready | heading and a line | `learn.help.notReady.*` | `help.heading`, `help.body` |
 | Yes, help me | button, primary | `learn.help.notReady.fromHere` | `help.fromHere` |
-| Other ways to get ready | button: opens [coming back](comeback.md) | `learn.drill.comeBack.otherWays` | `help.getReady` |
+| Other procedures | button: opens [coming back](comeback.md) | `learn.drill.comeBack.otherWays` | `help.getReady` |
 | The three layers | which this is, by weight and a heavier line | `learn.help.whichPiece`, `learn.help.idea`, `learn.help.showMe`, `learn.help.showMe.body` | - |
 | The cube | the 3D cube, or the one to turn | `learn.lesson.cubeName`, `learn.cube.*` | `help.cube`, `help.turnable` |
 | Labels on the pictures | small tags | `learn.help.picture`, `learn.help.copyThis`, `learn.help.yourCube` | `help.pictureTag`, `help.yourCube` |
@@ -93,9 +93,9 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 | Half way through the Twist | a line | `learn.lesson.*` | `help.warning` |
 | Next turn | button, primary, large | `learn.help.next` | `help.next` |
 | Go back one | button | `learn.help.back` | `help.back` |
-| Show my cube again | button, ghost | `learn.help.scanAgain` | `help.rescan` |
+| Show the cube again | button, ghost | `learn.help.scanAgain` | `help.rescan` |
 | Done | tick, heading and a line | `learn.help.done.title`, `learn.help.done.body` | `help.heading`, `help.body` |
-| I did it | button, primary: ticks the lesson. **Continue** if it is ticked already | `learn.lesson.iveDoneIt`, `common.carryOn` | `help.done` |
+| It is done | button, primary: ticks the lesson. **Continue** if it is ticked already | `learn.lesson.iveDoneIt`, `common.carryOn` | `help.done` |
 | Try another one | button, after the cube on screen | `learn.help.done.another` | `help.another` |
 | Read aloud | speaker button, only where the device has a voice | `learn.speak.*` | `help.speak` |
 
@@ -112,12 +112,12 @@ before the lesson carries on.
 
 ### `hint.need-cube`
 
-The app does not know the learner's cube: **Show my cube to the camera**, or
+The app does not know the learner's cube: **Show the cube to the camera**, or
 **Use a cube on the screen**. Said again, with why, if the camera was refused. A
 cube that was read but makes no sense is asked for again here.
 
-So is a 2x2 whose colours the camera could not be sure of: "Some colours looked the same. Go to a bright place. Then try again.", with **Try again**. Help gets
-here after 45 seconds with all six sides seen, as Check my cube gives up.
+So is a 2x2 whose colours the camera could not be sure of: "The camera saw some different colours as the same. Go to a bright area. Then try again.", with **Try again**. Help gets
+here after 45 seconds with all six sides seen, as Cube check gives up.
 
 ### `hint.scanning`
 
@@ -130,7 +130,7 @@ would not start.
 Three or more pieces of an earlier lesson are still to do. It says which lesson
 comes first and shows what it makes: **Yes, help me** takes the learner there a
 step at a time, or they can use a cube on the screen, or show their cube again.
-**Other ways to get ready** opens [coming back](comeback.md), with the cube help
+**Other procedures** opens [coming back](comeback.md), with the cube help
 has. (One or two pieces out is something that came loose: help just puts them
 back, and says so.)
 
@@ -156,5 +156,5 @@ is done the next starts straight away.
 
 ### `hint.done`
 
-The cube has what the lesson makes. **I did it** ticks the lesson and the
+The cube has what the lesson makes. **It is done** ticks the lesson and the
 celebration follows.

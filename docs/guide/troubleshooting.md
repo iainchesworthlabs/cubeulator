@@ -127,7 +127,7 @@ line is one of these:
 
 | It says | What it means |
 | --- | --- |
-| *The count of colours is wrong* | A colour is on too many or too few stickers. The screen says which colour. Each colour must be on exactly 9 stickers of a 3x3. |
+| *The colours do not add up* | A colour is on too many or too few stickers. The screen says which colour. Each colour must be on exactly 9 stickers of a 3x3. |
 | *This cannot be a real cube* | The colours add up, but no turns can make this cube. The screen says what looks wrong and outlines a sticker of that piece. The list below this table shows the faults. |
 | *This is a valid cube* | The screen offers **Solve**. |
 
@@ -146,7 +146,8 @@ the whole cube apart and put it together wrongly, the cube has no solution.
 
 ## "No solution found"
 
-*Cubeulator read the cube but did not find a solution. Check the colours, or scan again.*
+*The cube was read, but Cubeulator could not work out how to solve it. Check the
+colours, or scan again.*
 
 Press **Check the colours**. Compare the colours with your cube, one sticker at
 a time. A sticker with the wrong colour can still make a cube that looks
@@ -159,7 +160,8 @@ what the cube looks like.
 ## "…fit together in more than one way"
 
 *Turn the cube slowly to show the corner where Yellow, Green and Red meet.*
-or *These six sides fit together in more than one way. Turn the cube slowly to show two sides at the same time.*
+or *These six sides fit together in more than one way. Turn the cube slowly so
+that two sides show at once.*
 
 <figure markdown="span">
   ![The scan screen with all 6 chips filled. The message says: Turn the cube slowly to show the corner where Yellow, Green and Red meet. Below are the buttons Cancel, Check the colours and Start over.](img/scan-ambiguous-wide-light.webp){ loading=lazy }
@@ -179,20 +181,21 @@ the same time. This lets Cubeulator choose.
 - **Did you turn a side the wrong way?** Press *Previous*. The screen takes the
   last move back. Undo the move on your cube too. If the camera saw the wrong
   move, the screen says *That was not the move* and names the side.
-- **Did you turn the cube over, or make several turns at once?** Press **No match? Scan again**. Cubeulator reads the cube as it is now and solves it from that
+- **Did you turn the cube over, or make several turns at once?** Press **Out of
+  step? Rescan**. Cubeulator reads the cube as it is now and solves it from that
   position. Cubeulator does not undo the turns that you already made.
 
-## The camera keeps saying "This is not the expected side"
+## The camera keeps saying "Not the side that was expected"
 
 The side that faces the camera is not the side that the solution has there. Show
 another side, or correct the last move. If the last move was wrong and you cannot
-correct it, press **Scan the cube again and continue**.
+correct it, press **Rescan the cube and carry on from there**.
 
 ## The camera on the solve screen does not step on by itself
 
 The camera sees a move only on a side that the camera can see. A move
 on the side that faces you turns that side out of the view of the camera. For
-these moves, the screen says *Press Next turn after this move*. The buttons and
+these moves, the screen says *press Next turn after this move*. The buttons and
 the keys always go to the next turn.
 
 ## Other things

@@ -25,7 +25,7 @@ second centre is towards you. The 3D cube on the screen is then the cube in your
 hands.
 
 You do not have to hold the cube exactly right. After the camera sees the cube,
-the line changes to *You hold yellow on top, green facing you*. The 3D cube turns
+the line changes to *Holding yellow on top, green facing you*. The 3D cube turns
 to match the way that you hold your cube. See
 [the camera](#the-camera-follows-you) below.
 
@@ -61,7 +61,8 @@ next move. Press **Left arrow** for the previous move.
 ### Moves on the back
 
 A move on the side that faces away from you turns out of sight. For those moves,
-the view moves round to the back of the cube. A note says **Only the view turned. Keep your cube as it is.**
+the view moves round to the back of the cube. A note says **Only the view has
+turned. Keep your cube as it is.**
 
 The picture moves. The note is not an instruction to turn your cube over. The
 view then returns to its first position.
@@ -127,15 +128,17 @@ The frame round the picture shows what the camera decides:
 | Frame | It means |
 | --- | --- |
 | Green | The side in view is the side that the screen expects: *Matched to your cube*. Make the move, and the solution goes to the next turn automatically. |
-| Amber | *That side looks the same each way up. Show a different side.* |
+| Amber | *That side looks the same turned. Show another to tell which way up.* |
 | Red | The side is not what the solution has. The screen says what the camera saw. |
 
-If you turn the wrong side, a note says so. Two examples are *The red side turned the wrong way. Turn it back and try again* and *The blue side (right side) turned. That is the wrong side. Turn it back. Then make the correct move.* The
+If you turn the wrong side, a note says so. Two examples are *The red side was
+turned, but not the way shown. Turn it back and try again* and *The blue side
+(right side) was turned instead. Turn it back, then make the move shown.* The
 buttons still work. The solution never goes to the next turn automatically while the cube and
 the solution disagree.
 
 Sometimes it is simplest to start again from the cube that you have. Press
-**No match? Scan again**. The button is at the top of the screen on a wide window,
+**Out of step? Rescan**. The button is at the top of the screen on a wide window,
 and above the buttons on a narrow window. It reads the cube again as the cube is
 now, and solves it from there. Cubeulator keeps what you already did.
 
@@ -156,7 +159,7 @@ returns to the start screen and does not ask you first.
 
 To continue later, look at the start screen. It shows an **Unfinished solve**
 card with the turn that you reached, for example *Turn 24 of 62*. Press
-**Continue** to go back to that turn. You can also open [History](history.md)
+**Carry on** to go back to that turn. You can also open [History](history.md)
 and select the solve. The camera is off for a solve that you continue.
 
 To delete the solve, press **Discard** on the card. Cubeulator asks you first.

@@ -6,8 +6,8 @@
 > held on a corner, a dot in a colour of its own on each side seen:
 > `scan.cornerDot`), a status panel, six chips in the measured colours with a
 > bar that fills while a side is held, size buttons (**Auto** and 2×2 to 5×5),
-> **Cancel** and **Start over**, **Check the colours** once six sides are in (it
-> opens the colours screen), **Switch camera** where the platform offers it (the
+> **Cancel** and **Start again**, **Examine the colours** once six sides are in (it
+> opens the colours screen), **Change camera** where the platform offers it (the
 > browser and an iPhone, with more than one camera), **Try again** when the
 > camera would not start, and a banner while a developer is recording the scan
 > (`scan.dev.recording`). Every word on it asks for its string by id, and the
@@ -48,8 +48,8 @@ The screen's guidance wording as it stands today is the model for the
 whole app's voice and is kept. One line changes: the dash in "Reading
 this side — hold it there" becomes a full stop.
 
-Entered from: Home, Permission, Complete (**Scan another cube**), the
-solve screen's **Scan the cube again**, Review (**Scan instead**).
+Entered from: Home, Permission, Complete (**Scan a different cube**), the
+solve screen's **Scan the cube again**, Review (**Scan the cube**).
 
 ## Layout
 
@@ -65,7 +65,7 @@ The screen looks the same in both themes.
 - Bottom, 16 from the edges and 8 more than the safe area: a row of
   buttons special to the state (when there are any); the **six chips** in
   a row, each as wide as fits (at least 48, at most 96); then **Cancel**,
-  **Start over** and **More**, equal widths.
+  **Start again** and **More**, equal widths.
 
 **Short.** The status panel takes the leading 60% at the top. The chips
 are a 3 x 2 block at the trailing side with the three buttons stacked
@@ -87,9 +87,9 @@ top leading corner and the chips and buttons centred at the bottom.
 | Size | A row of buttons over the chips: **Auto** and 2×2 to 5×5, the one in use primary. With **Auto** the scan works the size out from the cube in view, until the first side is captured; a size chosen stands until **Auto** is chosen again. Changing it starts the scan over. Hidden once the cube is read or the camera has failed | `scan.size.auto`, `entry.size.option` | `scan.sizes`, `scan.size.auto`, `scan.size.<n>` |
 | Chip 1-6 | side chip. Stickers are the measured colours; each carries the mark of the colour the reader took it for | `scan.a11y.chipEmpty`, `scan.a11y.chipRead`, `scan.a11y.chipInView`, `colourSide.*` | `scan.chip1` ... `scan.chip6` |
 | Cancel | button, secondary on a panel, thumb | `common.cancel` | `scan.cancel` |
-| Start over | button, secondary on a panel, thumb. Disabled until a side is read, drawn as every disabled button is (an opaque plate, `../system.md`, "Button"), so its label reads against the plate and not the picture | `scan.startOver` | `scan.startOver` |
+| Start again | button, secondary on a panel, thumb. Disabled until a side is read, drawn as every disabled button is (an opaque plate, `../system.md`, "Button"), so its label reads against the plate and not the picture | `scan.startOver` | `scan.startOver` |
 | More | button, secondary on a panel, thumb, three-dot icon | `common.more` | `scan.more` |
-| Check the colours | button, primary on a panel, thumb | `scan.checkColours` | `scan.checkColours` |
+| Examine the colours | button, primary on a panel, thumb | `scan.checkColours` | `scan.checkColours` |
 | Try again / Look again | button, primary on a panel, thumb, refresh icon | `common.tryAgain`, `common.lookAgain` | `scan.retry` |
 | Enter colours by hand | button, secondary on a panel, thumb | `common.enterByHand`, `scan.more.enter` | `scan.enterByHand` |
 | Open device settings | button, secondary on a panel, thumb | `common.openDeviceSettings` | `scan.openSettings` |
@@ -112,7 +112,7 @@ motion it appears.
 ring and disc; a side in view again by a heavier border and a pointer; a
 completed scan by a check on every chip; trouble by a triangle and words.
 
-**Focus order:** the state's own buttons, then Cancel, Start over, More.
+**Focus order:** the state's own buttons, then Cancel, Start again, More.
 The chips are not focus stops; a screen reader can move to each and hear
 its name. Keys: Esc cancels, R starts over, M opens More, H enters by
 hand.
@@ -148,7 +148,7 @@ The status panel's headline and guidance for each:
 ### `scan.starting`
 
 The camera is opening. The picture area is `#141312`. Chips are empty.
-**Start over** is disabled. Cancel leaves at once.
+**Start again** is disabled. Cancel leaves at once.
 
 ### `scan.settling`
 
@@ -173,7 +173,7 @@ and the state becomes `scan.next-side`, `scan.conflict` or `scan.complete`.
 
 ### `scan.next-side`
 
-One to five sides read; none in view. **Start over** is enabled.
+One to five sides read; none in view. **Start again** is enabled.
 
 ### `scan.seen-before`
 
@@ -189,9 +189,9 @@ as an addition to whichever of `scan.looking`, `scan.next-side`,
 `scan.in-view` or `scan.seen-before` is current: the hint panel appears
 under the status panel, and two buttons above the chips.
 
-- **Enter the rest by hand** (`scan.more.enter`): to `review.partial`,
+- **Enter the remaining sides by hand** (`scan.more.enter`): to `review.partial`,
   with the sides read so far filled in.
-- **Help with scanning** (`scan.more.help`): to `help.scanning`; back
+- **Scanning help** (`scan.more.help`): to `help.scanning`; back
   returns here with the scan as it was.
 - It clears itself when a side is read. It is advice, not a time limit:
   the scan carries on behind it.
@@ -201,9 +201,9 @@ under the status panel, and two buttons above the chips.
 Six sides are read and they do not make a valid cube. The scan keeps
 going: showing a side again can settle it.
 
-- **Check the colours**, primary, above the chips: to `review.miscount` or
+- **Examine the colours**, primary, above the chips: to `review.miscount` or
   `review.impossible`, with the six sides as read.
-- **Start over**: to `scan.confirm-restart`.
+- **Start again**: to `scan.confirm-restart`.
 
 ### `scan.complete`
 
@@ -221,7 +221,7 @@ solution is worked out, so that the last side is seen arriving.
 
 The cube was read but no solution was found. Rare, and said plainly.
 
-- **Check the colours**, primary: to `review.valid` with the cube as read.
+- **Examine the colours**, primary: to `review.valid` with the cube as read.
 - **Scan again**: forgets the sides; to `scan.looking`.
 
 ### `scan.resuming`
@@ -258,7 +258,7 @@ The camera stopped or was unplugged mid-scan. The sides read are kept.
 
 - **Try again**, primary: to `scan.resuming`.
 - **Enter colours by hand**: to `review.partial` with those sides.
-- **More > Choose a camera**: to `scan.camera-picker`.
+- **More > Select a camera**: to `scan.camera-picker`.
 
 ### `scan.camera-failed`
 
@@ -274,11 +274,11 @@ A camera failure is announced assertively: it stops the person.
 
 A sheet over the current state. The scan carries on behind it.
 
-1. **Enter the rest by hand**: to `review.partial` or `review.empty`.
-2. **Choose a camera** (desktop, when there is more than one): to
-   `scan.camera-picker`. **Switch camera** (phones): swaps front and back
+1. **Enter the remaining sides by hand**: to `review.partial` or `review.empty`.
+2. **Select a camera** (desktop, when there is more than one): to
+   `scan.camera-picker`. **Change camera** (phones): swaps front and back
    and closes the sheet.
-3. **Help with scanning**: to `help.scanning`.
+3. **Scanning help**: to `help.scanning`.
 4. **Settings**: to `settings.main`.
 5. **Close**.
 
@@ -299,10 +299,10 @@ With no side read, Cancel and back leave at once.
 
 ### `scan.confirm-restart`
 
-Dialog. Shown when **Start over** is used with at least one side read.
+Dialog. Shown when **Start again** is used with at least one side read.
 
 - **Keep these** (`scan.restart.keep`): the safe choice.
-- **Start over** (`scan.startOver`): forgets every side; to `scan.looking`.
+- **Start again** (`scan.startOver`): forgets every side; to `scan.looking`.
 
 ## Needs from the scan lane
 

@@ -344,7 +344,7 @@ Column {
         }
     }
 
-    // What to do: the numbered steps, one action each.
+    // Do these steps: the numbered steps, one action each.
     Column {
         visible: steps.count > 0
         width: parent.width

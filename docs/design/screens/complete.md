@@ -4,12 +4,12 @@
 > **Status in 0.2.0-beta.4:** Partly built, as `CompleteScreen.qml`, reached
 > from the solve screen's **Finish**: the bobbing solved cube, "Solved" with its
 > underline, the turns and the time (the eyebrow and the method too, on the wide
-> layout, headed `complete.method`), **Review the solution** (which opens the solution) and **Scan another
+> layout, headed `complete.method`), **Look at the solution again** (which opens the solution) and **Scan another
 > cube**. Opening it marks the solve finished in History. Not built: **Done**,
-> **My cube is not solved** and its sheet, the sound and the haptic pattern, and
+> **The cube is not solved** and its sheet, the sound and the haptic pattern, and
 > the `objectName`s of the table below (the app has `complete.stats`,
 > `complete.review` and `complete.scanAnother`). Where it differs from this
-> page: **Review the solution** is the primary button and **Scan another cube**
+> page: **Look at the solution again** is the primary button and **Scan a different cube**
 > the secondary one; the cube is a fixed solved picture with white on top, not
 > yellow on top as it was held; it still bobs, and the underline sweeps again
 > and again, where the spec stills both; and the time shown is the clock that
@@ -35,9 +35,9 @@ Entered from: the last turn of a solve, by itself.
 2. The eyebrow, the word, and a 5 px `accent` underline 120 wide that
    sweeps in once over 900 ms (drawn at once with reduced motion).
 3. Two figures side by side in a 2 px ruled box: turns, and time.
-4. **Scan another cube** (primary, full width), **Review the solution**
+4. **Scan a different cube** (primary, full width), **Look at the solution again**
    (secondary, full width), **Done** (ghost).
-5. **My cube is not solved** (ghost), on a line of its own.
+5. **The cube is not solved** (ghost), on a line of its own.
 
 **Short.** Two columns: the cube leading, the rest trailing with smaller
 figures.
@@ -56,14 +56,14 @@ on its trailing edge. Trailing: the column, centred vertically, at most
 | Turns | A label in eyebrow style (`inkSecondary`) over a `numeralLarge` figure | `complete.turns` | `complete.turns` |
 | Time | The same. Minutes and seconds, formatted by the locale; always left to right | `complete.time` | `complete.time` |
 | Method | The same, wide layout only: the name of the method the cube was solved by. The design drops it; the app has it | `complete.method`, `solve.method.beginner`, `solve.method.intermediate`, `solve.method.advanced` | - |
-| Scan another cube | button, primary, thumb, block, trailing chevron | `complete.scanAnother` | `complete.scanAnother` |
-| Review the solution | button, secondary, block, trailing chevron | `complete.review` | `complete.review` |
+| Scan a different cube | button, primary, thumb, block, trailing chevron | `complete.scanAnother` | `complete.scanAnother` |
+| Look at the solution again | button, secondary, block, trailing chevron | `complete.review` | `complete.review` |
 | Done | button, ghost | `common.done` | `complete.done` |
-| My cube is not solved | button, ghost | `complete.notSolved` | `complete.notSolved` |
+| The cube is not solved | button, ghost | `complete.notSolved` | `complete.notSolved` |
 | Not-solved sheet | sheet | `complete.notSolved.title`, `complete.notSolved.body`, `solve.lost.rescan`, `common.close` | `complete.notSolvedSheet` |
 
 "Method: Beginner" is dropped from here. The method is named once, in
-**Review the solution**, for the people who want to know.
+**Look at the solution again**, for the people who want to know.
 
 **Time** is from the first turn to the last, not counting time spent
 paused, in the background or in the menu. It is how long the person spent
@@ -80,10 +80,10 @@ The solve is added to History, marked finished, when this screen opens.
 
 ### `complete.default`
 
-- **Scan another cube**: to `permission.ask` or `scan.starting`.
-- **Review the solution**: to `solution.overview`.
+- **Scan a different cube**: to `permission.ask` or `scan.starting`.
+- **Look at the solution again**: to `solution.overview`.
 - **Done**, and back: to Home. Back never returns into the finished solve.
-- **My cube is not solved**: to `complete.not-solved`.
+- **The cube is not solved**: to `complete.not-solved`.
 
 The app cannot see the real cube, so it cannot know the cube is solved;
 it knows only that every turn was advanced. "Solved" describes the

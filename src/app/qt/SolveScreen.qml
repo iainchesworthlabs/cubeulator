@@ -1144,7 +1144,7 @@ Rectangle {
 
         // The way to look the colours over, for a cube the camera read as a cube and read
         // wrong. A row of its own over the stepping buttons (a 3x3 has no skip to share
-        // it with): beside "No match? Scan again" the two do not fit in every language.
+        // it with): beside "Is it different? Scan again" the two do not fit in every language.
         // Narrow, that button sits over this row; wide, this row is all there is.
         Item {
             id: checkBox

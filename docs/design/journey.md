@@ -3,22 +3,22 @@
 > [!NOTE]
 > **Status in 0.2.0-beta.4:** This is the journey the design describes, not the
 > one the app has. The app has the twelve screens of `Main.qml`: launch, entry
-> (*Another size of cube*), colours, permission (phones only), scan, solve,
+> (*Different size of cube*), colours, permission (phones only), scan, solve,
 > complete, solution, history, settings, about and licences, joined by
 > `AppState.qml`. First run, privacy and help do not exist, so every arrow into
 > them below is unbuilt, as are the back stack, `home.resume`, the hold step
 > (`solve.hold`) and the interruption handling (nothing reacts to the app going
 > to the background, and a solve is kept only in History). Hand entry has no
-> button of its own on Home: it is reached through *Another size of cube*, then
+> button of its own on Home: it is reached through *Different size of cube*, then
 > *Enter the colours*, at any size from 2×2 to 5×5. What the app does have: scan
 > goes to solve by itself, or to the colours screen to put right what the camera
 > misread; solve goes to complete on **Finish**, to the colours screen on
-> **Check the colours**, or back to scan on **Rescan**; complete goes to the
+> **Examine the colours**, or back to scan on **Rescan**; complete goes to the
 > solution or to scan again; History opens a finished solve's solution, or
 > carries an unfinished one on at its turn. Back goes to a place each screen
 > knows (settings, about and the solution return to where they were opened
 > from), and Esc does the same on About, Licences, History, the solution, the
-> colours screen and *Another size of cube*, and on no other screen.
+> colours screen and *Different size of cube*, and on no other screen.
 
 Every screen, every state of it, how each is entered and left, and what
 "back" does. Each state has an id of the form `screen.state`. **The ids are
@@ -53,15 +53,15 @@ flowchart TD
     home -- Carry on --> solve
 
     scan -- six sides, valid cube --> solve[solve]
-    scan -- Check the colours / Enter by hand --> review
+    scan -- Examine the colours / Enter by hand --> review
     review -- Solve --> solve
-    review -- Scan instead --> scan
+    review -- Scan the cube --> scan
 
     solve -- last turn --> complete[complete]
-    solve -- It does not match: scan again --> scan
-    solve -- Check the colours --> review
-    complete -- Scan another cube --> scan
-    complete -- Review the solution --> solution[solution]
+    solve -- It is different: scan again --> scan
+    solve -- Examine the colours --> review
+    complete -- Scan a different cube --> scan
+    complete -- Look at the solution again --> solution[solution]
     complete -- Not solved: scan again --> scan
     complete -- Done --> home
 
@@ -80,9 +80,9 @@ flowchart TD
     who -- otherwise --> learn[learn]
     learners --> learn
     learn --> lesson[lesson]
-    lesson -- Check my cube --> check[check]
+    lesson -- Cube check --> check[check]
     lesson -- Help --> hint[hint]
-    lesson -- Practise this --> drill[drill]
+    lesson -- Practice --> drill[drill]
     lesson -- cube not far enough --> comeback[comeback]
 ```
 
@@ -147,7 +147,7 @@ Lane: experience. Spec: `screens/first-run.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `first-run.welcome` | First launch, before `home` has ever been shown | **Get started** > `home.*` and never shown again. **Language** > `settings.language` and back. Back (Android) leaves the app; the screen shows again next time |
+| `first-run.welcome` | First launch, before `home` has ever been shown | **Start** > `home.*` and never shown again. **Language** > `settings.language` and back. Back (Android) leaves the app; the screen shows again next time |
 | `first-run.revisit` | Opened from **Help > How it works** | **Done** or back > `help.topics` |
 
 ### permission
@@ -157,11 +157,11 @@ Android, iOS, macOS. Spec: `screens/permission.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `permission.ask` | Camera access has not been asked for | **Allow camera** > the system's own prompt, then `scan.starting` or `permission.refused`. **Enter colours by hand** > `review.empty`. **Not now** or back > where it was opened from |
+| `permission.ask` | Camera access has not been asked for | **Let the app use the camera** > the system's own prompt, then `scan.starting` or `permission.refused`. **Enter colours by hand** > `review.empty`. **Not now** or back > where it was opened from |
 | `permission.refused` | Access was refused, or the device does not allow it | **Ask again** > the system prompt if it will still show. **Open device settings** > the system's settings; on return with access, `scan.starting`. **Enter colours by hand** > `review.empty`. **Not now** or back > where it was opened from |
 
-Entered from: **Scan a cube** on `home`, **Scan another cube** on
-`complete`, **Allow camera** in `settings.camera-refused`.
+Entered from: **Scan a cube** on `home`, **Scan a different cube** on
+`complete`, **Let the app use the camera** in `settings.camera-refused`.
 
 ### scan
 
@@ -177,26 +177,26 @@ Lane: **scan** (proposal). Spec: `screens/scan.md`.
 | `scan.next-side` | One to five sides read; none in view | Becomes `scan.in-view` or `scan.seen-before` |
 | `scan.seen-before` | The side in view is one already read; its chip is marked | Becomes `scan.next-side` when turned away |
 | `scan.stuck` | No new side for 10 seconds. A hint panel is added to whichever state is current | **Enter by hand** > `review.partial` with the sides read so far. **Help** > `help.scanning`. Clears itself when a side is read |
-| `scan.conflict` | Six sides are in and do not make a valid cube | Keeps scanning: showing a side again can resolve it. **Check the colours** > `review.miscount` or `review.impossible`. **Start over** > `scan.confirm-restart` |
+| `scan.conflict` | Six sides are in and do not make a valid cube | Keeps scanning: showing a side again can resolve it. **Examine the colours** > `review.miscount` or `review.impossible`. **Start again** > `scan.confirm-restart` |
 | `scan.complete` | Six sides make one valid cube. Held for at least 1.4 s while the solution is worked out | By itself > `solve.hold`, or `scan.solve-failed` |
-| `scan.solve-failed` | The cube was read but no solution could be worked out | **Check the colours** > `review.valid`. **Scan again** > `scan.looking` |
+| `scan.solve-failed` | The cube was read but no solution could be worked out | **Examine the colours** > `review.valid`. **Scan again** > `scan.looking` |
 | `scan.resuming` | The app came back to the front, or the lid was opened, mid-scan. The camera restarts; sides already read are kept | Becomes whichever state fits |
 | `scan.camera-none` | No camera | **Look again** > `scan.starting`. **Enter by hand** > `review.empty`. Back > `home.*` |
 | `scan.camera-busy` | Another program is using the camera | **Try again** > `scan.starting`. **Enter by hand**. Back |
 | `scan.camera-blocked` | The operating system refuses access (Windows privacy settings, a Linux portal, macOS after a refusal) | **Open device settings**. **Try again**. **Enter by hand**. Back |
-| `scan.camera-lost` | The camera stopped or was unplugged mid-scan. Sides read are kept | **Try again** > `scan.resuming`. **Choose a camera** > `scan.camera-picker`. **Enter by hand** > `review.partial`. Back |
+| `scan.camera-lost` | The camera stopped or was unplugged mid-scan. Sides read are kept | **Try again** > `scan.resuming`. **Select a camera** > `scan.camera-picker`. **Enter by hand** > `review.partial`. Back |
 | `scan.camera-failed` | Any other camera error. Shows the error code for a bug report | **Try again**. **Enter by hand**. Back |
-| `scan.more` | Sheet: **Enter by hand**, **Choose a camera** (desktop, more than one), **Switch camera** (phone), **Help with scanning**, **Settings** | Each item; back closes the sheet |
+| `scan.more` | Sheet: **Enter by hand**, **Select a camera** (desktop, more than one), **Change camera** (phone), **Scanning help**, **Settings** | Each item; back closes the sheet |
 | `scan.camera-picker` | Sheet listing cameras. Desktop | Choosing one > `scan.starting`. Back closes |
 | `scan.confirm-leave` | Dialog. Back or **Cancel** with at least one side read | **Continue the scan** > the state beneath. **Stop** > `home.*` |
-| `scan.confirm-restart` | Dialog. **Start over** with at least one side read | **Keep these** > the state beneath. **Start over** > `scan.looking` |
+| `scan.confirm-restart` | Dialog. **Start again** with at least one side read | **Keep these** > the state beneath. **Start again** > `scan.looking` |
 
 Events inside the screen that tests assert on but that are not states: *a
 side is read* (the chip fills, a haptic tick, a screen-reader announcement
 "Side 3 of 6 read").
 
 Entered from: `home`, `permission`, `complete`, `solve.lost`,
-`review` (**Scan instead**).
+`review` (**Scan the cube**).
 
 ### review
 
@@ -211,15 +211,15 @@ and takes a cube entered by hand. Spec: `screens/review.md`.
 | `review.impossible` | Nine of each, but no real cube looks like this | Fixing it > `review.valid` |
 | `review.valid` | A valid cube. **Solve** is enabled | **Solve** > `review.working` |
 | `review.working` | The solution is being worked out | By itself > `solve.hold`, or `review.solve-failed` |
-| `review.solve-failed` | No solution could be worked out | **Try again** > `review.working`. **Scan instead** > `scan.starting` |
+| `review.solve-failed` | No solution could be worked out | **Try again** > `review.working`. **Scan the cube** > `scan.starting` |
 | `review.confirm-discard` | Dialog. Back with stickers entered or changed | **Keep the colours** > the state beneath. **Discard** > where it was opened from |
 
-In every state: **Scan instead** > `scan.starting` (through
+In every state: **Scan the cube** > `scan.starting` (through
 `review.confirm-discard` if there are changes); **Help** > `help.entering`.
 
 Entered from: `home` (hand entry), `scan.conflict`, `scan.stuck`,
 `scan.more`, `scan.solve-failed`, any `scan.camera-*`, `solve.hold`
-(**Check the colours**), `permission`.
+(**Examine the colours**), `permission`.
 
 ### solve
 
@@ -228,18 +228,18 @@ Lane: **solve** (proposal for the chrome). Spec: `screens/solve.md`.
 | id | when | leaves to |
 |---|---|---|
 | `solve.working` | The solution is still being worked out when the screen opens. Normally hidden behind `scan.complete` | By itself > `solve.hold`, `solve.already-solved` or `solve.failed` |
-| `solve.failed` | No solution. Should not happen for a valid cube; if it does it is said plainly | **Check the colours** > `review.valid`. **Scan again** > `scan.starting`. **Home** |
-| `solve.already-solved` | The cube that was read is solved | **Scan another cube** > `scan.starting`. **Home** |
-| `solve.hold` | Before the first turn: how to hold the cube, with the cube as scanned | **I am holding it like this** > `solve.move`. **Check the colours** > `review.valid`. Back > `home.resume` |
-| `solve.hold-resume` | The same, entered by **Continue**: says which turn it resumes at and to check the cube matches the picture | **It matches** > `solve.move`. **It does not match** > `solve.lost`. Back > `home.resume` |
+| `solve.failed` | No solution. Should not happen for a valid cube; if it does it is said plainly | **Examine the colours** > `review.valid`. **Scan again** > `scan.starting`. **Home** |
+| `solve.already-solved` | The cube that was read is solved | **Scan a different cube** > `scan.starting`. **Home** |
+| `solve.hold` | Before the first turn: how to hold the cube, with the cube as scanned | **I am holding it like this** > `solve.move`. **Examine the colours** > `review.valid`. Back > `home.resume` |
+| `solve.hold-resume` | The same, entered by **Continue**: says which turn it resumes at and to check the cube matches the picture | **It is the same** > `solve.move`. **It is different** > `solve.lost`. Back > `home.resume` |
 | `solve.move` | One turn is shown. Waiting for the person to make it and advance | Advance > `solve.turning`. Previous > `solve.turning` (reversed). Menu > `solve.menu`. Back > `home.resume` |
 | `solve.move-hint` | `solve.move` for the first turn of a first-ever solve, with a line saying how to advance | As `solve.move` |
 | `solve.turning` | The turn plays on screen. About 0.4 s; nothing with reduced motion | By itself > `solve.move`, `solve.stage-done`, `solve.last-move` or `complete.default` |
-| `solve.stage-done` | Between stages: the stage just finished, a prompt to check the cube against the picture, and what the next stage does | **Continue** > `solve.move`. **It does not match** > `solve.lost` |
+| `solve.stage-done` | Between stages: the stage just finished, a prompt to check the cube against the picture, and what the next stage does | **Continue** > `solve.move`. **It is different** > `solve.lost` |
 | `solve.last-move` | The last turn is shown. The advance control reads **Finish** | Advance > `solve.turning` > `complete.default` |
 | `solve.auto` | Timer mode: turns advance at a set pace; a bar counts down | A tap anywhere > `solve.auto-paused`. Stage ends still stop at `solve.stage-done` |
 | `solve.auto-paused` | Timer mode, paused. Also where the app returns to after being in the background | **Continue** > `solve.auto`. **Previous**. Menu |
-| `solve.menu` | Sheet: **Continue**, **How to hold the cube**, **My cube does not match**, **Settings**, **Leave this solve** | Each item. Back closes the sheet |
+| `solve.menu` | Sheet: **Continue**, **How to hold the cube**, **The cube is different from the picture**, **Settings**, **Close this solve** | Each item. Back closes the sheet |
 | `solve.lost` | The cube and the picture disagree. Says what to try, in order | **Go back one turn** > `solve.move`. **Scan the cube again** > `scan.starting` (the new scan replaces this solve). **Carry on anyway** > `solve.move` |
 
 Entered from: `scan.complete`, `review.working`, `home.resume`,
@@ -254,12 +254,12 @@ Lane: **solve** (chrome: experience). Spec: `screens/complete.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `complete.default` | The last turn has been advanced | **Scan another cube** > `permission.ask` or `scan.starting`. **Review the solution** > `solution.overview`. **Done** or back > `home.*`. **My cube is not solved** > `complete.not-solved` |
+| `complete.default` | The last turn has been advanced | **Scan a different cube** > `permission.ask` or `scan.starting`. **Look at the solution again** > `solution.overview`. **Done** or back > `home.*`. **The cube is not solved** > `complete.not-solved` |
 | `complete.not-solved` | Sheet: says that a wrong turn somewhere is the usual cause, and that scanning again carries on from where the cube is | **Scan the cube again** > `scan.starting`. **Close** > `complete.default` |
 
 ### solution
 
-Lane: experience, drawing the solve lane's cube. "Review the solution".
+Lane: experience, drawing the solve lane's cube. "Look at the solution again".
 Spec: `screens/solution.md`.
 
 | id | when | leaves to |
@@ -295,7 +295,7 @@ Lane: experience. Spec: `screens/settings.md`.
 | `settings.camera-list` | Desktop: one or more cameras; one is chosen | Choosing; **Look again** |
 | `settings.camera-none` | Desktop: none found | **Look again** |
 | `settings.camera-allowed` | Android, iOS, macOS: access is allowed | **Open device settings** |
-| `settings.camera-refused` | Android, iOS, macOS: access is refused or not yet asked | **Allow camera** > `permission.ask` |
+| `settings.camera-refused` | Android, iOS, macOS: access is refused or not yet asked | **Let the app use the camera** > `permission.ask` |
 | `settings.camera-unsupported` | This build cannot use this device's camera | Nothing to do; says so |
 | `settings.confirm-clear` | Dialog: clear history | **Keep them** / **Clear** |
 | `settings.developer` | Developer builds only: graphics backend, cube style, frame-rate display | - |
@@ -321,12 +321,12 @@ Lane: experience. Spec: `screens/help.md`.
 | id | when | leaves to |
 |---|---|---|
 | `help.topics` | The list of topics | A topic. **How it works** > `first-run.revisit`. Back |
-| `help.scanning` | Holding the cube for the camera; light; glare | Back |
+| `help.scanning` | How to hold the cube for the camera; light; glare | Back |
 | `help.entering` | Entering the colours by hand | Back |
-| `help.holding` | Holding the cube for the solve: yellow on top, green facing you | Back |
-| `help.turns` | What the words mean: side, layer, turn; the six directions; quarter and half | Back |
+| `help.holding` | How to hold the cube for the solve: yellow on top, green facing you | Back |
+| `help.turns` | Words for the turns: side, layer, turn; the six directions; quarter and half | Back |
 | `help.lost` | When the cube does not match the picture | Back |
-| `help.cubes` | Which cubes work and which do not | Back |
+| `help.cubes` | Cubes that you can use and which do not | Back |
 | `help.notation` | The letters, for anyone who has switched them on | Back |
 | `help.keys` | Keyboard keys. Desktop only | Back |
 
@@ -336,12 +336,12 @@ Teaching mode (`teaching/README.md`). Lane: experience. Spec: `screens/learners.
 
 | id | when | leaves to |
 |---|---|---|
-| `learners.cards` | **Learn** on a device several people share, with more than one card | A card > `learn.path`. **Someone new** > `learners.picking`. Back > `home.*` |
+| `learners.cards` | **Learn** on a device several people share, with more than one card | A card > `learn.path`. **New person** > `learners.picking`. Back > `home.*` |
 | `learners.one` | The same, with one card | The card or **Continue** > `learn.path`. **Not me** > `learners.picking`. Back > `home.*` |
-| `learners.welcome-back` | **Learn** on the web, coming back, before anyone has added a person | **Continue** > `lesson.default`. **Start from the beginning** > `learners.start-fresh`. Back > `home.*` |
-| `learners.picking` | **Choose a picture** on the path after the first tick, **Add a person** or **Change my picture** in its menu, **Someone new** or **Not me** | **Done** > `learn.path`. **Cancel** or Back > where it was asked for |
+| `learners.welcome-back` | **Learn** on the web, coming back, before anyone has added a person | **Continue** > `lesson.default`. **Start from lesson 1** > `learners.start-fresh`. Back > `home.*` |
+| `learners.picking` | **Select a picture** on the path after the first tick, **Add a person** or **Change the picture** in its menu, **New person** or **Not me** | **Done** > `learn.path`. **Cancel** or Back > where it was asked for |
 | `learners.remove` | **Remove** under a card | **Keep it** > the cards. **Remove** > the cards, or `learn.path` after the last |
-| `learners.start-fresh` | **Start from the beginning** | **Keep them** > `learners.welcome-back`. **Start from the beginning** > `lesson.default` |
+| `learners.start-fresh` | **Start from lesson 1** | **Keep them** > `learners.welcome-back`. **Start from lesson 1** > `lesson.default` |
 | `learners.menu` | The button in the path's top bar | An item > its screen. **Close**, a press outside, Esc or Back > `learn.path` |
 | `learners.start-again` | **Start again** in the menu | **Keep my ticks** or **Start again** > `learn.path` |
 
@@ -360,9 +360,9 @@ Teaching mode. Lane: experience. Spec: `screens/lesson.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `lesson.default` | A lesson not yet done is open: its words, a picture and the cube | **I did it** > `lesson.celebrating`. **Check my cube** > `check.looking`. **Help** > `hint.which-piece`. **Practise this** > `drill.choose` (a Twist lesson: `drill.on-screen`). A cube that is not far enough along > `comeback.offer`. Another step of the path (wide) > that lesson. Back > `learn.path` |
-| `lesson.meet` | The first lesson of a course: its pieces | **Try some turns** (3x3) > `lesson.turning`. **I did it** (2x2) > `lesson.celebrating`. Back > `learn.path` |
-| `lesson.turning` | The 3x3's first lesson: one turn at a time on the cube on screen | The two turns, or **I did it** > `lesson.celebrating`. A different turn: **Undo**, or turn it back. Back or **The three pieces** > `lesson.meet` |
+| `lesson.default` | A lesson not yet done is open: its words, a picture and the cube | **It is done** > `lesson.celebrating`. **Cube check** > `check.looking`. **Help** > `hint.which-piece`. **Practice** > `drill.choose` (a Twist lesson: `drill.on-screen`). A cube that is not far enough along > `comeback.offer`. Another step of the path (wide) > that lesson. Back > `learn.path` |
+| `lesson.meet` | The first lesson of a course: its pieces | **Try some turns** (3x3) > `lesson.turning`. **It is done** (2x2) > `lesson.celebrating`. Back > `learn.path` |
+| `lesson.turning` | The 3x3's first lesson: one turn at a time on the cube on screen | The two turns, or **It is done** > `lesson.celebrating`. A different turn: **Undo**, or turn it back. Back or **The three pieces** > `lesson.meet` |
 | `lesson.ticked` | A lesson already done is open | **Next lesson** > the next that is not done. Otherwise as `lesson.default` |
 | `lesson.celebrating` | A lesson has just been ticked off | **Next** > `lesson.default`. **All lessons** or Back > `learn.path` |
 | `lesson.course-done` | The tick that finished a course | **Try the 2x2** (or the 3x3) > `learn.path`. **All lessons** or Back > `learn.course-done` |
@@ -373,11 +373,11 @@ Teaching mode, over a lesson. Lane: scan. Spec: `screens/check.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `check.looking` | The camera is reading the learner's cube | Becomes one of the four answers below. **I did it** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
+| `check.looking` | The camera is reading the learner's cube | Becomes one of the four answers below. **It is done** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
 | `check.done` | The cube has what the lesson makes, which is ticked | **Continue** > `lesson.default`, which celebrates it and offers the next. Back > `lesson.default` |
-| `check.nearly` | Something of this lesson is still to do; that piece is lit | **Back to the lesson** or Back > `lesson.default`. **Help me** (**Help me fix it** where the whole cube was turned) > `hint.which-piece`. **Check again** > `check.looking` |
-| `check.earlier-broke` | Something from an earlier lesson came undone, and is named | **Help me fix it** > `hint.which-piece`, or with much undone **Help me get ready** > `comeback.offer`. **Back to the lesson** or Back > `lesson.default`. **Check again** > `check.looking` |
-| `check.unseen` | The camera could not read the cube | **Try again** > `check.looking`. **I did it** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
+| `check.nearly` | Something of this lesson is still to do; that piece is lit | **Back to the lesson** or Back > `lesson.default`. **Help me** (**Show how to correct it** where the whole cube was turned) > `hint.which-piece`. **Check again** > `check.looking` |
+| `check.earlier-broke` | Something from an earlier lesson came undone, and is named | **Show how to correct it** > `hint.which-piece`, or with much undone **Show how to prepare** > `comeback.offer`. **Back to the lesson** or Back > `lesson.default`. **Check again** > `check.looking` |
+| `check.unseen` | The camera could not read the cube | **Try again** > `check.looking`. **It is done** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
 
 ### hint
 
@@ -385,13 +385,13 @@ Teaching mode, over a lesson. Lane: experience. Spec: `screens/hint.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `hint.need-cube` | **Help**, and the app does not know the learner's cube | **Show my cube to the camera** > `hint.scanning`. **Use a cube on the screen** > `hint.which-piece`. Back > `lesson.default` |
-| `hint.scanning` | **Show my cube to the camera**, or **Show my cube again** | The cube read > `hint.which-piece`, `hint.not-ready` or `hint.done`. **Use a cube on the screen** > `hint.which-piece`. Back > `lesson.default` |
-| `hint.not-ready` | Much of an earlier lesson is still to do | **Yes, help me** or **Use a cube on the screen** > `hint.which-piece`. **Other ways to get ready** > `comeback.offer`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
-| `hint.which-piece` | **Help**, when the cube is known: the piece to work on is lit | **How to do it** > `hint.idea`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
-| `hint.idea` | **How to do it**: a sentence and a drawing | **Show me** > `hint.show-me`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
-| `hint.show-me` | **Show me**: the exact turns, one at a time, with the camera following or on the cube on screen | **Next turn**, or the turn seen or made > the next one, and after a piece's last the next piece's first. The lesson made > `hint.done`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
-| `hint.done` | The cube has what the lesson makes | **I did it** > `lesson.celebrating`. **Try another one** > `hint.which-piece`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.need-cube` | **Help**, and the app does not know the learner's cube | **Show the cube to the camera** > `hint.scanning`. **Use a cube on the screen** > `hint.which-piece`. Back > `lesson.default` |
+| `hint.scanning` | **Show the cube to the camera**, or **Show the cube again** | The cube read > `hint.which-piece`, `hint.not-ready` or `hint.done`. **Use a cube on the screen** > `hint.which-piece`. Back > `lesson.default` |
+| `hint.not-ready` | Much of an earlier lesson is still to do | **Yes, help me** or **Use a cube on the screen** > `hint.which-piece`. **Other procedures** > `comeback.offer`. **Show the cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.which-piece` | **Help**, when the cube is known: the piece to work on is lit | **How to do it** > `hint.idea`. **Show the cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.idea` | **How to do it**: a sentence and a drawing | **Show me** > `hint.show-me`. **Show the cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.show-me` | **Show me**: the exact turns, one at a time, with the camera following or on the cube on screen | **Next turn**, or the turn seen or made > the next one, and after a piece's last the next piece's first. The lesson made > `hint.done`. **Show the cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.done` | The cube has what the lesson makes | **It is done** > `lesson.celebrating`. **Try another one** > `hint.which-piece`. **Show the cube again** > `hint.scanning`. Back > `lesson.default` |
 
 ### drill
 
@@ -399,13 +399,13 @@ Teaching mode, over a lesson. Lane: experience. Spec: `screens/drill.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `drill.choose` | **Practise this**: on which cube? | **The cube on this screen** > `drill.on-screen`. **My own cube** > `drill.solved-first`. Back > `lesson.default` |
-| `drill.on-screen` | Practising one skill on the cube on screen | Solving it > `drill.solved`. **Show me how** > `drill.show-me`. **Use my own cube** > `drill.solved-first`. Back > `lesson.default`, nothing lost |
+| `drill.choose` | **Practice**: on which cube? | **The cube on this screen** > `drill.on-screen`. **My own cube** > `drill.solved-first`. Back > `lesson.default` |
+| `drill.on-screen` | Practising one skill on the cube on screen | Solving it > `drill.solved`. **Show the turns** > `drill.show-me`. **Use my own cube** > `drill.solved-first`. Back > `lesson.default`, nothing lost |
 | `drill.show-me` | The turns that do it, one at a time, on the cube on screen | The last turn > `drill.solved`. Back > `lesson.default` |
-| `drill.solved-first` | Practising on their own cube: is it solved? | **Yes** > `drill.set-up`. **No, help me solve it** > `drill.camera`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
+| `drill.solved-first` | Practising on their own cube: is it solved? | **Yes** > `drill.set-up`. **No, help to solve it** > `drill.camera`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
 | `drill.set-up` | A few turns from a solved cube make the practice, one at a time; the same view shows how to do it, and how to solve the cube | The last turn > `drill.real-cube`, or `drill.solved`. Back > `lesson.default` |
 | `drill.camera` | The camera reads their cube | The cube read > `drill.set-up`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
-| `drill.real-cube` | The same practice on a real cube | **I did it!** > `drill.solved`. **Show me how** > `drill.set-up`. Back > `lesson.default`, nothing lost |
+| `drill.real-cube` | The same practice on a real cube | **It is done!** > `drill.solved`. **Show the turns** > `drill.set-up`. Back > `lesson.default`, nothing lost |
 | `drill.solved` | You did it | **Another one** > `drill.on-screen` or `drill.set-up`. Back > `lesson.default` |
 
 ### comeback
@@ -414,10 +414,10 @@ Teaching mode, over a lesson. Lane: experience. Spec: `screens/comeback.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `comeback.offer` | The lesson needs a cube further along than the one in hand | **Take me there** > `comeback.camera` (or `comeback.turns`, the cube known). **Warm up** > `comeback.warm-up`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
-| `comeback.warm-up` | An earlier skill to do again | **I did it!** > the next, then `comeback.ready`. **Show me how** > `comeback.camera` or `comeback.turns`. Back > `lesson.default` |
+| `comeback.offer` | The lesson needs a cube further along than the one in hand | **Show the turns** > `comeback.camera` (or `comeback.turns`, the cube known). **Warm up** > `comeback.warm-up`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
+| `comeback.warm-up` | An earlier skill to do again | **It is done!** > the next, then `comeback.ready`. **Show the turns** > `comeback.camera` or `comeback.turns`. Back > `lesson.default` |
 | `comeback.camera` | The camera reads their cube | The cube read > `comeback.turns`. **Use the cube on the screen** > `drill.on-screen`. Back > `lesson.default` |
-| `comeback.turns` | One turn at a time to where the lesson starts | The last turn > `comeback.ready`, or the next warm-up. **My cube looks different** > `comeback.camera`. Back > `lesson.default` |
+| `comeback.turns` | One turn at a time to where the lesson starts | The last turn > `comeback.ready`, or the next warm-up. **The cube is different** > `comeback.camera`. Back > `lesson.default` |
 | `comeback.ready` | Their cube is ready for the lesson | **Start the lesson** or Back > `lesson.default` |
 
 ## Interruptions

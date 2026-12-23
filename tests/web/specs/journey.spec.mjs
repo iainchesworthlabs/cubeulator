@@ -104,7 +104,7 @@ test.describe('scan, solve, finish', () => {
       .toBe(1);
     await app.showRoom();
 
-    await app.clickText('Start over');
+    await app.clickText('Start again');
     await expect.poll(async () => (await app.singleton('DirectScan')).sidesRead).toBe(0);
     expect(await app.screen()).toBe('scan');
   });
@@ -113,7 +113,7 @@ test.describe('scan, solve, finish', () => {
     await scanTheCube(app);
     await app.waitForScreen('solve', 120_000);
 
-    await app.clickText('No match? Scan again');
+    await app.clickText('Is it different? Scan again');
     await app.waitForScreen('scan');
     await expect.poll(async () => (await app.singleton('DirectScan')).sidesRead).toBe(0);
   });

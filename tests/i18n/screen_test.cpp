@@ -781,7 +781,7 @@ void each_teaching_screen(const TeachingScreens& hold) {
         hold("LearnersScreen", picking_their_own);
     }
     {
-        // The web, where anyone may open it: Welcome back, and Start from the beginning.
+        // The web, where anyone may open it: Good to see you again, and Start from lesson 1.
         const Learning learning(DeviceKind::visitor);
         hold("LearnersScreen", {});
     }
@@ -815,8 +815,8 @@ void each_teaching_screen(const TeachingScreens& hold) {
         }
     }
 
-    // A lesson with each panel over it (Check my cube starts looking, Help at its
-    // first step, Practise this and Coming back where they begin).
+    // A lesson with each panel over it (Cube check starts looking, Help at its
+    // first step, Practice and Coming back where they begin).
     REQUIRE(learn.openLesson(LearnController::WhiteCross));
     for (const char* panel : {"check", "help", "drill", "comeBack"}) {
         INFO("panel " << panel);
@@ -1081,7 +1081,7 @@ TEST_CASE("every size of type on Teaching mode's screens follows the device's te
             INFO(type << ", " << width << "x" << height);
             // By the words, a word said in more than one size (a lesson's name in
             // the bar and on the path) with its sizes in order: what a screen says
-            // while it waits (the camera of Check my cube starting, or looking) is
+            // while it waits (the camera of Cube check starting, or looking) is
             // not the same at the two.
             const auto by_words = [](const std::vector<std::pair<QString, int>>& all) {
                 std::map<QString, std::vector<int>> sizes;

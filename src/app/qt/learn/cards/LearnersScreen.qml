@@ -10,7 +10,7 @@ import Cubeulator
 //     person): a card for each, and one for someone new; two across on a phone's
 //     width, a row of large ones when wide. With one card there is nothing to
 //     choose: Carry on, and Not me.
-//   - On the web before then: Welcome back, with Carry on and Start from the beginning.
+//   - On the web before then: Good to see you again, with Carry on and Start from lesson 1.
 //   - Picking a picture, for someone new or for the one learning.
 //
 // What there is comes from LearnerStore.
@@ -253,7 +253,7 @@ Rectangle {
                 color: Theme.ink
             }
 
-            // ---- the buttons under one card, or under Welcome back ---------------
+            // ---- the buttons under one card, or under Good to see you again ---------------
             Column {
                 visible: root.view === "one" || root.view === "welcome"
                 anchors.horizontalCenter: parent.horizontalCenter

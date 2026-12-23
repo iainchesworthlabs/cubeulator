@@ -8,8 +8,8 @@
 > one way to be solved), the stage list on the wide layout, **Skip to the 3x3 stage**
 > on a cube of 4 or more (`solve.skip`), **Previous** and **Next turn** (Right
 > arrow, Space and Enter also step; Left arrow steps back), **Finish** to
-> Complete, **Check the colours** (for a cube that came from a scan; it opens
-> the colours screen, `solve.checkColours`), **No match? Scan again**, a way to
+> Complete, **Examine the colours** (for a cube that came from a scan; it opens
+> the colours screen, `solve.checkColours`), **Is it different? Scan again**, a way to
 > leave (a cross at the leading edge of the bar, `solve.leave`, named
 > `solve.menu.leave`; Esc and Android's Back do the same: to Home, asking
 > nothing), and a camera view that steps the solution on by itself, says which
@@ -18,14 +18,14 @@
 > view, and then waits for **Next turn**). Not built: the hold step (a solve
 > that was left is carried on from Home or History and goes straight to its turn,
 > with no camera), the pause menu and its sheets (the cross stands in for its
-> **Leave this solve**), the stage check, timer mode, the 96-high buttons, the
+> **Close this solve**), the stage check, timer mode, the 96-high buttons, the
 > three-line instruction block, notation, sound, and keeping the screen awake. For a screen reader the screen is a pane named by the hold line,
 > the cube a graphic named by the turn in words (`solve.a11y.cube`), and each
 > turn is announced with its place in the solve, the stage first when it changes,
 > and what the camera makes of the cube beside it (the turn's direction is
 > clockwise or anticlockwise as the person looks at the side, `solve.a11y.move`,
 > not the design's "to the left"); Tab reaches the cross, the method, **Check the
-> colours**, **Previous**, **Next turn** and **No match? Scan again** in that
+> colours**, **Previous**, **Next turn** and **Is it different? Scan again** in that
 > order, and the screen's keys act whatever has focus. Where it differs
 > from this page: the cube can be dragged, and the camera follows the turns,
 > which the spec lists as later. Every word on it asks for its string by id,
@@ -106,7 +106,7 @@ away.
 | part | component | string | objectName |
 |---|---|---|---|
 | Pause | icon button, pause icon | `solve.a11y.menu` | `solve.pause` |
-| Method | three buttons in a row, the chosen one primary; wide, a line under them says what it is. On a cube bigger than 3x3 a line above them reads "Finish with" | `solve.method.beginner`, `solve.method.intermediate`, `solve.method.advanced`, `solve.method.beginner.note`, `solve.method.intermediate.note`, `solve.method.advanced.note`, `solve.method.finishWith` | `solve.method` |
+| Method | three buttons in a row, the chosen one primary; wide, a line under them says what it is. On a cube bigger than 3x3 a line above them reads "Method for the last stages" | `solve.method.beginner`, `solve.method.intermediate`, `solve.method.advanced`, `solve.method.beginner.note`, `solve.method.intermediate.note`, `solve.method.advanced.note`, `solve.method.finishWith` | `solve.method` |
 | Stage | eyebrow | `solve.stageOf`, `stage.1.title`, `stage.2.title`, `stage.3.title`, `stage.4.title`, `stage.5.title` | `solve.stage` |
 | Turn count | `numeral`. A screen reader that moves to it hears the fuller `solve.a11y.progress` | `solve.progress`, `solve.a11y.progress` | `solve.count` |
 | Progress | solve progress bar. Role: progress bar, value in turns | - | `solve.progress` |
@@ -121,7 +121,7 @@ away.
 | Stage list | Five stage rows (expanded only) | `stage.*` | `solve.stages` |
 | Stage check | A panel on `accentTint` with a check, replacing the instruction | `solve.stageDone.title`, `solve.stageDone.check`, `solve.stageDone.next`, `stage.*` | `solve.stageCheck` |
 | Carry on | button, primary, giant | `common.carryOn` | `solve.carryOn` |
-| It does not match | button, secondary, giant | `solve.differs` | `solve.differs` |
+| It is different | button, secondary, giant | `solve.differs` | `solve.differs` |
 | Countdown | countdown bar | - | `solve.countdown` |
 | Pause (timer) | button, secondary, giant, pause icon | `solve.auto.tapToPause`, `solve.auto.keysToPause` | `solve.autoPause` |
 | Menu | sheet | `solve.paused`, `common.carryOn`, `solve.menu.hold`, `solve.menu.lost`, `common.settings`, `solve.menu.leave`, `solve.menu.leaveNote` | `solve.menu` |
@@ -163,7 +163,7 @@ stage change.
 
 **Back** (the platform's, or Esc) leaves for Home and keeps the solve. It
 asks nothing (brief, D5). The on-screen way to do the same is **Pause >
-Leave this solve**: there is no back arrow on this screen, because a
+Close this solve**: there is no back arrow on this screen, because a
 96-high target and a small arrow should not sit together.
 
 ## The words the built screen has
@@ -184,7 +184,7 @@ out are the screen's. What the screen has beyond this page:
 | What the camera says | The words under the move label | `solve.camera.matched`, `solve.camera.sideHidden` (a 3x3), `solve.camera.layerHidden` (a bigger cube), `solve.camera.matchedMove`, `solve.camera.unsure`, `solve.camera.wrongMove`, `solve.camera.wrongSide`, `solve.camera.showAgain`, `solve.camera.holdAny` | |
 | When the cube does not match | A note with a title, a sentence that names the side by the colour of its centre and, when it is not the side the move was on, where that side is, and a button | `solve.mistake.title.move`, `solve.mistake.title.side`, `solve.mistake.wayWrong`, `solve.mistake.sideWrong`, `solve.mistake.unknown`, `solve.mistake.rescan`, `solve.theSide.*`, `solve.mistake.place.*` | `solve.lost.*`: a sheet nobody opens |
 | A view that has turned | A note while the picture has swung round behind the cube | `solve.view.behind`, `solve.view.note` | |
-| The way out | **No match? Scan again** | `solve.rescan` | `solve.lost.rescan`, for the sheet |
+| The way out | **Is it different? Scan again** | `solve.rescan` | `solve.lost.rescan`, for the sheet |
 | The rest | The hint on the cube; the spinner's word | `solve.hint.drag`, `solve.solving` | |
 
 ## States
@@ -200,7 +200,7 @@ its "Cube read" state until the solution is ready.
 No solution for a cube that was accepted. Should not happen; if it does
 it is said plainly: `solve.failed.title`, `solve.failed.body`.
 
-- **Check the colours** (primary): to `review.valid`.
+- **Examine the colours** (primary): to `review.valid`.
 - **Scan again**: to `scan.starting`.
 - **Home**.
 
@@ -209,7 +209,7 @@ it is said plainly: `solve.failed.title`, `solve.failed.body`.
 The cube that was read is solved: `solve.alreadySolved.title`,
 `solve.alreadySolved.body`.
 
-- **Scan another cube** (primary): to the scan.
+- **Scan a different cube** (primary): to the scan.
 - **Home**.
 
 ### `solve.hold`
@@ -225,7 +225,7 @@ turn is named for a side *as held this way*, and nothing said so.
   be matched even by someone who cannot tell the colours apart.
 - **I am holding it like this**: giant, primary, the only large target.
   To `solve.move` (or `solve.move-hint` the first time, or `solve.auto`).
-- **Something looks wrong? Check the colours**: ghost. To `review.valid`.
+- **Something looks wrong? Examine the colours**: ghost. To `review.valid`.
 - Back: to Home; the solve is kept (`home.resume`).
 
 ### `solve.hold-resume`
@@ -234,8 +234,8 @@ The same step, entered by **Continue**.
 
 - Title `solve.holdResume.title` ("Carry on from turn 24"); body
   `solve.holdResume.body`. The cube shown is as it should be at that turn.
-- **It matches** (giant, primary): to `solve.move` at that turn.
-- **It does not match** (thumb, secondary): to `solve.lost`.
+- **It is the same** (giant, primary): to `solve.move` at that turn.
+- **It is different** (thumb, secondary): to `solve.lost`.
 
 ### `solve.move`
 
@@ -278,10 +278,10 @@ someone learning sees what the stage achieved.
 - In place of the instruction, a panel on `accentTint`: a check and
   `solve.stageDone.title` ("White cross done"); `solve.stageDone.check` in
   bold; `solve.stageDone.next` ("Next: White corners") followed, when
-  **Explain each stage** is on, by that stage's what and why.
+  **Show the function of each stage** is on, by that stage's what and why.
 - **Continue** (giant, primary; also a tap on the cube or a key): to
   `solve.move` or `solve.auto`.
-- **It does not match** (giant, secondary, equal width): to `solve.lost`.
+- **It is different** (giant, secondary, equal width): to `solve.lost`.
 - Timer mode stops here too and waits.
 
 A person who cannot see the cube's colours cannot make the comparison.
@@ -320,9 +320,9 @@ The pause menu. A sheet; the solve waits behind it.
 
 1. **Continue** (primary).
 2. **How to hold the cube**: to `help.holding`.
-3. **My cube does not match**: to `solve.lost`.
+3. **The cube is different from the picture**: to `solve.lost`.
 4. **Settings**: to `settings.main`; back returns here.
-5. **Leave this solve** (ghost), with `solve.menu.leaveNote` beneath it:
+5. **Close this solve** (ghost), with `solve.menu.leaveNote` beneath it:
    to Home, the solve kept.
 
 Hands are off the cube when this is open, so its rows are the ordinary 56

@@ -106,11 +106,11 @@ said.
 |---|---|---|---|
 | 1 | `home.default` | Scan. Solve. In your hands. | What it is |
 | 2 | `scan.reading`, three sides read, the drawn cube in the picture | Show each side to the camera | How it starts; that it reads by itself |
-| 3 | `solve.move`, a turn of the right side | Follow one turn at a time | The core of it; the plain wording |
-| 4 | `solve.stage-done`, with the explanation | See what each stage is for | That you can learn from it |
-| 5 | `solve.move`, dark theme, marks visible | Colours you can tell apart | Dark theme; the marks |
+| 3 | `solve.move`, a turn of the right side | Do one turn at a time | The core of it; the plain wording |
+| 4 | `solve.stage-done`, with the explanation | See the function of each stage | That you can learn from it |
+| 5 | `solve.move`, dark theme, marks visible | Colours that you can identify | Dark theme; the marks |
 | 6 | `complete.default` | Solved | The ending |
-| 7 | the path of Learn, two lessons done | Learn to solve it yourself | That the app teaches, and does not only solve |
+| 7 | the path of Learn, two lessons done | Learn to solve the cube | That the app teaches, and does not only solve |
 | 8 | a lesson of Learn, with its drawings | Short lessons with pictures | What a lesson is like |
 
 Sizes to capture, from one tour by setting the window size:

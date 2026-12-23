@@ -44,7 +44,7 @@ What this decides:
 | for | the design does |
 |---|---|
 | 1 | Plain words first. The picture carries the instruction. One turn at a time. Notation is off until asked for |
-| 2 | Each of the five stages has a name, one sentence on what it does and one on why. Shown at stage changes during the solve and in full in **Review the solution**, when the hands are free |
+| 2 | Each of the five stages has a name, one sentence on what it does and one on why. Shown at stage changes during the solve and in full in **Look at the solution again**, when the hands are free |
 | 3 | Settings > Solving > **Show cube notation**. Off by default |
 
 ## Where and how it is used
@@ -98,7 +98,7 @@ how-to-hold in; solve history in.)*
 | Check and correct the colours | R3. Reached from a scan that does not make a valid cube, or by choice |
 | Follow the solve, one turn at a time | With the hold instruction on every size, a check at each stage change, and a way back when the cube and the picture disagree |
 | Carry on an unfinished solve | After leaving, a lock screen, or the app being closed |
-| Review the solution | Step through every turn after solving, with the stage explanations |
+| Look at the solution again | Step through every turn after solving, with the stage explanations |
 | Solve history | Kept on the device. Can be turned off and cleared |
 | Help | How it works; holding the cube to scan and to solve; what the words mean; trouble scanning; which cubes work |
 | Settings | Language, appearance, colour marks, text size, motion, how turns are advanced, notation, sound, camera, history |
