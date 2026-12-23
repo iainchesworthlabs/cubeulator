@@ -13,7 +13,7 @@ this order.
 ## 1. The guide
 
 - [Troubleshooting](guide/troubleshooting.md) explains what the screen says and what to do about it. It covers these
-  problems. The camera does not open. A side does not read. The six sides do not make a cube. The solution does not
+  problems. The camera does not open. A side does not read. The 6 sides do not make a cube. The solution does not
   match your cube.
 - [Scanning a cube](guide/scan.md) shows how to hold the cube and explains each message.
 - The [FAQ](faq.md) answers the common questions.

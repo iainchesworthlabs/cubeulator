@@ -51,8 +51,8 @@ You can also use keys. Press **Right arrow**, **Space** or **Enter** for the
 next move. Press **Left arrow** for the previous move.
 
 <figure markdown="span">
-  ![The solve screen in the middle of a solution. It shows Stage 3 of 5, the move B, and a note that only the view has turned.](img/solve-middle-wide-light.webp#only-light){ loading=lazy }
-  ![The solve screen in the middle of a solution. It shows Stage 3 of 5, the move B, and a note that only the view has turned.](img/solve-middle-wide-dark.webp#only-dark){ loading=lazy }
+  ![The solve screen in the middle of a solution. It shows Stage 3 of 5, the move B, and a note about the view.](img/solve-middle-wide-light.webp#only-light){ loading=lazy }
+  ![The solve screen in the middle of a solution. It shows Stage 3 of 5, the move B, and a note about the view.](img/solve-middle-wide-dark.webp#only-dark){ loading=lazy }
   <figcaption>The middle of the solution. The stages are in a list on the right,
   and the finished stages have a tick. The move is on the back, so the view
   moves round to the back of the cube.</figcaption>
@@ -99,7 +99,7 @@ The row of buttons at the top of the right-hand panel sets the method:
 | Method | In short | Number of turns, about |
 | --- | --- | --- |
 | **Beginner** | Layer by layer, in steps that you can learn. | 100 |
-| **Intermediate** | The way that fast solvers do it (CFOP), in four stages. | 50 |
+| **Intermediate** | The way that fast solvers do it (CFOP), in 4 stages. | 50 |
 | **Advanced** | The fewest turns, with no stages to learn. | 20 |
 
 Beginner is the default. You can change the method at any time, also in the

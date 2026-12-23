@@ -87,11 +87,12 @@ nav:
       - Start:
           - Installing: guide/install.md
           - In your browser: guide/web.md
-          - The iPhone build: guide/iphone.md
+          - The iPhone and iPad build: guide/iphone.md
           - Verifying a download: guide/verify.md
       - Use:
           - Scanning a cube: guide/scan.md
           - Following the solution: guide/solve.md
+          - Learn to solve it: guide/learn.md
           - Another size of cube: guide/other-sizes.md
           - Past solves: guide/history.md
       - Reference:

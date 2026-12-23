@@ -23,12 +23,15 @@ to 5x5. Then do one of these:
 
 - **Type the scramble.** Use this way if you scrambled the cube from a solved
   cube, or if a timer or a puzzle site gave you the scramble. Paste the scramble
-  in the box. Press **Solve it** (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>). Write
-  the moves in the way that those sites write them. Use `R U R' F2` for the
+  in the box. Press **Solve it** (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>).
+
+    Write the moves in the way that those sites write them. Use `R U R' F2` for the
   sides. Put a number first for a layer inside the cube. `2R` is the second
   layer from the right. `3L'` is the third layer from the left. `2-3R` is the
   second and third layers together. Use `w` for a wide turn (`Rw`, `3Rw`). Use
-  `x y z` to turn the whole cube. If a part of the scramble is not a
+  `x y z` to turn the whole cube.
+
+    If a part of the scramble is not a
   move, the screen says so and selects that part. The screen does the same if a
   part names a layer that the cube does not have. If the box is empty, the screen says *Type the scramble first.*
   Cubeulator does not accept a scramble that leaves the cube solved. For that
@@ -37,7 +40,9 @@ to 5x5. Then do one of these:
   Choose **Enter colours by hand**. You paint one side at a time, as you see it
   when you look straight at it. The screen names the 6 sides by where they are
   on the cube. It counts the colours as you paint. It tells you which colour has
-  too many or too few. If the colours cannot be a real cube, the screen says
+  too many or too few.
+
+    If the colours cannot be a real cube, the screen says
   which kind of fault it is. It also outlines a sticker of the piece with the
   fault. The faults are a twisted corner, a flipped edge and 2 stickers swapped. When
   the cube is one that Cubeulator can solve, the **Solve** button becomes active.
@@ -50,7 +55,7 @@ to 5x5. Then do one of these:
 </figure>
 
 <figure markdown="span">
-  ![The colours screen shows the top and front sides of a 4x4 painted, the cube drawn beside them, and a count of the stickers that remain to paint. The buttons Redo and Solve are grey.](img/colours-wide-light.webp){ loading=lazy }
+  ![The colours screen shows the top and front sides of a painted 4x4 and a drawing of the cube. A count shows how many stickers remain. The buttons Redo and Solve are grey.](img/colours-wide-light.webp){ loading=lazy }
   <figcaption>The colours screen for a 4x4. The cube beside the sides shows the
   colours that you painted so far.</figcaption>
 </figure>
@@ -79,7 +84,8 @@ The solve screen is the one that you know, with what a bigger cube needs:
 - **The stages.** Cubeulator first changes a cube that is bigger than a 3x3 to
   look like a 3x3. It gathers the centres into blocks. Then it pairs up the
   edges. Then it solves the rest as a 3x3, with the method that you chose.
-  The list shows the stages that this cube needs. A 4x4 and a 6x6 can need an
+
+    The list shows the stages that this cube needs. A 4x4 and a 6x6 can need an
   extra short stage first. This stage prevents a fault in the pairing.
 - **Skip to the 3x3.** If you can already gather the centres and pair the edges,
   press **Skip to the 3x3 stage**. The cube on the screen then jumps to the 3x3
@@ -104,8 +110,8 @@ the turns by stage. Beside the turns, a cube shows the position at the turn that
 you select.
 
 <figure markdown="span">
-  ![The review of a 5x5 solution shows the stages in a list on the right, each turn with its layer, and the cube drawn at the selected turn.](img/solution-big-middle-wide-light.webp#only-light){ loading=lazy }
-  ![The review of a 5x5 solution shows the stages in a list on the right, each turn with its layer, and the cube drawn at the selected turn.](img/solution-big-middle-wide-dark.webp#only-dark){ loading=lazy }
+  ![The review of a 5x5 solution shows the stages and each turn in a list on the right. A 3D cube shows the selected turn.](img/solution-big-middle-wide-light.webp#only-light){ loading=lazy }
+  ![The review of a 5x5 solution shows the stages and each turn in a list on the right. A 3D cube shows the selected turn.](img/solution-big-middle-wide-dark.webp#only-dark){ loading=lazy }
   <figcaption>A review of a 5x5 in the middle of the solution.</figcaption>
 </figure>
 
@@ -117,7 +123,9 @@ you select.
   some turns. One is a layer that the side you show does not touch, for example
   a layer behind the front layer. Another is a turn that changes almost nothing
   on that side. For these turns, the screen says so, and you press **Next
-  turn**. The camera reads a 4x4 as well as a 3x3. It reads a 5x5 and a 2x2 less
+  turn**.
+
+    The camera reads a 4x4 as well as a 3x3. It reads a 5x5 and a 2x2 less
   often. Then you also press **Next turn**.
 - **Sizes above 5.** The library solves bigger cubes, but the screen does not
   offer them yet.

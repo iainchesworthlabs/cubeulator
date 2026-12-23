@@ -45,8 +45,8 @@ press it.
 show About during a scan or a solve, because you lose your place if you leave.
 
 <figure markdown="span">
-  ![The About screen shows Cubeulator, Version 1.0.0-rc.1, the name of the maker, the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-light.webp#only-light){ loading=lazy }
-  ![The About screen shows Cubeulator, Version 1.0.0-rc.1, the name of the maker, the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-dark.webp#only-dark){ loading=lazy }
+  ![The About screen shows Cubeulator, Version 1.0.0-rc.1 and the name of the maker. Below are the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-light.webp#only-light){ loading=lazy }
+  ![The About screen shows Cubeulator, Version 1.0.0-rc.1 and the name of the maker. Below are the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-dark.webp#only-dark){ loading=lazy }
   <figcaption>The About screen. Your screen shows your version. This picture shows 1.0.0-rc.1.</figcaption>
 </figure>
 
@@ -56,8 +56,9 @@ The components are the libraries, the parts of Qt, and the typefaces Archivo and
 IBM Plex Mono. Press a row to read its copyright notice and licence in full.
 The same notices are in the installed package, in `THIRD-PARTY-NOTICES.txt`.
 
-These texts are legal texts. They are in the words of their authors. They are not
-translated, and they run left to right in every language. You can scroll them
+These texts are legal texts. They are in the words of their authors. They are not translated, and they run left to right in every language.
+
+You can scroll them
 with the arrow keys and the page keys. You can also select and copy them.
 <kbd>Esc</kbd> goes back one step at a time: from the text to the list, and from
 the list to About.
@@ -85,8 +86,10 @@ About the languages:
 - **English** came first and is the source of every other language.
 - **The other 8** are Deutsch, Français, Español, Japanese, Simplified
   Chinese, Hebrew, Arabic and Yiddish. Machine translation helped to make them.
-  Every screen is in these languages, the scan screen and the solve screen too.
-  Some of the wording can look strange to a native speaker. The words for the
+  Every screen is in these languages, except the screens of Learn. Learn is in
+  English for now.
+
+    Some of the wording can look strange to a native speaker. The words for the
   colours, the sides and the directions are the most likely to look strange. If
   you find a word like this, [tell us](../support.md).
 - **What stays the same in every language** is not wording. It is the name

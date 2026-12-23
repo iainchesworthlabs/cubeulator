@@ -205,7 +205,7 @@ device* follows the language of your system. It shows English if the language of
 your system is not one of the 9 languages.
 
 Machine translation helped to make the other 8 languages. They cover every
-screen. See [Settings and shortcuts](settings.md#language).
+screen except Learn, which is in English for now. See [Settings and shortcuts](settings.md#language).
 
 **Japanese or Chinese shows boxes.** The system has no font for those
 characters. On Linux, install Noto Sans CJK (`fonts-noto-cjk`). The browser

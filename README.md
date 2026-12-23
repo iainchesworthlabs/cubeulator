@@ -13,8 +13,8 @@ A camera-driven, on-device Rubik's Cube solver: hold each side of a scrambled
 cube up to the camera, and Cubeulator works out the cube, solves it, and shows
 you the solution turn by turn on a 3D cube.
 
-> **Status: pre-release.** For Windows, macOS and Linux, and in a browser; an iPhone app is on
-> TestFlight for invited testers. The scan has been checked on recorded sessions and a webcam, not
+> **Status: pre-release.** For Windows, macOS and Linux, and in a browser; an app for iPhone and iPad is
+> on TestFlight for invited testers. The scan has been checked on recorded sessions and a webcam, not
 > yet across cameras, rooms and cubes; a sticker read wrongly is put right by hand on the colours
 > screen.
 > [CHANGELOG.md](CHANGELOG.md) says
@@ -41,7 +41,7 @@ You need a camera; a webcam is enough.
 | Debian, Ubuntu | `Cubeulator-<version>-linux-x64.deb` | `sudo apt install ./Cubeulator-<version>-linux-x64.deb` |
 | Fedora | `Cubeulator-<version>-linux-x64.rpm` | `sudo dnf install ./Cubeulator-<version>-linux-x64.rpm` |
 | A current browser | nothing to install: [open it online](https://iainchesworthlabs.com/cubeulator/app/), or host `Cubeulator-<version>-web.zip` yourself | needs https (or localhost) for the camera; [what it needs and how it differs](https://iainchesworthlabs.com/cubeulator/guide/web/) |
-| iPhone, iOS 18 and later | TestFlight, for testers the author has invited; there is no public link | [the iPhone build](https://iainchesworthlabs.com/cubeulator/guide/iphone/) |
+| iPhone and iPad, iOS or iPadOS 18 and later | TestFlight, for testers the author has invited; there is no public link | [the iPhone and iPad build](https://iainchesworthlabs.com/cubeulator/guide/iphone/) |
 
 The packages are **not signed with a Windows (Authenticode) or Apple
 (Developer ID) certificate** in this release, which is why Windows

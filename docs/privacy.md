@@ -16,23 +16,25 @@ Cubeulator does with the picture and what it keeps.
 - **Cubeulator saves no picture.** It uploads and shares nothing.
 - There is **no account, no telemetry, no crash upload and no update check.**
   The code that this project wrote for the app has no network calls at all.
-- The app remembers a few settings and the list of cubes you solved. It keeps
-  them on your device.
+- The app remembers a few settings, the list of cubes you solved and your place
+  in Learn. It keeps them on your device.
 
 ## When the camera is on
 
-The camera is on two screens only:
+The camera is on only in these places:
 
-- **The scan screen**, to read the six sides.
+- **The scan screen**, to read the 6 sides.
 - **The solve screen**, to see how you hold the cube and to see the move that
   you make. The camera picture is the small picture in the corner.
+- **Learn**, when the app checks your cube, or follows your turns in Help or in
+  a drill.
 
 The camera is off on the start screen, in Settings and on the solved screen.
 The camera light of your computer is the proof. If the light is on, Cubeulator
 uses the camera.
 
 The app shrinks each camera frame to 640 pixels across. It analyses the frame
-in memory for the colours of nine stickers. Then it discards the frame. The
+in memory for the colours of 9 stickers. Then it discards the frame. The
 next frame replaces it. The app holds the cube, as its colours, in memory for
 the solve. The colours are gone when you scan another cube or close the app.
 
@@ -58,6 +60,16 @@ The file is `%APPDATA%\Cubeulator\solve-history.json` on Windows,
 100 solves. In a browser, the storage of the page holds the history. Use
 **Settings > History** to turn the history off and to clear it. See
 [Past solves](guide/history.md).
+
+Learn keeps your place in the lessons. On an iPad or a computer, more than one
+person can use Learn. For each person, the app keeps the picture that the person
+chose, the lessons that are done and the last lesson. It also keeps if read
+aloud is on, and a name if the person typed one. A name is not necessary. There
+are no accounts.
+
+The app keeps this in a file in its data folder, or in the
+storage of the browser. To delete it, remove the card of the person, or start
+the lessons again.
 
 ## Developer recording and diagnostics
 

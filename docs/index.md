@@ -2,13 +2,13 @@
 template: marketing.html
 title: Cubeulator
 title_tag: "Cubeulator: a Rubik's Cube solver that uses a camera"
-description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulator reads the cube, solves it and shows the turns on a 3D cube. It uploads nothing."
+description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulator reads the cube, solves it and shows the turns on a 3D cube. It also teaches you to solve the cube yourself. It uploads nothing."
 ---
 <section class="icl-hero icl-hero--app"><div class="icl-wrap"><div class="icl-hero__grid">
 <div>
 <img class="icl-hero__icon" src="assets/img/icon.svg" width="80" height="80" alt="The Cubeulator icon: a cube drawn in ink on pale paper. Its top layer is red and turned part of the way round. The two sides are blue and green.">
 <h1>Cubeulator</h1>
-<p class="icl-lead">Show each side of a scrambled Rubik's Cube to your camera. Cubeulator reads the whole cube and finds a solution. It shows you the turns, one at a time, on a 3D cube.</p>
+<p class="icl-lead">Show each side of a scrambled Rubik's Cube to your camera. Cubeulator reads the whole cube and finds a solution. It shows you the turns, one at a time, on a 3D cube. It can also teach you to solve the cube yourself.</p>
 <div class="icl-actions" id="get">
 <a class="icl-button" href="#download">Get Cubeulator</a>
 <a class="icl-button icl-button--ghost" href="app/">Try it in your browser</a>
@@ -16,9 +16,9 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 <ul class="cu-platforms" aria-label="Where Cubeulator runs">
 <li><strong>Windows, macOS and Linux</strong><span>Download from GitHub</span></li>
 <li><strong>In a browser</strong><span>Nothing to install</span></li>
-<li><strong>iPhone</strong><span>TestFlight, for invited testers only</span></li>
+<li><strong>iPhone and iPad</strong><span>TestFlight, for invited testers only</span></li>
 </ul>
-<p class="icl-hero__meta">No account &middot; Nothing uploaded &middot; Works offline on a computer &middot; Nine languages</p>
+<p class="icl-hero__meta">No account &middot; Nothing uploaded &middot; Works offline on a computer &middot; 9 languages</p>
 </div>
 <div class="cu-shots">
 <figure class="cu-window"><picture><source srcset="guide/img/solve-middle-wide-dark.webp" media="(prefers-color-scheme: dark)"><img src="guide/img/solve-middle-wide-light.webp" width="900" height="640" alt="The solve screen on a computer. A 3D cube moves the layer to turn. The screen shows the line Hold yellow on top, green facing you. The five stages of the Beginner method are on the right, with a Next turn button."></picture></figure>
@@ -29,7 +29,7 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 <section class="icl-section" id="how"><div class="icl-wrap">
 <h2>Scan, solve, follow</h2>
 <ol class="cu-steps">
-<li><h3>Scan</h3><p>Show each side of the cube to the camera, in any order and in any orientation. The camera knows each side by the colour of its centre, which never moves. A scan is six sides that make exactly one cube that can exist.</p></li>
+<li><h3>Scan</h3><p>Show each side of the cube to the camera, in any order and in any orientation. The camera knows each side by the colour of its centre, which never moves. A scan is 6 sides that make exactly one cube that can exist.</p></li>
 <li><h3>Solve</h3><p>Choose a method. <em>Beginner</em> solves the cube layer by layer in about 100 turns. <em>Intermediate</em> uses the method that fast solvers use, in about 50 turns. <em>Advanced</em> uses the fewest turns, about 20.</p></li>
 <li><h3>Follow</h3><p>The 3D cube moves the layer to turn in the correct direction. The screen also says the turn in words. Turn your cube. Then press Next, or let the camera see your turn. The camera stays on. When the camera sees your turn, the solution goes to the next turn without the button.</p></li>
 </ol>
@@ -39,7 +39,8 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 <section class="icl-section icl-section--tint" id="features"><div class="icl-wrap">
 <h2>What it does</h2>
 <ul class="icl-points">
-<li><h3>Reads a real cube</h3><p>It finds the nine stickers of each side and names the colour of each sticker from what the camera sees. If it reads a sticker wrong, you can correct it by hand on the colours screen. You do not scan again.</p></li>
+<li><h3>Reads a real cube</h3><p>It finds the 9 stickers of each side and names the colour of each sticker from what the camera sees. If it reads a sticker wrong, you can correct it by hand on the colours screen. You do not scan again.</p></li>
+<li><h3>Teaches you to solve it</h3><p>Learn has short lessons with pictures for the 3&times;3 and the 2&times;2. Try each step on your own cube. Then the camera checks your cube. Learn is in English for now. <a href="guide/learn/">Learn to solve it</a></p></li>
 <li><h3>Three ways to solve it</h3><p>You can change the method at any time, even in the middle of a solution. The solution starts from the state that the cube has at that time.</p></li>
 <li><h3>A 2&times;2 up to a 5&times;5</h3><p>You can scan the cube, or type in the scramble or the colours. The 3D cube has the same size as your cube.</p></li>
 <li><h3>Follows your turns</h3><p>Make the turn that the screen asks for where the camera can see it. The solution then goes to the next turn. It never goes to the next turn while the cube and the solution disagree.</p></li>
@@ -78,9 +79,9 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 </li>
 <li>
 <p class="cu-state">Invited testers</p>
-<h3>iPhone</h3>
-<p>The iPhone app is on TestFlight for invited testers. It is not in the App Store yet, and there is no public link. It needs iOS 18 or later. On a phone, use the browser version.</p>
-<a class="icl-button icl-button--ghost" href="guide/iphone/">About the iPhone build</a>
+<h3>iPhone and iPad</h3>
+<p>The app is on TestFlight for invited testers. There is no public link. Version 1.0 will be a free app in the App Store. The app needs iOS 18 or later, or iPadOS 18 or later. Until then, use the browser version on a phone or a tablet.</p>
+<a class="icl-button icl-button--ghost" href="guide/iphone/">About the iPhone and iPad build</a>
 </li>
 </ul>
 <p>There is no Android app yet. Phones can use the browser version.</p>

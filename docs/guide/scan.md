@@ -25,7 +25,7 @@ not type anything. Cubeulator recognises each side by the colour of its centre.
 ## Reading the six sides
 
 <figure markdown="span">
-  ![The scan screen shows one side with a green dot on each of its 9 stickers, and the first of the 6 chips starts to fill.](img/scan-reading-wide-light.webp){ loading=lazy }
+  ![The scan screen shows one side with a green dot on each of its 9 stickers. The first of the 6 chips starts to fill.](img/scan-reading-wide-light.webp){ loading=lazy }
   <figcaption>The scan reads the first side. A dot sits on each of its 9
   stickers. Its chip, at the bottom left, fills.</figcaption>
 </figure>
@@ -40,7 +40,7 @@ not type anything. Cubeulator recognises each side by the colour of its centre.
 3. **Turn to another side.** Show any side, in any order, and either way up. The
    scan does not count a side twice. The headline counts up from *1 of 6 sides
    read* to *5 of 6 sides read*.
-4. **Show all six sides.** The chips fill from left to right in the order that
+4. **Show all 6 sides.** The chips fill from left to right in the order that
    you show the sides.
 
 <figure markdown="span">
@@ -85,7 +85,7 @@ The words at the top left are the guide. You will see them in this order:
 - **Try again** takes the place of *Start over* when the camera could not start.
   It asks for the camera again. You do not have to go back to the start screen
   after you remove the cause of the problem.
-- **Check the colours** appears when the scan reads all six sides. It opens the
+- **Check the colours** appears when the scan reads all 6 sides. It opens the
   colours that the camera read, side by side. You can then correct what the
   camera got wrong, and you do not have to scan again. See [When the camera
   misreads a colour](troubleshooting.md#when-the-camera-misreads-a-colour).

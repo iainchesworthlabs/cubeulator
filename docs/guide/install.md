@@ -15,8 +15,8 @@ number of the release, for example `1.0.0-rc.1`.
 | Debian, Ubuntu | `Cubeulator-<version>-linux-x64.deb` | Debian 13 or later, or Ubuntu 24.04 or later. 64-bit x86, X11 or XWayland |
 | Fedora | `Cubeulator-<version>-linux-x64.rpm` | 64-bit x86, X11 or XWayland |
 
-The iPhone app goes to TestFlight for testers that the author invited. See
-[the iPhone build](iphone.md).
+The app for iPhone and iPad goes to TestFlight for testers that the author
+invited. See [the iPhone and iPad build](iphone.md).
 
 Every release also has a `SHA512SUMS` file and GPG signatures. You do not need
 them to use the app. [Verifying a download](verify.md) shows how to check that a

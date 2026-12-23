@@ -21,7 +21,9 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
 
 - **Keyboard.** You can reach every button, choice and switch with <kbd>Tab</kbd>. You can also reach the rows of
   History, About and Licences. <kbd>Shift</kbd>+<kbd>Tab</kbd> goes back. <kbd>Enter</kbd> or <kbd>Space</kbd> presses
-  the control that you are on. A ring of two bands shows where you are. The whole journey works with the keyboard alone.
+  the control that you are on. A ring of 2 bands shows where you are.
+
+    The whole journey works with the keyboard alone.
   You can start a scan, step through the solve, finish, review the solution and scan again.
 - **Keyboard: Esc.** <kbd>Esc</kbd> goes back on Settings, history, the solution, About, Licences, *Another size of cube*
   and the colours screen. On the camera permission screen, <kbd>Esc</kbd> is **Not now**. On the scan screen,
@@ -30,7 +32,9 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
   you click any button. Use <kbd>→</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> for the next move.
   Use <kbd>←</kbd> for the move before.
 - **Keyboard: the colours screen.** The stickers of a side are one stop for <kbd>Tab</kbd>. The arrow keys move over the
-  stickers. <kbd>Space</kbd> paints. <kbd>Backspace</kbd> clears. <kbd>1</kbd> to <kbd>6</kbd> choose the colour.
+  stickers. <kbd>Space</kbd> paints. <kbd>Backspace</kbd> clears.
+
+    <kbd>1</kbd> to <kbd>6</kbd> choose the colour.
   <kbd>Page&nbsp;Up</kbd> and <kbd>Page&nbsp;Down</kbd> change the side. The [full list](guide/settings.md#keyboard) is in
   the guide.
 - **Names, roles and headings for a screen reader.** Each screen has a name and a heading. Each button says that it is a
@@ -38,7 +42,7 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
 - **States for a screen reader.** A choice says if it is the one that is on. A choice can be a theme, a size of cube, a
   method or a side. A switch says if it is on. A button that you cannot press now says so.
 - **The cube, the camera and icons.** The description of the cube on the solve screen is the move to make. The camera
-  picture, the six side chips and the colour palette have names. A screen reader does not read out icons.
+  picture, the 6 side chips and the colour palette have names. A screen reader does not read out icons.
 - **Announcements on the scan and solve screens.** On the scan screen, a screen reader speaks the headline and the
   guidance when they change. The announcement of a camera that will not start interrupts the speech. On the solve screen,
   a screen reader speaks each move with its place in the solve. It also speaks the stage when the stage changes.
@@ -46,10 +50,11 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
   scramble interrupts the speech. The history screen says when you delete a solve. How a reader speaks these announcements
   depends on the reader and your system.
 - **Less motion.** The app follows the request of your device for less motion. Settings has a **Motion** row that always
-  works. The row has three choices: the same as the device (the default), reduced or full.
+  works. The row has 3 choices: the same as the device (the default), reduced or full.
 - **What reduced motion changes.** The cube on the start screen does not turn automatically. The layer to turn on the
-  solve screen is still and leans. It does not swing. A turn takes place at once. The cube does not swing to show its
-  back. The finished screen does not move up and down. The app removes or shortens the pulses and fades.
+  solve screen is still and leans. It does not swing. A turn takes place at once.
+
+    The cube does not swing to show its back. The finished screen does not move up and down. The app removes or shortens the pulses and fades.
 - **Light and dark.** In *Settings*, use *Appearance*. The choices are the same as the device, light or dark.
 - **Text size on iPhone and iPad.** The text of the app follows the text size of your device. It grows to about a third
   larger than usual. The larger accessibility sizes give the same result.
@@ -57,7 +62,7 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
 - **Colours without colour vision, on iPhone and iPad.** Turn on *Differentiate Without Colour* in the accessibility
   settings of your device. Each colour then has a shape on the colours screen and next to a move. Yellow has a ring,
   orange a slash, red a plus, green a dot and blue a bar. White has no shape.
-- **VoiceOver gestures.** Scrub with two fingers to go back. Double-tap with two fingers for the next move.
+- **VoiceOver gestures.** Scrub with 2 fingers to go back. Double-tap with 2 fingers for the next move.
 - **Smart Invert.** The app keeps its own colours, so the cube on screen agrees with your cube.
 - **Touch targets.** A button accepts a tap in an area of at least 44 points. Some buttons look smaller than that area.
 - **Moves in words.** The app shows every move in notation. The app also says every move in words, with the colour of the
