@@ -15,7 +15,7 @@ It shows the course of the lesson the learner last had open.
 ## Layout
 
 **Narrow** (under 720 wide). One column, at most 640 wide: the course switch,
-which stays put, and under it the path, which scrolls. Above the first step,
+which stays put with **Cube words** under it, and then the path, which scrolls. Above the first step,
 what there is to know about the course: how to hold the cube, and for the 2x2
 what it is. With the course done, that line says so instead.
 
@@ -47,6 +47,7 @@ and **Solved**, filled in once every step is done. That end is not a button.
 | Title | top bar title | `learn.path.title` | `learn.title` |
 | The learners' menu | at the trailing end of the bar ([learners](learners.md)) | - | - |
 | Course switch | choice of two | `learn.course.cube3`, `learn.course.cube2` | `learn.course3`, `learn.course2` |
+| Cube words | button, ghost, under the switch. Opens the [dictionary](lesson.md#cube-words) | `learn.words.title` | `learn.cubeWords` |
 | About the course | text | `learn.course.hold`, `learn.course.cube2.intro` | - |
 | Steps | list; a button for each. Up and Down move along it | `learn.path.list`, `learn.path.step`, `learn.lesson.*` | `learn.path`; each `learn.row1` and so on |
 | End of the line | text | `learn.path.solved` | - |

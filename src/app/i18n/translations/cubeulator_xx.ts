@@ -3165,6 +3165,11 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>[Thé Lîft ~~~]</translation>
     </message>
+    <message id="learn.pattern.lift.use">
+        <source>Use it to move a corner from the top layer down into its space.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>[Ûsé ît tõ mõvé à cõrnér frõm thé tõp làyér dõwn întõ îts spàcé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
     <message id="learn.pattern.lift.trick">
         <source>Up, left, down, right.</source>
         <extracomment>A memory trick for the pattern.</extracomment>
@@ -3174,6 +3179,11 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <source>The Slide to the right</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>[Thé Slîdé tõ thé rîght ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.pattern.slideRight.use">
+        <source>Use it to move an edge piece from the top layer down into the middle layer, on the right.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>[Ûsé ît tõ mõvé àn édgé pîécé frõm thé tõp làyér dõwn întõ thé mîddlé làyér, õn thé rîght. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="learn.pattern.slideRight.trick">
         <source>First turn the top layer away from the space for the piece.</source>
@@ -3185,6 +3195,11 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>[Thé Slîdé tõ thé léft ~~~~~ ~~~]</translation>
     </message>
+    <message id="learn.pattern.slideLeft.use">
+        <source>Use it to move an edge piece from the top layer down into the middle layer, on the left.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>[Ûsé ît tõ mõvé àn édgé pîécé frõm thé tõp làyér dõwn întõ thé mîddlé làyér, õn thé léft. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
     <message id="learn.pattern.slideLeft.trick">
         <source>Do the Slide to the right, but in the opposite direction.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
@@ -3194,6 +3209,11 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <source>The Door</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>[Thé Dõõr ~~~]</translation>
+    </message>
+    <message id="learn.pattern.door.use">
+        <source>Use it to make the yellow cross on top.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>[Ûsé ît tõ màké thé yéllõw crõss õn tõp. ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="learn.pattern.door.doLift">
         <source>Do the Lift</source>
@@ -3210,6 +3230,11 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>[Thé Fîsh ~~~]</translation>
     </message>
+    <message id="learn.pattern.fish.use">
+        <source>Use it to put the yellow edge pieces above the centres of the same colour.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>[Ûsé ît tõ pût thé yéllõw édgé pîécés àbõvé thé céntrés õf thé sàmé cõlõûr. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
     <message id="learn.pattern.fish.trick">
         <source>The right side goes up and down. The top layer goes only to the left.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
@@ -3219,6 +3244,11 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <source>The Chase</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>[Thé Chàsé ~~~~]</translation>
+    </message>
+    <message id="learn.pattern.chase.use">
+        <source>Use it to move three top corners. The corner at the front, on the right, does not move.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>[Ûsé ît tõ mõvé thréé tõp cõrnérs. Thé cõrnér àt thé frõnt, õn thé rîght, dõés nõt mõvé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
     </message>
     <message id="learn.pattern.chase.trick">
         <source>The top layer goes left, right, left, right. Use one hand, then the other.</source>
@@ -3230,10 +3260,85 @@ F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>[Thé Twîst ~~~~]</translation>
     </message>
+    <message id="learn.pattern.twist.use">
+        <source>Use it to twist the corner at the front, on the right, until yellow is on top.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>[Ûsé ît tõ twîst thé cõrnér àt thé frõnt, õn thé rîght, ûntîl yéllõw îs õn tõp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
     <message id="learn.pattern.twist.trick">
         <source>Down, left, up, right.</source>
         <extracomment>A memory trick for the pattern.</extracomment>
         <translation>[Dõwn, léft, ûp, rîght. ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.words.title">
+        <source>Cube words</source>
+        <extracomment>Title of the page that says what the words in the lessons mean, and the button that opens it. A small dictionary. Short: on a phone the button is narrow.</extracomment>
+        <translation>[Cûbé wõrds ~~~~]</translation>
+    </message>
+    <message id="learn.words.whatMove">
+        <source>Show this move</source>
+        <extracomment>Button under a step that names a move, such as 'Do the Lift'. Opens Cube words.</extracomment>
+        <translation>[Shõw thîs mõvé ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.words.here">
+        <source>In this lesson</source>
+        <extracomment>Small heading in Cube words above the move or moves that the lesson uses.</extracomment>
+        <translation>[În thîs léssõn ~~~~~ ~]</translation>
+    </message>
+    <message id="learn.words.moves">
+        <source>Moves</source>
+        <extracomment>Small heading in Cube words above all the moves of the course.</extracomment>
+        <translation>[Mõvés ~~]</translation>
+    </message>
+    <message id="learn.words.otherMoves">
+        <source>Other moves</source>
+        <extracomment>Small heading in Cube words above the moves that the lesson does not use.</extracomment>
+        <translation>[Õthér mõvés ~~~~]</translation>
+    </message>
+    <message id="learn.words.moveLine">
+        <source>A move is a short set of turns. Do turn 1, then turn 2, and continue to the last turn. Cubeulator gives each move a name, because a name is easy to learn. Other guides can use different names.</source>
+        <extracomment>In Cube words, above the moves: what a move is, and that the names are this app's own. Read aloud.</extracomment>
+        <translation>[À mõvé îs à shõrt sét õf tûrns. Dõ tûrn 1, thén tûrn 2, ànd cõntînûé tõ thé làst tûrn. Cubeulator gîvés éàch mõvé à nàmé, bécàûsé à nàmé îs éàsy tõ léàrn. Õthér gûîdés càn ûsé dîfférént nàmés. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.words.parts">
+        <source>Parts of the cube</source>
+        <extracomment>Small heading in Cube words above centre, edge piece, corner, side, layer and petal.</extracomment>
+        <translation>[Pàrts õf thé cûbé ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.words.side">
+        <source>Side</source>
+        <extracomment>A word explained in Cube words: one of the six sides of the cube.</extracomment>
+        <translation>[Sîdé ~~]</translation>
+    </message>
+    <message id="learn.words.sideLine">
+        <source>A cube has six sides. The right side is the one on the right when you hold the cube.</source>
+        <extracomment>Under learn.words.side. Read aloud.</extracomment>
+        <translation>[À cûbé hàs sîx sîdés. Thé rîght sîdé îs thé õné õn thé rîght whén yõû hõld thé cûbé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="learn.words.layer">
+        <source>Layer</source>
+        <extracomment>A word explained in Cube words: the pieces at one height.</extracomment>
+        <translation>[Làyér ~~]</translation>
+    </message>
+    <message id="learn.words.layerLine">
+        <source>All the pieces at the same height. A cube has a top layer, a middle layer and a bottom layer.</source>
+        <extracomment>Under learn.words.layer, for a 3x3. Read aloud.</extracomment>
+        <translation>[Àll thé pîécés àt thé sàmé héîght. À cûbé hàs à tõp làyér, à mîddlé làyér ànd à bõttõm làyér. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="learn.words.layerLine2">
+        <source>All the pieces at the same height. A 2x2 has a top layer and a bottom layer.</source>
+        <extracomment>Under learn.words.layer, for a 2x2. Read aloud.</extracomment>
+        <translation>[Àll thé pîécés àt thé sàmé héîght. À 2x2 hàs à tõp làyér ànd à bõttõm làyér. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+    </message>
+    <message id="learn.words.petal">
+        <source>Petal</source>
+        <extracomment>A word explained in Cube words, beside a drawing of the daisy: a yellow middle with four white pieces round it.</extracomment>
+        <translation>[Pétàl ~~]</translation>
+    </message>
+    <message id="learn.words.petalLine">
+        <source>A white edge piece on top that touches the yellow centre. Four petals make a daisy.</source>
+        <extracomment>Under learn.words.petal. Read aloud.</extracomment>
+        <translation>[À whîté édgé pîécé õn tõp thàt tõûchés thé yéllõw céntré. Fõûr pétàls màké à dàîsy. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
     </message>
     <message id="learn.lesson.why">
         <source>Function of this lesson</source>

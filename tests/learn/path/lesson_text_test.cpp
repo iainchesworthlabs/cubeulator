@@ -166,6 +166,8 @@ TEST_CASE("every pattern a lesson uses has its name, its turns and its trick",
             CHECK(turns.size() >= 3);
             CHECK(text("patternMoves", pattern) == turns.join(". ") + ".");
             CHECK(text("patternTrick", pattern) == "learn.pattern." + pattern + ".trick");
+            CHECK(text("patternUse", pattern) == "learn.pattern." + pattern + ".use");
+            CHECK(text("speech", lesson).contains(text("patternUse", pattern)));
             taught.append(pattern);
         }
     }
@@ -174,6 +176,34 @@ TEST_CASE("every pattern a lesson uses has its name, its turns and its trick",
     taught.sort();
     CHECK(taught ==
           QStringList{"chase", "door", "fish", "lift", "slideLeft", "slideRight", "twist"});
+}
+
+TEST_CASE("Cube words has every move of the course, the lesson's own first", "[learn][path][qml]") {
+    for (int lesson = 0; lesson < kLessons; ++lesson) {
+        INFO("lesson " << lesson);
+        const QStringList here = list("lessonMoves", lesson);
+        const QStringList others = list("otherMoves", lesson);
+        for (const QString& pattern : list("patterns", lesson)) {
+            CHECK(here.contains(pattern));
+            CHECK_FALSE(others.contains(pattern));
+        }
+        // The course on show is the 3x3's, whose moves are all of them.
+        QStringList all = here + others;
+        all.sort();
+        CHECK(all ==
+              QStringList{"chase", "door", "fish", "lift", "slideLeft", "slideRight", "twist"});
+        // Read aloud says what each of the lesson's moves is for.
+        for (const QString& pattern : here) {
+            CHECK(text("wordsSpeech", lesson).contains(text("patternUse", pattern)));
+        }
+        CHECK_FALSE(text("wordsSpeech", lesson).isEmpty());
+    }
+    // The Door has the Lift inside it.
+    CHECK(list("lessonMoves", static_cast<int>(cube::teach::LessonId::YellowCross)) ==
+          QStringList{"door", "lift"});
+    // From the path there is no lesson: all of them are "others".
+    CHECK(list("lessonMoves", -1).isEmpty());
+    CHECK(list("otherMoves", -1).size() == 7);
 }
 
 TEST_CASE("the 2x2's last lesson is the 3x3's, under its own title", "[learn][path][qml]") {

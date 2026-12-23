@@ -20,6 +20,12 @@ Item {
     // What pressing it reads out.
     property string words: ""
 
+    // For a sheet that keeps Tab to itself: where Tab and Shift+Tab go from the
+    // button, and the button, for them to come to. Left alone, Tab goes on as it
+    // does from any other.
+    property Item tabTo: null
+    readonly property Item control: button
+
     // What this button last had read, and whether that is still being read.
     property string said: ""
     readonly property bool reading: said !== "" && ReadAloud.reading === said
@@ -61,6 +67,8 @@ Item {
         id: button
         anchors.fill: parent
         variant: "ghost"
+        KeyNavigation.tab: root.tabTo
+        KeyNavigation.backtab: root.tabTo
         text: root.reading ? qsTrId("learn.speak.stop") : qsTrId("learn.speak.button")
         onClicked: {
             if (root.reading) {
