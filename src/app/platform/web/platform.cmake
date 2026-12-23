@@ -95,6 +95,9 @@ set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/posix/tracy_gpu_direct3d_
 set(CUBEULATOR_PLATFORM_PROFILING_VULKAN OFF)
 set(CUBEULATOR_PLATFORM_PROFILING_OPENGL OFF)
 
+# Qt's browser kit has no QNetworkInterface, and there is no profiler to reach.
+set(CUBEULATOR_PLATFORM_NETWORK_INTERFACES OFF)
+
 # A browser's architecture is not one CMake can see, and the page requires
 # WebAssembly SIMD (docs/web.md): the 128-bit kernels are built with it
 # (-msimd128 in cube_platform_prepare_dependencies below).

@@ -3,17 +3,14 @@
 #include "controllers/network_addresses.hpp"
 
 #include <QAbstractSocket>
-#include <QNetworkAddressEntry>
 
 namespace cube::app {
 
 QStringList reachable_addresses(const QList<NetworkInterface>& interfaces) {
-    constexpr auto kRuns = QNetworkInterface::IsUp | QNetworkInterface::IsRunning;
-    constexpr auto kElsewhere = QNetworkInterface::IsLoopBack | QNetworkInterface::IsPointToPoint;
     QStringList version_4;
     QStringList version_6;
     for (const NetworkInterface& link : interfaces) {
-        if ((link.flags & kRuns) != kRuns || (link.flags & kElsewhere)) {
+        if (!link.up || !link.running || link.loopback || link.point_to_point) {
             continue;
         }
         for (const QHostAddress& address : link.addresses) {
@@ -24,18 +21,6 @@ QStringList reachable_addresses(const QList<NetworkInterface>& interfaces) {
         }
     }
     return version_4.isEmpty() ? version_6 : version_4;
-}
-
-QStringList device_addresses() {
-    QList<NetworkInterface> found;
-    for (const QNetworkInterface& link : QNetworkInterface::allInterfaces()) {
-        QList<QHostAddress> addresses;
-        for (const QNetworkAddressEntry& entry : link.addressEntries()) {
-            addresses.push_back(entry.ip());
-        }
-        found.push_back({.flags = link.flags(), .addresses = addresses});
-    }
-    return reachable_addresses(found);
 }
 
 }  // namespace cube::app

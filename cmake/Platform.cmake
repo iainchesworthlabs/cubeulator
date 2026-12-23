@@ -123,6 +123,14 @@
 #                                      where Tracy's OpenGL header refuses to
 #                                      compile (its timestamps are unreliable
 #                                      there).
+#   CUBEULATOR_PLATFORM_NETWORK_INTERFACES
+#                                      ON where the platform's Qt can list the
+#                                      device's network interfaces (src/app/qt/
+#                                      controllers/device_addresses.cpp, for the
+#                                      address the Developer screen gives). OFF
+#                                      compiles device_addresses_none.cpp: the
+#                                      browser, whose Qt has no
+#                                      QNetworkInterface.
 #   CUBEULATOR_PLATFORM_SIMD           Which 128-bit vector kernels cube::lib
 #                                      is built with (cmake/Simd.cmake): "auto"
 #                                      works it out from the target's

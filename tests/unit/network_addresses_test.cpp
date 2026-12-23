@@ -7,15 +7,12 @@
 #include "controllers/network_addresses.hpp"
 
 #include <QHostAddress>
-#include <QNetworkInterface>
 #include <QStringList>
 
 using cube::app::NetworkInterface;
 using cube::app::reachable_addresses;
 
 namespace {
-
-constexpr auto kRuns = QNetworkInterface::IsUp | QNetworkInterface::IsRunning;
 
 QHostAddress at(const char* address) {
     return QHostAddress(QString::fromLatin1(address));
@@ -24,33 +21,35 @@ QHostAddress at(const char* address) {
 }  // namespace
 
 TEST_CASE("a phone's address is that of its Wi-Fi, not of mobile data or a VPN", "[network]") {
-    const NetworkInterface loopback{.flags = kRuns | QNetworkInterface::IsLoopBack,
-                                    .addresses = {at("127.0.0.1")}};
-    const NetworkInterface mobile{.flags = kRuns | QNetworkInterface::IsPointToPoint,
-                                  .addresses = {at("10.20.30.40")}};
-    const NetworkInterface wifi{.flags = kRuns | QNetworkInterface::CanBroadcast,
+    const NetworkInterface loopback{
+        .up = true, .running = true, .loopback = true, .addresses = {at("127.0.0.1")}};
+    const NetworkInterface mobile{
+        .up = true, .running = true, .point_to_point = true, .addresses = {at("10.20.30.40")}};
+    const NetworkInterface wifi{.up = true,
+                                .running = true,
                                 .addresses = {at("fe80::1"), at("2001:db8::5"), at("192.0.2.78")}};
     CHECK(reachable_addresses({loopback, mobile, wifi}) == QStringList{"192.0.2.78"});
 }
 
 TEST_CASE("every network that a computer may be on is listed", "[network]") {
-    const NetworkInterface cable{.flags = kRuns, .addresses = {at("192.0.2.87")}};
-    const NetworkInterface wifi{.flags = kRuns, .addresses = {at("198.51.100.4")}};
+    const NetworkInterface cable{.up = true, .running = true, .addresses = {at("192.0.2.87")}};
+    const NetworkInterface wifi{.up = true, .running = true, .addresses = {at("198.51.100.4")}};
     CHECK(reachable_addresses({cable, wifi}) == QStringList{"192.0.2.87", "198.51.100.4"});
 }
 
 TEST_CASE("an interface that is down, or has only a link's own address, is not listed",
           "[network]") {
-    const NetworkInterface down{.flags = {}, .addresses = {at("192.0.2.5")}};
-    const NetworkInterface unplugged{.flags = QNetworkInterface::IsUp,
-                                     .addresses = {at("192.0.2.6")}};
-    const NetworkInterface alone{.flags = kRuns, .addresses = {at("169.254.10.20"), at("fe80::2")}};
+    const NetworkInterface down{.addresses = {at("192.0.2.5")}};
+    const NetworkInterface unplugged{.up = true, .addresses = {at("192.0.2.6")}};
+    const NetworkInterface alone{
+        .up = true, .running = true, .addresses = {at("169.254.10.20"), at("fe80::2")}};
     CHECK(reachable_addresses({down, unplugged, alone}).isEmpty());
     CHECK(reachable_addresses({}).isEmpty());
 }
 
 TEST_CASE("an IPv6 address is listed where there is no IPv4 one", "[network]") {
-    const NetworkInterface wifi{.flags = kRuns, .addresses = {at("fe80::1"), at("2001:db8::5")}};
+    const NetworkInterface wifi{
+        .up = true, .running = true, .addresses = {at("fe80::1"), at("2001:db8::5")}};
     CHECK(reachable_addresses({wifi}) == QStringList{"2001:db8::5"});
 }
 

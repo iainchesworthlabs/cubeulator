@@ -119,6 +119,14 @@ if(CUBEULATOR_BUILD_APP)
 
     target_include_directories(cube_app_controllers PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/qt")
 
+    # This device's own addresses, where the platform's Qt can list its network
+    # interfaces. The browser's cannot.
+    if(CUBEULATOR_PLATFORM_NETWORK_INTERFACES)
+        target_sources(cube_app_controllers PRIVATE qt/controllers/device_addresses.cpp)
+    else()
+        target_sources(cube_app_controllers PRIVATE qt/controllers/device_addresses_none.cpp)
+    endif()
+
     # The publisher the About screen names: one line, in cmake/AppIdentity.cmake.
     include("${PROJECT_SOURCE_DIR}/cmake/AppIdentity.cmake")
     target_compile_definitions(cube_app_controllers PRIVATE
@@ -130,7 +138,7 @@ if(CUBEULATOR_BUILD_APP)
             Qt6::Core
             Qt6::Concurrent
             Qt6::Quick
-            # Only to read this device's own addresses (network_addresses.cpp).
+            # Only for addresses, this device's own (network_addresses.hpp).
             # Qt Qml links it already.
             Qt6::Network
         PRIVATE

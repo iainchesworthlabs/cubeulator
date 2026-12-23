@@ -4,15 +4,18 @@
 
 #include <QHostAddress>
 #include <QList>
-#include <QNetworkInterface>
 #include <QStringList>
 
 namespace cube::app {
 
 // A network interface as reachable_addresses() needs it: what the system says
-// of it, and its addresses.
+// of it, and its addresses. Not Qt's QNetworkInterface, which its browser kit
+// does not have.
 struct NetworkInterface {
-    QNetworkInterface::InterfaceFlags flags;
+    bool up = false;
+    bool running = false;
+    bool loopback = false;
+    bool point_to_point = false;
     QList<QHostAddress> addresses;
 };
 
@@ -23,7 +26,9 @@ struct NetworkInterface {
 // people type, and IPv6 otherwise.
 [[nodiscard]] QStringList reachable_addresses(const QList<NetworkInterface>& interfaces);
 
-// reachable_addresses() of this device, as they are now.
+// reachable_addresses() of this device, as they are now. One definition for each
+// kind of platform: device_addresses.cpp asks Qt, and device_addresses_none.cpp
+// is for where Qt has no network interfaces (CUBEULATOR_PLATFORM_NETWORK_INTERFACES).
 [[nodiscard]] QStringList device_addresses();
 
 }  // namespace cube::app
