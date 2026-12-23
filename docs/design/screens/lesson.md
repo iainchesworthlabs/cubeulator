@@ -11,7 +11,7 @@ on the 3D cube, and its words ([the design](../teaching/README.md#inside-a-lesso
 The words are in [the lessons](../teaching/lessons.md), written to
 [the rules for a beginner](../teaching/lessons.md#how-we-write-for-a-beginner).
 
-Entered from: a step of the path, **Start** or **Carry on** beside it, and the
+Entered from: a step of the path, **Start** or **Continue** beside it, and the
 lesson before it once that is done. Check, Help, Practise and coming back open
 over it ([check](check.md), [hint](hint.md), [drill](drill.md),
 [comeback](comeback.md)).
@@ -39,7 +39,7 @@ in the words and whatever is open.
 **Narrow** (under 720 wide). Top to bottom: the band; the cube, about a quarter
 of the height (120 to 320), with its caption; a line; the words, which scroll;
 and the buttons, which do not. In a window under 600 tall the band keeps only its
-first line. **Practise this** and **I've done it**, and under
+first line. **Practise this** and **I did it**, and under
 them, at the very bottom and under the thumbs, **Help** and **Check my cube**.
 The trailing one of each pair is the wider.
 
@@ -71,7 +71,7 @@ red, and the layer leans the way it goes with a red arrow along it. Every turn i
 teaching mode is said that way
 ([How we say a turn](../teaching/lessons.md#how-we-say-a-turn)).
 
-Any other turn is said to be wrong ("Oops, wrong way!", or "Oops! You turned the
+Any other turn is said to be wrong ("That is the wrong way.", or "That is the wrong side. You turned the
 left side."), with **Undo**, and the arrow and the leaning layer now show the way
 back. Nothing else counts until the cube is back where it was, whether by Undo or
 by turning it back. So taking back a wrong turn is never mistaken for making a
@@ -148,8 +148,8 @@ so that Esc still works.
 | The cube to turn | `TurnableCube`, with an arrow for the turn | `learn.cube.*` | `lesson.turnable` |
 | Its turns | buttons for the top and the right side | `learn.say.*` | `learn.cube.turn.U1` and so on |
 | Practise this | button, ghost | `learn.drill.title` | `lesson.drill` |
-| I've done it | button, secondary (primary in the 2x2's first lesson). Ticks the lesson | `learn.lesson.iveDoneIt` | `lesson.done` |
-| Next lesson | button, where I've done it was, once the lesson is done | `learn.lesson.next` | `lesson.next` |
+| I did it | button, secondary (primary in the 2x2's first lesson). Ticks the lesson | `learn.lesson.iveDoneIt` | `lesson.done` |
+| Next lesson | button, where I did it was, once the lesson is done | `learn.lesson.next` | `lesson.next` |
 | Help | button, secondary | `common.help` | `lesson.help` |
 | Check my cube | button, primary | `learn.check.title` | `lesson.check` |
 | Celebration | drawing, heading and a line | `learn.lesson.wellDone`, `learn.lesson.finished`, `learn.lesson.nextOwnCube`, `learn.course.*` | `lesson.celebration` |
@@ -169,23 +169,23 @@ pressed until it is closed. Back: closes a panel, and otherwise goes to the path
 ### `lesson.meet`
 
 The first lesson of a course: its pieces. In the 3x3's, **Try some turns**; in
-the 2x2's, **I've done it**.
+the 2x2's, **I did it**.
 
 ### `lesson.turning`
 
 The turning in the 3x3's first lesson: one turn asked for, the cube and its
-buttons. Both turns, or **I've done it**, tick the lesson. A turn that was not
+buttons. Both turns, or **I did it**, tick the lesson. A turn that was not
 asked for puts up **Undo** until it is taken back. Back: to the pieces.
 
 ### `lesson.ticked`
 
-A lesson already done says so, and **Next lesson** is where **I've done it**
+A lesson already done says so, and **Next lesson** is where **I did it**
 was: it goes to the next lesson of the course that is not done, going round to
 the start. It is not there when every one is done.
 
 ### `lesson.celebrating`
 
-A lesson has just been ticked for the first time, by **I've done it**, by the
+A lesson has just been ticked for the first time, by **I did it**, by the
 two turns, or by a check (which calls `Learn.tick`: the celebration comes up
 once its panel is closed). Its drawing bursts open once; with reduced motion it
 is a still picture. A screen reader is told. **Next:**

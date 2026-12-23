@@ -3,14 +3,14 @@
 import QtQuick
 import Cubeulator
 
-// Who's learning? (docs/design/screens/learners.md): how a person gets back to
+// Who wants to learn? (docs/design/screens/learners.md): how a person gets back to
 // their place where more than one may have been learning.
 //
 //   - With picture cards (a family's device, or the web once someone has added a
 //     person): a card for each, and one for someone new; two across on a phone's
 //     width, a row of large ones when wide. With one card there is nothing to
 //     choose: Carry on, and Not me.
-//   - On the web before then: Welcome back, with Carry on and Start fresh.
+//   - On the web before then: Welcome back, with Carry on and Start from the beginning.
 //   - Picking a picture, for someone new or for the one learning.
 //
 // What there is comes from LearnerStore.

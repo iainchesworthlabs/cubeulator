@@ -58,7 +58,7 @@ directly under the text. Trailing: `surface` with the decorative cube.
 | Enter colours by hand | button, secondary, block | `common.enterByHand` | `permission.enterByHand` |
 | Not now | button, ghost | `permission.notNow` | `permission.notNow` |
 
-`permission.point2` says "No picture is saved, uploaded or shared." That
+`permission.point2` says "The app does not save, upload or share pictures." That
 is true of every released build (brief, D7, confirmed 2026-10-13). A
 developer build that records failed scans must not show this line; it
 shows `settings.dev.recording` in its place.

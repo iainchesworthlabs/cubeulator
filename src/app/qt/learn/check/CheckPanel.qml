@@ -36,7 +36,7 @@ Rectangle {
     function goBack() {
         AppState.closeLessonPanel();
     }
-    // "I've done it": the camera is not needed to learn.
+    // "I did it": the camera is not needed to learn.
     function takeTheirWord() {
         Learn.tick(LessonCheck.lesson);
         AppState.closeLessonPanel();

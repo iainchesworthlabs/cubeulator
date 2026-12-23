@@ -335,7 +335,7 @@ Rules for every screen:
 | permission | "Camera access" | After the system prompt: the new title, "Camera access is off", if refused |
 | scan | The status headline, then the guidance | Each change of headline or guidance, politely, with repeats within two seconds dropped. "A side is in view." "Side 3 of 6 read." "Cube read." A camera failure is assertive |
 | review | The title, then the status line | The status line when validity changes: "This is a valid cube", "Too many: red (10)". Not on every sticker |
-| solve | The hold headline and body; then, on the first turn, the turn sentence | Each new turn: "Turn the top a quarter turn to the left." Then, only if asked for (a second action on the instruction), "Turn 12 of 62. White corners, stage 2 of 5." Stage changes: "White cross done. Check your cube matches the picture. Next: White corners." In timer mode the turn is announced as it appears |
+| solve | The hold headline and body; then, on the first turn, the turn sentence | Each new turn: "Turn the top a quarter turn to the left." Then, only if asked for (a second action on the instruction), "Turn 12 of 62. White corners, stage 2 of 5." Stage changes: "White cross done. Make sure that your cube matches the picture. Next: White corners." In timer mode the turn is announced as it appears |
 | complete | "Solved. 62 turns. 12 minutes 40 seconds." | - |
 | solution | The title and summary | The turn sentence when the selected turn changes |
 | history | The title, then how many entries | "Deleted." |

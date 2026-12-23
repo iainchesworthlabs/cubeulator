@@ -169,7 +169,7 @@ TEST_CASE("a web visitor goes straight into lesson one, and is asked when they c
     CHECK_FALSE(back.showsCards());
     CHECK(back.current().value("upTo").toInt() == number(LessonId::Daisy));
 
-    // Start fresh takes the card away, and leaves the app as the first time.
+    // Start from the beginning takes the card away, and leaves the app as the first time.
     REQUIRE(back.remove(back.current().value("id").toInt()));
     CHECK(back.currentLearner().ticked == 0);
     CHECK(back.opensOn() == "lesson");

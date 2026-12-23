@@ -1,4 +1,4 @@
-# Who's learning?
+# Who wants to learn?
 
 > [!NOTE]
 > **Teaching mode, being built:** the cards, the three ways in and the menu on
@@ -21,7 +21,7 @@ It follows the device, not the window.
 | device | opening Learn | the menu on the path offers |
 |---|---|---|
 | iPhone | The path. No cards, nothing to choose | **Start again** |
-| iPad, Windows, Mac, Linux | The path the first time. Once a lesson is ticked or a picture picked, this screen | **Who's learning?**, **Add a person**, **Change my picture**, **Start again** |
+| iPad, Windows, Mac, Linux | The path the first time. Once a lesson is ticked or a picture picked, this screen | **Who wants to learn?**, **Add a person**, **Change my picture**, **Start again** |
 | Web | Lesson one the first time. Coming back in the same browser, **Welcome back** | **Add a person**, **Start again** |
 | Web, once someone has added a person | This screen, with cards | As an iPad |
 
@@ -48,12 +48,12 @@ One column that scrolls, under the top bar.
 | Where they were, on the web | line | `learn.cards.welcome.upTo` | `learners.upTo` |
 | Carry on | primary button | `common.carryOn` | `learners.carryOn` |
 | Not me | secondary button, with one card | `learn.cards.notMe` | `learners.notMe` |
-| Start fresh | secondary button, on the web | `learn.cards.startFresh` | `learners.startFresh` |
+| Start from the beginning | secondary button, on the web | `learn.cards.startFresh` | `learners.startFresh` |
 | The twelve pictures | a set of choices, each named | `learn.cards.picture.*` | `learners.picture0` to `learners.picture11` |
 | Name | text box, at most 20 characters | `learn.cards.name` | `learners.name` |
 | Done, Cancel | primary and secondary buttons | `common.done`, `common.cancel` | `learners.done`, `learners.cancel` |
 | Remove this card? | dialog | `learn.cards.remove.title`, `learn.cards.remove.body`, `learn.cards.remove.keep`, `learn.cards.remove` | `learners.removeDialog` |
-| Start fresh? | dialog | `learn.cards.startFresh.title`, `learn.cards.startFresh.body`, `learn.cards.startFresh.keep`, `learn.cards.startFresh` | `learners.freshDialog` |
+| Start from the beginning? | dialog | `learn.cards.startFresh.title`, `learn.cards.startFresh.body`, `learn.cards.startFresh.keep`, `learn.cards.startFresh` | `learners.freshDialog` |
 
 The pictures, by number: fox, frog, owl, cat, dog, rabbit, lion, penguin,
 turtle, whale, bee, octopus. The chosen one has a heavy edge and a tick, so it
@@ -62,16 +62,15 @@ is not told by colour alone.
 ## The menu on the path
 
 One button at the trailing end of the path's top bar. After a first tick, where
-there are cards and the person has no picture of their own, it reads **Pick a
-picture** and goes straight to picking one; backing out of that is not asked
+there are cards and the person has no picture of their own, it reads **Choose a picture** and goes straight to picking one; backing out of that is not asked
 about again until the app is next started. Otherwise it opens the menu, and shows
 the person's name where they have a card of their own.
 
 | part | component | string | objectName |
 |---|---|---|---|
 | The button | ghost button | `common.more`, `learn.cards.menu.name` | `learn.menu` |
-| Pick a picture | secondary button, in the button's place | `learn.cards.pickPicture` | `learn.pickPicture` |
-| Who's learning? | menu item | `learn.cards.title` | `learn.menu.who` |
+| Choose a picture | secondary button, in the button's place | `learn.cards.pickPicture` | `learn.pickPicture` |
+| Who wants to learn? | menu item | `learn.cards.title` | `learn.menu.who` |
 | Add a person | menu item | `learn.cards.addPerson` | `learn.menu.add` |
 | Change my picture | menu item | `learn.cards.changePicture`, `learn.cards.pickPicture` | `learn.menu.picture` |
 | Start again | menu item | `learn.cards.startAgain` | `learn.menu.startAgain` |
@@ -99,19 +98,19 @@ person. **Someone new**: `learners.picking`. Back: to Home.
 
 ### `learners.one`
 
-One card, so there is nothing to choose. **Carry on** or the card: to the path.
+One card, so there is nothing to choose. **Continue** or the card: to the path.
 **Not me**: `learners.picking`, for a card of their own. Back: to Home.
 
 ### `learners.welcome-back`
 
 On the web, before anyone has added a person: the one record there is, which is
-never shown as a card. **Welcome back**, the lesson they are up to, **Carry on**
-into that lesson and **Start fresh**. Back: to Home.
+never shown as a card. **Welcome back**, the lesson they are up to, **Continue**
+into that lesson and **Start from the beginning**. Back: to Home.
 
 ### `learners.picking`
 
 Pick one of twelve pictures; a name is optional. The title is **Someone new**
-when adding a person and **Pick a picture** for one's own card. **Done**: someone
+when adding a person and **Choose a picture** for one's own card. **Done**: someone
 new goes to their path. **Cancel** or Back: to where it was asked for, with
 nothing changed.
 
@@ -124,7 +123,7 @@ path.
 ### `learners.start-fresh`
 
 Asking before the progress saved in the browser is forgotten. **Keep them**: back
-to `learners.welcome-back`. **Start fresh**: into lesson one.
+to `learners.welcome-back`. **Start from the beginning**: into lesson one.
 
 ### `learners.menu`
 

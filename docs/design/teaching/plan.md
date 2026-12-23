@@ -198,8 +198,8 @@ All made in `AppControllers`. The headers say what each member means.
 
 | call | does |
 |---|---|
-| `openLearn()` | From Home: the path, Who's learning? or straight into the learner's lesson, as `LearnerStore.opensOn` says |
-| `openLearners()`, `openPath()`, `closeLearn()` | Who's learning?, the path, Home |
+| `openLearn()` | From Home: the path, Who wants to learn? or straight into the learner's lesson, as `LearnerStore.opensOn` says |
+| `openLearners()`, `openPath()`, `closeLearn()` | Who wants to learn?, the path, Home |
 | `openLesson(n)`, `closeLesson()` | A lesson; back to the path |
 | `openLessonPanel(p)`, `closeLessonPanel()` | `"check"`, `"help"`, `"drill"` or `"comeBack"` over the lesson (`lessonPanel` says which). Closing also lets the camera go |
 | `useLessonCamera(u)` | `"scan"`, `"watch"` or `""`. Handles the permission screen, and the camera stops by itself when the lesson is left |
@@ -276,7 +276,7 @@ Where wave 1 packages meet, and the coordinator settles it at the merge:
   voice, and from then `system.reach` wants it pressed: P5 writes that system
   test, with a voice that makes no sound.
 - **P3 and the panels:** P3 puts the buttons on the lesson that call
-  `openLessonPanel("check")`, `("help")` and `("drill")`, with **I've done it**.
+  `openLessonPanel("check")`, `("help")` and `("drill")`, with **I did it**.
   Wave 2 then need not touch the lesson screen. A button needs a system test
   that presses it, from the day it is there.
 - **P2 and P3:** the path screen is P3's, and what the learners offer from it

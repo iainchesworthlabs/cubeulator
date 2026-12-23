@@ -16,7 +16,7 @@ the top bar.
 ## There is always a way back
 
 Whatever the camera is doing, **Back to the lesson** is on the screen (when the
-lesson is done, **Carry on** is that button). Back in the top bar, Esc and the
+lesson is done, **Continue** is that button). Back in the top bar, Esc and the
 system's back do the same. Nobody is held here by a camera that cannot see their
 cube.
 
@@ -31,7 +31,7 @@ about it.
 
 **While the camera looks.** Narrow: the camera takes over, with what to do and
 what to do if nothing happens written on it, and under it how many of the six
-sides have been seen, **I've done it** and **Back to the lesson**. Wide, with room
+sides have been seen, **I did it** and **Back to the lesson**. Wide, with room
 across: the camera, and beside it the same words, what the lesson makes on a 3D
 cube, and the buttons. Wide, held upright: the camera above, the rest below it.
 
@@ -71,12 +71,12 @@ By lesson, and in the words of `learn.check.*`:
 
 | answer | heading | then |
 |---|---|---|
-| Done | You did it! | What they made: "You made the white cross. Brilliant!" |
-| Nearly | Nearly there! | How much is left ("You need one more white corner."), and where to look. Or that a piece is in the wrong place: "Take it out. Then put it in again." |
-| Nearly, but the whole cube was turned (last lesson) | Nearly there! | "You turned your whole cube round. Only the top layer should turn." and "That's OK! Nothing is lost. Do you want help to fix it?" No count of corners: the lower layers look broken too |
-| Something earlier broke, one or two pieces | A bit came undone | What came undone, and "That's OK! It happens to everyone. Do you want help to fix it?" |
+| Done | You did it! | What they made: "You made the white cross. Good work!" |
+| Nearly | Almost done! | How much is left ("You need one more white corner."), and where to look. Or that a piece is in the wrong place: "Take it out. Then put it in again." |
+| Nearly, but the whole cube was turned (last lesson) | Almost done! | "You turned your whole cube round. Turn only the top layer." and "This is not a problem. Do you want help to fix it?" No count of corners: the lower layers look broken too |
+| Something earlier broke, one or two pieces | A part came apart | What came undone, and "This is not a problem. Do you want help to fix it?" |
 | Something earlier broke, more than that | Not ready yet | That the cube needs some other steps first, and which lesson to start with |
-| Couldn't see | I couldn't see your cube | What to change ("Go somewhere bright."), and "Did you already do it? Press I've done it." |
+| Couldn't see | I could not see your cube | What to change ("Go to a bright place."), and "Did you already do it? Press I did it." |
 
 ## Parts
 
@@ -92,7 +92,7 @@ By lesson, and in the words of `learn.check.*`:
 | Heading | - | `learn.check.done.title`, `learn.check.nearly.title`, `learn.check.broke.title`, `learn.check.notReady.title`, `learn.check.unseen.title` | `check.heading` |
 | Answer | what the app says | `learn.check.*` | `check.message`, `check.more` |
 | Read aloud | speaker button, only where the device has a voice | `learn.speak.*` | `check.speak` |
-| I've done it | button, while looking and when it couldn't see. Ticks the lesson | `learn.lesson.iveDoneIt` | `check.iveDoneIt` |
+| I did it | button, while looking and when it couldn't see. Ticks the lesson | `learn.lesson.iveDoneIt` | `check.iveDoneIt` |
 | Carry on | button, primary, when done | `common.carryOn` | `check.carryOn` |
 | Back to the lesson | button, in every state but done. Primary when nearly | `learn.check.back` | `check.back` |
 | Help me | button, when nearly. Opens help | `learn.check.helpMe` | `check.help` |
@@ -106,12 +106,12 @@ By lesson, and in the words of `learn.check.*`:
 ### `check.looking`
 
 The camera is on and reading. It says what to do next, and asks for a corner when
-six sides could be more than one cube. **I've done it** and **Back to the lesson**
+six sides could be more than one cube. **I did it** and **Back to the lesson**
 are there all along.
 
 ### `check.done`
 
-The lesson is ticked there and then. **Carry on** goes back to the lesson, which
+The lesson is ticked there and then. **Continue** goes back to the lesson, which
 celebrates a lesson done for the first time and offers the next.
 
 ### `check.nearly`
@@ -132,5 +132,4 @@ and it offers to get it ready (coming back).
 
 The camera saw no cube, or only some of its sides, or sides that make no cube, or
 sides whose colours it could not be sure of, or would not start, or was not
-allowed. Each says what to do about it, and offers **Try again**, **I've done
-it** and **Back to the lesson**.
+allowed. Each says what to do about it, and offers **Try again**, **I did it** and **Back to the lesson**.

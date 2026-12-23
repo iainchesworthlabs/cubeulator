@@ -96,7 +96,7 @@ In your hands.</source>
         <translation>その他</translation>
     </message>
     <message id="common.carryOn">
-        <source>Carry on</source>
+        <source>Continue</source>
         <extracomment>Button. Continue what was in progress. US: 'Continue'.</extracomment>
         <translation>続ける</translation>
     </message>
@@ -401,12 +401,12 @@ In your hands.</source>
         <translation>白十字</translation>
     </message>
     <message id="stage.1.what">
-        <source>Put the four white edge pieces on the bottom, each lined up with the colour of its side.</source>
+        <source>Put the four white edge pieces on the bottom. Each piece must match the colour of its side.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
         <translation>白い辺のピース4つを下に置き、それぞれを横の面の色に合わせます。</translation>
     </message>
     <message id="stage.1.why">
-        <source>Everything else is built on this cross.</source>
+        <source>All the other stages start from this cross.</source>
         <extracomment>Why this stage is done, for someone learning the method.</extracomment>
         <translation>ほかのすべての段階は、この十字を土台にして進めます。</translation>
     </message>
@@ -421,7 +421,7 @@ In your hands.</source>
         <translation>白い角のピース4つを所定の位置に入れ、下の段を完成させます。</translation>
     </message>
     <message id="stage.2.why">
-        <source>That is one whole layer solved, and it stays solved from here on.</source>
+        <source>Then one full layer is solved, and it stays solved.</source>
         <extracomment>Why.</extracomment>
         <translation>これで1段が完成です。以降は、この段をそろえたまま進めます。</translation>
     </message>
@@ -436,7 +436,7 @@ In your hands.</source>
         <translation>中段の辺のピース4つを所定の位置に入れます。</translation>
     </message>
     <message id="stage.3.why">
-        <source>Two layers are then solved. Only the top is left.</source>
+        <source>Then two layers are solved. Only the top layer remains.</source>
         <extracomment>Why.</extracomment>
         <translation>これで2段が完成です。残るのは上の段だけです。</translation>
     </message>
@@ -446,12 +446,12 @@ In your hands.</source>
         <translation>黄色の上面</translation>
     </message>
     <message id="stage.4.what">
-        <source>Turn the top layer's pieces over until the whole top is yellow.</source>
+        <source>Turn over the pieces of the top layer until all of the top is yellow.</source>
         <extracomment>What this stage does.</extracomment>
         <translation>上の段のピースの向きを変えて、上面全体を黄色にそろえます。</translation>
     </message>
     <message id="stage.4.why">
-        <source>The pieces are already in the top layer. This only turns them the right way up.</source>
+        <source>The pieces are already in the top layer. This stage only turns their yellow sides up.</source>
         <extracomment>Why.</extracomment>
         <translation>ピースはすでに上の段にあります。ここでは、向きを正しく直すだけです。</translation>
     </message>
@@ -461,12 +461,12 @@ In your hands.</source>
         <translation>上の段の並べ替え</translation>
     </message>
     <message id="stage.5.what">
-        <source>Move the top layer's pieces round to their own places.</source>
+        <source>Move the pieces of the top layer to their correct places.</source>
         <extracomment>What this stage does.</extracomment>
         <translation>上の段のピースを、それぞれの正しい位置へ動かします。</translation>
     </message>
     <message id="stage.5.why">
-        <source>They are the right way up but in the wrong order. Put them in order and the cube is solved.</source>
+        <source>The yellow sides are up, but the order is wrong. When the order is correct, the cube is solved.</source>
         <extracomment>Why.</extracomment>
         <translation>向きは合っていますが、順番が違っています。順番を整えれば、キューブは完成です。</translation>
     </message>
@@ -476,7 +476,7 @@ In your hands.</source>
         <translation>最初の2段</translation>
     </message>
     <message id="stage.f2l.what">
-        <source>Join each white corner to its middle-layer edge and put the pair in place, one pair at a time.</source>
+        <source>Join each white corner to its middle-layer edge. Then put the pair in place. Do one pair at a time.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
         <translation>白い角のピースと、その隣の中段の辺のピースを組み合わせ、1組ずつ所定の位置に入れます。</translation>
     </message>
@@ -486,7 +486,7 @@ In your hands.</source>
         <translation>下準備</translation>
     </message>
     <message id="stage.reduce.what">
-        <source>Turn every piece the right way up and send the middle-layer edges back to the middle.</source>
+        <source>Turn every piece the right way up. Then move the middle-layer edges back to the middle.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
         <translation>すべてのピースの向きをそろえ、中段の辺のピースを中段に戻します。</translation>
     </message>
@@ -496,7 +496,7 @@ In your hands.</source>
         <translation>仕上げ</translation>
     </message>
     <message id="stage.finish.what">
-        <source>Solve the rest with turns of the top and bottom and half turns of the other four sides.</source>
+        <source>Solve the remaining pieces. Use turns of the top and bottom, and half turns of the other four sides.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
         <translation>上面と下面の回転と、ほかの4面の半回転だけで、残りを完成させます。</translation>
     </message>
@@ -506,7 +506,7 @@ In your hands.</source>
         <translation>調整</translation>
     </message>
     <message id="stage.parity.what">
-        <source>A few turns first, so that pairing up the pieces cannot leave two of them swapped, which only a big cube can do.</source>
+        <source>Do these turns first. They make sure that two pieces do not change places. Only a big cube can have this fault.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
         <translation>ピースを組み合わせたあとに2つが入れ替わったまま残ることがないように、先に数回転します。そうなるのは大きなキューブだけです。</translation>
     </message>
@@ -516,7 +516,7 @@ In your hands.</source>
         <translation>中心</translation>
     </message>
     <message id="stage.centres.what">
-        <source>Gather the middle stickers of each side into one block of a single colour.</source>
+        <source>Move the middle stickers of each side together into one block of one colour.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
         <translation>各面の中央のステッカーを、1色のかたまりにそろえます。</translation>
     </message>
@@ -526,7 +526,7 @@ In your hands.</source>
         <translation>辺</translation>
     </message>
     <message id="stage.edges.what">
-        <source>Pair up the edge pieces into whole edges, so that the cube has twelve edges like a 3x3.</source>
+        <source>Put the matching edge pieces together to make full edges. The cube then has twelve edges, as a 3x3 has.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
         <translation>辺のピースをペアにして1本の辺にまとめ、3x3と同じ12本の辺にします。</translation>
     </message>
@@ -536,12 +536,12 @@ In your hands.</source>
         <translation>角</translation>
     </message>
     <message id="stage.corners.what">
-        <source>Put the eight corners where they belong. A 2x2 has nothing else.</source>
+        <source>Put the eight corners in their correct places. A 2x2 has only corners.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
         <translation>8つの角のピースを所定の位置に入れます。2x2には、ほかのピースはありません。</translation>
     </message>
     <message id="home.lede">
-        <source>Show your cube to the camera, then follow one turn at a time until it is solved.</source>
+        <source>Show your cube to the camera. Then follow one turn at a time until the cube is solved.</source>
         <extracomment>One sentence under the headline on the home screen.</extracomment>
         <translation>キューブをカメラに見せて、完成するまで1回転ずつ進めましょう。</translation>
     </message>
@@ -551,7 +551,7 @@ In your hands.</source>
         <translation>キューブをスキャン</translation>
     </message>
     <message id="home.scan.line">
-        <source>Point the camera at it and follow the turns.</source>
+        <source>Point the camera at your cube. Then follow the turns.</source>
         <extracomment>Under home.scan on the same large button: what scanning does. Short.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -626,12 +626,12 @@ In your hands.</source>
         <translation>先にスクランブルを入力してください。</translation>
     </message>
     <message id="entry.error.solved">
-        <source>Those moves leave the cube as it was. Type a scramble that mixes it up.</source>
+        <source>Those moves leave the cube as it was. Type a scramble that mixes the cube.</source>
         <extracomment>Shown when the scramble turns the cube back to solved, so there is nothing to solve.</extracomment>
         <translation>この回転ではキューブは元のままです。キューブが混ざるスクランブルを入力してください。</translation>
     </message>
     <message id="home.findingCamera">
-        <source>Looking for a camera…</source>
+        <source>Wait for the camera…</source>
         <extracomment>Shown briefly at start-up on a computer.</extracomment>
         <translation>カメラを探しています…</translation>
     </message>
@@ -641,12 +641,12 @@ In your hands.</source>
         <translation>カメラが見つかりません</translation>
     </message>
     <message id="home.noCamera.body">
-        <source>Plug one in and look again, or enter the colours by hand.</source>
+        <source>Connect a camera and look again, or enter the colours by hand.</source>
         <extracomment>Body of the notice.</extracomment>
         <translation>カメラを接続してからもう一度探すか、色を手動で入力してください。</translation>
     </message>
     <message id="home.unsupported.title">
-        <source>Scanning is not ready on this device yet</source>
+        <source>You cannot scan on this device yet</source>
         <extracomment>Heading of a notice on a device whose camera this version cannot use.</extracomment>
         <translation>このデバイスでは、まだスキャンできません</translation>
     </message>
@@ -676,7 +676,7 @@ In your hands.</source>
         <translation>解き途中の内容を破棄しますか？</translation>
     </message>
     <message id="home.discard.body">
-        <source>You would need to scan the cube again to solve it.</source>
+        <source>To solve the cube later, you must scan it again.</source>
         <extracomment>Dialog body.</extracomment>
         <translation>解くには、もう一度キューブをスキャンする必要があります。</translation>
     </message>
@@ -706,7 +706,7 @@ In your hands.</source>
         <translation>持つ</translation>
     </message>
     <message id="firstRun.step2.body">
-        <source>Prop this device up and hold the cube the way the picture shows.</source>
+        <source>Stand this device up. Hold the cube as the picture shows.</source>
         <extracomment>Step body. 'This device' is a phone, tablet or computer.</extracomment>
         <translation>このデバイスを立てかけ、図のとおりにキューブを持ちます。</translation>
     </message>
@@ -716,7 +716,7 @@ In your hands.</source>
         <translation>回す</translation>
     </message>
     <message id="firstRun.step3.body">
-        <source>Follow one turn at a time until it is solved.</source>
+        <source>Follow one turn at a time until the cube is solved.</source>
         <extracomment>Step body.</extracomment>
         <translation>完成するまで、1回転ずつ進めます。</translation>
     </message>
@@ -756,17 +756,17 @@ In your hands.</source>
         <translation>Cubeulatorは、カメラを通してキューブの色を読み取ります。</translation>
     </message>
     <message id="permission.point1">
-        <source>The camera picture is used on this device only.</source>
+        <source>The camera picture stays on this device.</source>
         <extracomment>Reassurance, one of three.</extracomment>
         <translation>カメラの映像は、このデバイスの中だけで使われます。</translation>
     </message>
     <message id="permission.point2">
-        <source>No picture is saved, uploaded or shared.</source>
+        <source>The app does not save, upload or share pictures.</source>
         <extracomment>Reassurance. Must stay true: see docs/design/screens/privacy.md.</extracomment>
         <translation>映像が保存、アップロード、共有されることはありません。</translation>
     </message>
     <message id="permission.point3">
-        <source>You can take access away again at any time in your device's settings.</source>
+        <source>You can remove this permission at any time in the settings of your device.</source>
         <extracomment>Reassurance.</extracomment>
         <translation>デバイスの設定で、いつでもアクセスを取り消せます。</translation>
     </message>
@@ -801,12 +801,12 @@ In your hands.</source>
         <translation>Cubeulatorは、キューブの色を読み取るためにカメラを使用します。映像はこのデバイスの外には出ません。</translation>
     </message>
     <message id="permission.system.microphone">
-        <source>Cubeulator does not record sound. Sound is only used to read lessons aloud.</source>
+        <source>Cubeulator does not record sound. It uses sound only to read lessons aloud.</source>
         <extracomment>The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="scan.title.starting">
-        <source>Starting the camera…</source>
+        <source>Wait for the camera…</source>
         <extracomment>Headline on the scan screen.</extracomment>
         <translation>カメラを起動しています…</translation>
     </message>
@@ -826,7 +826,7 @@ In your hands.</source>
         <translation>カメラを使用できません</translation>
     </message>
     <message id="scan.guide.settling">
-        <source>Setting the camera's exposure and colour balance…</source>
+        <source>Wait. The camera adjusts to the light…</source>
         <extracomment>Guidance under the headline. Nothing is read while this shows.</extracomment>
         <translation>カメラの露出とホワイトバランスを調整しています…</translation>
     </message>
@@ -841,7 +841,7 @@ In your hands.</source>
         <translation>動かさずに持ってください</translation>
     </message>
     <message id="scan.guide.reading">
-        <source>Reading this side. Hold it there</source>
+        <source>The camera reads this side. Hold it there</source>
         <extracomment>Guidance while a side is being read.</extracomment>
         <translation>この面を読み取っています。そのまま持ってください</translation>
     </message>
@@ -851,7 +851,7 @@ In your hands.</source>
         <translation>下の欄でまだ読み取っていない面に持ち替え、カメラにまっすぐ向けてください</translation>
     </message>
     <message id="scan.guide.seenBefore">
-        <source>This side is already read. Turn to another one</source>
+        <source>The scan has this side. Turn to a different side</source>
         <extracomment>Guidance when the side shown has been read before.</extracomment>
         <translation>この面は読み取り済みです。別の面に持ち替えてください</translation>
     </message>
@@ -861,7 +861,7 @@ In your hands.</source>
         <translation>この6面では、まだ正しいキューブになりません。各面をもう一度、カメラにまっすぐ向けて見せてください。</translation>
     </message>
     <message id="scan.guide.ambiguous">
-        <source>These six sides fit together in more than one way. Turn the cube slowly so that two sides show at once.</source>
+        <source>These six sides fit together in more than one way. Turn the cube slowly to show two sides at the same time.</source>
         <extracomment>Guidance when six sides are read and fit together in two ways, so that showing them again changes nothing. Turning the cube between sides, so that two sides are in view at once, settles which.</extracomment>
         <translation>この6面は、複数の組み合わせ方が考えられます。2つの面が同時に見えるように、キューブをゆっくり回してください。</translation>
     </message>
@@ -871,22 +871,22 @@ In your hands.</source>
         <translation>%1、%2、%3が集まる角が見えるように、キューブをゆっくり回してください。</translation>
     </message>
     <message id="scan.guide.complete">
-        <source>All six sides make a valid cube. Working out the solution…</source>
+        <source>All six sides make a valid cube. Wait for the solution…</source>
         <extracomment>Guidance when the scan has finished.</extracomment>
         <translation>6面すべてが正しいキューブになりました。解法を計算しています…</translation>
     </message>
     <message id="scan.guide.resuming">
-        <source>Starting the camera again. The sides already read are kept.</source>
+        <source>Wait for the camera. You keep the sides that the camera read.</source>
         <extracomment>Guidance when the app comes back after being in the background.</extracomment>
         <translation>カメラを再起動しています。読み取り済みの面はそのまま残っています。</translation>
     </message>
     <message id="scan.stuck.title">
-        <source>Not reading?</source>
+        <source>Problem with the scan?</source>
         <extracomment>Heading of a hint that appears after ten seconds without progress.</extracomment>
         <translation>読み取れませんか？</translation>
     </message>
     <message id="scan.stuck.body">
-        <source>Use bright, even light. Tilt the cube until there is no glare on the stickers. Fill about half the picture with one side.</source>
+        <source>Use bright, even light. Tilt the cube until there is no glare on the stickers. Fill about half of the picture with one side.</source>
         <extracomment>Hint body. Three short instructions.</extracomment>
         <translation>明るく均一な光を使い、ステッカーに反射が出ないようキューブを傾けてください。1つの面が画面の半分ほどを占めるようにします。</translation>
     </message>
@@ -936,7 +936,7 @@ In your hands.</source>
         <translation>カメラが見つかりません</translation>
     </message>
     <message id="scan.camera.none.body">
-        <source>Plug in a camera and look again, or enter the colours by hand.</source>
+        <source>Connect a camera and look again, or enter the colours by hand.</source>
         <extracomment>Guidance. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
         <translation>カメラを接続してからもう一度探すか、色を手動で入力してください。</translation>
     </message>
@@ -956,7 +956,7 @@ In your hands.</source>
         <translation>カメラは使用中です</translation>
     </message>
     <message id="scan.camera.busy.body">
-        <source>Another program is using it. Close that program, then try again.</source>
+        <source>Another program uses it. Close that program. Then try again.</source>
         <extracomment>Guidance. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
         <translation>別のプログラムが使用しています。そのプログラムを閉じてから、もう一度試してください。</translation>
     </message>
@@ -966,7 +966,7 @@ In your hands.</source>
         <translation>カメラへのアクセスがブロックされています</translation>
     </message>
     <message id="scan.camera.blocked.body">
-        <source>This device's settings do not let Cubeulator use the camera. Allow it there, then try again.</source>
+        <source>The settings of this device do not let Cubeulator use the camera. Allow it there. Then try again.</source>
         <extracomment>Guidance. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
         <translation>このデバイスの設定により、Cubeulatorはカメラを使用できません。設定で許可してから、もう一度試してください。</translation>
     </message>
@@ -976,17 +976,17 @@ In your hands.</source>
         <translation>カメラが停止しました</translation>
     </message>
     <message id="scan.camera.lost.body">
-        <source>It may have been unplugged. The sides already read are kept.</source>
+        <source>Make sure that it is connected. You keep the sides that the camera read.</source>
         <extracomment>Guidance. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
         <translation>取り外された可能性があります。読み取り済みの面はそのまま残っています。</translation>
     </message>
     <message id="scan.camera.failed.title">
-        <source>The camera could not start</source>
+        <source>The camera did not start</source>
         <extracomment>Headline. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
         <translation>カメラを起動できませんでした</translation>
     </message>
     <message id="scan.camera.failed.body">
-        <source>Try again. If it keeps happening, report it with this code: %1</source>
+        <source>Try again. If the problem occurs again, report it with this code: %1</source>
         <extracomment>Guidance. %1 is a short error code such as E-CAM-12. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
         <translation>もう一度試してください。繰り返し起きる場合は、次のコードを添えて報告してください: %1</translation>
     </message>
@@ -996,24 +996,24 @@ In your hands.</source>
         <translation>解法が見つかりません</translation>
     </message>
     <message id="scan.solveFailed.body">
-        <source>The cube was read, but Cubeulator could not work out how to solve it. Check the colours, or scan again.</source>
+        <source>Cubeulator read the cube but did not find a solution. Check the colours, or scan again.</source>
         <extracomment>Guidance.</extracomment>
         <translation>キューブは読み取れましたが、Cubeulatorは解き方を求められませんでした。色を確認するか、もう一度スキャンしてください。</translation>
     </message>
     <message id="scan.leave.title">
-        <source>Stop scanning?</source>
+        <source>Stop the scan?</source>
         <extracomment>Dialog title.</extracomment>
         <translation>スキャンを中止しますか？</translation>
     </message>
     <message id="scan.leave.body" numerus="yes">
-        <source>The %Ln sides read so far will be lost.</source>
+        <source>You will lose the %Ln sides that the camera read.</source>
         <extracomment>Dialog body. %n is 1 to 6.</extracomment>
         <translation>
             <numerusform>ここまでに読み取った%Ln面は失われます。</numerusform>
         </translation>
     </message>
     <message id="scan.leave.keep">
-        <source>Keep scanning</source>
+        <source>Continue the scan</source>
         <extracomment>Dialog button: the safe choice.</extracomment>
         <translation>スキャンを続ける</translation>
     </message>
@@ -1078,17 +1078,17 @@ In your hands.</source>
         <translation>色を入力</translation>
     </message>
     <message id="review.intro.enter">
-        <source>Pick a colour, then tap each sticker of that colour. Do one side at a time. It does not matter which way up you hold each side.</source>
+        <source>Choose a colour. Then tap each sticker of that colour. Do one side at a time. You can hold each side either way up.</source>
         <extracomment>Instruction at the top of hand entry.</extracomment>
         <translation>色を選んで、その色のステッカーを1つずつタップします。1面ずつ進めてください。各面の上下の向きは問いません。</translation>
     </message>
     <message id="review.intro.check">
-        <source>Compare each side with your cube. Tap a colour, then tap any sticker that is wrong.</source>
+        <source>Compare each side with your cube. Tap a colour. Then tap each sticker that is wrong.</source>
         <extracomment>Instruction at the top when checking a scan.</extracomment>
         <translation>各面をキューブと見比べます。色を選んで、間違っているステッカーをタップしてください。</translation>
     </message>
     <message id="review.intro.enterN">
-        <source>Hold your cube any way up. Call the side facing up the top and the side facing you the front. Pick a colour, then tap or drag over the stickers of that colour on the side shown. The sides named round it are the ones against its edges.</source>
+        <source>Hold your cube any way up. The side that points up is the top. The side towards you is the front. Choose a colour. Then tap or drag over the stickers of that colour on the side that you see. The names around it are the sides that touch its edges.</source>
         <extracomment>Instruction at the top of entering a cube of any size by hand. Replaces review.intro.enter for a cube that has no centre sticker to name each side by.</extracomment>
         <translation>キューブはどの向きで持っても構いません。上を向いている面を上面、自分のほうを向いている面を正面と呼びます。色を選んで、表示されている面でその色のステッカーをタップまたはドラッグしてください。周りに示された面は、その面の辺に接している面です。</translation>
     </message>
@@ -1163,14 +1163,14 @@ In your hands.</source>
         <translation>この面を塗りつぶす</translation>
     </message>
     <message id="review.status.partial" numerus="yes">
-        <source>%Ln stickers to go</source>
+        <source>%Ln stickers remain</source>
         <extracomment>Status line during hand entry.</extracomment>
         <translation>
             <numerusform>ステッカーが残り%Ln枚</numerusform>
         </translation>
     </message>
     <message id="review.status.miscount">
-        <source>The colours do not add up</source>
+        <source>The count of colours is wrong</source>
         <extracomment>Status headline when some colour is used more or fewer than nine times.</extracomment>
         <translation>色の数が合っていません</translation>
     </message>
@@ -1195,7 +1195,7 @@ In your hands.</source>
         <translation>実在するキューブではありません</translation>
     </message>
     <message id="review.status.impossibleBody">
-        <source>One sticker is probably on the wrong piece. Check each side against your cube again.</source>
+        <source>One sticker is probably on the wrong piece. Compare each side with your cube again.</source>
         <extracomment>Status body.</extracomment>
         <translation>どこかのステッカーが、違うピースに貼られている可能性があります。各面をもう一度キューブと見比べてください。</translation>
     </message>
@@ -1215,7 +1215,7 @@ In your hands.</source>
         <translation>この面を消去</translation>
     </message>
     <message id="review.working">
-        <source>Working out the solution…</source>
+        <source>Wait for the solution…</source>
         <extracomment>Shown after Solve is pressed.</extracomment>
         <translation>解法を計算しています…</translation>
     </message>
@@ -1225,7 +1225,7 @@ In your hands.</source>
         <translation>解法が見つかりません</translation>
     </message>
     <message id="review.failed.body">
-        <source>Cubeulator could not work out how to solve this cube. Try again, or scan it instead.</source>
+        <source>Cubeulator did not find a solution for this cube. Try again, or scan the cube.</source>
         <extracomment>Body.</extracomment>
         <translation>Cubeulatorはこのキューブの解き方を求められませんでした。もう一度試すか、代わりにスキャンしてください。</translation>
     </message>
@@ -1235,12 +1235,12 @@ In your hands.</source>
         <translation>これらの色を破棄しますか？</translation>
     </message>
     <message id="review.discard.body">
-        <source>What you have entered will be lost.</source>
+        <source>You will lose the colours that you entered.</source>
         <extracomment>Dialog body.</extracomment>
         <translation>入力した内容は失われます。</translation>
     </message>
     <message id="review.discard.keep">
-        <source>Keep editing</source>
+        <source>Keep the colours</source>
         <extracomment>Dialog button: the safe choice.</extracomment>
         <translation>編集を続ける</translation>
     </message>
@@ -1260,19 +1260,19 @@ In your hands.</source>
         <translation>%1: 完了</translation>
     </message>
     <message id="review.a11y.sideLeft" numerus="yes">
-        <source>%1: %Ln stickers to go</source>
+        <source>%1: %Ln stickers remain</source>
         <extracomment>Screen-reader name of a side button. %1 is a colourSide string.</extracomment>
         <translation>
             <numerusform>%1: 残り%Ln枚</numerusform>
         </translation>
     </message>
     <message id="review.notUpright">
-        <source>The camera could not tell which way up each side was held, so each is shown as it saw it. Compare every side with your cube, and turn any that is the wrong way round.</source>
+        <source>The camera could not find which way up you held each side. The screen shows each side as the camera saw it. Compare each side with your cube. Turn each side that does not match.</source>
         <extracomment>Shown on the check screen when the camera named the colours of the sides but could not fit them together into a cube, so it does not know which way up each side was held. Each side is shown as the camera saw it and may need turning (review.turnSide).</extracomment>
         <translation>カメラは各面がどちら向きで持たれていたかを判断できなかったため、各面はカメラが見たままの向きで表示されています。各面をキューブと見比べ、向きが違うものは回してください。</translation>
     </message>
     <message id="review.doubt.note" numerus="yes">
-        <source>The camera was not sure of %Ln stickers. They are marked with a ?.</source>
+        <source>The camera was not sure of %Ln stickers. They have a question mark.</source>
         <extracomment>Shown on the check screen when the camera was unsure of some stickers. %n is how many. The mark is a question mark drawn on the sticker itself; keep the question mark as the plain Latin character.</extracomment>
         <translation>
             <numerusform>カメラが自信を持てなかったステッカーが%Ln枚あります。? の印が付いています。</numerusform>
@@ -1304,14 +1304,14 @@ In your hands.</source>
         <translation>この面を回す</translation>
     </message>
     <message id="review.fix.intro" numerus="yes">
-        <source>%Ln sides may be the wrong way round. Turning them would make this a cube.</source>
+        <source>%Ln sides can be the wrong way round. Turn them to make a real cube.</source>
         <extracomment>Shown on the colours screen under the message that the cube cannot be one, when turning sides in place would make it one. %n is how many sides the fix turns.</extracomment>
         <translation>
             <numerusform>%Ln面が逆向きかもしれません。回せば、キューブとして成立します。</numerusform>
         </translation>
     </message>
     <message id="review.fix.several">
-        <source>There is more than one way. Choose the one that matches how your cube is held. Undo takes it back.</source>
+        <source>There is more than one way. Choose the way that matches your cube. Press Undo to go back.</source>
         <extracomment>Shown under review.fix.intro when there are several ways to turn sides, each a button. Undo is the Undo button.</extracomment>
         <translation>方法は複数あります。キューブの持ち方に合うものを選んでください。「元に戻す」で取り消せます。</translation>
     </message>
@@ -1336,7 +1336,7 @@ In your hands.</source>
         <translation>この面を文字で入力</translation>
     </message>
     <message id="review.describe.help">
-        <source>Type the colours of this side (%1) as you see it on your cube, left to right, a row at a time: W white, Y yellow, G green, B blue, O orange, R red. Use ? for a sticker you cannot tell. Spaces and slashes are ignored.</source>
+        <source>Look at this side (%1) on your cube. Type its colours from left to right, one row at a time. Use W for white, Y for yellow, G for green, B for blue, O for orange and R for red. Use ? for a sticker that you cannot identify. You can add spaces and slashes.</source>
         <extracomment>Instruction above the box where a side is described in letters. %1 is the side's name (colourSide.red, side.top and the like). The letters W Y G B O R are fixed, like the letters of a move, and are not translated; say in the language which colour each stands for, naming the colours as in colour.*.</extracomment>
         <translation>お持ちのキューブで見たとおりに、この面(%1)の色を左から右へ、1行ずつ入力してください。W は白、Y は黄、G は緑、B は青、O はオレンジ、R は赤です。区別できないステッカーは ? にします。スペースとスラッシュは無視されます。</translation>
     </message>
@@ -1361,12 +1361,12 @@ In your hands.</source>
         <translation>%1色ありますが、この面のステッカーは%2枚だけです。</translation>
     </message>
     <message id="review.describe.unknownLetter">
-        <source>‘%1’ is not a colour. Use W, Y, G, B, O or R, or ? for a sticker you cannot tell.</source>
+        <source>‘%1’ is not a colour. Use W, Y, G, B, O or R. Use ? for a sticker that you cannot identify.</source>
         <extracomment>Shown when the description of a side has a letter that is no colour. %1 is that letter. The letters W Y G B O R are fixed and not translated.</extracomment>
         <translation>「%1」は色ではありません。W、Y、G、B、O、R を使うか、区別できないステッカーは ? にしてください。</translation>
     </message>
     <message id="solve.solving">
-        <source>Solving…</source>
+        <source>Wait for the solution…</source>
         <extracomment>Shown beside a spinner on the solve screen while the solution is worked out, a strip's width: keep it short. An ellipsis means it is happening now.</extracomment>
         <translation>解いています…</translation>
     </message>
@@ -1376,7 +1376,7 @@ In your hands.</source>
         <translation>解法が見つかりません</translation>
     </message>
     <message id="solve.failed.body">
-        <source>Cubeulator could not work out how to solve this cube. Check the colours, or scan it again.</source>
+        <source>Cubeulator did not find a solution for this cube. Check the colours, or scan the cube again.</source>
         <extracomment>Body.</extracomment>
         <translation>Cubeulatorはこのキューブの解き方を求められませんでした。色を確認するか、もう一度スキャンしてください。</translation>
     </message>
@@ -1386,7 +1386,7 @@ In your hands.</source>
         <translation>このキューブはすでに完成しています</translation>
     </message>
     <message id="solve.alreadySolved.body">
-        <source>There is nothing to do. Mix it up and scan it again.</source>
+        <source>You do not have to do anything. To start again, mix the cube and scan it.</source>
         <extracomment>Body.</extracomment>
         <translation>やることはありません。混ぜてから、もう一度スキャンしてください。</translation>
     </message>
@@ -1441,7 +1441,7 @@ In your hands.</source>
         <translation>%1を上、%2を手前に持つ</translation>
     </message>
     <message id="solve.holdLine.holding">
-        <source>Holding %1 on top, %2 facing you</source>
+        <source>You hold %1 on top, %2 facing you</source>
         <extracomment>The same line once the camera has seen how the cube is held: it says what the camera saw, not what to do. %1 and %2 as solve.holdLine.hold. Keep it as short as that one.</extracomment>
         <translation>%1を上、%2を手前に持っています</translation>
     </message>
@@ -1491,7 +1491,7 @@ In your hands.</source>
         <translation>3x3の段階へ進む</translation>
     </message>
     <message id="solve.skipToCore.note">
-        <source>Use this once you have paired up the centres and edges yourself. The cube on screen jumps to the 3x3 it should now be.</source>
+        <source>Use this after you complete the centres and edges yourself. The cube on the screen then changes to the 3x3 that your cube must match.</source>
         <extracomment>Explains the button above it, for someone who can already solve a 3x3.</extracomment>
         <translation>中心と辺を自分でそろえ終えたら、このボタンを使います。画面のキューブは、そろえたあとの3x3の状態に切り替わります。</translation>
     </message>
@@ -1501,7 +1501,7 @@ In your hands.</source>
         <translation>背面から見ています</translation>
     </message>
     <message id="solve.view.note">
-        <source>Only the view has turned. Keep your cube as it is.</source>
+        <source>Only the view turned. Keep your cube as it is.</source>
         <extracomment>The sentence under solve.view.behind: the person should not turn the cube in their hand because the picture moved.</extracomment>
         <translation>回ったのは表示だけです。手元のキューブはそのままにしてください。</translation>
     </message>
@@ -1511,7 +1511,7 @@ In your hands.</source>
         <translation>仕上げの方法</translation>
     </message>
     <message id="solve.camera.layerHidden">
-        <source>Matched. The camera cannot see this layer from here: press Next turn after this move.</source>
+        <source>Matched. The camera cannot see this layer. Press Next turn after this move.</source>
         <extracomment>Shown beside the camera preview on the solve screen of a cube bigger than 3x3 when the layer to turn is one the side facing the camera does not show (a layer behind the front one, say): the camera cannot tell that it was turned, so the person steps on with the button. 'Next turn' is the main button's text (solve.next).</extracomment>
         <translation>合っています。この向きではカメラがこの部分を見られません。この手を終えたら「次の回転」を押してください。</translation>
     </message>
@@ -1521,37 +1521,37 @@ In your hands.</source>
         <translation>キューブと合っています</translation>
     </message>
     <message id="solve.camera.sideHidden">
-        <source>Matched. The camera cannot see the side facing you: press Next turn after this move.</source>
+        <source>Matched. The camera cannot see the side towards you. Press Next turn after this move.</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said for a 3x3 when the move to make is on the side that faces the person, which the camera cannot see being turned. solve.camera.layerHidden is the other message, for a bigger cube, where it is a layer the camera cannot see. 'Next turn' is the main button (solve.next): translate the button's name as the button has it.</extracomment>
         <translation>合っています。自分の方を向いている面はカメラから見えません。この手を終えたら「次の回転」を押してください。</translation>
     </message>
     <message id="solve.camera.matchedMove">
-        <source>Matched. Make the move and it steps on by itself.</source>
+        <source>Matched. Make the move. The next turn then shows.</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said when the side in view is where the solution has it. 'It steps on' means the solution moves to the next turn without the person pressing anything.</extracomment>
         <translation>合っています。この手を行うと、自動で次に進みます。</translation>
     </message>
     <message id="solve.camera.unsure">
-        <source>That side looks the same turned. Show another to tell which way up.</source>
+        <source>That side looks the same each way up. Show a different side.</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said when the side in view could be held more than one way up, so the camera cannot tell how the cube is held.</extracomment>
         <translation>この面は回しても同じに見えます。上下を判別するため、別の面を見せてください。</translation>
     </message>
     <message id="solve.camera.wrongMove">
-        <source>Not the move that was asked for</source>
+        <source>This is not the correct move</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said with the note solve.mistake.title.move when the cube was turned, but not as the solution asked. A short statement; no full stop.</extracomment>
         <translation>求められた手ではありません</translation>
     </message>
     <message id="solve.camera.wrongSide">
-        <source>Not the side that was expected</source>
+        <source>This is not the expected side</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said with the note solve.mistake.title.side when the side in view is not one the solution has there. A short statement; no full stop.</extracomment>
         <translation>ここにあるはずの面ではありません</translation>
     </message>
     <message id="solve.camera.showAgain">
-        <source>Show a side again if you turn the cube over</source>
+        <source>If you turn the cube over, show a side again</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said when the camera has seen the cube held and it is not in view now.</extracomment>
         <translation>キューブを持ち替えたら、もう一度どれかの面を見せてください</translation>
     </message>
     <message id="solve.camera.holdAny">
-        <source>Hold any side square to the camera and the cube here turns to match</source>
+        <source>Hold any side square to the camera. The cube here then turns to match</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said before the camera has seen the cube held. 'The cube here' is the picture of the cube on the screen, which turns the way the cube in the hand turns. 'Square to' means facing it flat.</extracomment>
         <translation>どの面でもカメラにまっすぐ向けると、ここのキューブが同じ向きに回ります</translation>
     </message>
@@ -1561,12 +1561,12 @@ In your hands.</source>
         <translation>完了</translation>
     </message>
     <message id="solve.hint.touch">
-        <source>Make the turn, then tap the cube.</source>
+        <source>Make the turn. Then tap the cube.</source>
         <extracomment>Shown once, on the first turn of a first solve, on touch devices.</extracomment>
         <translation>回転させたら、キューブをタップします。</translation>
     </message>
     <message id="solve.hint.keys">
-        <source>Make the turn, then press Space.</source>
+        <source>Make the turn. Then press Space.</source>
         <extracomment>The same, on a computer. 'Space' is the space bar.</extracomment>
         <translation>回転させたら、Spaceキーを押します。</translation>
     </message>
@@ -1581,7 +1581,7 @@ In your hands.</source>
         <translation>%1が完了</translation>
     </message>
     <message id="solve.stageDone.check">
-        <source>Check your cube matches the picture.</source>
+        <source>Make sure that your cube matches the picture.</source>
         <extracomment>Line asking the person to compare.</extracomment>
         <translation>キューブが図と同じになっているか確認してください。</translation>
     </message>
@@ -1621,12 +1621,12 @@ In your hands.</source>
         <translation>ここで中断する</translation>
     </message>
     <message id="solve.menu.leaveNote">
-        <source>Your place is kept. Carry on from Home.</source>
+        <source>You keep your place. You can continue from Home.</source>
         <extracomment>Small text under 'Leave this solve'.</extracomment>
         <translation>現在位置は保存されます。ホームから続けられます。</translation>
     </message>
     <message id="solve.rescan">
-        <source>Out of step? Rescan</source>
+        <source>No match? Scan again</source>
         <extracomment>Button on the solve screen: the way out when the cube in the hand and the solution have parted company. It reads the cube again and solves it from the state it is in now. A question and a command, in a button of two words or so.</extracomment>
         <translation>ずれた？再スキャン</translation>
     </message>
@@ -1676,7 +1676,7 @@ In your hands.</source>
         <translation>一時停止とオプション</translation>
     </message>
     <message id="solve.a11y.cube">
-        <source>The cube as it should look now. %1</source>
+        <source>The cube must look like this now. %1</source>
         <extracomment>Screen-reader description of the picture of the cube. %1 is the current turn sentence.</extracomment>
         <translation>今のあるべきキューブの状態。%1</translation>
     </message>
@@ -1736,22 +1736,22 @@ In your hands.</source>
         <translation>この面は、ここにあるはずではありません</translation>
     </message>
     <message id="solve.mistake.wayWrong">
-        <source>%1 was turned, but not the way shown. Turn it back and try again.</source>
+        <source>%1 turned the wrong way. Turn it back and try again.</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Said when the side the move was on was turned, but the wrong way or too far. %1 is the side named by the colour of its centre, with its article, as solve.theSide.*.</extracomment>
         <translation>%1が回されましたが、示された回し方ではありません。元に戻して、もう一度やり直してください。</translation>
     </message>
     <message id="solve.mistake.sideWrong">
-        <source>%1 (%2) was turned instead. Turn it back, then make the move shown.</source>
+        <source>%1 (%2) turned. That is the wrong side. Turn it back. Then make the correct move.</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Said when a different side from the one the move was on was turned. %1 is that side named by the colour of its centre, as solve.theSide.*; %2 is where it is for the person holding the cube, as solve.mistake.place.*, in brackets.</extracomment>
         <translation>代わりに%1（%2）が回されました。元に戻してから、示された手を行ってください。</translation>
     </message>
     <message id="solve.mistake.unknown">
-        <source>The side facing the camera is not what the solution has there. If the last move went wrong and cannot be put right, rescan.</source>
+        <source>The solution has a different side here. If you cannot correct the last move, scan the cube again.</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Said when no single turn explains what the camera sees. 'Rescan' is what the button below it says (solve.mistake.rescan).</extracomment>
         <translation>カメラに向いている面が、解法でそこにあるはずの面と違います。直前の手が間違っていて元に戻せないときは、スキャンし直してください。</translation>
     </message>
     <message id="solve.mistake.rescan">
-        <source>Rescan the cube and carry on from there</source>
+        <source>Scan the cube again and continue</source>
         <extracomment>Button in the note solve.mistake.title.move and its sibling. Reads the cube again and solves it from the state it is in now. The same action as solve.rescan.</extracomment>
         <translation>もう一度スキャンして続ける</translation>
     </message>
@@ -1861,7 +1861,7 @@ In your hands.</source>
         <translation>完成していませんか？</translation>
     </message>
     <message id="complete.notSolved.body">
-        <source>One turn somewhere probably went the wrong way. Scan the cube again and Cubeulator solves it from where it is now.</source>
+        <source>You probably made one turn the wrong way. Scan the cube again. Cubeulator then solves it as it is now.</source>
         <extracomment>Sheet body.</extracomment>
         <translation>どこかの回転が逆向きだった可能性があります。もう一度キューブをスキャンすれば、Cubeulatorが今の状態から解き直します。</translation>
     </message>
@@ -1888,7 +1888,7 @@ In your hands.</source>
         <translation>方法: 速く解く人が使う方法です。</translation>
     </message>
     <message id="solution.method.advanced">
-        <source>Method: the fewest turns there are, found by search rather than learnt.</source>
+        <source>Method: the fewest turns. A search finds them, so there is nothing to learn.</source>
         <extracomment>See solution.method.beginner. Shown for the Advanced method.</extracomment>
         <translation>方法: 最も少ない回転数で、計算して見つけます。覚える必要はありません。</translation>
     </message>
@@ -1918,7 +1918,7 @@ In your hands.</source>
         <translation>最初から</translation>
     </message>
     <message id="solution.atStart">
-        <source>The cube as it was scanned</source>
+        <source>The cube as the scan read it</source>
         <extracomment>Caption under the cube before the first turn.</extracomment>
         <translation>スキャンしたときのキューブ</translation>
     </message>
@@ -1960,7 +1960,7 @@ In your hands.</source>
         <translation>まだ解いた記録がありません</translation>
     </message>
     <message id="history.empty.body">
-        <source>Cubes you solve are listed here, on this device only.</source>
+        <source>This list shows the cubes that you solve. It stays on this device.</source>
         <extracomment>Body of the empty list.</extracomment>
         <translation>解いたキューブは、ここに一覧表示されます。記録はこのデバイスにのみ残ります。</translation>
     </message>
@@ -1997,7 +1997,7 @@ In your hands.</source>
         <translation>履歴はオフです</translation>
     </message>
     <message id="history.off.body">
-        <source>Solves are not being kept. You can turn history on in Settings.</source>
+        <source>The app does not keep your solves. You can turn history on in Settings.</source>
         <extracomment>Body.</extracomment>
         <translation>解いた記録は保存されていません。設定で履歴をオンにできます。</translation>
     </message>
@@ -2022,7 +2022,7 @@ In your hands.</source>
         <translation>すべての履歴を消去しますか？</translation>
     </message>
     <message id="history.clear.body" numerus="yes">
-        <source>%Ln solves will be deleted from this device.</source>
+        <source>This deletes %Ln solves from this device.</source>
         <extracomment>Dialog body.</extracomment>
         <translation>
             <numerusform>%Ln件の記録がこのデバイスから削除されます。</numerusform>
@@ -2099,7 +2099,7 @@ In your hands.</source>
         <translation>色のマーク</translation>
     </message>
     <message id="settings.marks.note">
-        <source>A shape on each colour, so they can be told apart without relying on colour.</source>
+        <source>Puts a shape on each colour, so that you can identify it without colour vision.</source>
         <extracomment>Explanation under the switch.</extracomment>
         <translation>色ごとに小さな形を描き、色だけに頼らずに区別できるようにします。</translation>
     </message>
@@ -2189,7 +2189,7 @@ In your hands.</source>
         <translation>各段階を説明</translation>
     </message>
     <message id="settings.explain.note">
-        <source>Says what each stage does and why, as you reach it.</source>
+        <source>Says what each stage does and why, when you start it.</source>
         <extracomment>Explanation under the switch.</extracomment>
         <translation>各段階に入るときに、その内容と理由を説明します。</translation>
     </message>
@@ -2219,7 +2219,7 @@ In your hands.</source>
         <translation>カメラ</translation>
     </message>
     <message id="settings.camera.finding">
-        <source>Looking for cameras…</source>
+        <source>Wait for the cameras…</source>
         <extracomment>Status.</extracomment>
         <translation>カメラを探しています…</translation>
     </message>
@@ -2229,7 +2229,7 @@ In your hands.</source>
         <translation>Cubeulatorは、このカメラでキューブを読み取ります。</translation>
     </message>
     <message id="settings.camera.none">
-        <source>No camera was found. Plug one in, then look again.</source>
+        <source>No camera was found. Connect a camera. Then look again.</source>
         <extracomment>Status.</extracomment>
         <translation>カメラが見つかりませんでした。接続してから、もう一度探してください。</translation>
     </message>
@@ -2259,7 +2259,7 @@ In your hands.</source>
         <translation>解いた履歴を保存する</translation>
     </message>
     <message id="settings.history.note">
-        <source>Kept on this device only. No pictures are kept.</source>
+        <source>The history stays on this device. It has no pictures.</source>
         <extracomment>Explanation under the switch.</extracomment>
         <translation>このデバイスにのみ保存されます。画像は保存されません。</translation>
     </message>
@@ -2394,7 +2394,7 @@ In your hands.</source>
         <translation>バージョン %1</translation>
     </message>
     <message id="about.what">
-        <source>A camera-driven cube solver.</source>
+        <source>A cube solver that uses a camera.</source>
         <extracomment>One-line description.</extracomment>
         <translation>カメラで読み取って解く、キューブのソルバーです。</translation>
     </message>
@@ -2459,7 +2459,7 @@ In your hands.</source>
         <translation>ライセンス</translation>
     </message>
     <message id="licences.intro">
-        <source>Cubeulator is built with these components. Each is used under its own licence.</source>
+        <source>Cubeulator includes these components. Each component has its own licence.</source>
         <extracomment>Text above the list.</extracomment>
         <translation>Cubeulatorは、次のコンポーネントを使って作られています。それぞれ、各自のライセンスのもとで使用しています。</translation>
     </message>
@@ -2469,12 +2469,12 @@ In your hands.</source>
         <translation>Cubeulator</translation>
     </message>
     <message id="licences.unavailable.title">
-        <source>The notices could not be loaded</source>
+        <source>The notices did not load</source>
         <extracomment>Heading.</extracomment>
         <translation>ライセンス表示を読み込めませんでした</translation>
     </message>
     <message id="licences.unavailable.body">
-        <source>They are also published with the source code at %1.</source>
+        <source>You can also find them with the source code at %1.</source>
         <extracomment>Body. %1 is a web address.</extracomment>
         <translation>ソースコードとともに %1 でも公開されています。</translation>
     </message>
@@ -2489,7 +2489,7 @@ In your hands.</source>
         <translation>カメラ</translation>
     </message>
     <message id="privacy.camera.body">
-        <source>The camera picture is used on this device to read your cube's colours. No picture is saved, and nothing is sent anywhere.</source>
+        <source>The app uses the camera picture on this device to read the colours of your cube. It does not save the picture or send it.</source>
         <extracomment>Body. Must stay true of every released build.</extracomment>
         <translation>カメラの映像は、キューブの色を読み取るためにこのデバイス上で使われます。映像は保存されず、どこにも送信されません。</translation>
     </message>
@@ -2499,7 +2499,7 @@ In your hands.</source>
         <translation>解いた履歴</translation>
     </message>
     <message id="privacy.history.body">
-        <source>Cubeulator keeps a list of the cubes you have solved: the colours, the turns, the date and how long it took. It stays on this device. You can clear it, or turn it off, in Settings.</source>
+        <source>Cubeulator keeps a list of the cubes that you solved. The list has the colours, the turns, the date and the time that each solve took. It stays on this device. You can clear it or turn it off in Settings.</source>
         <extracomment>Body.</extracomment>
         <translation>Cubeulatorは、解いたキューブの一覧（色、回転、日付、かかった時間）を保存します。この一覧はこのデバイスの中だけにあります。設定で消去することも、オフにすることもできます。</translation>
     </message>
@@ -2564,13 +2564,13 @@ In your hands.</source>
         <translation>キーボード</translation>
     </message>
     <message id="help.scanning.body">
-        <source>Hold the cube so that one side faces the camera flat, filling about half the picture.
+        <source>Hold one side of the cube square to the camera. Fill about half of the picture with it.
 
-Keep it still until that side appears in the row at the bottom. Then turn to another side. The order does not matter, and it does not matter which way up each side is.
+Keep it still until that side appears in the row at the bottom. Then turn to a different side. You can show the sides in any order and either way up.
 
-Use bright, even light. If a sticker shines, tilt the cube a little until the shine goes. A window behind you is better than a window behind the cube.
+Use bright, even light. If a sticker shines, tilt the cube until the shine goes. A window behind you is better than a window behind the cube.
 
-If a side will not read, you can enter the colours by hand.</source>
+If the camera does not read a side, you can enter the colours by hand.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences.</extracomment>
         <translation>キューブの1つの面をカメラにまっすぐ向けて持ち、画面の半分ほどを占めるようにします。
 
@@ -2581,13 +2581,13 @@ If a side will not read, you can enter the colours by hand.</source>
 読み取れない面があれば、色を手動で入力することもできます。</translation>
     </message>
     <message id="help.entering.body">
-        <source>Choose a colour, then tap every sticker of that colour on the side you are looking at. Then choose the next colour.
+        <source>Choose a colour. Then tap every sticker of that colour on the side that you look at. Then choose the next colour.
 
-Do one side at a time. The centre of each side is filled in already: it never changes, and it tells you which side you are on.
+Do one side at a time. The centre of each side already has its colour. It never changes, and it tells you which side you are on.
 
-It does not matter which way up you hold each side. Cubeulator works that out.
+You can hold each side either way up. Cubeulator finds the correct way.
 
-When every sticker is filled in, Cubeulator checks that the colours make a real cube. If they do not, compare each side with your cube again.</source>
+When every sticker has a colour, Cubeulator checks that the colours make a real cube. If they do not, compare each side with your cube again.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
         <translation>色を選び、いま見ている面にあるその色のステッカーをすべてタップします。次に、次の色を選びます。
 
@@ -2598,13 +2598,13 @@ When every sticker is filled in, Cubeulator checks that the colours make a real 
 すべてのステッカーを入力すると、Cubeulatorは、その色が実在するキューブになるかを確認します。ならなければ、各面をもう一度キューブと見比べてください。</translation>
     </message>
     <message id="help.holding.body">
-        <source>For the whole solve, hold the cube the same way round: the side with the yellow centre on top, the side with the green centre facing you.
+        <source>Hold the cube the same way round for the full solve. The yellow centre must be on top. The green centre must face you.
 
-Look at the centres only. The other stickers move; the centres never do.
+Look at the centres only. The other stickers move. The centres never move.
 
-After a turn, do not turn the whole cube round to look at it. If you do, put it back: yellow centre on top, green centre facing you.
+After a turn, do not turn the whole cube round to look at it. If you do, put it back with the yellow centre on top and the green centre towards you.
 
-Prop this device up where you can see it with both hands on the cube.</source>
+Stand this device where you can see it with both hands on the cube.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences.</extracomment>
         <translation>解いている間ずっと、キューブを同じ向きに持ちます。黄色の中心がある面を上に、緑の中心がある面を自分に向けます。
 
@@ -2615,13 +2615,13 @@ Prop this device up where you can see it with both hands on the cube.</source>
 両手でキューブを持ったまま見える場所に、このデバイスを立てかけます。</translation>
     </message>
     <message id="help.turns.body">
-        <source>A side is one of the six sides of the cube. Each is named by where it is as you hold it: top, bottom, left, right, front and back.
+        <source>A side is one of the six sides of the cube. Its name is its position as you hold the cube: top, bottom, left, right, front or back.
 
-A turn moves one side a quarter of the way round, or half way.
+A quarter turn moves a side a quarter of the way round. A half turn moves it half of the way round.
 
-The top and bottom turn to the left or to the right. The left and right sides turn upwards or downwards: that is the way the part facing you moves. The front and back turn clockwise or anticlockwise, always as you see it from the front.
+The top and bottom turn to the left or to the right. The left and right sides turn upwards or downwards. This is the direction of the part that faces you. The front and back turn clockwise or anticlockwise, as you see them from the front.
 
-The picture shows every turn. If the words and the picture ever seem to disagree, follow the picture.</source>
+The picture shows every turn. If the words and the picture do not agree, follow the picture.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Use exactly the words chosen for side.*, dir.* and amount.*.</extracomment>
         <translation>面とは、キューブの6つの面のうちの1つです。それぞれ、持っている向きでの位置で、上面、下面、左面、右面、正面、背面と呼びます。
 
@@ -2632,13 +2632,13 @@ The picture shows every turn. If the words and the picture ever seem to disagree
 図にはすべての回転が示されています。言葉と図が食い違って見えるときは、図に従ってください。</translation>
     </message>
     <message id="help.lost.body">
-        <source>If your cube stops matching the picture, one turn has probably gone the wrong way.
+        <source>If your cube does not match the picture, you probably made one turn the wrong way.
 
-First check how you are holding it: yellow centre on top, green centre facing you.
+First look at how you hold the cube. The yellow centre must be on top. The green centre must face you.
 
 Then go back one turn and compare again.
 
-If it still does not match, scan the cube again. Cubeulator solves it from where it is now, so nothing is lost but a little time.</source>
+If the cube still does not match, scan it again. Cubeulator solves it as it is now.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences.</extracomment>
         <translation>キューブが図と合わなくなったときは、どこかの回転が逆向きだった可能性があります。
 
@@ -2649,11 +2649,11 @@ If it still does not match, scan the cube again. Cubeulator solves it from where
 それでも合わなければ、キューブをもう一度スキャンします。Cubeulatorは今の状態から解き直すので、失うのは少しの時間だけです。</translation>
     </message>
     <message id="help.cubes.body">
-        <source>Cubeulator works with an ordinary 3x3 cube: nine coloured stickers on each side, with dark plastic between them, in white, yellow, red, orange, green and blue.
+        <source>Cubeulator reads a 3x3 cube with nine coloured stickers on each side and dark plastic between them. The colours are white, yellow, red, orange, green and blue.
 
-It does not yet read cubes without stickers, cubes made of white or light plastic, cubes with pictures, or cubes in other colours. You can still enter one of those by hand if its six colours can be matched to the six here.
+It does not yet read cubes without stickers, cubes with white or light plastic, cubes with pictures, or cubes in other colours. If you can match the six colours of such a cube to the six colours here, you can enter it by hand.
 
-It does not work with other sizes of cube.</source>
+For a 2x2, 4x4 or 5x5, choose Another size of cube on the start screen.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences.</extracomment>
         <translation>Cubeulatorで使えるのは、ふつうの3x3キューブです。各面に色つきのステッカーが9枚あり、その間が暗い色のプラスチックで、色は白、黄色、赤、オレンジ、緑、青です。
 
@@ -2662,13 +2662,13 @@ It does not work with other sizes of cube.</source>
 ほかのサイズのキューブには対応していません。</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cubers write turns as letters. Cubeulator can show them beside its own words: turn on Show cube notation in Settings.
+        <source>People who solve cubes write turns as letters. Cubeulator can show the letters with its own words. To see them, turn on Show cube notation in Settings.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
-A letter alone is a quarter turn clockwise, as you would see it looking straight at that side. An apostrophe after it means anticlockwise. A 2 means a half turn.
+A letter alone is a quarter turn clockwise when you look straight at that side. An apostrophe after the letter means anticlockwise. A 2 means a half turn.
 
-That is why the bottom and the back can seem to go the wrong way: in notation, clockwise is judged from underneath and from behind. Cubeulator's own words are always from where you are.</source>
+Thus the bottom and the back can seem to turn the wrong way. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator are always from where you are.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
         <translation>キューブ愛好家は、回転を文字で書き表します。Cubeulatorは、その文字を自分の言葉の横に表示できます。設定で「回転記号を表示」をオンにしてください。
 
@@ -2679,9 +2679,9 @@ Uは上面、Dは下面、Lは左面、Rは右面、Fは正面、Bは背面で�
 下面や背面が逆向きに見えることがあるのは、そのためです。記号では、時計回りは下面なら下から、背面なら後ろから見た向きで決まります。Cubeulator自身の言葉は、常に自分の位置から見た向きです。</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down moves to the next turn. Page Up goes back one. P pauses. Esc leaves and keeps your place.
+        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc leaves the solve and keeps your place.
 
-Everywhere, Tab moves to the next control, Space or Enter presses it, and Esc goes back.
+On every screen, Tab goes to the next control. Space or Enter presses it. Esc goes back.
 
 F1 opens Help.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
@@ -2772,17 +2772,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.home.line">
-        <source>Step by step, until you can do it yourself.</source>
+        <source>Do one step at a time, until you can solve it yourself.</source>
         <extracomment>Under learn.home on the same large button: what Learn does. Short.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.title">
-        <source>Who's learning?</source>
+        <source>Who wants to learn?</source>
         <extracomment>Title of the screen with a picture card for each person who is learning on this device.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.card">
-        <source>%1, up to %2</source>
+        <source>%1, now at %2</source>
         <extracomment>What a screen reader says for a person's card. %1 is their name, or their picture's name; %2 is the title of the lesson they are up to (learn.lesson.*.title).</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -2822,7 +2822,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.remove.body">
-        <source>The lessons ticked on it will be forgotten.</source>
+        <source>Cubeulator will forget the lessons that this person finished.</source>
         <extracomment>Dialog body, under learn.cards.remove.title.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -2837,22 +2837,22 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.welcome.upTo">
-        <source>You're up to: %1</source>
+        <source>Your next lesson: %1</source>
         <extracomment>Said to someone coming back to the web app. %1 is the title of the lesson they are up to (learn.lesson.*.title).</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.startFresh">
-        <source>Start fresh</source>
+        <source>Start from the beginning</source>
         <extracomment>Button for someone coming back to the web app who is not the person who was learning, or wants to begin again: forgets the progress saved in this browser.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.startFresh.title">
-        <source>Start fresh?</source>
+        <source>Start from the beginning?</source>
         <extracomment>Dialog title.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.startFresh.body">
-        <source>The lessons ticked in this browser will be forgotten.</source>
+        <source>Cubeulator will forget the lessons that you finished in this browser.</source>
         <extracomment>Dialog body, under learn.cards.startFresh.title.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -2872,7 +2872,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.startAgain.body">
-        <source>Every tick will be cleared, and you will be back at the first lesson.</source>
+        <source>This clears every tick. You will go back to the first lesson.</source>
         <extracomment>Dialog body, under learn.cards.startAgain.title.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -2887,7 +2887,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.pickPicture">
-        <source>Pick a picture</source>
+        <source>Choose a picture</source>
         <extracomment>Button, and the title of the screen where a person chooses the picture for their card. Keep it short: it sits in a narrow top bar.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -2902,7 +2902,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cards.name">
-        <source>Name, if you like</source>
+        <source>Name (you can leave this empty)</source>
         <extracomment>Label of the box where a person may type a name for their card. They do not have to.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3002,7 +3002,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.path.upNext">
-        <source>Up next</source>
+        <source>Next</source>
         <extracomment>Small heading above the lesson the learner is up to.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3027,7 +3027,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.course.cube2.intro">
-        <source>A 2x2 has only corners. You need just three moves: the Lift, the Chase and the Twist. It’s a good one to start with.</source>
+        <source>A 2x2 has only corners. You need only three moves: the Lift, the Chase and the Twist. It is a good cube to start with.</source>
         <extracomment>Introduces the 2x2 course. Use the pattern names as learn.pattern.*.name have them.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3042,7 +3042,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.course.allDone">
-        <source>You have done every lesson of this course. Brilliant.</source>
+        <source>You finished every lesson of this course. Good work!</source>
         <extracomment>Under learn.course.cube3.done or learn.course.cube2.done.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3102,7 +3102,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.frontAnticlockwise">
-        <source>Turn the front against the clock</source>
+        <source>Turn the front the opposite way to a clock</source>
         <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing the person, anticlockwise.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3112,7 +3112,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.say.backAnticlockwise">
-        <source>Turn the back against the clock</source>
+        <source>Turn the back the opposite way to a clock</source>
         <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing away, anticlockwise as seen from the front.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3162,7 +3162,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.slideRight.trick">
-        <source>First turn the top layer away from where the piece wants to go.</source>
+        <source>First turn the top layer away from where the piece must go.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3172,7 +3172,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.slideLeft.trick">
-        <source>The Slide to the right, the other way round.</source>
+        <source>Do the Slide to the right, but the other way round.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3197,7 +3197,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.fish.trick">
-        <source>The right side goes up and down. The top layer only ever goes left.</source>
+        <source>The right side goes up and down. The top layer goes only to the left.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3207,7 +3207,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.pattern.chase.trick">
-        <source>The top layer goes left, right, left, right. Your hands take turns.</source>
+        <source>The top layer goes left, right, left, right. Your hands work one after the other.</source>
         <extracomment>A memory trick for the pattern.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3232,7 +3232,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.slip">
-        <source>Watch out</source>
+        <source>Be careful</source>
         <extracomment>Small heading above a mistake people often make.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3247,7 +3247,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.goalUnderneath">
-        <source>What you will make, seen from underneath</source>
+        <source>What you will make, seen from below</source>
         <extracomment>As learn.lesson.goal, where the cube on screen is shown from below.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3262,7 +3262,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.useScreenLine">
-        <source>You don’t need your own cube yet.</source>
+        <source>You do not need your own cube yet.</source>
         <extracomment>Under learn.lesson.useScreen. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3282,12 +3282,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.iveDoneIt">
-        <source>I've done it</source>
+        <source>I did it</source>
         <extracomment>Button on a lesson: the learner says they have done it, without the camera checking.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.ticked">
-        <source>You've done this one.</source>
+        <source>You did this one.</source>
         <extracomment>At the top of a lesson the learner has already done.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3297,7 +3297,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.wellDone">
-        <source>Well done!</source>
+        <source>Good work!</source>
         <extracomment>Heading shown when the learner finishes a lesson.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3337,7 +3337,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.meet3.centreLine">
-        <source>One colour. It’s in the middle of a side, and never moves. It tells you that side’s colour.</source>
+        <source>One colour. It is in the middle of a side, and it never moves. It tells you the colour of that side.</source>
         <extracomment>Under learn.lesson.meet3.centre, beside a picture of one. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3387,17 +3387,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.try.yes">
-        <source>Yes, that’s it!</source>
+        <source>Yes, that is correct!</source>
         <extracomment>Said when the learner has made the turn that was asked for, above the next one. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.try.wrongWay">
-        <source>Oops, wrong way!</source>
+        <source>That is the wrong way.</source>
         <extracomment>The learner turned the side that was asked for, but the other way. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.try.wrongSide">
-        <source>Oops! You turned the %1.</source>
+        <source>That is the wrong side. You turned the %1.</source>
         <extracomment>The learner turned a different side from the one asked for. %1 is where that side is (solve.mistake.place.*): top, left side and so on. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3412,7 +3412,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.try.back">
-        <source>Good, it’s back. Now try again.</source>
+        <source>Good, it is back. Now try again.</source>
         <extracomment>Said once a turn that was not asked for has been taken back. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3432,7 +3432,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.goal">
-        <source>Each white edge piece on top is called a petal.</source>
+        <source>We call each white edge piece on top a petal.</source>
         <extracomment>Under a drawing of the daisy: a yellow middle with four white pieces round it. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3447,12 +3447,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.step2">
-        <source>Find a white edge piece that isn’t on top yet.</source>
+        <source>Find a white edge piece that is not on top yet.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.step3">
-        <source>Turn the whole cube until its white faces you, or is underneath. Keep yellow on top.</source>
+        <source>Turn the whole cube until its white faces you or points down. Keep yellow on top.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3477,7 +3477,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.caseRightDo">
-        <source>Turn the right side up. That’s a petal!</source>
+        <source>Turn the right side up. That is a petal!</source>
         <extracomment>What to do for learn.lesson.daisy.caseRight. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3487,7 +3487,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.caseLeftDo">
-        <source>Turn the left side up. That’s a petal!</source>
+        <source>Turn the left side up. That is a petal!</source>
         <extracomment>What to do for learn.lesson.daisy.caseLeft. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3512,12 +3512,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.caseUnder">
-        <source>The white is underneath</source>
+        <source>The white is on the bottom</source>
         <extracomment>One of the five places: facing down, at the front. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.caseUnderDo">
-        <source>Turn the front two times. That’s a petal!</source>
+        <source>Turn the front two times. That is a petal!</source>
         <extracomment>What to do for learn.lesson.daisy.caseUnder. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3527,7 +3527,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.daisy.hintPiece">
-        <source>This edge piece has white on it. It isn't a petal yet.</source>
+        <source>This edge piece has white on it. It is not a petal yet.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3557,7 +3557,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.after">
-        <source>Goal: cross underneath, colours matching</source>
+        <source>Goal: cross on the bottom, colours that match</source>
         <extracomment>Under a picture of the cube seen from below with a white cross, each side colour matching the middle beside it: what the cube will be like after this lesson. Short. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3567,12 +3567,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.noMatch">
-        <source>Not this one. The cross is there, but the side colours don’t match.</source>
+        <source>Not this one. The cross is there, but the side colours do not match.</source>
         <extracomment>Beside a picture of a white cross whose side colours do not match. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.why">
-        <source>The cross is the floor of your cube. Everything else is built on it.</source>
+        <source>The cross is the floor of your cube. You build all the other parts on it.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3582,7 +3582,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.step2">
-        <source>Pick a petal. Look at the colour on its side.</source>
+        <source>Choose a petal. Look at the colour on its side.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3602,12 +3602,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.step6">
-        <source>Turn your cube over to check. Do you see a white cross, with matching sides?</source>
+        <source>Turn your cube over to check. Do you see a white cross? Do the side colours match?</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.hintPiece">
-        <source>This is a petal. Look at its other colour, the one that isn't white.</source>
+        <source>This is a petal. Look at its other colour, the one that is not white.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3617,7 +3617,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCross.slip">
-        <source>Turned it before the colours matched? Turn that side two times again. The petal comes back up.</source>
+        <source>Did you turn it before the colours matched? Turn that side two times again. The petal comes back up.</source>
         <extracomment>A common mistake, under the heading learn.lesson.slip.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3627,7 +3627,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.make">
-        <source>Fill in the four white corners, so the whole bottom is white.</source>
+        <source>Put in the four white corners, so that the whole bottom is white.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3637,7 +3637,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.step1">
-        <source>Hold your cube with yellow on top and your white cross underneath.</source>
+        <source>Hold your cube with yellow on top and your white cross on the bottom.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3662,7 +3662,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.step6">
-        <source>Do the Lift until the corner drops in, white side down. It takes one, three or five goes.</source>
+        <source>Do the Lift until the corner goes into its space, white side down. Do it one, three or five times.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3672,12 +3672,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.stuckTitle">
-        <source>A white corner stuck at the bottom?</source>
+        <source>Is a white corner stuck at the bottom?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.stuck">
-        <source>Is it in the wrong place, or twisted? Hold it at the front, on your right. Do the Lift once. It pops up to the top.</source>
+        <source>Is it in the wrong place, or twisted? Hold it at the front, on your right. Do the Lift once. It comes up to the top.</source>
         <extracomment>What to do, under the question before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3687,7 +3687,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteCorners.hintIdea">
-        <source>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</source>
+        <source>Turn the top layer until the corner is above its space. Then do the Lift until it goes in.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3697,12 +3697,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.make">
-        <source>Fill in the middle layer, all the way round.</source>
+        <source>Put in the four edge pieces of the middle layer.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.why">
-        <source>After this, only the top is left!</source>
+        <source>After this, only the top layer remains!</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3737,7 +3737,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.middleLayer.stuckTitle">
-        <source>A piece in the middle layer, but wrong?</source>
+        <source>Is a piece in the middle layer, but wrong?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3762,12 +3762,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.make">
-        <source>Make a yellow cross on top. Don’t worry about the corners yet.</source>
+        <source>Make a yellow cross on top. Do not look at the corners yet.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.why">
-        <source>It’s the first thing to do on top.</source>
+        <source>It is the first thing to do on top.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3812,7 +3812,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.yellowCross.plusDo">
-        <source>You’re done!</source>
+        <source>This lesson is done!</source>
         <extracomment>What to do when the top shows the shape before it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3852,17 +3852,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.step2">
-        <source>Do all four match? You’re done!</source>
+        <source>Do all four match? Then this lesson is done!</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.step3">
-        <source>Do two next to each other match? Hold one at the back and one on your right. Do the Fish.</source>
+        <source>Do two that are next to each other match? Hold one at the back and one on your right. Do the Fish.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.matchEdges.step4">
-        <source>Do two across from each other match? Do the Fish once. Then start again at step 1.</source>
+        <source>Do two that are opposite each other match? Do the Fish once. Then start again at step 1.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3882,17 +3882,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.make">
-        <source>Move each top corner to the right place. It may be twisted. That’s fine.</source>
+        <source>Move each top corner to the right place. It can be twisted. That is correct for now.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.why">
-        <source>After this, every piece is in the right place. Only twisting is left.</source>
+        <source>After this, every piece is in the right place. You only have to twist the corners.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.step1">
-        <source>Find a top corner in the right place. It has the colours of the three centres round it, on any side.</source>
+        <source>Find a top corner in the right place. It has the colours of the three centres around it, on any side.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3912,7 +3912,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.stuckTitle">
-        <source>No corner in the right place?</source>
+        <source>Is no corner in the right place?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3927,7 +3927,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners3.hintIdea">
-        <source>Do the Chase. This corner stays put and the other three move.</source>
+        <source>Do the Chase. This corner stays in its place and the other three move.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3942,7 +3942,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.warning">
-        <source>Halfway through, your cube will look broken. It isn’t! Keep going and it all comes back.</source>
+        <source>In the middle of this lesson, your cube will look wrong. It is not! Continue, and it all comes back.</source>
         <extracomment>A warning shown before the steps, so that nobody gives up halfway.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3957,7 +3957,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.step3">
-        <source>Do the Twist until yellow is on top of that corner. It takes two or four goes.</source>
+        <source>Do the Twist until yellow is on top of that corner. Do it two or four times.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3967,7 +3967,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.step5">
-        <source>Do the Twist again. Carry on until every corner has yellow on top.</source>
+        <source>Do the Twist again. Continue until every corner has yellow on top.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3987,7 +3987,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.twistCorners3.slip">
-        <source>Don’t turn the whole cube to reach the next corner. Turn only the top layer.</source>
+        <source>Do not turn the whole cube to reach the next corner. Turn only the top layer.</source>
         <extracomment>A common mistake, under the heading learn.lesson.slip.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -3997,7 +3997,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.meet2.step1">
-        <source>Your 2x2 is made of corners, and nothing else.</source>
+        <source>Your 2x2 has only corners.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4017,12 +4017,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.make">
-        <source>Make one side all white, with the colours round it matching.</source>
+        <source>Make one side all white. The colours around it must match.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step1">
-        <source>Pick a corner with white on it. Hold it so its white faces down. That’s your first corner!</source>
+        <source>Choose a corner with white on it. Hold it so that its white faces down. That is your first corner!</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4032,22 +4032,22 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step3">
-        <source>It goes next to a corner on the bottom with the same colour. Find that spot.</source>
+        <source>It goes next to a corner on the bottom with the same colour. Find that place.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step4">
-        <source>Turn the top layer until your corner is right above that spot.</source>
+        <source>Turn the top layer until your corner is right above that place.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step5">
-        <source>Turn the whole cube until the spot is at the front, on your right. Keep white underneath.</source>
+        <source>Turn the whole cube until the place is at the front, on your right. Keep white on the bottom.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.step6">
-        <source>Do the Lift until the corner drops in, white side down.</source>
+        <source>Do the Lift until the corner goes into its place, white side down.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4062,7 +4062,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.whiteSide2.hintIdea">
-        <source>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</source>
+        <source>Turn the top layer until the corner is above its space. Then do the Lift until it goes in.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4072,7 +4072,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.make">
-        <source>Move each top corner to the right place. It may be twisted. That’s fine.</source>
+        <source>Move each top corner to the right place. It can be twisted. That is correct for now.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4082,12 +4082,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.step2">
-        <source>Turn the top layer. Are all four in the right places? Then you’re done!</source>
+        <source>Turn the top layer. Are all four in the right places? Then this lesson is done!</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.step3">
-        <source>If not, turn the top layer until just one is. Hold it at the front, on your right.</source>
+        <source>If not, turn the top layer until only one is. Hold it at the front, on your right.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4097,7 +4097,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.stuckTitle">
-        <source>Can’t get just one?</source>
+        <source>Is it not possible to get only one?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4112,7 +4112,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.lesson.placeCorners2.hintIdea">
-        <source>Do the Chase. This corner stays put and the other three move.</source>
+        <source>Do the Chase. This corner stays in its place and the other three move.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4147,7 +4147,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cube.help">
-        <source>Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube.</source>
+        <source>Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back. Shift turns the other way. The arrow keys move the view.</source>
         <extracomment>What a screen reader says about the cube on screen: how to turn it. The six letters are keys and are not translated.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4157,7 +4157,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.cube.middle">
-        <source>The middle layer doesn’t turn. Drag one at the outside.</source>
+        <source>The middle layer does not turn. Drag one at the outside.</source>
         <extracomment>Said under the cube on screen when someone drags across the middle, which does not turn: they should drag one of the rows at the outside of the cube instead.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4187,12 +4187,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.looking.starting">
-        <source>Wait. The camera is starting.</source>
+        <source>Wait for the camera.</source>
         <extracomment>While the camera is opening. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.looking.settling">
-        <source>Wait a moment. Keep your cube still.</source>
+        <source>Wait. Keep your cube still.</source>
         <extracomment>While the camera gets used to the light. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4207,17 +4207,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.looking.next">
-        <source>Got it! Now turn your cube. Show a different side.</source>
+        <source>Good. Now turn your cube. Show a different side.</source>
         <extracomment>A side has been seen; asks for another. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.looking.corner">
-        <source>Nearly done! Show the camera the corner that is %1, %2 and %3.</source>
+        <source>Almost done! Show the camera the corner that is %1, %2 and %3.</source>
         <extracomment>All six sides are seen and one corner is needed to be sure. %1, %2 and %3 are colour words (colour.word.*).</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.looking.twoSides">
-        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <source>Almost done! Tilt your cube so that the camera can see two sides.</source>
         <extracomment>All six sides are seen and the app needs to see two at once to be sure. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4227,7 +4227,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.looking.tip">
-        <source>Nothing happening? Go somewhere bright. Hold your cube closer.</source>
+        <source>Does nothing happen? Go to a bright place. Hold your cube closer.</source>
         <extracomment>Smaller words under the instruction while the camera looks: what to do if it is not working. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4242,62 +4242,62 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.daisy">
-        <source>You made a daisy on your cube. Well done!</source>
+        <source>You made a daisy on your cube. Good work!</source>
         <extracomment>The daisy lesson is done. A daisy is four white pieces round the yellow centre. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.whiteCross">
-        <source>You made the white cross. Brilliant!</source>
+        <source>You made the white cross. Good work!</source>
         <extracomment>The white cross lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.whiteCorners">
-        <source>One side of your cube is all white. Great job!</source>
+        <source>One side of your cube is all white. Good work!</source>
         <extracomment>The white corners lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.middleLayer">
-        <source>Two whole layers are finished. Superb!</source>
+        <source>Two whole layers are done. Good work!</source>
         <extracomment>The middle layer lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.yellowCross">
-        <source>You made a yellow cross on top. Nice one!</source>
+        <source>You made a yellow cross on top. Good work!</source>
         <extracomment>The yellow cross lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.matchEdges">
-        <source>All the colours on your cross match. Brilliant!</source>
+        <source>All the colours on your cross match. Good work!</source>
         <extracomment>The lesson that matches the top edge pieces to their centres is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.placeCorners">
-        <source>All the corners are in the right places. Great job!</source>
+        <source>All the corners are in the right places. Good work!</source>
         <extracomment>The lesson that puts the top corners where they belong is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.solved3">
-        <source>You solved the whole cube. Amazing!</source>
+        <source>You solved the whole cube. Good work!</source>
         <extracomment>The last lesson of the 3x3 course is done.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.whiteSide">
-        <source>One side of your cube is all white. Great job!</source>
+        <source>One side of your cube is all white. Good work!</source>
         <extracomment>The white side lesson of the 2x2 course is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.done.solved2">
-        <source>You solved the whole cube. Amazing!</source>
+        <source>You solved the whole cube. Good work!</source>
         <extracomment>The last lesson of the 2x2 course is done.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.title">
-        <source>Nearly there!</source>
+        <source>Almost done!</source>
         <extracomment>Heading when the lesson is almost done.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.some">
-        <source>You have a little bit left to do.</source>
+        <source>You have a small part left to do.</source>
         <extracomment>The lesson is not finished and the app cannot say how much is left. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4342,12 +4342,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.yellowCross">
-        <source>Your yellow cross isn't finished yet.</source>
+        <source>Your yellow cross is not complete yet.</source>
         <extracomment>Said in the yellow cross lesson. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.matchEdges">
-        <source>Some colours on your cross don't match yet.</source>
+        <source>Some colours on your cross do not match yet.</source>
         <extracomment>Said in the lesson that matches the top edge pieces to their centres. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4357,17 +4357,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.twistOne">
-        <source>One corner still needs a twist.</source>
+        <source>You must twist one more corner.</source>
         <extracomment>Last lesson: one top corner is still twisted. 'Twist' is the move the lesson teaches.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.twistMany">
-        <source>Corners that still need a twist: %1</source>
+        <source>Corners that you must still twist: %1</source>
         <extracomment>%1 is a number from 2 to 4.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.spin">
-        <source>So close! Turn the top layer to finish.</source>
+        <source>Almost done! Turn the top layer to finish.</source>
         <extracomment>Last lesson: every corner is right and only the top has to be turned into place. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4387,12 +4387,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.turned">
-        <source>You turned your whole cube round. Only the top layer should turn.</source>
+        <source>You turned your whole cube round. Turn only the top layer.</source>
         <extracomment>Last lesson: the learner turned the whole cube to reach the next corner, instead of only its top layer. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.nearly.turnedFix">
-        <source>That's OK! Nothing is lost. Do you want help to fix it?</source>
+        <source>This is not a problem. Do you want help to fix it?</source>
         <extracomment>Follows learn.check.nearly.turned. Goes with the button learn.check.putItBack. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4432,7 +4432,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.broke.title">
-        <source>A bit came undone</source>
+        <source>A part came apart</source>
         <extracomment>Heading when something made in an earlier lesson has been undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4472,7 +4472,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.broke.matchEdges">
-        <source>The colours on your cross got mixed up.</source>
+        <source>The colours on your cross do not match now.</source>
         <extracomment>The top edge pieces no longer match their centres. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4482,12 +4482,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.broke.ask">
-        <source>That's OK! It happens to everyone. Do you want help to fix it?</source>
+        <source>This is not a problem. Do you want help to fix it?</source>
         <extracomment>Follows the sentence that says what came undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.earlierBroken">
-        <source>Something you made before came undone. Do you want help to fix it?</source>
+        <source>A part that you made before came apart. Do you want help to fix it?</source>
         <extracomment>When something from an earlier lesson came undone and the app cannot say what. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4497,7 +4497,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.notReady.body">
-        <source>Your cube needs some other steps first. That's OK!</source>
+        <source>Your cube needs some other steps first. This is not a problem.</source>
         <extracomment>A lot from earlier lessons is missing, perhaps because someone else has had the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4507,17 +4507,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen.title">
-        <source>I couldn't see your cube</source>
+        <source>I could not see your cube</source>
         <extracomment>Heading when the camera could not read the cube.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen">
-        <source>I didn't see all six sides. Go somewhere bright. Then try again.</source>
+        <source>I did not see all six sides. Go to a bright place. Then try again.</source>
         <extracomment>The camera read only some of the six sides. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen.nothing">
-        <source>Go somewhere bright. Hold your cube close to the camera. Then try again.</source>
+        <source>Go to a bright place. Hold your cube close to the camera. Then try again.</source>
         <extracomment>The camera never saw the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4527,27 +4527,27 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen.cannotTell">
-        <source>I'm not sure what I saw. Try again, and show me a corner too.</source>
+        <source>I am not sure what I saw. Try again, and show me a corner too.</source>
         <extracomment>All six sides were seen and they could be more than one cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen.colours">
-        <source>Some colours looked the same. Go somewhere bright. Then try again.</source>
+        <source>Some colours looked the same. Go to a bright place. Then try again.</source>
         <extracomment>All six sides were seen, but the camera could not be sure which colour is which, as when red and orange look alike in poor light. Said by Check my cube and by Help, over a Try again button. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen.noCamera">
-        <source>I can't find a camera on this device.</source>
+        <source>I cannot find a camera on this device.</source>
         <extracomment>There is no camera. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen.cameraFailed">
-        <source>The camera didn't start. Close your other apps. Then try again.</source>
+        <source>The camera did not start. Close your other apps. Then try again.</source>
         <extracomment>The camera is there but would not open. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.check.unseen.notAllowed">
-        <source>I need the camera to see your cube. Press “%1”, then say yes.</source>
+        <source>I need the camera to see your cube. Press “%1”. Then allow the camera.</source>
         <extracomment>The app has not been let use the camera. %1 is the button common.tryAgain.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4642,12 +4642,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.need.title">
-        <source>Which cube shall we use?</source>
+        <source>Which cube do you want to use?</source>
         <extracomment>Heading in Help when the app does not know what the learner's cube looks like. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.need.body">
-        <source>I can help with your own cube. First the camera needs to see it. Or you can use a cube on the screen.</source>
+        <source>I can help with your own cube. First the camera must see it. Or you can use a cube on the screen.</source>
         <extracomment>Under learn.help.need.title. 'I' is the app speaking. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4662,12 +4662,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.need.noCamera">
-        <source>I can't use the camera. You can still use a cube on the screen.</source>
+        <source>I cannot use the camera. You can still use a cube on the screen.</source>
         <extracomment>Said in Help after the person has refused the camera.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.unreadable">
-        <source>I can't make sense of that cube. A piece may be twisted or put in wrong. Show it to me again.</source>
+        <source>I cannot read that cube. A piece can be twisted or in the wrong place. Show it to me again.</source>
         <extracomment>Said in Help when the colours read make a cube that cannot be solved.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4677,7 +4677,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.scan.starting">
-        <source>Wait. The camera is starting.</source>
+        <source>Wait for the camera.</source>
         <extracomment>In Help, while the camera opens.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4692,17 +4692,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.scan.next">
-        <source>Got it! Now turn your cube. Show a different side.</source>
+        <source>Good. Now turn your cube. Show a different side.</source>
         <extracomment>In Help, after a side has been read and before all six have.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.scan.corner">
-        <source>Nearly done! Show the camera the corner that is %1, %2 and %3.</source>
+        <source>Almost done! Show the camera the corner that is %1, %2 and %3.</source>
         <extracomment>In Help, when the camera needs to see one corner of the cube, three sides at once. %1, %2 and %3 are colour words (colour.word.*).</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.scan.twoSides">
-        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <source>Almost done! Tilt your cube so that the camera can see two sides.</source>
         <extracomment>In Help, when the camera needs to see two sides in one picture.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4717,7 +4717,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.scan.failed">
-        <source>The camera isn't working. Try again, or use a cube on the screen.</source>
+        <source>The camera does not work. Try again, or use a cube on the screen.</source>
         <extracomment>In Help when the camera would not start.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4752,7 +4752,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.earlier">
-        <source>Something came apart. Let's fix this first: “%1”.</source>
+        <source>A part came apart. Fix this first: “%1”.</source>
         <extracomment>In Help, when something the learner made earlier has come undone and is put right before going on. %1 is the title of that lesson.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4767,12 +4767,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.turnRound">
-        <source>Turn your whole cube round, so %1 faces you.</source>
+        <source>Turn your whole cube round until %1 faces you.</source>
         <extracomment>In Help between two steps, when the whole real cube has to be turned in the hands. %1 is a colour word (colour.word.*).</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.turnRoundPicture">
-        <source>Turn your whole cube round, so it looks like the picture.</source>
+        <source>Turn your whole cube round until it looks like the picture.</source>
         <extracomment>As learn.help.turnRound, for a 2x2.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4797,7 +4797,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.takeOut.corner.idea">
-        <source>Hold it at the front, on your right. Do the Lift once. The corner pops up to the top.</source>
+        <source>Hold it at the front, on your right. Do the Lift once. The corner comes up to the top.</source>
         <extracomment>What to do about learn.help.takeOut.corner. 'The Lift' is learn.pattern.lift.name.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4812,7 +4812,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.opposite">
-        <source>These two edge pieces match. But they are across from each other.</source>
+        <source>These two edge pieces match. But they are opposite each other.</source>
         <extracomment>Help in the lesson that matches the top pieces to the middle squares: the two that match are on opposite sides.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4837,7 +4837,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.noneHome.idea">
-        <source>That's OK. Do the Chase once. Then look again.</source>
+        <source>This is not a problem. Do the Chase once. Then look again.</source>
         <extracomment>What to do about learn.help.noneHome. 'The Chase' is learn.pattern.chase.name.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4857,7 +4857,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.nextTwisted.idea">
-        <source>Turn only the top layer, until this corner is at the front, on your right. Don't turn the whole cube.</source>
+        <source>Turn only the top layer, until this corner is at the front, on your right. Do not turn the whole cube.</source>
         <extracomment>What to do about learn.help.nextTwisted.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4872,17 +4872,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.wholeCube">
-        <source>You turned your whole cube round. Only the top layer should turn.</source>
+        <source>You turned your whole cube round. Turn only the top layer.</source>
         <extracomment>Help in the last lesson, when the learner has turned the whole cube in their hands to reach the next corner instead of turning only its top layer.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.wholeCube.find">
-        <source>That's OK. We can fix it.</source>
+        <source>This is not a problem. You can fix it.</source>
         <extracomment>Under learn.help.wholeCube.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.wholeCube.idea">
-        <source>Do the Twist this many times: %1. Don't turn the whole cube.</source>
+        <source>Do the Twist this many times: %1. Do not turn the whole cube.</source>
         <extracomment>How to put learn.help.wholeCube right. %1 is a number, from 2 to 5 or so. 'The Twist' is learn.pattern.twist.name. Written so that no plural is needed.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4937,7 +4937,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.nextPiece">
-        <source>Great! Now the next piece.</source>
+        <source>Good. Now do the next piece.</source>
         <extracomment>In Help's Show me, when the turns for one piece are all made and the turns for the next piece start.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4947,7 +4947,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.strayed">
-        <source>Oops, that was a different turn. Turn it back. The cube shows you how.</source>
+        <source>That was a different turn. Turn it back. The cube shows you how.</source>
         <extracomment>In Help, on the cube on screen: the learner made another turn than the one asked for. The cube now shows how to undo it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4967,7 +4967,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.camera.hidden">
-        <source>I can't see this turn. Do it, then press Next turn.</source>
+        <source>I cannot see this turn. Do it. Then press Next turn.</source>
         <extracomment>In Help's Show me: the camera cannot see the side this turn is on. 'Next turn' is learn.help.next.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4977,7 +4977,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.camera.off">
-        <source>Do the turn, then press Next turn.</source>
+        <source>Do the turn. Then press Next turn.</source>
         <extracomment>In Help's Show me, when the camera is not watching the turns. 'Next turn' is learn.help.next.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -4987,17 +4987,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.camera.staysOn">
-        <source>The camera stays on, ready to watch your turns.</source>
+        <source>The camera stays on to see your turns.</source>
         <extracomment>In Help, before Show me, after the camera has read the cube: says why the camera is still on.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.camera.wrongWay">
-        <source>Oops, wrong way! Turn it back.</source>
+        <source>That is the wrong way. Turn it back.</source>
         <extracomment>In Help's Show me: the camera saw the right side of the cube turned the wrong way.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.help.camera.wrongSide">
-        <source>Oops! You turned the %1. Turn it back.</source>
+        <source>That is the wrong side. You turned the %1. Turn it back.</source>
         <extracomment>In Help's Show me: the camera saw a different side turned. %1 is where that side is (solve.mistake.place.*): 'top', 'left side' and so on.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5047,7 +5047,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.choose.body">
-        <source>One little puzzle at a time. Stop whenever you like.</source>
+        <source>Do one small puzzle at a time. You can stop at any time.</source>
         <extracomment>Under 'Which cube do you want to use?'. Practice is short and optional.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5057,7 +5057,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.choose.screenAbout">
-        <source>It's ready now. Turn it with your finger.</source>
+        <source>It is ready now. Turn it with your finger.</source>
         <extracomment>Under the button for the cube on the screen.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5067,7 +5067,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.choose.ownAbout">
-        <source>Start with it solved. I'll help you set it up.</source>
+        <source>Start with a solved cube. I will help you to prepare it.</source>
         <extracomment>Under the button for the person's own cube. 'It' is their cube. The app speaks as 'I'.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5092,12 +5092,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.solvedFirst.body">
-        <source>Every side should be all one colour.</source>
+        <source>Each side must be all one colour.</source>
         <extracomment>Under 'Is your cube solved?'. What solved means.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.solvedFirst.yes">
-        <source>Yes, it's solved</source>
+        <source>Yes, it is solved</source>
         <extracomment>Button under 'Is your cube solved?'.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5107,27 +5107,27 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.turns.setUp">
-        <source>Set it up</source>
+        <source>Prepare the cube</source>
         <extracomment>Small heading above the turns that mix up a solved cube a little, to make something to practise.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.turns.setUp.body">
-        <source>These turns mix it up a little, so there's something to do.</source>
+        <source>These turns mix the cube a small amount, so that you have something to solve.</source>
         <extracomment>Under 'Set it up'. 'It' is the cube.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.turns.showMe">
-        <source>Here's how</source>
+        <source>This is how</source>
         <extracomment>Small heading above the turns that show how to do the practice.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.turns.solveIt">
-        <source>Let's solve your cube</source>
+        <source>Solve your cube</source>
         <extracomment>Small heading above the turns that solve the person's real cube.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.turns.getThere">
-        <source>Getting your cube ready</source>
+        <source>Prepare your cube</source>
         <extracomment>Small heading above the turns that bring the person's cube to where a lesson starts.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5177,12 +5177,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.turns.pressNext">
-        <source>Make the turn, then press Next.</source>
+        <source>Make the turn. Then press Next.</source>
         <extracomment>Under a turn to make on the real cube, with no camera watching. Use the same word as learn.drill.next.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.turns.onceMore">
-        <source>Good. Turn it the same way once more.</source>
+        <source>Good. Turn it the same way one more time.</source>
         <extracomment>A turn that is made twice has been made once.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5232,12 +5232,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.camera.starting">
-        <source>Starting the camera...</source>
+        <source>Wait for the camera…</source>
         <extracomment>While the camera opens.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.camera.show">
-        <source>Show your cube to the camera. Or just press Next.</source>
+        <source>Show your cube to the camera. Or press Next.</source>
         <extracomment>Under a turn, while the camera cannot see the cube. Use the same word as learn.drill.next.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5247,7 +5247,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.camera.hidden">
-        <source>I can't see this turn. Make it, then press Next.</source>
+        <source>I cannot see this turn. Make it. Then press Next.</source>
         <extracomment>The camera cannot see this particular turn. Use the same word as learn.drill.next.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5262,7 +5262,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.camera.mismatch">
-        <source>Your cube doesn't look like the picture. Hold it the same way.</source>
+        <source>Your cube does not look like the picture. Hold it the same way.</source>
         <extracomment>What the camera sees does not match the drawing of the cube.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5277,12 +5277,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.scan.next">
-        <source>Got it! Now turn your cube. Show a different side.</source>
+        <source>Good. Now turn your cube. Show a different side.</source>
         <extracomment>After the camera has read a side of the cube. The same words as learn.check.looking.next.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.scan.corner">
-        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <source>Almost done! Tilt your cube so that the camera can see two sides.</source>
         <extracomment>Asked when the six sides could be more than one cube. The same words as learn.check.looking.twoSides.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5292,12 +5292,12 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.scan.unreadable">
-        <source>I couldn't read your cube. Let's try again.</source>
+        <source>I could not read your cube. Try again.</source>
         <extracomment>The camera's reading made no sense.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.scan.noCamera">
-        <source>I can't use the camera.</source>
+        <source>I cannot use the camera.</source>
         <extracomment>The camera could not be started, or was not allowed.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5307,7 +5307,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.try.own">
-        <source>Do it on your own cube. Take your time.</source>
+        <source>Do it on your own cube. There is no time limit.</source>
         <extracomment>Practising on a real cube.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5417,7 +5417,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.solved.more">
-        <source>Want to try another one?</source>
+        <source>Do you want to try another one?</source>
         <extracomment>Under 'You did it!'.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5447,17 +5447,17 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.comeBack.title">
-        <source>Your cube isn't ready for this yet</source>
+        <source>Your cube is not ready for this yet</source>
         <extracomment>Heading when the lesson needs a cube that is further along than the person's.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.comeBack.first">
-        <source>That's OK! Start with the lesson “%1”.</source>
+        <source>This is not a problem. Start with the lesson “%1”.</source>
         <extracomment>%1 is the title of the earlier lesson the cube still needs. The same words as learn.check.notReady.first.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.comeBack.body">
-        <source>Your cube needs some other steps first. That's OK!</source>
+        <source>Your cube needs some other steps first. This is not a problem.</source>
         <extracomment>As learn.drill.comeBack.first, when the app does not know the person's cube. The same words as learn.check.notReady.body.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5467,7 +5467,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.fromUnderneath">
-        <source>(seen from underneath)</source>
+        <source>(seen from below)</source>
         <extracomment>Added after the words under a drawing that shows the cube from below.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5497,7 +5497,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="learn.drill.comeBack.screenAbout">
-        <source>It's already set up for you.</source>
+        <source>It is ready for you.</source>
         <extracomment>Under the button for the cube on the screen: it is ready for the lesson.</extracomment>
         <translation type="unfinished"></translation>
     </message>
@@ -5532,7 +5532,7 @@ F1でヘルプを開きます。</translation>
         <translation type="unfinished"></translation>
     </message>
     <message id="store.summary">
-        <source>Scan your cube with the camera, then follow one turn at a time until it is solved.</source>
+        <source>Scan your cube with the camera. Then follow one turn at a time until the cube is solved.</source>
         <extracomment>The one-line description in app stores and software centres. 80 characters at most in every language.</extracomment>
         <translation>カメラでキューブをスキャンし、完成するまで1回転ずつ進めます。</translation>
     </message>

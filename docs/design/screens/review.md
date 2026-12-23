@@ -186,7 +186,7 @@ caution: `review.failed.title`, `review.failed.body`, with **Try again**
 Dialog. Shown when back or **Scan instead** is used after any sticker was
 set or changed here.
 
-- **Keep editing** (`review.discard.keep`): the safe choice.
+- **Keep the colours** (`review.discard.keep`): the safe choice.
 - **Discard** (`review.discard.confirm`): to where the screen was opened
   from, or to the scan.
 
@@ -251,7 +251,7 @@ found out at the solve, so the solve screen has the same button (`solve.checkCol
 `AppState.solveCamera`, `DirectScan.complete` and not `DirectScan.corrected`, so not for a
 typed cube, a scramble, a solve carried on from the history, a cube that has been corrected
 and solved (what the scan read is not that cube any more) or a scan since started over. It is
-a row of its own over the stepping buttons in both layouts, and *Out of step? Rescan* narrow
+a row of its own over the stepping buttons in both layouts, and *No match? Scan again* narrow
 moves up over it: beside that button it did not fit in every language. **Back from there is
 the solve screen**, as it was (the solution is untouched, the camera comes back on it); only
 *Scan again* starts a new scan. Leaving with changes asks first, as always. *Solve* on the

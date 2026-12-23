@@ -5,7 +5,7 @@ import Cubeulator
 
 // Check my cube while the camera reads: the picture, with a dot on each sticker
 // it has found, what to do next, what to do if nothing happens, and the sides
-// seen so far. "I've done it" and "Back to the lesson" are there all along, so
+// seen so far. "I did it" and "Back to the lesson" are there all along, so
 // that nobody is held here by a camera that cannot see their cube.
 //
 // Narrow (`takeover`): the camera takes over, with the words on it and the

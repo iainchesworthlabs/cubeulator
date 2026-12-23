@@ -96,9 +96,9 @@ In your hands.</translation>
         <translation>More</translation>
     </message>
     <message id="common.carryOn">
-        <source>Carry on</source>
+        <source>Continue</source>
         <extracomment>Button. Continue what was in progress. US: 'Continue'.</extracomment>
-        <translation>Carry on</translation>
+        <translation>Continue</translation>
     </message>
     <message id="colour.white">
         <source>White</source>
@@ -401,14 +401,14 @@ In your hands.</translation>
         <translation>White cross</translation>
     </message>
     <message id="stage.1.what">
-        <source>Put the four white edge pieces on the bottom, each lined up with the colour of its side.</source>
+        <source>Put the four white edge pieces on the bottom. Each piece must match the colour of its side.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
-        <translation>Put the four white edge pieces on the bottom, each lined up with the colour of its side.</translation>
+        <translation>Put the four white edge pieces on the bottom. Each piece must match the colour of its side.</translation>
     </message>
     <message id="stage.1.why">
-        <source>Everything else is built on this cross.</source>
+        <source>All the other stages start from this cross.</source>
         <extracomment>Why this stage is done, for someone learning the method.</extracomment>
-        <translation>Everything else is built on this cross.</translation>
+        <translation>All the other stages start from this cross.</translation>
     </message>
     <message id="stage.2.title">
         <source>White corners</source>
@@ -421,9 +421,9 @@ In your hands.</translation>
         <translation>Put the four white corners in place to finish the bottom layer.</translation>
     </message>
     <message id="stage.2.why">
-        <source>That is one whole layer solved, and it stays solved from here on.</source>
+        <source>Then one full layer is solved, and it stays solved.</source>
         <extracomment>Why.</extracomment>
-        <translation>That is one whole layer solved, and it stays solved from here on.</translation>
+        <translation>Then one full layer is solved, and it stays solved.</translation>
     </message>
     <message id="stage.3.title">
         <source>Middle layer</source>
@@ -436,9 +436,9 @@ In your hands.</translation>
         <translation>Put the four edge pieces of the middle layer in place.</translation>
     </message>
     <message id="stage.3.why">
-        <source>Two layers are then solved. Only the top is left.</source>
+        <source>Then two layers are solved. Only the top layer remains.</source>
         <extracomment>Why.</extracomment>
-        <translation>Two layers are then solved. Only the top is left.</translation>
+        <translation>Then two layers are solved. Only the top layer remains.</translation>
     </message>
     <message id="stage.4.title">
         <source>Yellow top</source>
@@ -446,14 +446,14 @@ In your hands.</translation>
         <translation>Yellow top</translation>
     </message>
     <message id="stage.4.what">
-        <source>Turn the top layer's pieces over until the whole top is yellow.</source>
+        <source>Turn over the pieces of the top layer until all of the top is yellow.</source>
         <extracomment>What this stage does.</extracomment>
-        <translation>Turn the top layer's pieces over until the whole top is yellow.</translation>
+        <translation>Turn over the pieces of the top layer until all of the top is yellow.</translation>
     </message>
     <message id="stage.4.why">
-        <source>The pieces are already in the top layer. This only turns them the right way up.</source>
+        <source>The pieces are already in the top layer. This stage only turns their yellow sides up.</source>
         <extracomment>Why.</extracomment>
-        <translation>The pieces are already in the top layer. This only turns them the right way up.</translation>
+        <translation>The pieces are already in the top layer. This stage only turns their yellow sides up.</translation>
     </message>
     <message id="stage.5.title">
         <source>Top layer in order</source>
@@ -461,14 +461,14 @@ In your hands.</translation>
         <translation>Top layer in order</translation>
     </message>
     <message id="stage.5.what">
-        <source>Move the top layer's pieces round to their own places.</source>
+        <source>Move the pieces of the top layer to their correct places.</source>
         <extracomment>What this stage does.</extracomment>
-        <translation>Move the top layer's pieces round to their own places.</translation>
+        <translation>Move the pieces of the top layer to their correct places.</translation>
     </message>
     <message id="stage.5.why">
-        <source>They are the right way up but in the wrong order. Put them in order and the cube is solved.</source>
+        <source>The yellow sides are up, but the order is wrong. When the order is correct, the cube is solved.</source>
         <extracomment>Why.</extracomment>
-        <translation>They are the right way up but in the wrong order. Put them in order and the cube is solved.</translation>
+        <translation>The yellow sides are up, but the order is wrong. When the order is correct, the cube is solved.</translation>
     </message>
     <message id="stage.f2l.title">
         <source>First two layers</source>
@@ -476,9 +476,9 @@ In your hands.</translation>
         <translation>First two layers</translation>
     </message>
     <message id="stage.f2l.what">
-        <source>Join each white corner to its middle-layer edge and put the pair in place, one pair at a time.</source>
+        <source>Join each white corner to its middle-layer edge. Then put the pair in place. Do one pair at a time.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
-        <translation>Join each white corner to its middle-layer edge and put the pair in place, one pair at a time.</translation>
+        <translation>Join each white corner to its middle-layer edge. Then put the pair in place. Do one pair at a time.</translation>
     </message>
     <message id="stage.reduce.title">
         <source>Get it ready</source>
@@ -486,9 +486,9 @@ In your hands.</translation>
         <translation>Get it ready</translation>
     </message>
     <message id="stage.reduce.what">
-        <source>Turn every piece the right way up and send the middle-layer edges back to the middle.</source>
+        <source>Turn every piece the right way up. Then move the middle-layer edges back to the middle.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
-        <translation>Turn every piece the right way up and send the middle-layer edges back to the middle.</translation>
+        <translation>Turn every piece the right way up. Then move the middle-layer edges back to the middle.</translation>
     </message>
     <message id="stage.finish.title">
         <source>Finish</source>
@@ -496,9 +496,9 @@ In your hands.</translation>
         <translation>Finish</translation>
     </message>
     <message id="stage.finish.what">
-        <source>Solve the rest with turns of the top and bottom and half turns of the other four sides.</source>
+        <source>Solve the remaining pieces. Use turns of the top and bottom, and half turns of the other four sides.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
-        <translation>Solve the rest with turns of the top and bottom and half turns of the other four sides.</translation>
+        <translation>Solve the remaining pieces. Use turns of the top and bottom, and half turns of the other four sides.</translation>
     </message>
     <message id="stage.parity.title">
         <source>Set up</source>
@@ -506,9 +506,9 @@ In your hands.</translation>
         <translation>Set up</translation>
     </message>
     <message id="stage.parity.what">
-        <source>A few turns first, so that pairing up the pieces cannot leave two of them swapped, which only a big cube can do.</source>
+        <source>Do these turns first. They make sure that two pieces do not change places. Only a big cube can have this fault.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
-        <translation>A few turns first, so that pairing up the pieces cannot leave two of them swapped, which only a big cube can do.</translation>
+        <translation>Do these turns first. They make sure that two pieces do not change places. Only a big cube can have this fault.</translation>
     </message>
     <message id="stage.centres.title">
         <source>Centres</source>
@@ -516,9 +516,9 @@ In your hands.</translation>
         <translation>Centres</translation>
     </message>
     <message id="stage.centres.what">
-        <source>Gather the middle stickers of each side into one block of a single colour.</source>
+        <source>Move the middle stickers of each side together into one block of one colour.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
-        <translation>Gather the middle stickers of each side into one block of a single colour.</translation>
+        <translation>Move the middle stickers of each side together into one block of one colour.</translation>
     </message>
     <message id="stage.edges.title">
         <source>Edges</source>
@@ -526,9 +526,9 @@ In your hands.</translation>
         <translation>Edges</translation>
     </message>
     <message id="stage.edges.what">
-        <source>Pair up the edge pieces into whole edges, so that the cube has twelve edges like a 3x3.</source>
+        <source>Put the matching edge pieces together to make full edges. The cube then has twelve edges, as a 3x3 has.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
-        <translation>Pair up the edge pieces into whole edges, so that the cube has twelve edges like a 3x3.</translation>
+        <translation>Put the matching edge pieces together to make full edges. The cube then has twelve edges, as a 3x3 has.</translation>
     </message>
     <message id="stage.corners.title">
         <source>Corners</source>
@@ -536,14 +536,14 @@ In your hands.</translation>
         <translation>Corners</translation>
     </message>
     <message id="stage.corners.what">
-        <source>Put the eight corners where they belong. A 2x2 has nothing else.</source>
+        <source>Put the eight corners in their correct places. A 2x2 has only corners.</source>
         <extracomment>What this stage does, in one sentence.</extracomment>
-        <translation>Put the eight corners where they belong. A 2x2 has nothing else.</translation>
+        <translation>Put the eight corners in their correct places. A 2x2 has only corners.</translation>
     </message>
     <message id="home.lede">
-        <source>Show your cube to the camera, then follow one turn at a time until it is solved.</source>
+        <source>Show your cube to the camera. Then follow one turn at a time until the cube is solved.</source>
         <extracomment>One sentence under the headline on the home screen.</extracomment>
-        <translation>Show your cube to the camera, then follow one turn at a time until it is solved.</translation>
+        <translation>Show your cube to the camera. Then follow one turn at a time until the cube is solved.</translation>
     </message>
     <message id="home.scan">
         <source>Scan a cube</source>
@@ -551,9 +551,9 @@ In your hands.</translation>
         <translation>Scan a cube</translation>
     </message>
     <message id="home.scan.line">
-        <source>Point the camera at it and follow the turns.</source>
+        <source>Point the camera at your cube. Then follow the turns.</source>
         <extracomment>Under home.scan on the same large button: what scanning does. Short.</extracomment>
-        <translation>Point the camera at it and follow the turns.</translation>
+        <translation>Point the camera at your cube. Then follow the turns.</translation>
     </message>
     <message id="home.history">
         <source>History</source>
@@ -626,14 +626,14 @@ In your hands.</translation>
         <translation>Type the scramble first.</translation>
     </message>
     <message id="entry.error.solved">
-        <source>Those moves leave the cube as it was. Type a scramble that mixes it up.</source>
+        <source>Those moves leave the cube as it was. Type a scramble that mixes the cube.</source>
         <extracomment>Shown when the scramble turns the cube back to solved, so there is nothing to solve.</extracomment>
-        <translation>Those moves leave the cube as it was. Type a scramble that mixes it up.</translation>
+        <translation>Those moves leave the cube as it was. Type a scramble that mixes the cube.</translation>
     </message>
     <message id="home.findingCamera">
-        <source>Looking for a camera…</source>
+        <source>Wait for the camera…</source>
         <extracomment>Shown briefly at start-up on a computer.</extracomment>
-        <translation>Looking for a camera…</translation>
+        <translation>Wait for the camera…</translation>
     </message>
     <message id="home.noCamera.title">
         <source>No camera found</source>
@@ -641,14 +641,14 @@ In your hands.</translation>
         <translation>No camera found</translation>
     </message>
     <message id="home.noCamera.body">
-        <source>Plug one in and look again, or enter the colours by hand.</source>
+        <source>Connect a camera and look again, or enter the colours by hand.</source>
         <extracomment>Body of the notice.</extracomment>
-        <translation>Plug one in and look again, or enter the colours by hand.</translation>
+        <translation>Connect a camera and look again, or enter the colours by hand.</translation>
     </message>
     <message id="home.unsupported.title">
-        <source>Scanning is not ready on this device yet</source>
+        <source>You cannot scan on this device yet</source>
         <extracomment>Heading of a notice on a device whose camera this version cannot use.</extracomment>
-        <translation>Scanning is not ready on this device yet</translation>
+        <translation>You cannot scan on this device yet</translation>
     </message>
     <message id="home.unsupported.body">
         <source>This version cannot use this device's camera. You can enter the colours by hand instead.</source>
@@ -676,9 +676,9 @@ In your hands.</translation>
         <translation>Discard this solve?</translation>
     </message>
     <message id="home.discard.body">
-        <source>You would need to scan the cube again to solve it.</source>
+        <source>To solve the cube later, you must scan it again.</source>
         <extracomment>Dialog body.</extracomment>
-        <translation>You would need to scan the cube again to solve it.</translation>
+        <translation>To solve the cube later, you must scan it again.</translation>
     </message>
     <message id="home.discard.keep">
         <source>Keep it</source>
@@ -706,9 +706,9 @@ In your hands.</translation>
         <translation>Hold</translation>
     </message>
     <message id="firstRun.step2.body">
-        <source>Prop this device up and hold the cube the way the picture shows.</source>
+        <source>Stand this device up. Hold the cube as the picture shows.</source>
         <extracomment>Step body. 'This device' is a phone, tablet or computer.</extracomment>
-        <translation>Prop this device up and hold the cube the way the picture shows.</translation>
+        <translation>Stand this device up. Hold the cube as the picture shows.</translation>
     </message>
     <message id="firstRun.step3.title">
         <source>Turn</source>
@@ -716,9 +716,9 @@ In your hands.</translation>
         <translation>Turn</translation>
     </message>
     <message id="firstRun.step3.body">
-        <source>Follow one turn at a time until it is solved.</source>
+        <source>Follow one turn at a time until the cube is solved.</source>
         <extracomment>Step body.</extracomment>
-        <translation>Follow one turn at a time until it is solved.</translation>
+        <translation>Follow one turn at a time until the cube is solved.</translation>
     </message>
     <message id="firstRun.need.title">
         <source>You will need</source>
@@ -756,19 +756,19 @@ In your hands.</translation>
         <translation>Cubeulator reads your cube's colours through the camera.</translation>
     </message>
     <message id="permission.point1">
-        <source>The camera picture is used on this device only.</source>
+        <source>The camera picture stays on this device.</source>
         <extracomment>Reassurance, one of three.</extracomment>
-        <translation>The camera picture is used on this device only.</translation>
+        <translation>The camera picture stays on this device.</translation>
     </message>
     <message id="permission.point2">
-        <source>No picture is saved, uploaded or shared.</source>
+        <source>The app does not save, upload or share pictures.</source>
         <extracomment>Reassurance. Must stay true: see docs/design/screens/privacy.md.</extracomment>
-        <translation>No picture is saved, uploaded or shared.</translation>
+        <translation>The app does not save, upload or share pictures.</translation>
     </message>
     <message id="permission.point3">
-        <source>You can take access away again at any time in your device's settings.</source>
+        <source>You can remove this permission at any time in the settings of your device.</source>
         <extracomment>Reassurance.</extracomment>
-        <translation>You can take access away again at any time in your device's settings.</translation>
+        <translation>You can remove this permission at any time in the settings of your device.</translation>
     </message>
     <message id="permission.allow">
         <source>Allow camera</source>
@@ -801,14 +801,14 @@ In your hands.</translation>
         <translation>Cubeulator uses the camera to read the colours on your cube. Pictures stay on this device.</translation>
     </message>
     <message id="permission.system.microphone">
-        <source>Cubeulator does not record sound. Sound is only used to read lessons aloud.</source>
+        <source>Cubeulator does not record sound. It uses sound only to read lessons aloud.</source>
         <extracomment>The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud.</extracomment>
-        <translation>Cubeulator does not record sound. Sound is only used to read lessons aloud.</translation>
+        <translation>Cubeulator does not record sound. It uses sound only to read lessons aloud.</translation>
     </message>
     <message id="scan.title.starting">
-        <source>Starting the camera…</source>
+        <source>Wait for the camera…</source>
         <extracomment>Headline on the scan screen.</extracomment>
-        <translation>Starting the camera…</translation>
+        <translation>Wait for the camera…</translation>
     </message>
     <message id="scan.title.progress">
         <source>%1 of 6 sides read</source>
@@ -826,9 +826,9 @@ In your hands.</translation>
         <translation>Camera unavailable</translation>
     </message>
     <message id="scan.guide.settling">
-        <source>Setting the camera's exposure and colour balance…</source>
+        <source>Wait. The camera adjusts to the light…</source>
         <extracomment>Guidance under the headline. Nothing is read while this shows.</extracomment>
-        <translation>Setting the camera's exposure and colour balance…</translation>
+        <translation>Wait. The camera adjusts to the light…</translation>
     </message>
     <message id="scan.guide.first">
         <source>Hold one side of the cube square to the camera</source>
@@ -841,9 +841,9 @@ In your hands.</translation>
         <translation>Hold it still</translation>
     </message>
     <message id="scan.guide.reading">
-        <source>Reading this side. Hold it there</source>
+        <source>The camera reads this side. Hold it there</source>
         <extracomment>Guidance while a side is being read.</extracomment>
-        <translation>Reading this side. Hold it there</translation>
+        <translation>The camera reads this side. Hold it there</translation>
     </message>
     <message id="scan.guide.next">
         <source>Turn to a side that is not filled in below, square to the camera</source>
@@ -851,9 +851,9 @@ In your hands.</translation>
         <translation>Turn to a side that is not filled in below, square to the camera</translation>
     </message>
     <message id="scan.guide.seenBefore">
-        <source>This side is already read. Turn to another one</source>
+        <source>The scan has this side. Turn to a different side</source>
         <extracomment>Guidance when the side shown has been read before.</extracomment>
-        <translation>This side is already read. Turn to another one</translation>
+        <translation>The scan has this side. Turn to a different side</translation>
     </message>
     <message id="scan.guide.conflict">
         <source>These six sides do not make a valid cube yet. Show each side again, square to the camera.</source>
@@ -861,9 +861,9 @@ In your hands.</translation>
         <translation>These six sides do not make a valid cube yet. Show each side again, square to the camera.</translation>
     </message>
     <message id="scan.guide.ambiguous">
-        <source>These six sides fit together in more than one way. Turn the cube slowly so that two sides show at once.</source>
+        <source>These six sides fit together in more than one way. Turn the cube slowly to show two sides at the same time.</source>
         <extracomment>Guidance when six sides are read and fit together in two ways, so that showing them again changes nothing. Turning the cube between sides, so that two sides are in view at once, settles which.</extracomment>
-        <translation>These six sides fit together in more than one way. Turn the cube slowly so that two sides show at once.</translation>
+        <translation>These six sides fit together in more than one way. Turn the cube slowly to show two sides at the same time.</translation>
     </message>
     <message id="scan.guide.ambiguousCorner">
         <source>Turn the cube slowly to show the corner where %1, %2 and %3 meet.</source>
@@ -871,24 +871,24 @@ In your hands.</translation>
         <translation>Turn the cube slowly to show the corner where %1, %2 and %3 meet.</translation>
     </message>
     <message id="scan.guide.complete">
-        <source>All six sides make a valid cube. Working out the solution…</source>
+        <source>All six sides make a valid cube. Wait for the solution…</source>
         <extracomment>Guidance when the scan has finished.</extracomment>
-        <translation>All six sides make a valid cube. Working out the solution…</translation>
+        <translation>All six sides make a valid cube. Wait for the solution…</translation>
     </message>
     <message id="scan.guide.resuming">
-        <source>Starting the camera again. The sides already read are kept.</source>
+        <source>Wait for the camera. You keep the sides that the camera read.</source>
         <extracomment>Guidance when the app comes back after being in the background.</extracomment>
-        <translation>Starting the camera again. The sides already read are kept.</translation>
+        <translation>Wait for the camera. You keep the sides that the camera read.</translation>
     </message>
     <message id="scan.stuck.title">
-        <source>Not reading?</source>
+        <source>Problem with the scan?</source>
         <extracomment>Heading of a hint that appears after ten seconds without progress.</extracomment>
-        <translation>Not reading?</translation>
+        <translation>Problem with the scan?</translation>
     </message>
     <message id="scan.stuck.body">
-        <source>Use bright, even light. Tilt the cube until there is no glare on the stickers. Fill about half the picture with one side.</source>
+        <source>Use bright, even light. Tilt the cube until there is no glare on the stickers. Fill about half of the picture with one side.</source>
         <extracomment>Hint body. Three short instructions.</extracomment>
-        <translation>Use bright, even light. Tilt the cube until there is no glare on the stickers. Fill about half the picture with one side.</translation>
+        <translation>Use bright, even light. Tilt the cube until there is no glare on the stickers. Fill about half of the picture with one side.</translation>
     </message>
     <message id="scan.startOver">
         <source>Start over</source>
@@ -936,9 +936,9 @@ In your hands.</translation>
         <translation>No camera found</translation>
     </message>
     <message id="scan.camera.none.body">
-        <source>Plug in a camera and look again, or enter the colours by hand.</source>
+        <source>Connect a camera and look again, or enter the colours by hand.</source>
         <extracomment>Guidance. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
-        <translation>Plug in a camera and look again, or enter the colours by hand.</translation>
+        <translation>Connect a camera and look again, or enter the colours by hand.</translation>
     </message>
     <message id="scan.camera.error.notFound">
         <source>no camera device was found</source>
@@ -956,9 +956,9 @@ In your hands.</translation>
         <translation>The camera is in use</translation>
     </message>
     <message id="scan.camera.busy.body">
-        <source>Another program is using it. Close that program, then try again.</source>
+        <source>Another program uses it. Close that program. Then try again.</source>
         <extracomment>Guidance. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
-        <translation>Another program is using it. Close that program, then try again.</translation>
+        <translation>Another program uses it. Close that program. Then try again.</translation>
     </message>
     <message id="scan.camera.blocked.title">
         <source>Camera access is blocked</source>
@@ -966,9 +966,9 @@ In your hands.</translation>
         <translation>Camera access is blocked</translation>
     </message>
     <message id="scan.camera.blocked.body">
-        <source>This device's settings do not let Cubeulator use the camera. Allow it there, then try again.</source>
+        <source>The settings of this device do not let Cubeulator use the camera. Allow it there. Then try again.</source>
         <extracomment>Guidance. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
-        <translation>This device's settings do not let Cubeulator use the camera. Allow it there, then try again.</translation>
+        <translation>The settings of this device do not let Cubeulator use the camera. Allow it there. Then try again.</translation>
     </message>
     <message id="scan.camera.lost.title">
         <source>The camera stopped</source>
@@ -976,19 +976,19 @@ In your hands.</translation>
         <translation>The camera stopped</translation>
     </message>
     <message id="scan.camera.lost.body">
-        <source>It may have been unplugged. The sides already read are kept.</source>
+        <source>Make sure that it is connected. You keep the sides that the camera read.</source>
         <extracomment>Guidance. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
-        <translation>It may have been unplugged. The sides already read are kept.</translation>
+        <translation>Make sure that it is connected. You keep the sides that the camera read.</translation>
     </message>
     <message id="scan.camera.failed.title">
-        <source>The camera could not start</source>
+        <source>The camera did not start</source>
         <extracomment>Headline. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
-        <translation>The camera could not start</translation>
+        <translation>The camera did not start</translation>
     </message>
     <message id="scan.camera.failed.body">
-        <source>Try again. If it keeps happening, report it with this code: %1</source>
+        <source>Try again. If the problem occurs again, report it with this code: %1</source>
         <extracomment>Guidance. %1 is a short error code such as E-CAM-12. For a richer set of camera states, not built: the scan screen says scan.title.cameraUnavailable and scan.camera.error.* today.</extracomment>
-        <translation>Try again. If it keeps happening, report it with this code: %1</translation>
+        <translation>Try again. If the problem occurs again, report it with this code: %1</translation>
     </message>
     <message id="scan.solveFailed.title">
         <source>No solution found</source>
@@ -996,27 +996,27 @@ In your hands.</translation>
         <translation>No solution found</translation>
     </message>
     <message id="scan.solveFailed.body">
-        <source>The cube was read, but Cubeulator could not work out how to solve it. Check the colours, or scan again.</source>
+        <source>Cubeulator read the cube but did not find a solution. Check the colours, or scan again.</source>
         <extracomment>Guidance.</extracomment>
-        <translation>The cube was read, but Cubeulator could not work out how to solve it. Check the colours, or scan again.</translation>
+        <translation>Cubeulator read the cube but did not find a solution. Check the colours, or scan again.</translation>
     </message>
     <message id="scan.leave.title">
-        <source>Stop scanning?</source>
+        <source>Stop the scan?</source>
         <extracomment>Dialog title.</extracomment>
-        <translation>Stop scanning?</translation>
+        <translation>Stop the scan?</translation>
     </message>
     <message id="scan.leave.body" numerus="yes">
-        <source>The %Ln sides read so far will be lost.</source>
+        <source>You will lose the %Ln sides that the camera read.</source>
         <extracomment>Dialog body. %n is 1 to 6.</extracomment>
         <translation>
-            <numerusform>The side read so far will be lost.</numerusform>
-            <numerusform>The %Ln sides read so far will be lost.</numerusform>
+            <numerusform>You will lose the side that the camera read.</numerusform>
+            <numerusform>You will lose the %Ln sides that the camera read.</numerusform>
         </translation>
     </message>
     <message id="scan.leave.keep">
-        <source>Keep scanning</source>
+        <source>Continue the scan</source>
         <extracomment>Dialog button: the safe choice.</extracomment>
-        <translation>Keep scanning</translation>
+        <translation>Continue the scan</translation>
     </message>
     <message id="scan.leave.confirm">
         <source>Stop</source>
@@ -1079,19 +1079,19 @@ In your hands.</translation>
         <translation>Enter the colours</translation>
     </message>
     <message id="review.intro.enter">
-        <source>Pick a colour, then tap each sticker of that colour. Do one side at a time. It does not matter which way up you hold each side.</source>
+        <source>Choose a colour. Then tap each sticker of that colour. Do one side at a time. You can hold each side either way up.</source>
         <extracomment>Instruction at the top of hand entry.</extracomment>
-        <translation>Pick a colour, then tap each sticker of that colour. Do one side at a time. It does not matter which way up you hold each side.</translation>
+        <translation>Choose a colour. Then tap each sticker of that colour. Do one side at a time. You can hold each side either way up.</translation>
     </message>
     <message id="review.intro.check">
-        <source>Compare each side with your cube. Tap a colour, then tap any sticker that is wrong.</source>
+        <source>Compare each side with your cube. Tap a colour. Then tap each sticker that is wrong.</source>
         <extracomment>Instruction at the top when checking a scan.</extracomment>
-        <translation>Compare each side with your cube. Tap a colour, then tap any sticker that is wrong.</translation>
+        <translation>Compare each side with your cube. Tap a colour. Then tap each sticker that is wrong.</translation>
     </message>
     <message id="review.intro.enterN">
-        <source>Hold your cube any way up. Call the side facing up the top and the side facing you the front. Pick a colour, then tap or drag over the stickers of that colour on the side shown. The sides named round it are the ones against its edges.</source>
+        <source>Hold your cube any way up. The side that points up is the top. The side towards you is the front. Choose a colour. Then tap or drag over the stickers of that colour on the side that you see. The names around it are the sides that touch its edges.</source>
         <extracomment>Instruction at the top of entering a cube of any size by hand. Replaces review.intro.enter for a cube that has no centre sticker to name each side by.</extracomment>
-        <translation>Hold your cube any way up. Call the side facing up the top and the side facing you the front. Pick a colour, then tap or drag over the stickers of that colour on the side shown. The sides named round it are the ones against its edges.</translation>
+        <translation>Hold your cube any way up. The side that points up is the top. The side towards you is the front. Choose a colour. Then tap or drag over the stickers of that colour on the side that you see. The names around it are the sides that touch its edges.</translation>
     </message>
     <message id="review.centre">
         <source>The centre never changes. It names the side.</source>
@@ -1164,17 +1164,17 @@ In your hands.</translation>
         <translation>Fill this side</translation>
     </message>
     <message id="review.status.partial" numerus="yes">
-        <source>%Ln stickers to go</source>
+        <source>%Ln stickers remain</source>
         <extracomment>Status line during hand entry.</extracomment>
         <translation>
-            <numerusform>%Ln sticker to go</numerusform>
-            <numerusform>%Ln stickers to go</numerusform>
+            <numerusform>%Ln sticker remains</numerusform>
+            <numerusform>%Ln stickers remain</numerusform>
         </translation>
     </message>
     <message id="review.status.miscount">
-        <source>The colours do not add up</source>
+        <source>The count of colours is wrong</source>
         <extracomment>Status headline when some colour is used more or fewer than nine times.</extracomment>
-        <translation>The colours do not add up</translation>
+        <translation>The count of colours is wrong</translation>
     </message>
     <message id="review.status.miscountOver">
         <source>Too many: %1</source>
@@ -1197,9 +1197,9 @@ In your hands.</translation>
         <translation>This cannot be a real cube</translation>
     </message>
     <message id="review.status.impossibleBody">
-        <source>One sticker is probably on the wrong piece. Check each side against your cube again.</source>
+        <source>One sticker is probably on the wrong piece. Compare each side with your cube again.</source>
         <extracomment>Status body.</extracomment>
-        <translation>One sticker is probably on the wrong piece. Check each side against your cube again.</translation>
+        <translation>One sticker is probably on the wrong piece. Compare each side with your cube again.</translation>
     </message>
     <message id="review.status.valid">
         <source>This is a valid cube</source>
@@ -1217,9 +1217,9 @@ In your hands.</translation>
         <translation>Clear this side</translation>
     </message>
     <message id="review.working">
-        <source>Working out the solution…</source>
+        <source>Wait for the solution…</source>
         <extracomment>Shown after Solve is pressed.</extracomment>
-        <translation>Working out the solution…</translation>
+        <translation>Wait for the solution…</translation>
     </message>
     <message id="review.failed.title">
         <source>No solution found</source>
@@ -1227,9 +1227,9 @@ In your hands.</translation>
         <translation>No solution found</translation>
     </message>
     <message id="review.failed.body">
-        <source>Cubeulator could not work out how to solve this cube. Try again, or scan it instead.</source>
+        <source>Cubeulator did not find a solution for this cube. Try again, or scan the cube.</source>
         <extracomment>Body.</extracomment>
-        <translation>Cubeulator could not work out how to solve this cube. Try again, or scan it instead.</translation>
+        <translation>Cubeulator did not find a solution for this cube. Try again, or scan the cube.</translation>
     </message>
     <message id="review.discard.title">
         <source>Discard these colours?</source>
@@ -1237,14 +1237,14 @@ In your hands.</translation>
         <translation>Discard these colours?</translation>
     </message>
     <message id="review.discard.body">
-        <source>What you have entered will be lost.</source>
+        <source>You will lose the colours that you entered.</source>
         <extracomment>Dialog body.</extracomment>
-        <translation>What you have entered will be lost.</translation>
+        <translation>You will lose the colours that you entered.</translation>
     </message>
     <message id="review.discard.keep">
-        <source>Keep editing</source>
+        <source>Keep the colours</source>
         <extracomment>Dialog button: the safe choice.</extracomment>
-        <translation>Keep editing</translation>
+        <translation>Keep the colours</translation>
     </message>
     <message id="review.discard.confirm">
         <source>Discard</source>
@@ -1262,24 +1262,24 @@ In your hands.</translation>
         <translation>%1: complete</translation>
     </message>
     <message id="review.a11y.sideLeft" numerus="yes">
-        <source>%1: %Ln stickers to go</source>
+        <source>%1: %Ln stickers remain</source>
         <extracomment>Screen-reader name of a side button. %1 is a colourSide string.</extracomment>
         <translation>
-            <numerusform>%1: %Ln sticker to go</numerusform>
-            <numerusform>%1: %Ln stickers to go</numerusform>
+            <numerusform>%1: %Ln sticker remains</numerusform>
+            <numerusform>%1: %Ln stickers remain</numerusform>
         </translation>
     </message>
     <message id="review.notUpright">
-        <source>The camera could not tell which way up each side was held, so each is shown as it saw it. Compare every side with your cube, and turn any that is the wrong way round.</source>
+        <source>The camera could not find which way up you held each side. The screen shows each side as the camera saw it. Compare each side with your cube. Turn each side that does not match.</source>
         <extracomment>Shown on the check screen when the camera named the colours of the sides but could not fit them together into a cube, so it does not know which way up each side was held. Each side is shown as the camera saw it and may need turning (review.turnSide).</extracomment>
-        <translation>The camera could not tell which way up each side was held, so each is shown as it saw it. Compare every side with your cube, and turn any that is the wrong way round.</translation>
+        <translation>The camera could not find which way up you held each side. The screen shows each side as the camera saw it. Compare each side with your cube. Turn each side that does not match.</translation>
     </message>
     <message id="review.doubt.note" numerus="yes">
-        <source>The camera was not sure of %Ln stickers. They are marked with a ?.</source>
+        <source>The camera was not sure of %Ln stickers. They have a question mark.</source>
         <extracomment>Shown on the check screen when the camera was unsure of some stickers. %n is how many. The mark is a question mark drawn on the sticker itself; keep the question mark as the plain Latin character.</extracomment>
         <translation>
-            <numerusform>The camera was not sure of %Ln sticker. It is marked with a ?.</numerusform>
-            <numerusform>The camera was not sure of %Ln stickers. They are marked with a ?.</numerusform>
+            <numerusform>The camera was not sure of %Ln sticker. It has a question mark.</numerusform>
+            <numerusform>The camera was not sure of %Ln stickers. They have a question mark.</numerusform>
         </translation>
     </message>
     <message id="review.a11y.stickerUnsure">
@@ -1308,17 +1308,17 @@ In your hands.</translation>
         <translation>Turn this side</translation>
     </message>
     <message id="review.fix.intro" numerus="yes">
-        <source>%Ln sides may be the wrong way round. Turning them would make this a cube.</source>
+        <source>%Ln sides can be the wrong way round. Turn them to make a real cube.</source>
         <extracomment>Shown on the colours screen under the message that the cube cannot be one, when turning sides in place would make it one. %n is how many sides the fix turns.</extracomment>
         <translation>
-            <numerusform>One side may be the wrong way round. Turning it would make this a cube.</numerusform>
-            <numerusform>%Ln sides may be the wrong way round. Turning them would make this a cube.</numerusform>
+            <numerusform>One side can be the wrong way round. Turn it to make a real cube.</numerusform>
+            <numerusform>%Ln sides can be the wrong way round. Turn them to make a real cube.</numerusform>
         </translation>
     </message>
     <message id="review.fix.several">
-        <source>There is more than one way. Choose the one that matches how your cube is held. Undo takes it back.</source>
+        <source>There is more than one way. Choose the way that matches your cube. Press Undo to go back.</source>
         <extracomment>Shown under review.fix.intro when there are several ways to turn sides, each a button. Undo is the Undo button.</extracomment>
-        <translation>There is more than one way. Choose the one that matches how your cube is held. Undo takes it back.</translation>
+        <translation>There is more than one way. Choose the way that matches your cube. Press Undo to go back.</translation>
     </message>
     <message id="review.fix.quarter">
         <source>%1: a quarter turn clockwise</source>
@@ -1341,9 +1341,9 @@ In your hands.</translation>
         <translation>Describe this side</translation>
     </message>
     <message id="review.describe.help">
-        <source>Type the colours of this side (%1) as you see it on your cube, left to right, a row at a time: W white, Y yellow, G green, B blue, O orange, R red. Use ? for a sticker you cannot tell. Spaces and slashes are ignored.</source>
+        <source>Look at this side (%1) on your cube. Type its colours from left to right, one row at a time. Use W for white, Y for yellow, G for green, B for blue, O for orange and R for red. Use ? for a sticker that you cannot identify. You can add spaces and slashes.</source>
         <extracomment>Instruction above the box where a side is described in letters. %1 is the side's name (colourSide.red, side.top and the like). The letters W Y G B O R are fixed, like the letters of a move, and are not translated; say in the language which colour each stands for, naming the colours as in colour.*.</extracomment>
-        <translation>Type the colours of this side (%1) as you see it on your cube, left to right, a row at a time: W white, Y yellow, G green, B blue, O orange, R red. Use ? for a sticker you cannot tell. Spaces and slashes are ignored.</translation>
+        <translation>Look at this side (%1) on your cube. Type its colours from left to right, one row at a time. Use W for white, Y for yellow, G for green, B for blue, O for orange and R for red. Use ? for a sticker that you cannot identify. You can add spaces and slashes.</translation>
     </message>
     <message id="review.describe.field">
         <source>Colours of this side, as letters</source>
@@ -1366,14 +1366,14 @@ In your hands.</translation>
         <translation>That is %1 colours, but this side has only %2 stickers.</translation>
     </message>
     <message id="review.describe.unknownLetter">
-        <source>‘%1’ is not a colour. Use W, Y, G, B, O or R, or ? for a sticker you cannot tell.</source>
+        <source>‘%1’ is not a colour. Use W, Y, G, B, O or R. Use ? for a sticker that you cannot identify.</source>
         <extracomment>Shown when the description of a side has a letter that is no colour. %1 is that letter. The letters W Y G B O R are fixed and not translated.</extracomment>
-        <translation>‘%1’ is not a colour. Use W, Y, G, B, O or R, or ? for a sticker you cannot tell.</translation>
+        <translation>‘%1’ is not a colour. Use W, Y, G, B, O or R. Use ? for a sticker that you cannot identify.</translation>
     </message>
     <message id="solve.solving">
-        <source>Solving…</source>
+        <source>Wait for the solution…</source>
         <extracomment>Shown beside a spinner on the solve screen while the solution is worked out, a strip's width: keep it short. An ellipsis means it is happening now.</extracomment>
-        <translation>Solving…</translation>
+        <translation>Wait for the solution…</translation>
     </message>
     <message id="solve.failed.title">
         <source>No solution found</source>
@@ -1381,9 +1381,9 @@ In your hands.</translation>
         <translation>No solution found</translation>
     </message>
     <message id="solve.failed.body">
-        <source>Cubeulator could not work out how to solve this cube. Check the colours, or scan it again.</source>
+        <source>Cubeulator did not find a solution for this cube. Check the colours, or scan the cube again.</source>
         <extracomment>Body.</extracomment>
-        <translation>Cubeulator could not work out how to solve this cube. Check the colours, or scan it again.</translation>
+        <translation>Cubeulator did not find a solution for this cube. Check the colours, or scan the cube again.</translation>
     </message>
     <message id="solve.alreadySolved.title">
         <source>This cube is already solved</source>
@@ -1391,9 +1391,9 @@ In your hands.</translation>
         <translation>This cube is already solved</translation>
     </message>
     <message id="solve.alreadySolved.body">
-        <source>There is nothing to do. Mix it up and scan it again.</source>
+        <source>You do not have to do anything. To start again, mix the cube and scan it.</source>
         <extracomment>Body.</extracomment>
-        <translation>There is nothing to do. Mix it up and scan it again.</translation>
+        <translation>You do not have to do anything. To start again, mix the cube and scan it.</translation>
     </message>
     <message id="solve.hold.title">
         <source>Hold the cube like this</source>
@@ -1446,9 +1446,9 @@ In your hands.</translation>
         <translation>Hold %1 on top, %2 facing you</translation>
     </message>
     <message id="solve.holdLine.holding">
-        <source>Holding %1 on top, %2 facing you</source>
+        <source>You hold %1 on top, %2 facing you</source>
         <extracomment>The same line once the camera has seen how the cube is held: it says what the camera saw, not what to do. %1 and %2 as solve.holdLine.hold. Keep it as short as that one.</extracomment>
-        <translation>Holding %1 on top, %2 facing you</translation>
+        <translation>You hold %1 on top, %2 facing you</translation>
     </message>
     <message id="solve.progress">
         <source>Turn %1 of %2</source>
@@ -1496,9 +1496,9 @@ In your hands.</translation>
         <translation>Skip to the 3x3 stage</translation>
     </message>
     <message id="solve.skipToCore.note">
-        <source>Use this once you have paired up the centres and edges yourself. The cube on screen jumps to the 3x3 it should now be.</source>
+        <source>Use this after you complete the centres and edges yourself. The cube on the screen then changes to the 3x3 that your cube must match.</source>
         <extracomment>Explains the button above it, for someone who can already solve a 3x3.</extracomment>
-        <translation>Use this once you have paired up the centres and edges yourself. The cube on screen jumps to the 3x3 it should now be.</translation>
+        <translation>Use this after you complete the centres and edges yourself. The cube on the screen then changes to the 3x3 that your cube must match.</translation>
     </message>
     <message id="solve.view.behind">
         <source>Seen from behind</source>
@@ -1506,9 +1506,9 @@ In your hands.</translation>
         <translation>Seen from behind</translation>
     </message>
     <message id="solve.view.note">
-        <source>Only the view has turned. Keep your cube as it is.</source>
+        <source>Only the view turned. Keep your cube as it is.</source>
         <extracomment>The sentence under solve.view.behind: the person should not turn the cube in their hand because the picture moved.</extracomment>
-        <translation>Only the view has turned. Keep your cube as it is.</translation>
+        <translation>Only the view turned. Keep your cube as it is.</translation>
     </message>
     <message id="solve.method.finishWith">
         <source>Finish with</source>
@@ -1516,9 +1516,9 @@ In your hands.</translation>
         <translation>Finish with</translation>
     </message>
     <message id="solve.camera.layerHidden">
-        <source>Matched. The camera cannot see this layer from here: press Next turn after this move.</source>
+        <source>Matched. The camera cannot see this layer. Press Next turn after this move.</source>
         <extracomment>Shown beside the camera preview on the solve screen of a cube bigger than 3x3 when the layer to turn is one the side facing the camera does not show (a layer behind the front one, say): the camera cannot tell that it was turned, so the person steps on with the button. 'Next turn' is the main button's text (solve.next).</extracomment>
-        <translation>Matched. The camera cannot see this layer from here: press Next turn after this move.</translation>
+        <translation>Matched. The camera cannot see this layer. Press Next turn after this move.</translation>
     </message>
     <message id="solve.camera.matched">
         <source>Matched to your cube</source>
@@ -1526,39 +1526,39 @@ In your hands.</translation>
         <translation>Matched to your cube</translation>
     </message>
     <message id="solve.camera.sideHidden">
-        <source>Matched. The camera cannot see the side facing you: press Next turn after this move.</source>
+        <source>Matched. The camera cannot see the side towards you. Press Next turn after this move.</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said for a 3x3 when the move to make is on the side that faces the person, which the camera cannot see being turned. solve.camera.layerHidden is the other message, for a bigger cube, where it is a layer the camera cannot see. 'Next turn' is the main button (solve.next): translate the button's name as the button has it.</extracomment>
-        <translation>Matched. The camera cannot see the side facing you: press Next turn after this move.</translation>
+        <translation>Matched. The camera cannot see the side towards you. Press Next turn after this move.</translation>
     </message>
     <message id="solve.camera.matchedMove">
-        <source>Matched. Make the move and it steps on by itself.</source>
+        <source>Matched. Make the move. The next turn then shows.</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said when the side in view is where the solution has it. 'It steps on' means the solution moves to the next turn without the person pressing anything.</extracomment>
-        <translation>Matched. Make the move and it steps on by itself.</translation>
+        <translation>Matched. Make the move. The next turn then shows.</translation>
     </message>
     <message id="solve.camera.unsure">
-        <source>That side looks the same turned. Show another to tell which way up.</source>
+        <source>That side looks the same each way up. Show a different side.</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said when the side in view could be held more than one way up, so the camera cannot tell how the cube is held.</extracomment>
-        <translation>That side looks the same turned. Show another to tell which way up.</translation>
+        <translation>That side looks the same each way up. Show a different side.</translation>
     </message>
     <message id="solve.camera.wrongMove">
-        <source>Not the move that was asked for</source>
+        <source>This is not the correct move</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said with the note solve.mistake.title.move when the cube was turned, but not as the solution asked. A short statement; no full stop.</extracomment>
-        <translation>Not the move that was asked for</translation>
+        <translation>This is not the correct move</translation>
     </message>
     <message id="solve.camera.wrongSide">
-        <source>Not the side that was expected</source>
+        <source>This is not the expected side</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said with the note solve.mistake.title.side when the side in view is not one the solution has there. A short statement; no full stop.</extracomment>
-        <translation>Not the side that was expected</translation>
+        <translation>This is not the expected side</translation>
     </message>
     <message id="solve.camera.showAgain">
-        <source>Show a side again if you turn the cube over</source>
+        <source>If you turn the cube over, show a side again</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said when the camera has seen the cube held and it is not in view now.</extracomment>
-        <translation>Show a side again if you turn the cube over</translation>
+        <translation>If you turn the cube over, show a side again</translation>
     </message>
     <message id="solve.camera.holdAny">
-        <source>Hold any side square to the camera and the cube here turns to match</source>
+        <source>Hold any side square to the camera. The cube here then turns to match</source>
         <extracomment>Words under the move label on the solve screen, what the camera makes of the cube. Said before the camera has seen the cube held. 'The cube here' is the picture of the cube on the screen, which turns the way the cube in the hand turns. 'Square to' means facing it flat.</extracomment>
-        <translation>Hold any side square to the camera and the cube here turns to match</translation>
+        <translation>Hold any side square to the camera. The cube here then turns to match</translation>
     </message>
     <message id="solve.finish">
         <source>Finish</source>
@@ -1566,14 +1566,14 @@ In your hands.</translation>
         <translation>Finish</translation>
     </message>
     <message id="solve.hint.touch">
-        <source>Make the turn, then tap the cube.</source>
+        <source>Make the turn. Then tap the cube.</source>
         <extracomment>Shown once, on the first turn of a first solve, on touch devices.</extracomment>
-        <translation>Make the turn, then tap the cube.</translation>
+        <translation>Make the turn. Then tap the cube.</translation>
     </message>
     <message id="solve.hint.keys">
-        <source>Make the turn, then press Space.</source>
+        <source>Make the turn. Then press Space.</source>
         <extracomment>The same, on a computer. 'Space' is the space bar.</extracomment>
-        <translation>Make the turn, then press Space.</translation>
+        <translation>Make the turn. Then press Space.</translation>
     </message>
     <message id="solve.hint.drag">
         <source>Drag the cube to look round it</source>
@@ -1586,9 +1586,9 @@ In your hands.</translation>
         <translation>%1 done</translation>
     </message>
     <message id="solve.stageDone.check">
-        <source>Check your cube matches the picture.</source>
+        <source>Make sure that your cube matches the picture.</source>
         <extracomment>Line asking the person to compare.</extracomment>
-        <translation>Check your cube matches the picture.</translation>
+        <translation>Make sure that your cube matches the picture.</translation>
     </message>
     <message id="solve.stageDone.next">
         <source>Next: %1</source>
@@ -1626,14 +1626,14 @@ In your hands.</translation>
         <translation>Leave this solve</translation>
     </message>
     <message id="solve.menu.leaveNote">
-        <source>Your place is kept. Carry on from Home.</source>
+        <source>You keep your place. You can continue from Home.</source>
         <extracomment>Small text under 'Leave this solve'.</extracomment>
-        <translation>Your place is kept. Carry on from Home.</translation>
+        <translation>You keep your place. You can continue from Home.</translation>
     </message>
     <message id="solve.rescan">
-        <source>Out of step? Rescan</source>
+        <source>No match? Scan again</source>
         <extracomment>Button on the solve screen: the way out when the cube in the hand and the solution have parted company. It reads the cube again and solves it from the state it is in now. A question and a command, in a button of two words or so.</extracomment>
-        <translation>Out of step? Rescan</translation>
+        <translation>No match? Scan again</translation>
     </message>
     <message id="solve.lost.title">
         <source>Cube and picture do not match</source>
@@ -1681,9 +1681,9 @@ In your hands.</translation>
         <translation>Pause and options</translation>
     </message>
     <message id="solve.a11y.cube">
-        <source>The cube as it should look now. %1</source>
+        <source>The cube must look like this now. %1</source>
         <extracomment>Screen-reader description of the picture of the cube. %1 is the current turn sentence.</extracomment>
-        <translation>The cube as it should look now. %1</translation>
+        <translation>The cube must look like this now. %1</translation>
     </message>
     <message id="solve.a11y.progress">
         <source>Turn %1 of %2. %3, stage %4 of %5.</source>
@@ -1741,24 +1741,24 @@ In your hands.</translation>
         <translation>That side is not expected</translation>
     </message>
     <message id="solve.mistake.wayWrong">
-        <source>%1 was turned, but not the way shown. Turn it back and try again.</source>
+        <source>%1 turned the wrong way. Turn it back and try again.</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Said when the side the move was on was turned, but the wrong way or too far. %1 is the side named by the colour of its centre, with its article, as solve.theSide.*.</extracomment>
-        <translation>%1 was turned, but not the way shown. Turn it back and try again.</translation>
+        <translation>%1 turned the wrong way. Turn it back and try again.</translation>
     </message>
     <message id="solve.mistake.sideWrong">
-        <source>%1 (%2) was turned instead. Turn it back, then make the move shown.</source>
+        <source>%1 (%2) turned. That is the wrong side. Turn it back. Then make the correct move.</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Said when a different side from the one the move was on was turned. %1 is that side named by the colour of its centre, as solve.theSide.*; %2 is where it is for the person holding the cube, as solve.mistake.place.*, in brackets.</extracomment>
-        <translation>%1 (%2) was turned instead. Turn it back, then make the move shown.</translation>
+        <translation>%1 (%2) turned. That is the wrong side. Turn it back. Then make the correct move.</translation>
     </message>
     <message id="solve.mistake.unknown">
-        <source>The side facing the camera is not what the solution has there. If the last move went wrong and cannot be put right, rescan.</source>
+        <source>The solution has a different side here. If you cannot correct the last move, scan the cube again.</source>
         <extracomment>A note on the solve screen, shown when the camera sees the cube is not as the solution has it. Said when no single turn explains what the camera sees. 'Rescan' is what the button below it says (solve.mistake.rescan).</extracomment>
-        <translation>The side facing the camera is not what the solution has there. If the last move went wrong and cannot be put right, rescan.</translation>
+        <translation>The solution has a different side here. If you cannot correct the last move, scan the cube again.</translation>
     </message>
     <message id="solve.mistake.rescan">
-        <source>Rescan the cube and carry on from there</source>
+        <source>Scan the cube again and continue</source>
         <extracomment>Button in the note solve.mistake.title.move and its sibling. Reads the cube again and solves it from the state it is in now. The same action as solve.rescan.</extracomment>
-        <translation>Rescan the cube and carry on from there</translation>
+        <translation>Scan the cube again and continue</translation>
     </message>
     <message id="solve.theSide.white">
         <source>The white side</source>
@@ -1866,9 +1866,9 @@ In your hands.</translation>
         <translation>Not solved?</translation>
     </message>
     <message id="complete.notSolved.body">
-        <source>One turn somewhere probably went the wrong way. Scan the cube again and Cubeulator solves it from where it is now.</source>
+        <source>You probably made one turn the wrong way. Scan the cube again. Cubeulator then solves it as it is now.</source>
         <extracomment>Sheet body.</extracomment>
-        <translation>One turn somewhere probably went the wrong way. Scan the cube again and Cubeulator solves it from where it is now.</translation>
+        <translation>You probably made one turn the wrong way. Scan the cube again. Cubeulator then solves it as it is now.</translation>
     </message>
     <message id="solution.title">
         <source>The solution</source>
@@ -1894,9 +1894,9 @@ In your hands.</translation>
         <translation>Method: the way fast solvers do it.</translation>
     </message>
     <message id="solution.method.advanced">
-        <source>Method: the fewest turns there are, found by search rather than learnt.</source>
+        <source>Method: the fewest turns. A search finds them, so there is nothing to learn.</source>
         <extracomment>See solution.method.beginner. Shown for the Advanced method.</extracomment>
-        <translation>Method: the fewest turns there are, found by search rather than learnt.</translation>
+        <translation>Method: the fewest turns. A search finds them, so there is nothing to learn.</translation>
     </message>
     <message id="solution.play">
         <source>Play</source>
@@ -1924,9 +1924,9 @@ In your hands.</translation>
         <translation>Start again</translation>
     </message>
     <message id="solution.atStart">
-        <source>The cube as it was scanned</source>
+        <source>The cube as the scan read it</source>
         <extracomment>Caption under the cube before the first turn.</extracomment>
-        <translation>The cube as it was scanned</translation>
+        <translation>The cube as the scan read it</translation>
     </message>
     <message id="solution.atEnd">
         <source>Solved</source>
@@ -1967,9 +1967,9 @@ In your hands.</translation>
         <translation>No solves yet</translation>
     </message>
     <message id="history.empty.body">
-        <source>Cubes you solve are listed here, on this device only.</source>
+        <source>This list shows the cubes that you solve. It stays on this device.</source>
         <extracomment>Body of the empty list.</extracomment>
-        <translation>Cubes you solve are listed here, on this device only.</translation>
+        <translation>This list shows the cubes that you solve. It stays on this device.</translation>
     </message>
     <message id="history.item.done" numerus="yes">
         <source>%Ln turns · %1</source>
@@ -2005,9 +2005,9 @@ In your hands.</translation>
         <translation>History is off</translation>
     </message>
     <message id="history.off.body">
-        <source>Solves are not being kept. You can turn history on in Settings.</source>
+        <source>The app does not keep your solves. You can turn history on in Settings.</source>
         <extracomment>Body.</extracomment>
-        <translation>Solves are not being kept. You can turn history on in Settings.</translation>
+        <translation>The app does not keep your solves. You can turn history on in Settings.</translation>
     </message>
     <message id="history.off.open">
         <source>Open Settings</source>
@@ -2030,11 +2030,11 @@ In your hands.</translation>
         <translation>Clear all history?</translation>
     </message>
     <message id="history.clear.body" numerus="yes">
-        <source>%Ln solves will be deleted from this device.</source>
+        <source>This deletes %Ln solves from this device.</source>
         <extracomment>Dialog body.</extracomment>
         <translation>
-            <numerusform>%Ln solve will be deleted from this device.</numerusform>
-            <numerusform>%Ln solves will be deleted from this device.</numerusform>
+            <numerusform>This deletes %Ln solve from this device.</numerusform>
+            <numerusform>This deletes %Ln solves from this device.</numerusform>
         </translation>
     </message>
     <message id="history.clear.keep">
@@ -2108,9 +2108,9 @@ In your hands.</translation>
         <translation>Marks on cube colours</translation>
     </message>
     <message id="settings.marks.note">
-        <source>A shape on each colour, so they can be told apart without relying on colour.</source>
+        <source>Puts a shape on each colour, so that you can identify it without colour vision.</source>
         <extracomment>Explanation under the switch.</extracomment>
-        <translation>A shape on each colour, so they can be told apart without relying on colour.</translation>
+        <translation>Puts a shape on each colour, so that you can identify it without colour vision.</translation>
     </message>
     <message id="settings.textSize">
         <source>Text size</source>
@@ -2198,9 +2198,9 @@ In your hands.</translation>
         <translation>Explain each stage</translation>
     </message>
     <message id="settings.explain.note">
-        <source>Says what each stage does and why, as you reach it.</source>
+        <source>Says what each stage does and why, when you start it.</source>
         <extracomment>Explanation under the switch.</extracomment>
-        <translation>Says what each stage does and why, as you reach it.</translation>
+        <translation>Says what each stage does and why, when you start it.</translation>
     </message>
     <message id="settings.notation">
         <source>Show cube notation</source>
@@ -2228,9 +2228,9 @@ In your hands.</translation>
         <translation>Camera</translation>
     </message>
     <message id="settings.camera.finding">
-        <source>Looking for cameras…</source>
+        <source>Wait for the cameras…</source>
         <extracomment>Status.</extracomment>
-        <translation>Looking for cameras…</translation>
+        <translation>Wait for the cameras…</translation>
     </message>
     <message id="settings.camera.choose">
         <source>Cubeulator reads the cube with this camera.</source>
@@ -2238,9 +2238,9 @@ In your hands.</translation>
         <translation>Cubeulator reads the cube with this camera.</translation>
     </message>
     <message id="settings.camera.none">
-        <source>No camera was found. Plug one in, then look again.</source>
+        <source>No camera was found. Connect a camera. Then look again.</source>
         <extracomment>Status.</extracomment>
-        <translation>No camera was found. Plug one in, then look again.</translation>
+        <translation>No camera was found. Connect a camera. Then look again.</translation>
     </message>
     <message id="settings.camera.allowed">
         <source>Camera access is allowed.</source>
@@ -2268,9 +2268,9 @@ In your hands.</translation>
         <translation>Keep a history of solves</translation>
     </message>
     <message id="settings.history.note">
-        <source>Kept on this device only. No pictures are kept.</source>
+        <source>The history stays on this device. It has no pictures.</source>
         <extracomment>Explanation under the switch.</extracomment>
-        <translation>Kept on this device only. No pictures are kept.</translation>
+        <translation>The history stays on this device. It has no pictures.</translation>
     </message>
     <message id="settings.section.about">
         <source>About</source>
@@ -2403,9 +2403,9 @@ In your hands.</translation>
         <translation>Version %1</translation>
     </message>
     <message id="about.what">
-        <source>A camera-driven cube solver.</source>
+        <source>A cube solver that uses a camera.</source>
         <extracomment>One-line description.</extracomment>
-        <translation>A camera-driven cube solver.</translation>
+        <translation>A cube solver that uses a camera.</translation>
     </message>
     <message id="about.author">
         <source>Made by %1.</source>
@@ -2468,9 +2468,9 @@ In your hands.</translation>
         <translation>Licences</translation>
     </message>
     <message id="licences.intro">
-        <source>Cubeulator is built with these components. Each is used under its own licence.</source>
+        <source>Cubeulator includes these components. Each component has its own licence.</source>
         <extracomment>Text above the list.</extracomment>
-        <translation>Cubeulator is built with these components. Each is used under its own licence.</translation>
+        <translation>Cubeulator includes these components. Each component has its own licence.</translation>
     </message>
     <message id="licences.own">
         <source>Cubeulator</source>
@@ -2478,14 +2478,14 @@ In your hands.</translation>
         <translation>Cubeulator</translation>
     </message>
     <message id="licences.unavailable.title">
-        <source>The notices could not be loaded</source>
+        <source>The notices did not load</source>
         <extracomment>Heading.</extracomment>
-        <translation>The notices could not be loaded</translation>
+        <translation>The notices did not load</translation>
     </message>
     <message id="licences.unavailable.body">
-        <source>They are also published with the source code at %1.</source>
+        <source>You can also find them with the source code at %1.</source>
         <extracomment>Body. %1 is a web address.</extracomment>
-        <translation>They are also published with the source code at %1.</translation>
+        <translation>You can also find them with the source code at %1.</translation>
     </message>
     <message id="privacy.title">
         <source>Privacy</source>
@@ -2498,9 +2498,9 @@ In your hands.</translation>
         <translation>The camera</translation>
     </message>
     <message id="privacy.camera.body">
-        <source>The camera picture is used on this device to read your cube's colours. No picture is saved, and nothing is sent anywhere.</source>
+        <source>The app uses the camera picture on this device to read the colours of your cube. It does not save the picture or send it.</source>
         <extracomment>Body. Must stay true of every released build.</extracomment>
-        <translation>The camera picture is used on this device to read your cube's colours. No picture is saved, and nothing is sent anywhere.</translation>
+        <translation>The app uses the camera picture on this device to read the colours of your cube. It does not save the picture or send it.</translation>
     </message>
     <message id="privacy.history.title">
         <source>Solve history</source>
@@ -2508,9 +2508,9 @@ In your hands.</translation>
         <translation>Solve history</translation>
     </message>
     <message id="privacy.history.body">
-        <source>Cubeulator keeps a list of the cubes you have solved: the colours, the turns, the date and how long it took. It stays on this device. You can clear it, or turn it off, in Settings.</source>
+        <source>Cubeulator keeps a list of the cubes that you solved. The list has the colours, the turns, the date and the time that each solve took. It stays on this device. You can clear it or turn it off in Settings.</source>
         <extracomment>Body.</extracomment>
-        <translation>Cubeulator keeps a list of the cubes you have solved: the colours, the turns, the date and how long it took. It stays on this device. You can clear it, or turn it off, in Settings.</translation>
+        <translation>Cubeulator keeps a list of the cubes that you solved. The list has the colours, the turns, the date and the time that each solve took. It stays on this device. You can clear it or turn it off in Settings.</translation>
     </message>
     <message id="privacy.network.title">
         <source>The internet</source>
@@ -2573,130 +2573,130 @@ In your hands.</translation>
         <translation>Keyboard</translation>
     </message>
     <message id="help.scanning.body">
-        <source>Hold the cube so that one side faces the camera flat, filling about half the picture.
+        <source>Hold one side of the cube square to the camera. Fill about half of the picture with it.
 
-Keep it still until that side appears in the row at the bottom. Then turn to another side. The order does not matter, and it does not matter which way up each side is.
+Keep it still until that side appears in the row at the bottom. Then turn to a different side. You can show the sides in any order and either way up.
 
-Use bright, even light. If a sticker shines, tilt the cube a little until the shine goes. A window behind you is better than a window behind the cube.
+Use bright, even light. If a sticker shines, tilt the cube until the shine goes. A window behind you is better than a window behind the cube.
 
-If a side will not read, you can enter the colours by hand.</source>
+If the camera does not read a side, you can enter the colours by hand.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences.</extracomment>
-        <translation>Hold the cube so that one side faces the camera flat, filling about half the picture.
+        <translation>Hold one side of the cube square to the camera. Fill about half of the picture with it.
 
-Keep it still until that side appears in the row at the bottom. Then turn to another side. The order does not matter, and it does not matter which way up each side is.
+Keep it still until that side appears in the row at the bottom. Then turn to a different side. You can show the sides in any order and either way up.
 
-Use bright, even light. If a sticker shines, tilt the cube a little until the shine goes. A window behind you is better than a window behind the cube.
+Use bright, even light. If a sticker shines, tilt the cube until the shine goes. A window behind you is better than a window behind the cube.
 
-If a side will not read, you can enter the colours by hand.</translation>
+If the camera does not read a side, you can enter the colours by hand.</translation>
     </message>
     <message id="help.entering.body">
-        <source>Choose a colour, then tap every sticker of that colour on the side you are looking at. Then choose the next colour.
+        <source>Choose a colour. Then tap every sticker of that colour on the side that you look at. Then choose the next colour.
 
-Do one side at a time. The centre of each side is filled in already: it never changes, and it tells you which side you are on.
+Do one side at a time. The centre of each side already has its colour. It never changes, and it tells you which side you are on.
 
-It does not matter which way up you hold each side. Cubeulator works that out.
+You can hold each side either way up. Cubeulator finds the correct way.
 
-When every sticker is filled in, Cubeulator checks that the colours make a real cube. If they do not, compare each side with your cube again.</source>
+When every sticker has a colour, Cubeulator checks that the colours make a real cube. If they do not, compare each side with your cube again.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>Choose a colour, then tap every sticker of that colour on the side you are looking at. Then choose the next colour.
+        <translation>Choose a colour. Then tap every sticker of that colour on the side that you look at. Then choose the next colour.
 
-Do one side at a time. The centre of each side is filled in already: it never changes, and it tells you which side you are on.
+Do one side at a time. The centre of each side already has its colour. It never changes, and it tells you which side you are on.
 
-It does not matter which way up you hold each side. Cubeulator works that out.
+You can hold each side either way up. Cubeulator finds the correct way.
 
-When every sticker is filled in, Cubeulator checks that the colours make a real cube. If they do not, compare each side with your cube again.</translation>
+When every sticker has a colour, Cubeulator checks that the colours make a real cube. If they do not, compare each side with your cube again.</translation>
     </message>
     <message id="help.holding.body">
-        <source>For the whole solve, hold the cube the same way round: the side with the yellow centre on top, the side with the green centre facing you.
+        <source>Hold the cube the same way round for the full solve. The yellow centre must be on top. The green centre must face you.
 
-Look at the centres only. The other stickers move; the centres never do.
+Look at the centres only. The other stickers move. The centres never move.
 
-After a turn, do not turn the whole cube round to look at it. If you do, put it back: yellow centre on top, green centre facing you.
+After a turn, do not turn the whole cube round to look at it. If you do, put it back with the yellow centre on top and the green centre towards you.
 
-Prop this device up where you can see it with both hands on the cube.</source>
+Stand this device where you can see it with both hands on the cube.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences.</extracomment>
-        <translation>For the whole solve, hold the cube the same way round: the side with the yellow centre on top, the side with the green centre facing you.
+        <translation>Hold the cube the same way round for the full solve. The yellow centre must be on top. The green centre must face you.
 
-Look at the centres only. The other stickers move; the centres never do.
+Look at the centres only. The other stickers move. The centres never move.
 
-After a turn, do not turn the whole cube round to look at it. If you do, put it back: yellow centre on top, green centre facing you.
+After a turn, do not turn the whole cube round to look at it. If you do, put it back with the yellow centre on top and the green centre towards you.
 
-Prop this device up where you can see it with both hands on the cube.</translation>
+Stand this device where you can see it with both hands on the cube.</translation>
     </message>
     <message id="help.turns.body">
-        <source>A side is one of the six sides of the cube. Each is named by where it is as you hold it: top, bottom, left, right, front and back.
+        <source>A side is one of the six sides of the cube. Its name is its position as you hold the cube: top, bottom, left, right, front or back.
 
-A turn moves one side a quarter of the way round, or half way.
+A quarter turn moves a side a quarter of the way round. A half turn moves it half of the way round.
 
-The top and bottom turn to the left or to the right. The left and right sides turn upwards or downwards: that is the way the part facing you moves. The front and back turn clockwise or anticlockwise, always as you see it from the front.
+The top and bottom turn to the left or to the right. The left and right sides turn upwards or downwards. This is the direction of the part that faces you. The front and back turn clockwise or anticlockwise, as you see them from the front.
 
-The picture shows every turn. If the words and the picture ever seem to disagree, follow the picture.</source>
+The picture shows every turn. If the words and the picture do not agree, follow the picture.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Use exactly the words chosen for side.*, dir.* and amount.*.</extracomment>
-        <translation>A side is one of the six sides of the cube. Each is named by where it is as you hold it: top, bottom, left, right, front and back.
+        <translation>A side is one of the six sides of the cube. Its name is its position as you hold the cube: top, bottom, left, right, front or back.
 
-A turn moves one side a quarter of the way round, or half way.
+A quarter turn moves a side a quarter of the way round. A half turn moves it half of the way round.
 
-The top and bottom turn to the left or to the right. The left and right sides turn upwards or downwards: that is the way the part facing you moves. The front and back turn clockwise or anticlockwise, always as you see it from the front.
+The top and bottom turn to the left or to the right. The left and right sides turn upwards or downwards. This is the direction of the part that faces you. The front and back turn clockwise or anticlockwise, as you see them from the front.
 
-The picture shows every turn. If the words and the picture ever seem to disagree, follow the picture.</translation>
+The picture shows every turn. If the words and the picture do not agree, follow the picture.</translation>
     </message>
     <message id="help.lost.body">
-        <source>If your cube stops matching the picture, one turn has probably gone the wrong way.
+        <source>If your cube does not match the picture, you probably made one turn the wrong way.
 
-First check how you are holding it: yellow centre on top, green centre facing you.
+First look at how you hold the cube. The yellow centre must be on top. The green centre must face you.
 
 Then go back one turn and compare again.
 
-If it still does not match, scan the cube again. Cubeulator solves it from where it is now, so nothing is lost but a little time.</source>
+If the cube still does not match, scan it again. Cubeulator solves it as it is now.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences.</extracomment>
-        <translation>If your cube stops matching the picture, one turn has probably gone the wrong way.
+        <translation>If your cube does not match the picture, you probably made one turn the wrong way.
 
-First check how you are holding it: yellow centre on top, green centre facing you.
+First look at how you hold the cube. The yellow centre must be on top. The green centre must face you.
 
 Then go back one turn and compare again.
 
-If it still does not match, scan the cube again. Cubeulator solves it from where it is now, so nothing is lost but a little time.</translation>
+If the cube still does not match, scan it again. Cubeulator solves it as it is now.</translation>
     </message>
     <message id="help.cubes.body">
-        <source>Cubeulator works with an ordinary 3x3 cube: nine coloured stickers on each side, with dark plastic between them, in white, yellow, red, orange, green and blue.
+        <source>Cubeulator reads a 3x3 cube with nine coloured stickers on each side and dark plastic between them. The colours are white, yellow, red, orange, green and blue.
 
-It does not yet read cubes without stickers, cubes made of white or light plastic, cubes with pictures, or cubes in other colours. You can still enter one of those by hand if its six colours can be matched to the six here.
+It does not yet read cubes without stickers, cubes with white or light plastic, cubes with pictures, or cubes in other colours. If you can match the six colours of such a cube to the six colours here, you can enter it by hand.
 
-It does not work with other sizes of cube.</source>
+For a 2x2, 4x4 or 5x5, choose Another size of cube on the start screen.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences.</extracomment>
-        <translation>Cubeulator works with an ordinary 3x3 cube: nine coloured stickers on each side, with dark plastic between them, in white, yellow, red, orange, green and blue.
+        <translation>Cubeulator reads a 3x3 cube with nine coloured stickers on each side and dark plastic between them. The colours are white, yellow, red, orange, green and blue.
 
-It does not yet read cubes without stickers, cubes made of white or light plastic, cubes with pictures, or cubes in other colours. You can still enter one of those by hand if its six colours can be matched to the six here.
+It does not yet read cubes without stickers, cubes with white or light plastic, cubes with pictures, or cubes in other colours. If you can match the six colours of such a cube to the six colours here, you can enter it by hand.
 
-It does not work with other sizes of cube.</translation>
+For a 2x2, 4x4 or 5x5, choose Another size of cube on the start screen.</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cubers write turns as letters. Cubeulator can show them beside its own words: turn on Show cube notation in Settings.
+        <source>People who solve cubes write turns as letters. Cubeulator can show the letters with its own words. To see them, turn on Show cube notation in Settings.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
-A letter alone is a quarter turn clockwise, as you would see it looking straight at that side. An apostrophe after it means anticlockwise. A 2 means a half turn.
+A letter alone is a quarter turn clockwise when you look straight at that side. An apostrophe after the letter means anticlockwise. A 2 means a half turn.
 
-That is why the bottom and the back can seem to go the wrong way: in notation, clockwise is judged from underneath and from behind. Cubeulator's own words are always from where you are.</source>
+Thus the bottom and the back can seem to turn the wrong way. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator are always from where you are.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>Cubers write turns as letters. Cubeulator can show them beside its own words: turn on Show cube notation in Settings.
+        <translation>People who solve cubes write turns as letters. Cubeulator can show the letters with its own words. To see them, turn on Show cube notation in Settings.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
-A letter alone is a quarter turn clockwise, as you would see it looking straight at that side. An apostrophe after it means anticlockwise. A 2 means a half turn.
+A letter alone is a quarter turn clockwise when you look straight at that side. An apostrophe after the letter means anticlockwise. A 2 means a half turn.
 
-That is why the bottom and the back can seem to go the wrong way: in notation, clockwise is judged from underneath and from behind. Cubeulator's own words are always from where you are.</translation>
+Thus the bottom and the back can seem to turn the wrong way. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator are always from where you are.</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down moves to the next turn. Page Up goes back one. P pauses. Esc leaves and keeps your place.
+        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc leaves the solve and keeps your place.
 
-Everywhere, Tab moves to the next control, Space or Enter presses it, and Esc goes back.
+On every screen, Tab goes to the next control. Space or Enter presses it. Esc goes back.
 
 F1 opens Help.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>On the solve screen, Space, Enter or Page Down moves to the next turn. Page Up goes back one. P pauses. Esc leaves and keeps your place.
+        <translation>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc leaves the solve and keeps your place.
 
-Everywhere, Tab moves to the next control, Space or Enter presses it, and Esc goes back.
+On every screen, Tab goes to the next control. Space or Enter presses it. Esc goes back.
 
 F1 opens Help.</translation>
     </message>
@@ -2781,19 +2781,19 @@ F1 opens Help.</translation>
         <translation>Learn to solve it</translation>
     </message>
     <message id="learn.home.line">
-        <source>Step by step, until you can do it yourself.</source>
+        <source>Do one step at a time, until you can solve it yourself.</source>
         <extracomment>Under learn.home on the same large button: what Learn does. Short.</extracomment>
-        <translation>Step by step, until you can do it yourself.</translation>
+        <translation>Do one step at a time, until you can solve it yourself.</translation>
     </message>
     <message id="learn.cards.title">
-        <source>Who's learning?</source>
+        <source>Who wants to learn?</source>
         <extracomment>Title of the screen with a picture card for each person who is learning on this device.</extracomment>
-        <translation>Who's learning?</translation>
+        <translation>Who wants to learn?</translation>
     </message>
     <message id="learn.cards.card">
-        <source>%1, up to %2</source>
+        <source>%1, now at %2</source>
         <extracomment>What a screen reader says for a person's card. %1 is their name, or their picture's name; %2 is the title of the lesson they are up to (learn.lesson.*.title).</extracomment>
-        <translation>%1, up to %2</translation>
+        <translation>%1, now at %2</translation>
     </message>
     <message id="learn.cards.card.finished">
         <source>%1, all lessons done</source>
@@ -2831,9 +2831,9 @@ F1 opens Help.</translation>
         <translation>Remove the card for %1?</translation>
     </message>
     <message id="learn.cards.remove.body">
-        <source>The lessons ticked on it will be forgotten.</source>
+        <source>Cubeulator will forget the lessons that this person finished.</source>
         <extracomment>Dialog body, under learn.cards.remove.title.</extracomment>
-        <translation>The lessons ticked on it will be forgotten.</translation>
+        <translation>Cubeulator will forget the lessons that this person finished.</translation>
     </message>
     <message id="learn.cards.remove.keep">
         <source>Keep it</source>
@@ -2846,24 +2846,24 @@ F1 opens Help.</translation>
         <translation>Welcome back</translation>
     </message>
     <message id="learn.cards.welcome.upTo">
-        <source>You're up to: %1</source>
+        <source>Your next lesson: %1</source>
         <extracomment>Said to someone coming back to the web app. %1 is the title of the lesson they are up to (learn.lesson.*.title).</extracomment>
-        <translation>You're up to: %1</translation>
+        <translation>Your next lesson: %1</translation>
     </message>
     <message id="learn.cards.startFresh">
-        <source>Start fresh</source>
+        <source>Start from the beginning</source>
         <extracomment>Button for someone coming back to the web app who is not the person who was learning, or wants to begin again: forgets the progress saved in this browser.</extracomment>
-        <translation>Start fresh</translation>
+        <translation>Start from the beginning</translation>
     </message>
     <message id="learn.cards.startFresh.title">
-        <source>Start fresh?</source>
+        <source>Start from the beginning?</source>
         <extracomment>Dialog title.</extracomment>
-        <translation>Start fresh?</translation>
+        <translation>Start from the beginning?</translation>
     </message>
     <message id="learn.cards.startFresh.body">
-        <source>The lessons ticked in this browser will be forgotten.</source>
+        <source>Cubeulator will forget the lessons that you finished in this browser.</source>
         <extracomment>Dialog body, under learn.cards.startFresh.title.</extracomment>
-        <translation>The lessons ticked in this browser will be forgotten.</translation>
+        <translation>Cubeulator will forget the lessons that you finished in this browser.</translation>
     </message>
     <message id="learn.cards.startFresh.keep">
         <source>Keep them</source>
@@ -2881,9 +2881,9 @@ F1 opens Help.</translation>
         <translation>Start again?</translation>
     </message>
     <message id="learn.cards.startAgain.body">
-        <source>Every tick will be cleared, and you will be back at the first lesson.</source>
+        <source>This clears every tick. You will go back to the first lesson.</source>
         <extracomment>Dialog body, under learn.cards.startAgain.title.</extracomment>
-        <translation>Every tick will be cleared, and you will be back at the first lesson.</translation>
+        <translation>This clears every tick. You will go back to the first lesson.</translation>
     </message>
     <message id="learn.cards.startAgain.keep">
         <source>Keep my ticks</source>
@@ -2896,9 +2896,9 @@ F1 opens Help.</translation>
         <translation>Add a person</translation>
     </message>
     <message id="learn.cards.pickPicture">
-        <source>Pick a picture</source>
+        <source>Choose a picture</source>
         <extracomment>Button, and the title of the screen where a person chooses the picture for their card. Keep it short: it sits in a narrow top bar.</extracomment>
-        <translation>Pick a picture</translation>
+        <translation>Choose a picture</translation>
     </message>
     <message id="learn.cards.changePicture">
         <source>Change my picture</source>
@@ -2911,9 +2911,9 @@ F1 opens Help.</translation>
         <translation>Menu for %1</translation>
     </message>
     <message id="learn.cards.name">
-        <source>Name, if you like</source>
+        <source>Name (you can leave this empty)</source>
         <extracomment>Label of the box where a person may type a name for their card. They do not have to.</extracomment>
-        <translation>Name, if you like</translation>
+        <translation>Name (you can leave this empty)</translation>
     </message>
     <message id="learn.cards.picture.fox">
         <source>Fox</source>
@@ -3011,9 +3011,9 @@ F1 opens Help.</translation>
         <translation>Solved</translation>
     </message>
     <message id="learn.path.upNext">
-        <source>Up next</source>
+        <source>Next</source>
         <extracomment>Small heading above the lesson the learner is up to.</extracomment>
-        <translation>Up next</translation>
+        <translation>Next</translation>
     </message>
     <message id="learn.path.start">
         <source>Start</source>
@@ -3036,9 +3036,9 @@ F1 opens Help.</translation>
         <translation>Always hold your cube with yellow on top and white on the bottom.</translation>
     </message>
     <message id="learn.course.cube2.intro">
-        <source>A 2x2 has only corners. You need just three moves: the Lift, the Chase and the Twist. It’s a good one to start with.</source>
+        <source>A 2x2 has only corners. You need only three moves: the Lift, the Chase and the Twist. It is a good cube to start with.</source>
         <extracomment>Introduces the 2x2 course. Use the pattern names as learn.pattern.*.name have them.</extracomment>
-        <translation>A 2x2 has only corners. You need just three moves: the Lift, the Chase and the Twist. It’s a good one to start with.</translation>
+        <translation>A 2x2 has only corners. You need only three moves: the Lift, the Chase and the Twist. It is a good cube to start with.</translation>
     </message>
     <message id="learn.course.cube3.done">
         <source>You can solve the 3x3!</source>
@@ -3051,9 +3051,9 @@ F1 opens Help.</translation>
         <translation>You can solve the 2x2!</translation>
     </message>
     <message id="learn.course.allDone">
-        <source>You have done every lesson of this course. Brilliant.</source>
+        <source>You finished every lesson of this course. Good work!</source>
         <extracomment>Under learn.course.cube3.done or learn.course.cube2.done.</extracomment>
-        <translation>You have done every lesson of this course. Brilliant.</translation>
+        <translation>You finished every lesson of this course. Good work!</translation>
     </message>
     <message id="learn.course.tryCube2">
         <source>Try the 2x2</source>
@@ -3111,9 +3111,9 @@ F1 opens Help.</translation>
         <translation>Turn the front the way a clock goes</translation>
     </message>
     <message id="learn.say.frontAnticlockwise">
-        <source>Turn the front against the clock</source>
+        <source>Turn the front the opposite way to a clock</source>
         <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing the person, anticlockwise.</extracomment>
-        <translation>Turn the front against the clock</translation>
+        <translation>Turn the front the opposite way to a clock</translation>
     </message>
     <message id="learn.say.backClockwise">
         <source>Turn the back the way a clock goes</source>
@@ -3121,9 +3121,9 @@ F1 opens Help.</translation>
         <translation>Turn the back the way a clock goes</translation>
     </message>
     <message id="learn.say.backAnticlockwise">
-        <source>Turn the back against the clock</source>
+        <source>Turn the back the opposite way to a clock</source>
         <extracomment>A turn, as a whole instruction. This is the one way a turn is said in teaching mode: on the turn buttons, in the lessons and in Help. The side facing away, anticlockwise as seen from the front.</extracomment>
-        <translation>Turn the back against the clock</translation>
+        <translation>Turn the back the opposite way to a clock</translation>
     </message>
     <message id="learn.say.topTwice">
         <source>Turn the top layer two times</source>
@@ -3171,9 +3171,9 @@ F1 opens Help.</translation>
         <translation>The Slide to the right</translation>
     </message>
     <message id="learn.pattern.slideRight.trick">
-        <source>First turn the top layer away from where the piece wants to go.</source>
+        <source>First turn the top layer away from where the piece must go.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
-        <translation>First turn the top layer away from where the piece wants to go.</translation>
+        <translation>First turn the top layer away from where the piece must go.</translation>
     </message>
     <message id="learn.pattern.slideLeft.name">
         <source>The Slide to the left</source>
@@ -3181,9 +3181,9 @@ F1 opens Help.</translation>
         <translation>The Slide to the left</translation>
     </message>
     <message id="learn.pattern.slideLeft.trick">
-        <source>The Slide to the right, the other way round.</source>
+        <source>Do the Slide to the right, but the other way round.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
-        <translation>The Slide to the right, the other way round.</translation>
+        <translation>Do the Slide to the right, but the other way round.</translation>
     </message>
     <message id="learn.pattern.door.name">
         <source>The Door</source>
@@ -3206,9 +3206,9 @@ F1 opens Help.</translation>
         <translation>The Fish</translation>
     </message>
     <message id="learn.pattern.fish.trick">
-        <source>The right side goes up and down. The top layer only ever goes left.</source>
+        <source>The right side goes up and down. The top layer goes only to the left.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
-        <translation>The right side goes up and down. The top layer only ever goes left.</translation>
+        <translation>The right side goes up and down. The top layer goes only to the left.</translation>
     </message>
     <message id="learn.pattern.chase.name">
         <source>The Chase</source>
@@ -3216,9 +3216,9 @@ F1 opens Help.</translation>
         <translation>The Chase</translation>
     </message>
     <message id="learn.pattern.chase.trick">
-        <source>The top layer goes left, right, left, right. Your hands take turns.</source>
+        <source>The top layer goes left, right, left, right. Your hands work one after the other.</source>
         <extracomment>A memory trick for the pattern.</extracomment>
-        <translation>The top layer goes left, right, left, right. Your hands take turns.</translation>
+        <translation>The top layer goes left, right, left, right. Your hands work one after the other.</translation>
     </message>
     <message id="learn.pattern.twist.name">
         <source>The Twist</source>
@@ -3241,9 +3241,9 @@ F1 opens Help.</translation>
         <translation>The move to learn</translation>
     </message>
     <message id="learn.lesson.slip">
-        <source>Watch out</source>
+        <source>Be careful</source>
         <extracomment>Small heading above a mistake people often make.</extracomment>
-        <translation>Watch out</translation>
+        <translation>Be careful</translation>
     </message>
     <message id="learn.lesson.haveAGo">
         <source>What to do</source>
@@ -3256,9 +3256,9 @@ F1 opens Help.</translation>
         <translation>A picture of what you will make</translation>
     </message>
     <message id="learn.lesson.goalUnderneath">
-        <source>What you will make, seen from underneath</source>
+        <source>What you will make, seen from below</source>
         <extracomment>As learn.lesson.goal, where the cube on screen is shown from below.</extracomment>
-        <translation>What you will make, seen from underneath</translation>
+        <translation>What you will make, seen from below</translation>
     </message>
     <message id="learn.lesson.cubeName">
         <source>The cube when this lesson is done</source>
@@ -3271,9 +3271,9 @@ F1 opens Help.</translation>
         <translation>Use the cube on the screen</translation>
     </message>
     <message id="learn.lesson.useScreenLine">
-        <source>You don’t need your own cube yet.</source>
+        <source>You do not need your own cube yet.</source>
         <extracomment>Under learn.lesson.useScreen. Read aloud.</extracomment>
-        <translation>You don’t need your own cube yet.</translation>
+        <translation>You do not need your own cube yet.</translation>
     </message>
     <message id="learn.lesson.useOwn">
         <source>Use the cube in your hand</source>
@@ -3291,14 +3291,14 @@ F1 opens Help.</translation>
         <translation>Turn the real cube, not the picture.</translation>
     </message>
     <message id="learn.lesson.iveDoneIt">
-        <source>I've done it</source>
+        <source>I did it</source>
         <extracomment>Button on a lesson: the learner says they have done it, without the camera checking.</extracomment>
-        <translation>I've done it</translation>
+        <translation>I did it</translation>
     </message>
     <message id="learn.lesson.ticked">
-        <source>You've done this one.</source>
+        <source>You did this one.</source>
         <extracomment>At the top of a lesson the learner has already done.</extracomment>
-        <translation>You've done this one.</translation>
+        <translation>You did this one.</translation>
     </message>
     <message id="learn.lesson.next">
         <source>Next lesson</source>
@@ -3306,9 +3306,9 @@ F1 opens Help.</translation>
         <translation>Next lesson</translation>
     </message>
     <message id="learn.lesson.wellDone">
-        <source>Well done!</source>
+        <source>Good work!</source>
         <extracomment>Heading shown when the learner finishes a lesson.</extracomment>
-        <translation>Well done!</translation>
+        <translation>Good work!</translation>
     </message>
     <message id="learn.lesson.nextOwnCube">
         <source>Next, you need your own cube. Go and get it!</source>
@@ -3346,9 +3346,9 @@ F1 opens Help.</translation>
         <translation>Centre</translation>
     </message>
     <message id="learn.lesson.meet3.centreLine">
-        <source>One colour. It’s in the middle of a side, and never moves. It tells you that side’s colour.</source>
+        <source>One colour. It is in the middle of a side, and it never moves. It tells you the colour of that side.</source>
         <extracomment>Under learn.lesson.meet3.centre, beside a picture of one. Read aloud.</extracomment>
-        <translation>One colour. It’s in the middle of a side, and never moves. It tells you that side’s colour.</translation>
+        <translation>One colour. It is in the middle of a side, and it never moves. It tells you the colour of that side.</translation>
     </message>
     <message id="learn.lesson.meet3.edge">
         <source>Edge piece</source>
@@ -3396,19 +3396,19 @@ F1 opens Help.</translation>
         <translation>Follow the arrow. Press the coloured button, or drag the cube.</translation>
     </message>
     <message id="learn.lesson.try.yes">
-        <source>Yes, that’s it!</source>
+        <source>Yes, that is correct!</source>
         <extracomment>Said when the learner has made the turn that was asked for, above the next one. Read aloud.</extracomment>
-        <translation>Yes, that’s it!</translation>
+        <translation>Yes, that is correct!</translation>
     </message>
     <message id="learn.lesson.try.wrongWay">
-        <source>Oops, wrong way!</source>
+        <source>That is the wrong way.</source>
         <extracomment>The learner turned the side that was asked for, but the other way. Read aloud.</extracomment>
-        <translation>Oops, wrong way!</translation>
+        <translation>That is the wrong way.</translation>
     </message>
     <message id="learn.lesson.try.wrongSide">
-        <source>Oops! You turned the %1.</source>
+        <source>That is the wrong side. You turned the %1.</source>
         <extracomment>The learner turned a different side from the one asked for. %1 is where that side is (solve.mistake.place.*): top, left side and so on. Read aloud.</extracomment>
-        <translation>Oops! You turned the %1.</translation>
+        <translation>That is the wrong side. You turned the %1.</translation>
     </message>
     <message id="learn.lesson.try.wrongHow">
         <source>Press Undo to put it back.</source>
@@ -3421,9 +3421,9 @@ F1 opens Help.</translation>
         <translation>Undo</translation>
     </message>
     <message id="learn.lesson.try.back">
-        <source>Good, it’s back. Now try again.</source>
+        <source>Good, it is back. Now try again.</source>
         <extracomment>Said once a turn that was not asked for has been taken back. Read aloud.</extracomment>
-        <translation>Good, it’s back. Now try again.</translation>
+        <translation>Good, it is back. Now try again.</translation>
     </message>
     <message id="learn.lesson.try.done">
         <source>You made both turns!</source>
@@ -3441,9 +3441,9 @@ F1 opens Help.</translation>
         <translation>Put four white edge pieces round the yellow centre, like a daisy.</translation>
     </message>
     <message id="learn.lesson.daisy.goal">
-        <source>Each white edge piece on top is called a petal.</source>
+        <source>We call each white edge piece on top a petal.</source>
         <extracomment>Under a drawing of the daisy: a yellow middle with four white pieces round it. Read aloud.</extracomment>
-        <translation>Each white edge piece on top is called a petal.</translation>
+        <translation>We call each white edge piece on top a petal.</translation>
     </message>
     <message id="learn.lesson.daisy.why">
         <source>It gets the white edge pieces together, ready for the white cross.</source>
@@ -3456,14 +3456,14 @@ F1 opens Help.</translation>
         <translation>Hold your cube with yellow on top.</translation>
     </message>
     <message id="learn.lesson.daisy.step2">
-        <source>Find a white edge piece that isn’t on top yet.</source>
+        <source>Find a white edge piece that is not on top yet.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Find a white edge piece that isn’t on top yet.</translation>
+        <translation>Find a white edge piece that is not on top yet.</translation>
     </message>
     <message id="learn.lesson.daisy.step3">
-        <source>Turn the whole cube until its white faces you, or is underneath. Keep yellow on top.</source>
+        <source>Turn the whole cube until its white faces you or points down. Keep yellow on top.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Turn the whole cube until its white faces you, or is underneath. Keep yellow on top.</translation>
+        <translation>Turn the whole cube until its white faces you or points down. Keep yellow on top.</translation>
     </message>
     <message id="learn.lesson.daisy.step4">
         <source>Find your picture below. Do what it says.</source>
@@ -3486,9 +3486,9 @@ F1 opens Help.</translation>
         <translation>The white faces you, on the right</translation>
     </message>
     <message id="learn.lesson.daisy.caseRightDo">
-        <source>Turn the right side up. That’s a petal!</source>
+        <source>Turn the right side up. That is a petal!</source>
         <extracomment>What to do for learn.lesson.daisy.caseRight. Read aloud.</extracomment>
-        <translation>Turn the right side up. That’s a petal!</translation>
+        <translation>Turn the right side up. That is a petal!</translation>
     </message>
     <message id="learn.lesson.daisy.caseLeft">
         <source>The white faces you, on the left</source>
@@ -3496,9 +3496,9 @@ F1 opens Help.</translation>
         <translation>The white faces you, on the left</translation>
     </message>
     <message id="learn.lesson.daisy.caseLeftDo">
-        <source>Turn the left side up. That’s a petal!</source>
+        <source>Turn the left side up. That is a petal!</source>
         <extracomment>What to do for learn.lesson.daisy.caseLeft. Read aloud.</extracomment>
-        <translation>Turn the left side up. That’s a petal!</translation>
+        <translation>Turn the left side up. That is a petal!</translation>
     </message>
     <message id="learn.lesson.daisy.caseTop">
         <source>The white faces you, at the top</source>
@@ -3521,14 +3521,14 @@ F1 opens Help.</translation>
         <translation>Turn the front the way a clock goes. Now the white is on the left. Turn the left side up.</translation>
     </message>
     <message id="learn.lesson.daisy.caseUnder">
-        <source>The white is underneath</source>
+        <source>The white is on the bottom</source>
         <extracomment>One of the five places: facing down, at the front. Read aloud.</extracomment>
-        <translation>The white is underneath</translation>
+        <translation>The white is on the bottom</translation>
     </message>
     <message id="learn.lesson.daisy.caseUnderDo">
-        <source>Turn the front two times. That’s a petal!</source>
+        <source>Turn the front two times. That is a petal!</source>
         <extracomment>What to do for learn.lesson.daisy.caseUnder. Read aloud.</extracomment>
-        <translation>Turn the front two times. That’s a petal!</translation>
+        <translation>Turn the front two times. That is a petal!</translation>
     </message>
     <message id="learn.lesson.daisy.again">
         <source>Do it again with the next white edge piece, until you have four petals.</source>
@@ -3536,9 +3536,9 @@ F1 opens Help.</translation>
         <translation>Do it again with the next white edge piece, until you have four petals.</translation>
     </message>
     <message id="learn.lesson.daisy.hintPiece">
-        <source>This edge piece has white on it. It isn't a petal yet.</source>
+        <source>This edge piece has white on it. It is not a petal yet.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>This edge piece has white on it. It isn't a petal yet.</translation>
+        <translation>This edge piece has white on it. It is not a petal yet.</translation>
     </message>
     <message id="learn.lesson.daisy.hintIdea">
         <source>Turn its side until the white comes to the top. If a petal is in the way, turn the top layer first.</source>
@@ -3566,9 +3566,9 @@ F1 opens Help.</translation>
         <translation>Now: petals on top</translation>
     </message>
     <message id="learn.lesson.whiteCross.after">
-        <source>Goal: cross underneath, colours matching</source>
+        <source>Goal: cross on the bottom, colours that match</source>
         <extracomment>Under a picture of the cube seen from below with a white cross, each side colour matching the middle beside it: what the cube will be like after this lesson. Short. Read aloud.</extracomment>
-        <translation>Goal: cross underneath, colours matching</translation>
+        <translation>Goal: cross on the bottom, colours that match</translation>
     </message>
     <message id="learn.lesson.whiteCross.yellowStays">
         <source>Yellow stays on top. The white pieces move down to the bottom.</source>
@@ -3576,14 +3576,14 @@ F1 opens Help.</translation>
         <translation>Yellow stays on top. The white pieces move down to the bottom.</translation>
     </message>
     <message id="learn.lesson.whiteCross.noMatch">
-        <source>Not this one. The cross is there, but the side colours don’t match.</source>
+        <source>Not this one. The cross is there, but the side colours do not match.</source>
         <extracomment>Beside a picture of a white cross whose side colours do not match. Read aloud.</extracomment>
-        <translation>Not this one. The cross is there, but the side colours don’t match.</translation>
+        <translation>Not this one. The cross is there, but the side colours do not match.</translation>
     </message>
     <message id="learn.lesson.whiteCross.why">
-        <source>The cross is the floor of your cube. Everything else is built on it.</source>
+        <source>The cross is the floor of your cube. You build all the other parts on it.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
-        <translation>The cross is the floor of your cube. Everything else is built on it.</translation>
+        <translation>The cross is the floor of your cube. You build all the other parts on it.</translation>
     </message>
     <message id="learn.lesson.whiteCross.step1">
         <source>Hold your cube with yellow on top.</source>
@@ -3591,9 +3591,9 @@ F1 opens Help.</translation>
         <translation>Hold your cube with yellow on top.</translation>
     </message>
     <message id="learn.lesson.whiteCross.step2">
-        <source>Pick a petal. Look at the colour on its side.</source>
+        <source>Choose a petal. Look at the colour on its side.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Pick a petal. Look at the colour on its side.</translation>
+        <translation>Choose a petal. Look at the colour on its side.</translation>
     </message>
     <message id="learn.lesson.whiteCross.step3">
         <source>Turn the top layer until that colour is right above the centre of the same colour.</source>
@@ -3611,14 +3611,14 @@ F1 opens Help.</translation>
         <translation>Do the same with the other three petals.</translation>
     </message>
     <message id="learn.lesson.whiteCross.step6">
-        <source>Turn your cube over to check. Do you see a white cross, with matching sides?</source>
+        <source>Turn your cube over to check. Do you see a white cross? Do the side colours match?</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Turn your cube over to check. Do you see a white cross, with matching sides?</translation>
+        <translation>Turn your cube over to check. Do you see a white cross? Do the side colours match?</translation>
     </message>
     <message id="learn.lesson.whiteCross.hintPiece">
-        <source>This is a petal. Look at its other colour, the one that isn't white.</source>
+        <source>This is a petal. Look at its other colour, the one that is not white.</source>
         <extracomment>Help, first press: which piece to work on. The app lights that piece up.</extracomment>
-        <translation>This is a petal. Look at its other colour, the one that isn't white.</translation>
+        <translation>This is a petal. Look at its other colour, the one that is not white.</translation>
     </message>
     <message id="learn.lesson.whiteCross.hintIdea">
         <source>Turn the top layer until that colour is above the same colour. Then turn that side two times.</source>
@@ -3626,9 +3626,9 @@ F1 opens Help.</translation>
         <translation>Turn the top layer until that colour is above the same colour. Then turn that side two times.</translation>
     </message>
     <message id="learn.lesson.whiteCross.slip">
-        <source>Turned it before the colours matched? Turn that side two times again. The petal comes back up.</source>
+        <source>Did you turn it before the colours matched? Turn that side two times again. The petal comes back up.</source>
         <extracomment>A common mistake, under the heading learn.lesson.slip.</extracomment>
-        <translation>Turned it before the colours matched? Turn that side two times again. The petal comes back up.</translation>
+        <translation>Did you turn it before the colours matched? Turn that side two times again. The petal comes back up.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.title">
         <source>White corners</source>
@@ -3636,9 +3636,9 @@ F1 opens Help.</translation>
         <translation>White corners</translation>
     </message>
     <message id="learn.lesson.whiteCorners.make">
-        <source>Fill in the four white corners, so the whole bottom is white.</source>
+        <source>Put in the four white corners, so that the whole bottom is white.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
-        <translation>Fill in the four white corners, so the whole bottom is white.</translation>
+        <translation>Put in the four white corners, so that the whole bottom is white.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.why">
         <source>This finishes the bottom of your cube.</source>
@@ -3646,9 +3646,9 @@ F1 opens Help.</translation>
         <translation>This finishes the bottom of your cube.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.step1">
-        <source>Hold your cube with yellow on top and your white cross underneath.</source>
+        <source>Hold your cube with yellow on top and your white cross on the bottom.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Hold your cube with yellow on top and your white cross underneath.</translation>
+        <translation>Hold your cube with yellow on top and your white cross on the bottom.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.step2">
         <source>Look at the top. Find a corner with white on it.</source>
@@ -3671,9 +3671,9 @@ F1 opens Help.</translation>
         <translation>Turn the whole cube until that corner is at the front, on your right.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.step6">
-        <source>Do the Lift until the corner drops in, white side down. It takes one, three or five goes.</source>
+        <source>Do the Lift until the corner goes into its space, white side down. Do it one, three or five times.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Do the Lift until the corner drops in, white side down. It takes one, three or five goes.</translation>
+        <translation>Do the Lift until the corner goes into its space, white side down. Do it one, three or five times.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.step7">
         <source>Do the same for all four corners.</source>
@@ -3681,14 +3681,14 @@ F1 opens Help.</translation>
         <translation>Do the same for all four corners.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.stuckTitle">
-        <source>A white corner stuck at the bottom?</source>
+        <source>Is a white corner stuck at the bottom?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
-        <translation>A white corner stuck at the bottom?</translation>
+        <translation>Is a white corner stuck at the bottom?</translation>
     </message>
     <message id="learn.lesson.whiteCorners.stuck">
-        <source>Is it in the wrong place, or twisted? Hold it at the front, on your right. Do the Lift once. It pops up to the top.</source>
+        <source>Is it in the wrong place, or twisted? Hold it at the front, on your right. Do the Lift once. It comes up to the top.</source>
         <extracomment>What to do, under the question before it.</extracomment>
-        <translation>Is it in the wrong place, or twisted? Hold it at the front, on your right. Do the Lift once. It pops up to the top.</translation>
+        <translation>Is it in the wrong place, or twisted? Hold it at the front, on your right. Do the Lift once. It comes up to the top.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.hintPiece">
         <source>Do this corner next. It goes between these two colours.</source>
@@ -3696,9 +3696,9 @@ F1 opens Help.</translation>
         <translation>Do this corner next. It goes between these two colours.</translation>
     </message>
     <message id="learn.lesson.whiteCorners.hintIdea">
-        <source>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</source>
+        <source>Turn the top layer until the corner is above its space. Then do the Lift until it goes in.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</translation>
+        <translation>Turn the top layer until the corner is above its space. Then do the Lift until it goes in.</translation>
     </message>
     <message id="learn.lesson.middleLayer.title">
         <source>The middle layer</source>
@@ -3706,14 +3706,14 @@ F1 opens Help.</translation>
         <translation>The middle layer</translation>
     </message>
     <message id="learn.lesson.middleLayer.make">
-        <source>Fill in the middle layer, all the way round.</source>
+        <source>Put in the four edge pieces of the middle layer.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
-        <translation>Fill in the middle layer, all the way round.</translation>
+        <translation>Put in the four edge pieces of the middle layer.</translation>
     </message>
     <message id="learn.lesson.middleLayer.why">
-        <source>After this, only the top is left!</source>
+        <source>After this, only the top layer remains!</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
-        <translation>After this, only the top is left!</translation>
+        <translation>After this, only the top layer remains!</translation>
     </message>
     <message id="learn.lesson.middleLayer.step1">
         <source>Hold your cube with yellow on top.</source>
@@ -3746,9 +3746,9 @@ F1 opens Help.</translation>
         <translation>Do the same for all four edge pieces.</translation>
     </message>
     <message id="learn.lesson.middleLayer.stuckTitle">
-        <source>A piece in the middle layer, but wrong?</source>
+        <source>Is a piece in the middle layer, but wrong?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
-        <translation>A piece in the middle layer, but wrong?</translation>
+        <translation>Is a piece in the middle layer, but wrong?</translation>
     </message>
     <message id="learn.lesson.middleLayer.stuck">
         <source>Hold it at the front, on your right. Do the Slide to the right once. It comes out on top.</source>
@@ -3771,14 +3771,14 @@ F1 opens Help.</translation>
         <translation>Yellow cross</translation>
     </message>
     <message id="learn.lesson.yellowCross.make">
-        <source>Make a yellow cross on top. Don’t worry about the corners yet.</source>
+        <source>Make a yellow cross on top. Do not look at the corners yet.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
-        <translation>Make a yellow cross on top. Don’t worry about the corners yet.</translation>
+        <translation>Make a yellow cross on top. Do not look at the corners yet.</translation>
     </message>
     <message id="learn.lesson.yellowCross.why">
-        <source>It’s the first thing to do on top.</source>
+        <source>It is the first thing to do on top.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
-        <translation>It’s the first thing to do on top.</translation>
+        <translation>It is the first thing to do on top.</translation>
     </message>
     <message id="learn.lesson.yellowCross.look">
         <source>Look down at the top. Look only at the yellow edge pieces. Which shape do you see?</source>
@@ -3821,9 +3821,9 @@ F1 opens Help.</translation>
         <translation>A cross</translation>
     </message>
     <message id="learn.lesson.yellowCross.plusDo">
-        <source>You’re done!</source>
+        <source>This lesson is done!</source>
         <extracomment>What to do when the top shows the shape before it.</extracomment>
-        <translation>You’re done!</translation>
+        <translation>This lesson is done!</translation>
     </message>
     <message id="learn.lesson.yellowCross.atMost">
         <source>Look again after each Door. You never need it more than three times.</source>
@@ -3861,19 +3861,19 @@ F1 opens Help.</translation>
         <translation>Look at the sides of the top layer. Turn it until two pieces, or more, match the centre below.</translation>
     </message>
     <message id="learn.lesson.matchEdges.step2">
-        <source>Do all four match? You’re done!</source>
+        <source>Do all four match? Then this lesson is done!</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Do all four match? You’re done!</translation>
+        <translation>Do all four match? Then this lesson is done!</translation>
     </message>
     <message id="learn.lesson.matchEdges.step3">
-        <source>Do two next to each other match? Hold one at the back and one on your right. Do the Fish.</source>
+        <source>Do two that are next to each other match? Hold one at the back and one on your right. Do the Fish.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Do two next to each other match? Hold one at the back and one on your right. Do the Fish.</translation>
+        <translation>Do two that are next to each other match? Hold one at the back and one on your right. Do the Fish.</translation>
     </message>
     <message id="learn.lesson.matchEdges.step4">
-        <source>Do two across from each other match? Do the Fish once. Then start again at step 1.</source>
+        <source>Do two that are opposite each other match? Do the Fish once. Then start again at step 1.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Do two across from each other match? Do the Fish once. Then start again at step 1.</translation>
+        <translation>Do two that are opposite each other match? Do the Fish once. Then start again at step 1.</translation>
     </message>
     <message id="learn.lesson.matchEdges.hintPiece">
         <source>These two edge pieces already match the colours below them.</source>
@@ -3891,19 +3891,19 @@ F1 opens Help.</translation>
         <translation>Corners in their places</translation>
     </message>
     <message id="learn.lesson.placeCorners3.make">
-        <source>Move each top corner to the right place. It may be twisted. That’s fine.</source>
+        <source>Move each top corner to the right place. It can be twisted. That is correct for now.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
-        <translation>Move each top corner to the right place. It may be twisted. That’s fine.</translation>
+        <translation>Move each top corner to the right place. It can be twisted. That is correct for now.</translation>
     </message>
     <message id="learn.lesson.placeCorners3.why">
-        <source>After this, every piece is in the right place. Only twisting is left.</source>
+        <source>After this, every piece is in the right place. You only have to twist the corners.</source>
         <extracomment>Why the step matters, under the heading learn.lesson.why.</extracomment>
-        <translation>After this, every piece is in the right place. Only twisting is left.</translation>
+        <translation>After this, every piece is in the right place. You only have to twist the corners.</translation>
     </message>
     <message id="learn.lesson.placeCorners3.step1">
-        <source>Find a top corner in the right place. It has the colours of the three centres round it, on any side.</source>
+        <source>Find a top corner in the right place. It has the colours of the three centres around it, on any side.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Find a top corner in the right place. It has the colours of the three centres round it, on any side.</translation>
+        <translation>Find a top corner in the right place. It has the colours of the three centres around it, on any side.</translation>
     </message>
     <message id="learn.lesson.placeCorners3.step2">
         <source>Hold your cube so that corner is at the front, on your right.</source>
@@ -3921,9 +3921,9 @@ F1 opens Help.</translation>
         <translation>Are all four corners in the right places now? If not, do the Chase again.</translation>
     </message>
     <message id="learn.lesson.placeCorners3.stuckTitle">
-        <source>No corner in the right place?</source>
+        <source>Is no corner in the right place?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
-        <translation>No corner in the right place?</translation>
+        <translation>Is no corner in the right place?</translation>
     </message>
     <message id="learn.lesson.placeCorners3.stuck">
         <source>Do the Chase once. Then look again.</source>
@@ -3936,9 +3936,9 @@ F1 opens Help.</translation>
         <translation>This corner is already in the right place. Keep it at the front, on your right.</translation>
     </message>
     <message id="learn.lesson.placeCorners3.hintIdea">
-        <source>Do the Chase. This corner stays put and the other three move.</source>
+        <source>Do the Chase. This corner stays in its place and the other three move.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>Do the Chase. This corner stays put and the other three move.</translation>
+        <translation>Do the Chase. This corner stays in its place and the other three move.</translation>
     </message>
     <message id="learn.lesson.twistCorners3.title">
         <source>Twist the corners</source>
@@ -3951,9 +3951,9 @@ F1 opens Help.</translation>
         <translation>Twist the corners the right way up. Then your cube is solved!</translation>
     </message>
     <message id="learn.lesson.twistCorners3.warning">
-        <source>Halfway through, your cube will look broken. It isn’t! Keep going and it all comes back.</source>
+        <source>In the middle of this lesson, your cube will look wrong. It is not! Continue, and it all comes back.</source>
         <extracomment>A warning shown before the steps, so that nobody gives up halfway.</extracomment>
-        <translation>Halfway through, your cube will look broken. It isn’t! Keep going and it all comes back.</translation>
+        <translation>In the middle of this lesson, your cube will look wrong. It is not! Continue, and it all comes back.</translation>
     </message>
     <message id="learn.lesson.twistCorners3.step1">
         <source>Hold your cube with yellow on top.</source>
@@ -3966,9 +3966,9 @@ F1 opens Help.</translation>
         <translation>Find a top corner where yellow is not on top. Hold it at the front, on your right.</translation>
     </message>
     <message id="learn.lesson.twistCorners3.step3">
-        <source>Do the Twist until yellow is on top of that corner. It takes two or four goes.</source>
+        <source>Do the Twist until yellow is on top of that corner. Do it two or four times.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Do the Twist until yellow is on top of that corner. It takes two or four goes.</translation>
+        <translation>Do the Twist until yellow is on top of that corner. Do it two or four times.</translation>
     </message>
     <message id="learn.lesson.twistCorners3.step4">
         <source>Turn only the top layer, to bring the next twisted corner to the front, on your right.</source>
@@ -3976,9 +3976,9 @@ F1 opens Help.</translation>
         <translation>Turn only the top layer, to bring the next twisted corner to the front, on your right.</translation>
     </message>
     <message id="learn.lesson.twistCorners3.step5">
-        <source>Do the Twist again. Carry on until every corner has yellow on top.</source>
+        <source>Do the Twist again. Continue until every corner has yellow on top.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Do the Twist again. Carry on until every corner has yellow on top.</translation>
+        <translation>Do the Twist again. Continue until every corner has yellow on top.</translation>
     </message>
     <message id="learn.lesson.twistCorners3.step6">
         <source>Turn the top layer until the colours match. You solved it!</source>
@@ -3996,9 +3996,9 @@ F1 opens Help.</translation>
         <translation>Do the Twist until yellow is on top. Then turn only the top layer to bring the next one.</translation>
     </message>
     <message id="learn.lesson.twistCorners3.slip">
-        <source>Don’t turn the whole cube to reach the next corner. Turn only the top layer.</source>
+        <source>Do not turn the whole cube to reach the next corner. Turn only the top layer.</source>
         <extracomment>A common mistake, under the heading learn.lesson.slip.</extracomment>
-        <translation>Don’t turn the whole cube to reach the next corner. Turn only the top layer.</translation>
+        <translation>Do not turn the whole cube to reach the next corner. Turn only the top layer.</translation>
     </message>
     <message id="learn.lesson.meet2.title">
         <source>Meet your 2x2</source>
@@ -4006,9 +4006,9 @@ F1 opens Help.</translation>
         <translation>Meet your 2x2</translation>
     </message>
     <message id="learn.lesson.meet2.step1">
-        <source>Your 2x2 is made of corners, and nothing else.</source>
+        <source>Your 2x2 has only corners.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Your 2x2 is made of corners, and nothing else.</translation>
+        <translation>Your 2x2 has only corners.</translation>
     </message>
     <message id="learn.lesson.meet2.step2">
         <source>Every corner has three colours.</source>
@@ -4026,14 +4026,14 @@ F1 opens Help.</translation>
         <translation>The white side</translation>
     </message>
     <message id="learn.lesson.whiteSide2.make">
-        <source>Make one side all white, with the colours round it matching.</source>
+        <source>Make one side all white. The colours around it must match.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
-        <translation>Make one side all white, with the colours round it matching.</translation>
+        <translation>Make one side all white. The colours around it must match.</translation>
     </message>
     <message id="learn.lesson.whiteSide2.step1">
-        <source>Pick a corner with white on it. Hold it so its white faces down. That’s your first corner!</source>
+        <source>Choose a corner with white on it. Hold it so that its white faces down. That is your first corner!</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Pick a corner with white on it. Hold it so its white faces down. That’s your first corner!</translation>
+        <translation>Choose a corner with white on it. Hold it so that its white faces down. That is your first corner!</translation>
     </message>
     <message id="learn.lesson.whiteSide2.step2">
         <source>Look at the top. Find another corner with white on it.</source>
@@ -4041,24 +4041,24 @@ F1 opens Help.</translation>
         <translation>Look at the top. Find another corner with white on it.</translation>
     </message>
     <message id="learn.lesson.whiteSide2.step3">
-        <source>It goes next to a corner on the bottom with the same colour. Find that spot.</source>
+        <source>It goes next to a corner on the bottom with the same colour. Find that place.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>It goes next to a corner on the bottom with the same colour. Find that spot.</translation>
+        <translation>It goes next to a corner on the bottom with the same colour. Find that place.</translation>
     </message>
     <message id="learn.lesson.whiteSide2.step4">
-        <source>Turn the top layer until your corner is right above that spot.</source>
+        <source>Turn the top layer until your corner is right above that place.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Turn the top layer until your corner is right above that spot.</translation>
+        <translation>Turn the top layer until your corner is right above that place.</translation>
     </message>
     <message id="learn.lesson.whiteSide2.step5">
-        <source>Turn the whole cube until the spot is at the front, on your right. Keep white underneath.</source>
+        <source>Turn the whole cube until the place is at the front, on your right. Keep white on the bottom.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Turn the whole cube until the spot is at the front, on your right. Keep white underneath.</translation>
+        <translation>Turn the whole cube until the place is at the front, on your right. Keep white on the bottom.</translation>
     </message>
     <message id="learn.lesson.whiteSide2.step6">
-        <source>Do the Lift until the corner drops in, white side down.</source>
+        <source>Do the Lift until the corner goes into its place, white side down.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Do the Lift until the corner drops in, white side down.</translation>
+        <translation>Do the Lift until the corner goes into its place, white side down.</translation>
     </message>
     <message id="learn.lesson.whiteSide2.step7">
         <source>Do the same until the whole bottom is white.</source>
@@ -4071,9 +4071,9 @@ F1 opens Help.</translation>
         <translation>This corner goes next. Its colours match the pieces already at the bottom.</translation>
     </message>
     <message id="learn.lesson.whiteSide2.hintIdea">
-        <source>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</source>
+        <source>Turn the top layer until the corner is above its space. Then do the Lift until it goes in.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>Turn the top layer until the corner is above its space. Then do the Lift until it drops in.</translation>
+        <translation>Turn the top layer until the corner is above its space. Then do the Lift until it goes in.</translation>
     </message>
     <message id="learn.lesson.placeCorners2.title">
         <source>Corners in their places</source>
@@ -4081,9 +4081,9 @@ F1 opens Help.</translation>
         <translation>Corners in their places</translation>
     </message>
     <message id="learn.lesson.placeCorners2.make">
-        <source>Move each top corner to the right place. It may be twisted. That’s fine.</source>
+        <source>Move each top corner to the right place. It can be twisted. That is correct for now.</source>
         <extracomment>First line of a lesson: what the learner will make. Read aloud.</extracomment>
-        <translation>Move each top corner to the right place. It may be twisted. That’s fine.</translation>
+        <translation>Move each top corner to the right place. It can be twisted. That is correct for now.</translation>
     </message>
     <message id="learn.lesson.placeCorners2.step1">
         <source>A top corner is in the right place when it has the same colours as the two sides under it.</source>
@@ -4091,14 +4091,14 @@ F1 opens Help.</translation>
         <translation>A top corner is in the right place when it has the same colours as the two sides under it.</translation>
     </message>
     <message id="learn.lesson.placeCorners2.step2">
-        <source>Turn the top layer. Are all four in the right places? Then you’re done!</source>
+        <source>Turn the top layer. Are all four in the right places? Then this lesson is done!</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>Turn the top layer. Are all four in the right places? Then you’re done!</translation>
+        <translation>Turn the top layer. Are all four in the right places? Then this lesson is done!</translation>
     </message>
     <message id="learn.lesson.placeCorners2.step3">
-        <source>If not, turn the top layer until just one is. Hold it at the front, on your right.</source>
+        <source>If not, turn the top layer until only one is. Hold it at the front, on your right.</source>
         <extracomment>One numbered instruction of a lesson. Plain words, for a reader of about eight. One action. Read aloud.</extracomment>
-        <translation>If not, turn the top layer until just one is. Hold it at the front, on your right.</translation>
+        <translation>If not, turn the top layer until only one is. Hold it at the front, on your right.</translation>
     </message>
     <message id="learn.lesson.placeCorners2.step4">
         <source>Do the Chase until all four are in the right places.</source>
@@ -4106,9 +4106,9 @@ F1 opens Help.</translation>
         <translation>Do the Chase until all four are in the right places.</translation>
     </message>
     <message id="learn.lesson.placeCorners2.stuckTitle">
-        <source>Can’t get just one?</source>
+        <source>Is it not possible to get only one?</source>
         <extracomment>A question heading a short note about getting unstuck.</extracomment>
-        <translation>Can’t get just one?</translation>
+        <translation>Is it not possible to get only one?</translation>
     </message>
     <message id="learn.lesson.placeCorners2.stuck">
         <source>Do the Chase once. Then try again.</source>
@@ -4121,9 +4121,9 @@ F1 opens Help.</translation>
         <translation>Only this corner is in the right place. Keep it at the front, on your right.</translation>
     </message>
     <message id="learn.lesson.placeCorners2.hintIdea">
-        <source>Do the Chase. This corner stays put and the other three move.</source>
+        <source>Do the Chase. This corner stays in its place and the other three move.</source>
         <extracomment>Help, second press: the idea, without the exact turns.</extracomment>
-        <translation>Do the Chase. This corner stays put and the other three move.</translation>
+        <translation>Do the Chase. This corner stays in its place and the other three move.</translation>
     </message>
     <message id="learn.lesson.twistCorners2.title">
         <source>Twist the corners</source>
@@ -4156,9 +4156,9 @@ F1 opens Help.</translation>
         <translation>Keys: U D L R F B. Shift: the other way.</translation>
     </message>
     <message id="learn.cube.help">
-        <source>Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube.</source>
+        <source>Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back. Shift turns the other way. The arrow keys move the view.</source>
         <extracomment>What a screen reader says about the cube on screen: how to turn it. The six letters are keys and are not translated.</extracomment>
-        <translation>Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back, and Shift turns the other way. The arrow keys look round the cube.</translation>
+        <translation>Drag across the cube to turn it, or use the turn buttons. On a keyboard, U, D, L, R, F and B turn the top, bottom, left, right, front and back. Shift turns the other way. The arrow keys move the view.</translation>
     </message>
     <message id="learn.cube.did">
         <source>That was: %1</source>
@@ -4166,9 +4166,9 @@ F1 opens Help.</translation>
         <translation>That was: %1</translation>
     </message>
     <message id="learn.cube.middle">
-        <source>The middle layer doesn’t turn. Drag one at the outside.</source>
+        <source>The middle layer does not turn. Drag one at the outside.</source>
         <extracomment>Said under the cube on screen when someone drags across the middle, which does not turn: they should drag one of the rows at the outside of the cube instead.</extracomment>
-        <translation>The middle layer doesn’t turn. Drag one at the outside.</translation>
+        <translation>The middle layer does not turn. Drag one at the outside.</translation>
     </message>
     <message id="learn.cube.buttons.show">
         <source>Show turn buttons</source>
@@ -4196,14 +4196,14 @@ F1 opens Help.</translation>
         <translation>Show me your cube</translation>
     </message>
     <message id="learn.check.looking.starting">
-        <source>Wait. The camera is starting.</source>
+        <source>Wait for the camera.</source>
         <extracomment>While the camera is opening. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Wait. The camera is starting.</translation>
+        <translation>Wait for the camera.</translation>
     </message>
     <message id="learn.check.looking.settling">
-        <source>Wait a moment. Keep your cube still.</source>
+        <source>Wait. Keep your cube still.</source>
         <extracomment>While the camera gets used to the light. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Wait a moment. Keep your cube still.</translation>
+        <translation>Wait. Keep your cube still.</translation>
     </message>
     <message id="learn.check.looking.first">
         <source>Hold your cube up to the camera. Show it one flat side.</source>
@@ -4216,19 +4216,19 @@ F1 opens Help.</translation>
         <translation>Good. Hold it still.</translation>
     </message>
     <message id="learn.check.looking.next">
-        <source>Got it! Now turn your cube. Show a different side.</source>
+        <source>Good. Now turn your cube. Show a different side.</source>
         <extracomment>A side has been seen; asks for another. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Got it! Now turn your cube. Show a different side.</translation>
+        <translation>Good. Now turn your cube. Show a different side.</translation>
     </message>
     <message id="learn.check.looking.corner">
-        <source>Nearly done! Show the camera the corner that is %1, %2 and %3.</source>
+        <source>Almost done! Show the camera the corner that is %1, %2 and %3.</source>
         <extracomment>All six sides are seen and one corner is needed to be sure. %1, %2 and %3 are colour words (colour.word.*).</extracomment>
-        <translation>Nearly done! Show the camera the corner that is %1, %2 and %3.</translation>
+        <translation>Almost done! Show the camera the corner that is %1, %2 and %3.</translation>
     </message>
     <message id="learn.check.looking.twoSides">
-        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <source>Almost done! Tilt your cube so that the camera can see two sides.</source>
         <extracomment>All six sides are seen and the app needs to see two at once to be sure. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Nearly done! Tip your cube so the camera can see two sides.</translation>
+        <translation>Almost done! Tilt your cube so that the camera can see two sides.</translation>
     </message>
     <message id="learn.check.looking.mismatch">
         <source>Something looked wrong. Show me all the sides again.</source>
@@ -4236,9 +4236,9 @@ F1 opens Help.</translation>
         <translation>Something looked wrong. Show me all the sides again.</translation>
     </message>
     <message id="learn.check.looking.tip">
-        <source>Nothing happening? Go somewhere bright. Hold your cube closer.</source>
+        <source>Does nothing happen? Go to a bright place. Hold your cube closer.</source>
         <extracomment>Smaller words under the instruction while the camera looks: what to do if it is not working. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Nothing happening? Go somewhere bright. Hold your cube closer.</translation>
+        <translation>Does nothing happen? Go to a bright place. Hold your cube closer.</translation>
     </message>
     <message id="learn.check.looking.sides">
         <source>Sides seen: %1 of 6</source>
@@ -4251,64 +4251,64 @@ F1 opens Help.</translation>
         <translation>You did it!</translation>
     </message>
     <message id="learn.check.done.daisy">
-        <source>You made a daisy on your cube. Well done!</source>
+        <source>You made a daisy on your cube. Good work!</source>
         <extracomment>The daisy lesson is done. A daisy is four white pieces round the yellow centre. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>You made a daisy on your cube. Well done!</translation>
+        <translation>You made a daisy on your cube. Good work!</translation>
     </message>
     <message id="learn.check.done.whiteCross">
-        <source>You made the white cross. Brilliant!</source>
+        <source>You made the white cross. Good work!</source>
         <extracomment>The white cross lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>You made the white cross. Brilliant!</translation>
+        <translation>You made the white cross. Good work!</translation>
     </message>
     <message id="learn.check.done.whiteCorners">
-        <source>One side of your cube is all white. Great job!</source>
+        <source>One side of your cube is all white. Good work!</source>
         <extracomment>The white corners lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>One side of your cube is all white. Great job!</translation>
+        <translation>One side of your cube is all white. Good work!</translation>
     </message>
     <message id="learn.check.done.middleLayer">
-        <source>Two whole layers are finished. Superb!</source>
+        <source>Two whole layers are done. Good work!</source>
         <extracomment>The middle layer lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Two whole layers are finished. Superb!</translation>
+        <translation>Two whole layers are done. Good work!</translation>
     </message>
     <message id="learn.check.done.yellowCross">
-        <source>You made a yellow cross on top. Nice one!</source>
+        <source>You made a yellow cross on top. Good work!</source>
         <extracomment>The yellow cross lesson is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>You made a yellow cross on top. Nice one!</translation>
+        <translation>You made a yellow cross on top. Good work!</translation>
     </message>
     <message id="learn.check.done.matchEdges">
-        <source>All the colours on your cross match. Brilliant!</source>
+        <source>All the colours on your cross match. Good work!</source>
         <extracomment>The lesson that matches the top edge pieces to their centres is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>All the colours on your cross match. Brilliant!</translation>
+        <translation>All the colours on your cross match. Good work!</translation>
     </message>
     <message id="learn.check.done.placeCorners">
-        <source>All the corners are in the right places. Great job!</source>
+        <source>All the corners are in the right places. Good work!</source>
         <extracomment>The lesson that puts the top corners where they belong is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>All the corners are in the right places. Great job!</translation>
+        <translation>All the corners are in the right places. Good work!</translation>
     </message>
     <message id="learn.check.done.solved3">
-        <source>You solved the whole cube. Amazing!</source>
+        <source>You solved the whole cube. Good work!</source>
         <extracomment>The last lesson of the 3x3 course is done.</extracomment>
-        <translation>You solved the whole cube. Amazing!</translation>
+        <translation>You solved the whole cube. Good work!</translation>
     </message>
     <message id="learn.check.done.whiteSide">
-        <source>One side of your cube is all white. Great job!</source>
+        <source>One side of your cube is all white. Good work!</source>
         <extracomment>The white side lesson of the 2x2 course is done. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>One side of your cube is all white. Great job!</translation>
+        <translation>One side of your cube is all white. Good work!</translation>
     </message>
     <message id="learn.check.done.solved2">
-        <source>You solved the whole cube. Amazing!</source>
+        <source>You solved the whole cube. Good work!</source>
         <extracomment>The last lesson of the 2x2 course is done.</extracomment>
-        <translation>You solved the whole cube. Amazing!</translation>
+        <translation>You solved the whole cube. Good work!</translation>
     </message>
     <message id="learn.check.nearly.title">
-        <source>Nearly there!</source>
+        <source>Almost done!</source>
         <extracomment>Heading when the lesson is almost done.</extracomment>
-        <translation>Nearly there!</translation>
+        <translation>Almost done!</translation>
     </message>
     <message id="learn.check.nearly.some">
-        <source>You have a little bit left to do.</source>
+        <source>You have a small part left to do.</source>
         <extracomment>The lesson is not finished and the app cannot say how much is left. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>You have a little bit left to do.</translation>
+        <translation>You have a small part left to do.</translation>
     </message>
     <message id="learn.check.nearly.petalOne">
         <source>You need one more white petal.</source>
@@ -4351,14 +4351,14 @@ F1 opens Help.</translation>
         <translation>Middle layer pieces you still need: %1</translation>
     </message>
     <message id="learn.check.nearly.yellowCross">
-        <source>Your yellow cross isn't finished yet.</source>
+        <source>Your yellow cross is not complete yet.</source>
         <extracomment>Said in the yellow cross lesson. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Your yellow cross isn't finished yet.</translation>
+        <translation>Your yellow cross is not complete yet.</translation>
     </message>
     <message id="learn.check.nearly.matchEdges">
-        <source>Some colours on your cross don't match yet.</source>
+        <source>Some colours on your cross do not match yet.</source>
         <extracomment>Said in the lesson that matches the top edge pieces to their centres. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Some colours on your cross don't match yet.</translation>
+        <translation>Some colours on your cross do not match yet.</translation>
     </message>
     <message id="learn.check.nearly.placeCorners">
         <source>Some top corners are in the wrong places.</source>
@@ -4366,19 +4366,19 @@ F1 opens Help.</translation>
         <translation>Some top corners are in the wrong places.</translation>
     </message>
     <message id="learn.check.nearly.twistOne">
-        <source>One corner still needs a twist.</source>
+        <source>You must twist one more corner.</source>
         <extracomment>Last lesson: one top corner is still twisted. 'Twist' is the move the lesson teaches.</extracomment>
-        <translation>One corner still needs a twist.</translation>
+        <translation>You must twist one more corner.</translation>
     </message>
     <message id="learn.check.nearly.twistMany">
-        <source>Corners that still need a twist: %1</source>
+        <source>Corners that you must still twist: %1</source>
         <extracomment>%1 is a number from 2 to 4.</extracomment>
-        <translation>Corners that still need a twist: %1</translation>
+        <translation>Corners that you must still twist: %1</translation>
     </message>
     <message id="learn.check.nearly.spin">
-        <source>So close! Turn the top layer to finish.</source>
+        <source>Almost done! Turn the top layer to finish.</source>
         <extracomment>Last lesson: every corner is right and only the top has to be turned into place. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>So close! Turn the top layer to finish.</translation>
+        <translation>Almost done! Turn the top layer to finish.</translation>
     </message>
     <message id="learn.check.nearly.wrongPlace">
         <source>One white piece is in the wrong place. Take it back to the top. Then try again.</source>
@@ -4396,14 +4396,14 @@ F1 opens Help.</translation>
         <translation>One piece is stuck in the wrong place. Take it out. Then put it in again.</translation>
     </message>
     <message id="learn.check.nearly.turned">
-        <source>You turned your whole cube round. Only the top layer should turn.</source>
+        <source>You turned your whole cube round. Turn only the top layer.</source>
         <extracomment>Last lesson: the learner turned the whole cube to reach the next corner, instead of only its top layer. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>You turned your whole cube round. Only the top layer should turn.</translation>
+        <translation>You turned your whole cube round. Turn only the top layer.</translation>
     </message>
     <message id="learn.check.nearly.turnedFix">
-        <source>That's OK! Nothing is lost. Do you want help to fix it?</source>
+        <source>This is not a problem. Do you want help to fix it?</source>
         <extracomment>Follows learn.check.nearly.turned. Goes with the button learn.check.putItBack. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>That's OK! Nothing is lost. Do you want help to fix it?</translation>
+        <translation>This is not a problem. Do you want help to fix it?</translation>
     </message>
     <message id="learn.check.lit.next">
         <source>Look at the picture. Do the bright piece next.</source>
@@ -4441,9 +4441,9 @@ F1 opens Help.</translation>
         <translation>Look at the picture. Twist the bright corner first.</translation>
     </message>
     <message id="learn.check.broke.title">
-        <source>A bit came undone</source>
+        <source>A part came apart</source>
         <extracomment>Heading when something made in an earlier lesson has been undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>A bit came undone</translation>
+        <translation>A part came apart</translation>
     </message>
     <message id="learn.check.broke.daisy">
         <source>Some of your white petals came off.</source>
@@ -4481,9 +4481,9 @@ F1 opens Help.</translation>
         <translation>Your yellow cross came apart.</translation>
     </message>
     <message id="learn.check.broke.matchEdges">
-        <source>The colours on your cross got mixed up.</source>
+        <source>The colours on your cross do not match now.</source>
         <extracomment>The top edge pieces no longer match their centres. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>The colours on your cross got mixed up.</translation>
+        <translation>The colours on your cross do not match now.</translation>
     </message>
     <message id="learn.check.broke.topCorners">
         <source>Your top corners moved.</source>
@@ -4491,14 +4491,14 @@ F1 opens Help.</translation>
         <translation>Your top corners moved.</translation>
     </message>
     <message id="learn.check.broke.ask">
-        <source>That's OK! It happens to everyone. Do you want help to fix it?</source>
+        <source>This is not a problem. Do you want help to fix it?</source>
         <extracomment>Follows the sentence that says what came undone. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>That's OK! It happens to everyone. Do you want help to fix it?</translation>
+        <translation>This is not a problem. Do you want help to fix it?</translation>
     </message>
     <message id="learn.check.earlierBroken">
-        <source>Something you made before came undone. Do you want help to fix it?</source>
+        <source>A part that you made before came apart. Do you want help to fix it?</source>
         <extracomment>When something from an earlier lesson came undone and the app cannot say what. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Something you made before came undone. Do you want help to fix it?</translation>
+        <translation>A part that you made before came apart. Do you want help to fix it?</translation>
     </message>
     <message id="learn.check.notReady.title">
         <source>Not ready yet</source>
@@ -4506,9 +4506,9 @@ F1 opens Help.</translation>
         <translation>Not ready yet</translation>
     </message>
     <message id="learn.check.notReady.body">
-        <source>Your cube needs some other steps first. That's OK!</source>
+        <source>Your cube needs some other steps first. This is not a problem.</source>
         <extracomment>A lot from earlier lessons is missing, perhaps because someone else has had the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Your cube needs some other steps first. That's OK!</translation>
+        <translation>Your cube needs some other steps first. This is not a problem.</translation>
     </message>
     <message id="learn.check.notReady.first">
         <source>Start with the lesson “%1”.</source>
@@ -4516,19 +4516,19 @@ F1 opens Help.</translation>
         <translation>Start with the lesson “%1”.</translation>
     </message>
     <message id="learn.check.unseen.title">
-        <source>I couldn't see your cube</source>
+        <source>I could not see your cube</source>
         <extracomment>Heading when the camera could not read the cube.</extracomment>
-        <translation>I couldn't see your cube</translation>
+        <translation>I could not see your cube</translation>
     </message>
     <message id="learn.check.unseen">
-        <source>I didn't see all six sides. Go somewhere bright. Then try again.</source>
+        <source>I did not see all six sides. Go to a bright place. Then try again.</source>
         <extracomment>The camera read only some of the six sides. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>I didn't see all six sides. Go somewhere bright. Then try again.</translation>
+        <translation>I did not see all six sides. Go to a bright place. Then try again.</translation>
     </message>
     <message id="learn.check.unseen.nothing">
-        <source>Go somewhere bright. Hold your cube close to the camera. Then try again.</source>
+        <source>Go to a bright place. Hold your cube close to the camera. Then try again.</source>
         <extracomment>The camera never saw the cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Go somewhere bright. Hold your cube close to the camera. Then try again.</translation>
+        <translation>Go to a bright place. Hold your cube close to the camera. Then try again.</translation>
     </message>
     <message id="learn.check.unseen.mismatch">
         <source>Some colours looked wrong. Move away from shiny lights. Then try again.</source>
@@ -4536,29 +4536,29 @@ F1 opens Help.</translation>
         <translation>Some colours looked wrong. Move away from shiny lights. Then try again.</translation>
     </message>
     <message id="learn.check.unseen.cannotTell">
-        <source>I'm not sure what I saw. Try again, and show me a corner too.</source>
+        <source>I am not sure what I saw. Try again, and show me a corner too.</source>
         <extracomment>All six sides were seen and they could be more than one cube. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>I'm not sure what I saw. Try again, and show me a corner too.</translation>
+        <translation>I am not sure what I saw. Try again, and show me a corner too.</translation>
     </message>
     <message id="learn.check.unseen.colours">
-        <source>Some colours looked the same. Go somewhere bright. Then try again.</source>
+        <source>Some colours looked the same. Go to a bright place. Then try again.</source>
         <extracomment>All six sides were seen, but the camera could not be sure which colour is which, as when red and orange look alike in poor light. Said by Check my cube and by Help, over a Try again button. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>Some colours looked the same. Go somewhere bright. Then try again.</translation>
+        <translation>Some colours looked the same. Go to a bright place. Then try again.</translation>
     </message>
     <message id="learn.check.unseen.noCamera">
-        <source>I can't find a camera on this device.</source>
+        <source>I cannot find a camera on this device.</source>
         <extracomment>There is no camera. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>I can't find a camera on this device.</translation>
+        <translation>I cannot find a camera on this device.</translation>
     </message>
     <message id="learn.check.unseen.cameraFailed">
-        <source>The camera didn't start. Close your other apps. Then try again.</source>
+        <source>The camera did not start. Close your other apps. Then try again.</source>
         <extracomment>The camera is there but would not open. Read by a child of about eight who has never solved a cube: short sentences, one thing to do in each, everyday words.</extracomment>
-        <translation>The camera didn't start. Close your other apps. Then try again.</translation>
+        <translation>The camera did not start. Close your other apps. Then try again.</translation>
     </message>
     <message id="learn.check.unseen.notAllowed">
-        <source>I need the camera to see your cube. Press “%1”, then say yes.</source>
+        <source>I need the camera to see your cube. Press “%1”. Then allow the camera.</source>
         <extracomment>The app has not been let use the camera. %1 is the button common.tryAgain.</extracomment>
-        <translation>I need the camera to see your cube. Press “%1”, then say yes.</translation>
+        <translation>I need the camera to see your cube. Press “%1”. Then allow the camera.</translation>
     </message>
     <message id="learn.check.unseen.orTell">
         <source>Did you already do it? Press “%1”.</source>
@@ -4651,14 +4651,14 @@ F1 opens Help.</translation>
         <translation>Back to the lesson</translation>
     </message>
     <message id="learn.help.need.title">
-        <source>Which cube shall we use?</source>
+        <source>Which cube do you want to use?</source>
         <extracomment>Heading in Help when the app does not know what the learner's cube looks like. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
-        <translation>Which cube shall we use?</translation>
+        <translation>Which cube do you want to use?</translation>
     </message>
     <message id="learn.help.need.body">
-        <source>I can help with your own cube. First the camera needs to see it. Or you can use a cube on the screen.</source>
+        <source>I can help with your own cube. First the camera must see it. Or you can use a cube on the screen.</source>
         <extracomment>Under learn.help.need.title. 'I' is the app speaking. The reader is about eight and has never solved a cube: short, everyday words.</extracomment>
-        <translation>I can help with your own cube. First the camera needs to see it. Or you can use a cube on the screen.</translation>
+        <translation>I can help with your own cube. First the camera must see it. Or you can use a cube on the screen.</translation>
     </message>
     <message id="learn.help.need.scan">
         <source>Show my cube to the camera</source>
@@ -4671,14 +4671,14 @@ F1 opens Help.</translation>
         <translation>Use a cube on the screen</translation>
     </message>
     <message id="learn.help.need.noCamera">
-        <source>I can't use the camera. You can still use a cube on the screen.</source>
+        <source>I cannot use the camera. You can still use a cube on the screen.</source>
         <extracomment>Said in Help after the person has refused the camera.</extracomment>
-        <translation>I can't use the camera. You can still use a cube on the screen.</translation>
+        <translation>I cannot use the camera. You can still use a cube on the screen.</translation>
     </message>
     <message id="learn.help.unreadable">
-        <source>I can't make sense of that cube. A piece may be twisted or put in wrong. Show it to me again.</source>
+        <source>I cannot read that cube. A piece can be twisted or in the wrong place. Show it to me again.</source>
         <extracomment>Said in Help when the colours read make a cube that cannot be solved.</extracomment>
-        <translation>I can't make sense of that cube. A piece may be twisted or put in wrong. Show it to me again.</translation>
+        <translation>I cannot read that cube. A piece can be twisted or in the wrong place. Show it to me again.</translation>
     </message>
     <message id="learn.help.scan.title">
         <source>Show me your cube</source>
@@ -4686,9 +4686,9 @@ F1 opens Help.</translation>
         <translation>Show me your cube</translation>
     </message>
     <message id="learn.help.scan.starting">
-        <source>Wait. The camera is starting.</source>
+        <source>Wait for the camera.</source>
         <extracomment>In Help, while the camera opens.</extracomment>
-        <translation>Wait. The camera is starting.</translation>
+        <translation>Wait for the camera.</translation>
     </message>
     <message id="learn.help.scan.first">
         <source>Hold your cube up to the camera. Show it one flat side.</source>
@@ -4701,19 +4701,19 @@ F1 opens Help.</translation>
         <translation>Good. Hold it still.</translation>
     </message>
     <message id="learn.help.scan.next">
-        <source>Got it! Now turn your cube. Show a different side.</source>
+        <source>Good. Now turn your cube. Show a different side.</source>
         <extracomment>In Help, after a side has been read and before all six have.</extracomment>
-        <translation>Got it! Now turn your cube. Show a different side.</translation>
+        <translation>Good. Now turn your cube. Show a different side.</translation>
     </message>
     <message id="learn.help.scan.corner">
-        <source>Nearly done! Show the camera the corner that is %1, %2 and %3.</source>
+        <source>Almost done! Show the camera the corner that is %1, %2 and %3.</source>
         <extracomment>In Help, when the camera needs to see one corner of the cube, three sides at once. %1, %2 and %3 are colour words (colour.word.*).</extracomment>
-        <translation>Nearly done! Show the camera the corner that is %1, %2 and %3.</translation>
+        <translation>Almost done! Show the camera the corner that is %1, %2 and %3.</translation>
     </message>
     <message id="learn.help.scan.twoSides">
-        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <source>Almost done! Tilt your cube so that the camera can see two sides.</source>
         <extracomment>In Help, when the camera needs to see two sides in one picture.</extracomment>
-        <translation>Nearly done! Tip your cube so the camera can see two sides.</translation>
+        <translation>Almost done! Tilt your cube so that the camera can see two sides.</translation>
     </message>
     <message id="learn.help.scan.again">
         <source>Something looked wrong. Show me all the sides again.</source>
@@ -4726,9 +4726,9 @@ F1 opens Help.</translation>
         <translation>Sides seen: %1 of 6</translation>
     </message>
     <message id="learn.help.scan.failed">
-        <source>The camera isn't working. Try again, or use a cube on the screen.</source>
+        <source>The camera does not work. Try again, or use a cube on the screen.</source>
         <extracomment>In Help when the camera would not start.</extracomment>
-        <translation>The camera isn't working. Try again, or use a cube on the screen.</translation>
+        <translation>The camera does not work. Try again, or use a cube on the screen.</translation>
     </message>
     <message id="learn.help.notReady.title">
         <source>Your cube needs a few steps first</source>
@@ -4761,9 +4761,9 @@ F1 opens Help.</translation>
         <translation>Does your cube look different? Press Show my cube again.</translation>
     </message>
     <message id="learn.help.earlier">
-        <source>Something came apart. Let's fix this first: “%1”.</source>
+        <source>A part came apart. Fix this first: “%1”.</source>
         <extracomment>In Help, when something the learner made earlier has come undone and is put right before going on. %1 is the title of that lesson.</extracomment>
-        <translation>Something came apart. Let's fix this first: “%1”.</translation>
+        <translation>A part came apart. Fix this first: “%1”.</translation>
     </message>
     <message id="learn.help.hold">
         <source>Hold your cube with %1 on top and %2 facing you.</source>
@@ -4776,14 +4776,14 @@ F1 opens Help.</translation>
         <translation>Hold your cube so it looks like the picture.</translation>
     </message>
     <message id="learn.help.turnRound">
-        <source>Turn your whole cube round, so %1 faces you.</source>
+        <source>Turn your whole cube round until %1 faces you.</source>
         <extracomment>In Help between two steps, when the whole real cube has to be turned in the hands. %1 is a colour word (colour.word.*).</extracomment>
-        <translation>Turn your whole cube round, so %1 faces you.</translation>
+        <translation>Turn your whole cube round until %1 faces you.</translation>
     </message>
     <message id="learn.help.turnRoundPicture">
-        <source>Turn your whole cube round, so it looks like the picture.</source>
+        <source>Turn your whole cube round until it looks like the picture.</source>
         <extracomment>As learn.help.turnRound, for a 2x2.</extracomment>
-        <translation>Turn your whole cube round, so it looks like the picture.</translation>
+        <translation>Turn your whole cube round until it looks like the picture.</translation>
     </message>
     <message id="learn.help.screenTurned">
         <source>I turned the cube round for you.</source>
@@ -4806,9 +4806,9 @@ F1 opens Help.</translation>
         <translation>This white corner is stuck in the wrong place.</translation>
     </message>
     <message id="learn.help.takeOut.corner.idea">
-        <source>Hold it at the front, on your right. Do the Lift once. The corner pops up to the top.</source>
+        <source>Hold it at the front, on your right. Do the Lift once. The corner comes up to the top.</source>
         <extracomment>What to do about learn.help.takeOut.corner. 'The Lift' is learn.pattern.lift.name.</extracomment>
-        <translation>Hold it at the front, on your right. Do the Lift once. The corner pops up to the top.</translation>
+        <translation>Hold it at the front, on your right. Do the Lift once. The corner comes up to the top.</translation>
     </message>
     <message id="learn.help.takeOut.edge">
         <source>This edge piece is stuck in the middle layer, the wrong way.</source>
@@ -4821,9 +4821,9 @@ F1 opens Help.</translation>
         <translation>Hold it at the front, on your right. Do the Slide to the right once. The piece comes out on top.</translation>
     </message>
     <message id="learn.help.opposite">
-        <source>These two edge pieces match. But they are across from each other.</source>
+        <source>These two edge pieces match. But they are opposite each other.</source>
         <extracomment>Help in the lesson that matches the top pieces to the middle squares: the two that match are on opposite sides.</extracomment>
-        <translation>These two edge pieces match. But they are across from each other.</translation>
+        <translation>These two edge pieces match. But they are opposite each other.</translation>
     </message>
     <message id="learn.help.opposite.idea">
         <source>Do the Fish once. Then look again.</source>
@@ -4846,9 +4846,9 @@ F1 opens Help.</translation>
         <translation>No corner is in the right place yet.</translation>
     </message>
     <message id="learn.help.noneHome.idea">
-        <source>That's OK. Do the Chase once. Then look again.</source>
+        <source>This is not a problem. Do the Chase once. Then look again.</source>
         <extracomment>What to do about learn.help.noneHome. 'The Chase' is learn.pattern.chase.name.</extracomment>
-        <translation>That's OK. Do the Chase once. Then look again.</translation>
+        <translation>This is not a problem. Do the Chase once. Then look again.</translation>
     </message>
     <message id="learn.help.allHome">
         <source>All four corners can go to the right place.</source>
@@ -4866,9 +4866,9 @@ F1 opens Help.</translation>
         <translation>This corner is next. It is still turned the wrong way.</translation>
     </message>
     <message id="learn.help.nextTwisted.idea">
-        <source>Turn only the top layer, until this corner is at the front, on your right. Don't turn the whole cube.</source>
+        <source>Turn only the top layer, until this corner is at the front, on your right. Do not turn the whole cube.</source>
         <extracomment>What to do about learn.help.nextTwisted.</extracomment>
-        <translation>Turn only the top layer, until this corner is at the front, on your right. Don't turn the whole cube.</translation>
+        <translation>Turn only the top layer, until this corner is at the front, on your right. Do not turn the whole cube.</translation>
     </message>
     <message id="learn.help.finish">
         <source>All the corners are the right way up!</source>
@@ -4881,19 +4881,19 @@ F1 opens Help.</translation>
         <translation>Turn the top layer to finish.</translation>
     </message>
     <message id="learn.help.wholeCube">
-        <source>You turned your whole cube round. Only the top layer should turn.</source>
+        <source>You turned your whole cube round. Turn only the top layer.</source>
         <extracomment>Help in the last lesson, when the learner has turned the whole cube in their hands to reach the next corner instead of turning only its top layer.</extracomment>
-        <translation>You turned your whole cube round. Only the top layer should turn.</translation>
+        <translation>You turned your whole cube round. Turn only the top layer.</translation>
     </message>
     <message id="learn.help.wholeCube.find">
-        <source>That's OK. We can fix it.</source>
+        <source>This is not a problem. You can fix it.</source>
         <extracomment>Under learn.help.wholeCube.</extracomment>
-        <translation>That's OK. We can fix it.</translation>
+        <translation>This is not a problem. You can fix it.</translation>
     </message>
     <message id="learn.help.wholeCube.idea">
-        <source>Do the Twist this many times: %1. Don't turn the whole cube.</source>
+        <source>Do the Twist this many times: %1. Do not turn the whole cube.</source>
         <extracomment>How to put learn.help.wholeCube right. %1 is a number, from 2 to 5 or so. 'The Twist' is learn.pattern.twist.name. Written so that no plural is needed.</extracomment>
-        <translation>Do the Twist this many times: %1. Don't turn the whole cube.</translation>
+        <translation>Do the Twist this many times: %1. Do not turn the whole cube.</translation>
     </message>
     <message id="learn.help.onYourCube">
         <source>On your cube</source>
@@ -4946,9 +4946,9 @@ F1 opens Help.</translation>
         <translation>%1, time %2 of %3</translation>
     </message>
     <message id="learn.help.nextPiece">
-        <source>Great! Now the next piece.</source>
+        <source>Good. Now do the next piece.</source>
         <extracomment>In Help's Show me, when the turns for one piece are all made and the turns for the next piece start.</extracomment>
-        <translation>Great! Now the next piece.</translation>
+        <translation>Good. Now do the next piece.</translation>
     </message>
     <message id="learn.help.onceMore">
         <source>Good. Now turn it one more time.</source>
@@ -4956,9 +4956,9 @@ F1 opens Help.</translation>
         <translation>Good. Now turn it one more time.</translation>
     </message>
     <message id="learn.help.strayed">
-        <source>Oops, that was a different turn. Turn it back. The cube shows you how.</source>
+        <source>That was a different turn. Turn it back. The cube shows you how.</source>
         <extracomment>In Help, on the cube on screen: the learner made another turn than the one asked for. The cube now shows how to undo it.</extracomment>
-        <translation>Oops, that was a different turn. Turn it back. The cube shows you how.</translation>
+        <translation>That was a different turn. Turn it back. The cube shows you how.</translation>
     </message>
     <message id="learn.help.screenTurn">
         <source>Swipe the cube to turn it, or press Next turn.</source>
@@ -4976,9 +4976,9 @@ F1 opens Help.</translation>
         <translation>I can see your cube. Make the turn.</translation>
     </message>
     <message id="learn.help.camera.hidden">
-        <source>I can't see this turn. Do it, then press Next turn.</source>
+        <source>I cannot see this turn. Do it. Then press Next turn.</source>
         <extracomment>In Help's Show me: the camera cannot see the side this turn is on. 'Next turn' is learn.help.next.</extracomment>
-        <translation>I can't see this turn. Do it, then press Next turn.</translation>
+        <translation>I cannot see this turn. Do it. Then press Next turn.</translation>
     </message>
     <message id="learn.help.camera.unsure">
         <source>Show me a different side of your cube.</source>
@@ -4986,9 +4986,9 @@ F1 opens Help.</translation>
         <translation>Show me a different side of your cube.</translation>
     </message>
     <message id="learn.help.camera.off">
-        <source>Do the turn, then press Next turn.</source>
+        <source>Do the turn. Then press Next turn.</source>
         <extracomment>In Help's Show me, when the camera is not watching the turns. 'Next turn' is learn.help.next.</extracomment>
-        <translation>Do the turn, then press Next turn.</translation>
+        <translation>Do the turn. Then press Next turn.</translation>
     </message>
     <message id="learn.help.camera.offer">
         <source>Do you want me to watch? Press Show my cube again.</source>
@@ -4996,19 +4996,19 @@ F1 opens Help.</translation>
         <translation>Do you want me to watch? Press Show my cube again.</translation>
     </message>
     <message id="learn.help.camera.staysOn">
-        <source>The camera stays on, ready to watch your turns.</source>
+        <source>The camera stays on to see your turns.</source>
         <extracomment>In Help, before Show me, after the camera has read the cube: says why the camera is still on.</extracomment>
-        <translation>The camera stays on, ready to watch your turns.</translation>
+        <translation>The camera stays on to see your turns.</translation>
     </message>
     <message id="learn.help.camera.wrongWay">
-        <source>Oops, wrong way! Turn it back.</source>
+        <source>That is the wrong way. Turn it back.</source>
         <extracomment>In Help's Show me: the camera saw the right side of the cube turned the wrong way.</extracomment>
-        <translation>Oops, wrong way! Turn it back.</translation>
+        <translation>That is the wrong way. Turn it back.</translation>
     </message>
     <message id="learn.help.camera.wrongSide">
-        <source>Oops! You turned the %1. Turn it back.</source>
+        <source>That is the wrong side. You turned the %1. Turn it back.</source>
         <extracomment>In Help's Show me: the camera saw a different side turned. %1 is where that side is (solve.mistake.place.*): 'top', 'left side' and so on.</extracomment>
-        <translation>Oops! You turned the %1. Turn it back.</translation>
+        <translation>That is the wrong side. You turned the %1. Turn it back.</translation>
     </message>
     <message id="learn.help.camera.mismatch">
         <source>Your cube looks different now. Press Show my cube again.</source>
@@ -5056,9 +5056,9 @@ F1 opens Help.</translation>
         <translation>Which cube do you want to use?</translation>
     </message>
     <message id="learn.drill.choose.body">
-        <source>One little puzzle at a time. Stop whenever you like.</source>
+        <source>Do one small puzzle at a time. You can stop at any time.</source>
         <extracomment>Under 'Which cube do you want to use?'. Practice is short and optional.</extracomment>
-        <translation>One little puzzle at a time. Stop whenever you like.</translation>
+        <translation>Do one small puzzle at a time. You can stop at any time.</translation>
     </message>
     <message id="learn.drill.choose.screen">
         <source>The cube on this screen</source>
@@ -5066,9 +5066,9 @@ F1 opens Help.</translation>
         <translation>The cube on this screen</translation>
     </message>
     <message id="learn.drill.choose.screenAbout">
-        <source>It's ready now. Turn it with your finger.</source>
+        <source>It is ready now. Turn it with your finger.</source>
         <extracomment>Under the button for the cube on the screen.</extracomment>
-        <translation>It's ready now. Turn it with your finger.</translation>
+        <translation>It is ready now. Turn it with your finger.</translation>
     </message>
     <message id="learn.drill.choose.own">
         <source>My own cube</source>
@@ -5076,9 +5076,9 @@ F1 opens Help.</translation>
         <translation>My own cube</translation>
     </message>
     <message id="learn.drill.choose.ownAbout">
-        <source>Start with it solved. I'll help you set it up.</source>
+        <source>Start with a solved cube. I will help you to prepare it.</source>
         <extracomment>Under the button for the person's own cube. 'It' is their cube. The app speaks as 'I'.</extracomment>
-        <translation>Start with it solved. I'll help you set it up.</translation>
+        <translation>Start with a solved cube. I will help you to prepare it.</translation>
     </message>
     <message id="learn.drill.useScreen">
         <source>Use the cube on the screen</source>
@@ -5101,14 +5101,14 @@ F1 opens Help.</translation>
         <translation>Is your cube solved?</translation>
     </message>
     <message id="learn.drill.solvedFirst.body">
-        <source>Every side should be all one colour.</source>
+        <source>Each side must be all one colour.</source>
         <extracomment>Under 'Is your cube solved?'. What solved means.</extracomment>
-        <translation>Every side should be all one colour.</translation>
+        <translation>Each side must be all one colour.</translation>
     </message>
     <message id="learn.drill.solvedFirst.yes">
-        <source>Yes, it's solved</source>
+        <source>Yes, it is solved</source>
         <extracomment>Button under 'Is your cube solved?'.</extracomment>
-        <translation>Yes, it's solved</translation>
+        <translation>Yes, it is solved</translation>
     </message>
     <message id="learn.drill.solvedFirst.no">
         <source>No, help me solve it</source>
@@ -5116,29 +5116,29 @@ F1 opens Help.</translation>
         <translation>No, help me solve it</translation>
     </message>
     <message id="learn.drill.turns.setUp">
-        <source>Set it up</source>
+        <source>Prepare the cube</source>
         <extracomment>Small heading above the turns that mix up a solved cube a little, to make something to practise.</extracomment>
-        <translation>Set it up</translation>
+        <translation>Prepare the cube</translation>
     </message>
     <message id="learn.drill.turns.setUp.body">
-        <source>These turns mix it up a little, so there's something to do.</source>
+        <source>These turns mix the cube a small amount, so that you have something to solve.</source>
         <extracomment>Under 'Set it up'. 'It' is the cube.</extracomment>
-        <translation>These turns mix it up a little, so there's something to do.</translation>
+        <translation>These turns mix the cube a small amount, so that you have something to solve.</translation>
     </message>
     <message id="learn.drill.turns.showMe">
-        <source>Here's how</source>
+        <source>This is how</source>
         <extracomment>Small heading above the turns that show how to do the practice.</extracomment>
-        <translation>Here's how</translation>
+        <translation>This is how</translation>
     </message>
     <message id="learn.drill.turns.solveIt">
-        <source>Let's solve your cube</source>
+        <source>Solve your cube</source>
         <extracomment>Small heading above the turns that solve the person's real cube.</extracomment>
-        <translation>Let's solve your cube</translation>
+        <translation>Solve your cube</translation>
     </message>
     <message id="learn.drill.turns.getThere">
-        <source>Getting your cube ready</source>
+        <source>Prepare your cube</source>
         <extracomment>Small heading above the turns that bring the person's cube to where a lesson starts.</extracomment>
-        <translation>Getting your cube ready</translation>
+        <translation>Prepare your cube</translation>
     </message>
     <message id="learn.drill.turns.making">
         <source>This part: %1</source>
@@ -5186,14 +5186,14 @@ F1 opens Help.</translation>
         <translation>Swipe the cube, or press Do it for me.</translation>
     </message>
     <message id="learn.drill.turns.pressNext">
-        <source>Make the turn, then press Next.</source>
+        <source>Make the turn. Then press Next.</source>
         <extracomment>Under a turn to make on the real cube, with no camera watching. Use the same word as learn.drill.next.</extracomment>
-        <translation>Make the turn, then press Next.</translation>
+        <translation>Make the turn. Then press Next.</translation>
     </message>
     <message id="learn.drill.turns.onceMore">
-        <source>Good. Turn it the same way once more.</source>
+        <source>Good. Turn it the same way one more time.</source>
         <extracomment>A turn that is made twice has been made once.</extracomment>
-        <translation>Good. Turn it the same way once more.</translation>
+        <translation>Good. Turn it the same way one more time.</translation>
     </message>
     <message id="learn.drill.turns.different">
         <source>That was a different turn. Turn it back.</source>
@@ -5241,14 +5241,14 @@ F1 opens Help.</translation>
         <translation>Your cube</translation>
     </message>
     <message id="learn.drill.camera.starting">
-        <source>Starting the camera...</source>
+        <source>Wait for the camera…</source>
         <extracomment>While the camera opens.</extracomment>
-        <translation>Starting the camera...</translation>
+        <translation>Wait for the camera…</translation>
     </message>
     <message id="learn.drill.camera.show">
-        <source>Show your cube to the camera. Or just press Next.</source>
+        <source>Show your cube to the camera. Or press Next.</source>
         <extracomment>Under a turn, while the camera cannot see the cube. Use the same word as learn.drill.next.</extracomment>
-        <translation>Show your cube to the camera. Or just press Next.</translation>
+        <translation>Show your cube to the camera. Or press Next.</translation>
     </message>
     <message id="learn.drill.camera.watching">
         <source>I can see your cube. Make the turn.</source>
@@ -5256,9 +5256,9 @@ F1 opens Help.</translation>
         <translation>I can see your cube. Make the turn.</translation>
     </message>
     <message id="learn.drill.camera.hidden">
-        <source>I can't see this turn. Make it, then press Next.</source>
+        <source>I cannot see this turn. Make it. Then press Next.</source>
         <extracomment>The camera cannot see this particular turn. Use the same word as learn.drill.next.</extracomment>
-        <translation>I can't see this turn. Make it, then press Next.</translation>
+        <translation>I cannot see this turn. Make it. Then press Next.</translation>
     </message>
     <message id="learn.drill.camera.wrongWay">
         <source>You turned it the wrong way. Turn it back.</source>
@@ -5271,9 +5271,9 @@ F1 opens Help.</translation>
         <translation>You turned a different side. Turn it back.</translation>
     </message>
     <message id="learn.drill.camera.mismatch">
-        <source>Your cube doesn't look like the picture. Hold it the same way.</source>
+        <source>Your cube does not look like the picture. Hold it the same way.</source>
         <extracomment>What the camera sees does not match the drawing of the cube.</extracomment>
-        <translation>Your cube doesn't look like the picture. Hold it the same way.</translation>
+        <translation>Your cube does not look like the picture. Hold it the same way.</translation>
     </message>
     <message id="learn.drill.scan.title">
         <source>Show me your cube</source>
@@ -5286,14 +5286,14 @@ F1 opens Help.</translation>
         <translation>Hold your cube up to the camera. Show it one flat side.</translation>
     </message>
     <message id="learn.drill.scan.next">
-        <source>Got it! Now turn your cube. Show a different side.</source>
+        <source>Good. Now turn your cube. Show a different side.</source>
         <extracomment>After the camera has read a side of the cube. The same words as learn.check.looking.next.</extracomment>
-        <translation>Got it! Now turn your cube. Show a different side.</translation>
+        <translation>Good. Now turn your cube. Show a different side.</translation>
     </message>
     <message id="learn.drill.scan.corner">
-        <source>Nearly done! Tip your cube so the camera can see two sides.</source>
+        <source>Almost done! Tilt your cube so that the camera can see two sides.</source>
         <extracomment>Asked when the six sides could be more than one cube. The same words as learn.check.looking.twoSides.</extracomment>
-        <translation>Nearly done! Tip your cube so the camera can see two sides.</translation>
+        <translation>Almost done! Tilt your cube so that the camera can see two sides.</translation>
     </message>
     <message id="learn.drill.scan.progress">
         <source>Sides seen: %1 of 6</source>
@@ -5301,14 +5301,14 @@ F1 opens Help.</translation>
         <translation>Sides seen: %1 of 6</translation>
     </message>
     <message id="learn.drill.scan.unreadable">
-        <source>I couldn't read your cube. Let's try again.</source>
+        <source>I could not read your cube. Try again.</source>
         <extracomment>The camera's reading made no sense.</extracomment>
-        <translation>I couldn't read your cube. Let's try again.</translation>
+        <translation>I could not read your cube. Try again.</translation>
     </message>
     <message id="learn.drill.scan.noCamera">
-        <source>I can't use the camera.</source>
+        <source>I cannot use the camera.</source>
         <extracomment>The camera could not be started, or was not allowed.</extracomment>
-        <translation>I can't use the camera.</translation>
+        <translation>I cannot use the camera.</translation>
     </message>
     <message id="learn.drill.try.title">
         <source>Your turn</source>
@@ -5316,9 +5316,9 @@ F1 opens Help.</translation>
         <translation>Your turn</translation>
     </message>
     <message id="learn.drill.try.own">
-        <source>Do it on your own cube. Take your time.</source>
+        <source>Do it on your own cube. There is no time limit.</source>
         <extracomment>Practising on a real cube.</extracomment>
-        <translation>Do it on your own cube. Take your time.</translation>
+        <translation>Do it on your own cube. There is no time limit.</translation>
     </message>
     <message id="learn.drill.use.lift">
         <source>Use the Lift.</source>
@@ -5426,9 +5426,9 @@ F1 opens Help.</translation>
         <translation>Your cube is solved!</translation>
     </message>
     <message id="learn.drill.solved.more">
-        <source>Want to try another one?</source>
+        <source>Do you want to try another one?</source>
         <extracomment>Under 'You did it!'.</extracomment>
-        <translation>Want to try another one?</translation>
+        <translation>Do you want to try another one?</translation>
     </message>
     <message id="learn.drill.solved.ask">
         <source>Is your cube solved again? Is every side one colour?</source>
@@ -5456,19 +5456,19 @@ F1 opens Help.</translation>
         <translation>Get ready</translation>
     </message>
     <message id="learn.drill.comeBack.title">
-        <source>Your cube isn't ready for this yet</source>
+        <source>Your cube is not ready for this yet</source>
         <extracomment>Heading when the lesson needs a cube that is further along than the person's.</extracomment>
-        <translation>Your cube isn't ready for this yet</translation>
+        <translation>Your cube is not ready for this yet</translation>
     </message>
     <message id="learn.drill.comeBack.first">
-        <source>That's OK! Start with the lesson “%1”.</source>
+        <source>This is not a problem. Start with the lesson “%1”.</source>
         <extracomment>%1 is the title of the earlier lesson the cube still needs. The same words as learn.check.notReady.first.</extracomment>
-        <translation>That's OK! Start with the lesson “%1”.</translation>
+        <translation>This is not a problem. Start with the lesson “%1”.</translation>
     </message>
     <message id="learn.drill.comeBack.body">
-        <source>Your cube needs some other steps first. That's OK!</source>
+        <source>Your cube needs some other steps first. This is not a problem.</source>
         <extracomment>As learn.drill.comeBack.first, when the app does not know the person's cube. The same words as learn.check.notReady.body.</extracomment>
-        <translation>Your cube needs some other steps first. That's OK!</translation>
+        <translation>Your cube needs some other steps first. This is not a problem.</translation>
     </message>
     <message id="learn.drill.comeBack.startsLike">
         <source>This lesson starts like this</source>
@@ -5476,9 +5476,9 @@ F1 opens Help.</translation>
         <translation>This lesson starts like this</translation>
     </message>
     <message id="learn.drill.fromUnderneath">
-        <source>(seen from underneath)</source>
+        <source>(seen from below)</source>
         <extracomment>Added after the words under a drawing that shows the cube from below.</extracomment>
-        <translation>(seen from underneath)</translation>
+        <translation>(seen from below)</translation>
     </message>
     <message id="learn.drill.comeBack.takeMe">
         <source>Take me there</source>
@@ -5506,9 +5506,9 @@ F1 opens Help.</translation>
         <translation>Other ways to get ready</translation>
     </message>
     <message id="learn.drill.comeBack.screenAbout">
-        <source>It's already set up for you.</source>
+        <source>It is ready for you.</source>
         <extracomment>Under the button for the cube on the screen: it is ready for the lesson.</extracomment>
-        <translation>It's already set up for you.</translation>
+        <translation>It is ready for you.</translation>
     </message>
     <message id="learn.drill.warmUp.step">
         <source>Warm-up %1 of %2</source>
@@ -5541,9 +5541,9 @@ F1 opens Help.</translation>
         <translation>Start the lesson</translation>
     </message>
     <message id="store.summary">
-        <source>Scan your cube with the camera, then follow one turn at a time until it is solved.</source>
+        <source>Scan your cube with the camera. Then follow one turn at a time until the cube is solved.</source>
         <extracomment>The one-line description in app stores and software centres. 80 characters at most in every language.</extracomment>
-        <translation>Scan your cube with the camera, then follow one turn at a time until it is solved.</translation>
+        <translation>Scan your cube with the camera. Then follow one turn at a time until the cube is solved.</translation>
     </message>
     <message id="store.caption.1">
         <source>Scan. Solve. In your hands.</source>

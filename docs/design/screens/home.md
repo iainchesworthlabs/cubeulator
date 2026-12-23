@@ -20,13 +20,13 @@
 > with `.keep` and `.confirm`). It shows whenever the history holds an
 > unfinished solve that can be carried on, which is the newest one. It sits
 > above the two choices, in both layouts, and its buttons come first in the Tab
-> order. **Carry on** goes straight to the solve at the turn reached, with no
+> order. **Continue** goes straight to the solve at the turn reached, with no
 > camera, as the row in History does (`solve.hold-resume` is not built).
 > **Discard** asks first, and then deletes the solve from the history too, so
 > it leaves no unfinished row behind. A screen reader is told "Solve deleted."
 > Where the spec says **Scan a cube** is drawn secondary while the card shows,
 > the app keeps both choices as they are: they are the same size and the same
-> red in every state (*Two things, and then the rest*), and **Carry on** is
+> red in every state (*Two things, and then the rest*), and **Continue** is
 > the card's own primary button.
 
 Lane: experience. Replaces `LaunchScreen.qml`.
@@ -150,11 +150,11 @@ An unfinished solve is stored. Combines with any of the states above: the
 card sits between the lede and the actions.
 
 - The card: `home.resume.title` in bold, `home.resume.body` beneath in the
-  mono face ("Turn 24 of 62"), **Carry on** and **Discard**.
-- **Carry on** is primary. While the card shows, **Scan a cube** is drawn
+  mono face ("Turn 24 of 62"), **Continue** and **Discard**.
+- **Continue** is primary. While the card shows, **Scan a cube** is drawn
   as a secondary button so that there is still one primary action. (Built
   differently: see the note at the top.)
-- **Carry on**: to `solve.hold-resume`.
+- **Continue**: to `solve.hold-resume`.
 - **Discard**: to `home.confirm-discard`.
 
 ### `home.confirm-discard`

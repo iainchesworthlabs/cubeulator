@@ -113,7 +113,7 @@ test.describe('scan, solve, finish', () => {
     await scanTheCube(app);
     await app.waitForScreen('solve', 120_000);
 
-    await app.clickText('Out of step? Rescan');
+    await app.clickText('No match? Scan again');
     await app.waitForScreen('scan');
     await expect.poll(async () => (await app.singleton('DirectScan')).sidesRead).toBe(0);
   });

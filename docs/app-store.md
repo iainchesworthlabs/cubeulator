@@ -138,7 +138,7 @@ If you do not have a cube, you can see the solve screen as follows:
 4. Tap “Solve it”.
 The solve screen then shows the 3D cube and the moves.
 
-Learn is a mode that teaches the solution. To see it, tap “Learn to solve it” on the start screen. It needs no account. In a lesson, tap “I've done it” to go on without the camera.
+Learn is a mode that teaches the solution. To see it, tap “Learn to solve it” on the start screen. It needs no account. In a lesson, tap “I did it” to go on without the camera.
 
 The source code is public under the GPL: https://github.com/iainchesworthlabs/cubeulator
 To see the licence and the third-party notices in the app, tap Settings, About, Licences.

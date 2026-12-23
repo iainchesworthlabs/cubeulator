@@ -6,9 +6,9 @@ import Cubeulator
 // What the learners offer from the path, at the trailing end of its top bar
 // (docs/design/screens/learners.md, "The menu on the path"). One button:
 //
-//   - after a first tick where there are cards, "Pick a picture";
+//   - after a first tick where there are cards, "Choose a picture";
 //   - otherwise it opens the menu - under the learner's name where they have a
-//     card of their own - with what this kind of device offers: Who's learning?,
+//     card of their own - with what this kind of device offers: Who wants to learn?,
 //     Add a person, Change my picture, and Start again (on an iPhone, only that).
 //
 // The menu and its question cover the window, so they are put there and not in
@@ -29,7 +29,7 @@ Item {
     implicitWidth: opener.implicitWidth
     implicitHeight: opener.implicitHeight
 
-    // Who's learning?, to pick a picture there: "add" for someone new, "picture"
+    // Who wants to learn?, to pick a picture there: "add" for someone new, "picture"
     // for the one learning.
     function pick(what) {
         root.open = false;

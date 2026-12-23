@@ -135,7 +135,7 @@ Lane: experience. Spec: `screens/home.md`.
 | `home.finding-camera` | Desktop, at start-up, while cameras are being listed | As `home.default`; becomes `home.default` or `home.no-camera` by itself |
 | `home.no-camera` | Desktop; no camera was found | **Look again** > `home.finding-camera`. **Enter colours by hand** (now the primary action) > `review.empty`. Scan is shown disabled, with the reason |
 | `home.camera-unsupported` | This build cannot use this device's camera: a phone whose build has no camera backend (an iPhone has one since 0.2.0-beta.1; Android does not yet) | **Enter colours by hand** is the primary action. No scan control is shown, because nothing the person does would enable it |
-| `home.resume` | An unfinished solve is stored. Combines with any state above | **Carry on** > `solve.hold-resume`. **Discard** > `home.confirm-discard` |
+| `home.resume` | An unfinished solve is stored. Combines with any state above | **Continue** > `solve.hold-resume`. **Discard** > `home.confirm-discard` |
 | `home.confirm-discard` | Dialog over `home.resume` | **Keep it** > `home.resume`. **Discard** > the state beneath, without the card |
 
 Entered from: app start (after the first), back from anywhere, **Done** on
@@ -188,7 +188,7 @@ Lane: **scan** (proposal). Spec: `screens/scan.md`.
 | `scan.camera-failed` | Any other camera error. Shows the error code for a bug report | **Try again**. **Enter by hand**. Back |
 | `scan.more` | Sheet: **Enter by hand**, **Choose a camera** (desktop, more than one), **Switch camera** (phone), **Help with scanning**, **Settings** | Each item; back closes the sheet |
 | `scan.camera-picker` | Sheet listing cameras. Desktop | Choosing one > `scan.starting`. Back closes |
-| `scan.confirm-leave` | Dialog. Back or **Cancel** with at least one side read | **Keep scanning** > the state beneath. **Stop** > `home.*` |
+| `scan.confirm-leave` | Dialog. Back or **Cancel** with at least one side read | **Continue the scan** > the state beneath. **Stop** > `home.*` |
 | `scan.confirm-restart` | Dialog. **Start over** with at least one side read | **Keep these** > the state beneath. **Start over** > `scan.looking` |
 
 Events inside the screen that tests assert on but that are not states: *a
@@ -212,7 +212,7 @@ and takes a cube entered by hand. Spec: `screens/review.md`.
 | `review.valid` | A valid cube. **Solve** is enabled | **Solve** > `review.working` |
 | `review.working` | The solution is being worked out | By itself > `solve.hold`, or `review.solve-failed` |
 | `review.solve-failed` | No solution could be worked out | **Try again** > `review.working`. **Scan instead** > `scan.starting` |
-| `review.confirm-discard` | Dialog. Back with stickers entered or changed | **Keep editing** > the state beneath. **Discard** > where it was opened from |
+| `review.confirm-discard` | Dialog. Back with stickers entered or changed | **Keep the colours** > the state beneath. **Discard** > where it was opened from |
 
 In every state: **Scan instead** > `scan.starting` (through
 `review.confirm-discard` if there are changes); **Help** > `help.entering`.
@@ -231,15 +231,15 @@ Lane: **solve** (proposal for the chrome). Spec: `screens/solve.md`.
 | `solve.failed` | No solution. Should not happen for a valid cube; if it does it is said plainly | **Check the colours** > `review.valid`. **Scan again** > `scan.starting`. **Home** |
 | `solve.already-solved` | The cube that was read is solved | **Scan another cube** > `scan.starting`. **Home** |
 | `solve.hold` | Before the first turn: how to hold the cube, with the cube as scanned | **I am holding it like this** > `solve.move`. **Check the colours** > `review.valid`. Back > `home.resume` |
-| `solve.hold-resume` | The same, entered by **Carry on**: says which turn it resumes at and to check the cube matches the picture | **It matches** > `solve.move`. **It does not match** > `solve.lost`. Back > `home.resume` |
+| `solve.hold-resume` | The same, entered by **Continue**: says which turn it resumes at and to check the cube matches the picture | **It matches** > `solve.move`. **It does not match** > `solve.lost`. Back > `home.resume` |
 | `solve.move` | One turn is shown. Waiting for the person to make it and advance | Advance > `solve.turning`. Previous > `solve.turning` (reversed). Menu > `solve.menu`. Back > `home.resume` |
 | `solve.move-hint` | `solve.move` for the first turn of a first-ever solve, with a line saying how to advance | As `solve.move` |
 | `solve.turning` | The turn plays on screen. About 0.4 s; nothing with reduced motion | By itself > `solve.move`, `solve.stage-done`, `solve.last-move` or `complete.default` |
-| `solve.stage-done` | Between stages: the stage just finished, a prompt to check the cube against the picture, and what the next stage does | **Carry on** > `solve.move`. **It does not match** > `solve.lost` |
+| `solve.stage-done` | Between stages: the stage just finished, a prompt to check the cube against the picture, and what the next stage does | **Continue** > `solve.move`. **It does not match** > `solve.lost` |
 | `solve.last-move` | The last turn is shown. The advance control reads **Finish** | Advance > `solve.turning` > `complete.default` |
 | `solve.auto` | Timer mode: turns advance at a set pace; a bar counts down | A tap anywhere > `solve.auto-paused`. Stage ends still stop at `solve.stage-done` |
-| `solve.auto-paused` | Timer mode, paused. Also where the app returns to after being in the background | **Carry on** > `solve.auto`. **Previous**. Menu |
-| `solve.menu` | Sheet: **Carry on**, **How to hold the cube**, **My cube does not match**, **Settings**, **Leave this solve** | Each item. Back closes the sheet |
+| `solve.auto-paused` | Timer mode, paused. Also where the app returns to after being in the background | **Continue** > `solve.auto`. **Previous**. Menu |
+| `solve.menu` | Sheet: **Continue**, **How to hold the cube**, **My cube does not match**, **Settings**, **Leave this solve** | Each item. Back closes the sheet |
 | `solve.lost` | The cube and the picture disagree. Says what to try, in order | **Go back one turn** > `solve.move`. **Scan the cube again** > `scan.starting` (the new scan replaces this solve). **Carry on anyway** > `solve.move` |
 
 Entered from: `scan.complete`, `review.working`, `home.resume`,
@@ -264,7 +264,7 @@ Spec: `screens/solution.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `solution.overview` | Opened. The cube as it was scanned; the five stages with their turns | Choosing a turn or **Play** > `solution.stepping` / `solution.playing`. Back > where it was opened from |
+| `solution.overview` | Opened. The cube as the scan read it; the five stages with their turns | Choosing a turn or **Play** > `solution.stepping` / `solution.playing`. Back > where it was opened from |
 | `solution.stepping` | A turn is selected. The cube shows the state before it | **Next**, **Previous**, **Play**. Back |
 | `solution.playing` | Turns play by themselves | **Pause** > `solution.stepping`. Reaching the end > `solution.end` |
 | `solution.end` | After the last turn. The cube is solved | **Start again** > `solution.overview`. Back |
@@ -337,11 +337,11 @@ Teaching mode (`teaching/README.md`). Lane: experience. Spec: `screens/learners.
 | id | when | leaves to |
 |---|---|---|
 | `learners.cards` | **Learn** on a device several people share, with more than one card | A card > `learn.path`. **Someone new** > `learners.picking`. Back > `home.*` |
-| `learners.one` | The same, with one card | The card or **Carry on** > `learn.path`. **Not me** > `learners.picking`. Back > `home.*` |
-| `learners.welcome-back` | **Learn** on the web, coming back, before anyone has added a person | **Carry on** > `lesson.default`. **Start fresh** > `learners.start-fresh`. Back > `home.*` |
-| `learners.picking` | **Pick a picture** on the path after the first tick, **Add a person** or **Change my picture** in its menu, **Someone new** or **Not me** | **Done** > `learn.path`. **Cancel** or Back > where it was asked for |
+| `learners.one` | The same, with one card | The card or **Continue** > `learn.path`. **Not me** > `learners.picking`. Back > `home.*` |
+| `learners.welcome-back` | **Learn** on the web, coming back, before anyone has added a person | **Continue** > `lesson.default`. **Start from the beginning** > `learners.start-fresh`. Back > `home.*` |
+| `learners.picking` | **Choose a picture** on the path after the first tick, **Add a person** or **Change my picture** in its menu, **Someone new** or **Not me** | **Done** > `learn.path`. **Cancel** or Back > where it was asked for |
 | `learners.remove` | **Remove** under a card | **Keep it** > the cards. **Remove** > the cards, or `learn.path` after the last |
-| `learners.start-fresh` | **Start fresh** | **Keep them** > `learners.welcome-back`. **Start fresh** > `lesson.default` |
+| `learners.start-fresh` | **Start from the beginning** | **Keep them** > `learners.welcome-back`. **Start from the beginning** > `lesson.default` |
 | `learners.menu` | The button in the path's top bar | An item > its screen. **Close**, a press outside, Esc or Back > `learn.path` |
 | `learners.start-again` | **Start again** in the menu | **Keep my ticks** or **Start again** > `learn.path` |
 
@@ -351,7 +351,7 @@ Teaching mode. Lane: experience. Spec: `screens/learn.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `learn.path` | The lessons of a course in order: done, the one the learner is up to, and still to do | A step, or **Start** or **Carry on** beside the path when wide > `lesson.default`. The course switch > the other course's path. Back > `home.*` |
+| `learn.path` | The lessons of a course in order: done, the one the learner is up to, and still to do | A step, or **Start** or **Continue** beside the path when wide > `lesson.default`. The course switch > the other course's path. Back > `home.*` |
 | `learn.course-done` | Every lesson of the course on show is ticked | A step > `lesson.ticked`. **Try the 2x2** (or the 3x3) > `learn.path`. Back > `home.*` |
 
 ### lesson
@@ -360,9 +360,9 @@ Teaching mode. Lane: experience. Spec: `screens/lesson.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `lesson.default` | A lesson not yet done is open: its words, a picture and the cube | **I've done it** > `lesson.celebrating`. **Check my cube** > `check.looking`. **Help** > `hint.which-piece`. **Practise this** > `drill.choose` (a Twist lesson: `drill.on-screen`). A cube that is not far enough along > `comeback.offer`. Another step of the path (wide) > that lesson. Back > `learn.path` |
-| `lesson.meet` | The first lesson of a course: its pieces | **Try some turns** (3x3) > `lesson.turning`. **I've done it** (2x2) > `lesson.celebrating`. Back > `learn.path` |
-| `lesson.turning` | The 3x3's first lesson: one turn at a time on the cube on screen | The two turns, or **I've done it** > `lesson.celebrating`. A different turn: **Undo**, or turn it back. Back or **The three pieces** > `lesson.meet` |
+| `lesson.default` | A lesson not yet done is open: its words, a picture and the cube | **I did it** > `lesson.celebrating`. **Check my cube** > `check.looking`. **Help** > `hint.which-piece`. **Practise this** > `drill.choose` (a Twist lesson: `drill.on-screen`). A cube that is not far enough along > `comeback.offer`. Another step of the path (wide) > that lesson. Back > `learn.path` |
+| `lesson.meet` | The first lesson of a course: its pieces | **Try some turns** (3x3) > `lesson.turning`. **I did it** (2x2) > `lesson.celebrating`. Back > `learn.path` |
+| `lesson.turning` | The 3x3's first lesson: one turn at a time on the cube on screen | The two turns, or **I did it** > `lesson.celebrating`. A different turn: **Undo**, or turn it back. Back or **The three pieces** > `lesson.meet` |
 | `lesson.ticked` | A lesson already done is open | **Next lesson** > the next that is not done. Otherwise as `lesson.default` |
 | `lesson.celebrating` | A lesson has just been ticked off | **Next** > `lesson.default`. **All lessons** or Back > `learn.path` |
 | `lesson.course-done` | The tick that finished a course | **Try the 2x2** (or the 3x3) > `learn.path`. **All lessons** or Back > `learn.course-done` |
@@ -373,11 +373,11 @@ Teaching mode, over a lesson. Lane: scan. Spec: `screens/check.md`.
 
 | id | when | leaves to |
 |---|---|---|
-| `check.looking` | The camera is reading the learner's cube | Becomes one of the four answers below. **I've done it** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
-| `check.done` | The cube has what the lesson makes, which is ticked | **Carry on** > `lesson.default`, which celebrates it and offers the next. Back > `lesson.default` |
+| `check.looking` | The camera is reading the learner's cube | Becomes one of the four answers below. **I did it** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
+| `check.done` | The cube has what the lesson makes, which is ticked | **Continue** > `lesson.default`, which celebrates it and offers the next. Back > `lesson.default` |
 | `check.nearly` | Something of this lesson is still to do; that piece is lit | **Back to the lesson** or Back > `lesson.default`. **Help me** (**Help me fix it** where the whole cube was turned) > `hint.which-piece`. **Check again** > `check.looking` |
 | `check.earlier-broke` | Something from an earlier lesson came undone, and is named | **Help me fix it** > `hint.which-piece`, or with much undone **Help me get ready** > `comeback.offer`. **Back to the lesson** or Back > `lesson.default`. **Check again** > `check.looking` |
-| `check.unseen` | The camera could not read the cube | **Try again** > `check.looking`. **I've done it** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
+| `check.unseen` | The camera could not read the cube | **Try again** > `check.looking`. **I did it** ticks the lesson > `lesson.default`. **Back to the lesson** or Back > `lesson.default` |
 
 ### hint
 
@@ -391,7 +391,7 @@ Teaching mode, over a lesson. Lane: experience. Spec: `screens/hint.md`.
 | `hint.which-piece` | **Help**, when the cube is known: the piece to work on is lit | **How to do it** > `hint.idea`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
 | `hint.idea` | **How to do it**: a sentence and a drawing | **Show me** > `hint.show-me`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
 | `hint.show-me` | **Show me**: the exact turns, one at a time, with the camera following or on the cube on screen | **Next turn**, or the turn seen or made > the next one, and after a piece's last the next piece's first. The lesson made > `hint.done`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
-| `hint.done` | The cube has what the lesson makes | **I've done it** > `lesson.celebrating`. **Try another one** > `hint.which-piece`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
+| `hint.done` | The cube has what the lesson makes | **I did it** > `lesson.celebrating`. **Try another one** > `hint.which-piece`. **Show my cube again** > `hint.scanning`. Back > `lesson.default` |
 
 ### drill
 

@@ -292,7 +292,7 @@ current one has a check. Choosing one closes the sheet and goes to
 
 Dialog. Shown when Cancel or back is used with at least one side read.
 
-- **Keep scanning** (`scan.leave.keep`): the safe choice; back to the scan.
+- **Continue the scan** (`scan.leave.keep`): the safe choice; back to the scan.
 - **Stop** (`scan.leave.confirm`): to Home.
 
 With no side read, Cancel and back leave at once.

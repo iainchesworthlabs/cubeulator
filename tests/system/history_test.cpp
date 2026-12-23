@@ -220,7 +220,7 @@ TEST_CASE("solves are listed newest first, and deleted or cleared only after ask
         app.click("history.clear");
         CHECK(app.find("history.clearDialog") != nullptr);
         CHECK(app.find_text("Clear all history?") != nullptr);
-        CHECK(app.find_text("1 solve will be deleted from this device.") != nullptr);
+        CHECK(app.find_text("This deletes 1 solve from this device.") != nullptr);
         app.click("history.clearDialog.keep");
         CHECK(app.find("history.clearDialog") == nullptr);
         CHECK(history.count() == 1);
@@ -413,7 +413,7 @@ TEST_CASE("Settings can switch history off and clear it, and History says so",
         app.pump(80);
         app.click("settings.clearHistory");
         CHECK(app.find("settings.clearDialog") != nullptr);
-        CHECK(app.find_text("1 solve will be deleted from this device.") != nullptr);
+        CHECK(app.find_text("This deletes 1 solve from this device.") != nullptr);
         app.click("settings.clearDialog.keep");
         CHECK(app.find("settings.clearDialog") == nullptr);
         CHECK(history.count() == 1);

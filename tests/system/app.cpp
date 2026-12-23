@@ -238,7 +238,7 @@ void App::reset(Start start, Scene3D scene) {
     runtime_->history().clear();
     runtime_->history().setKeep(true);
     // Nobody has been learning, for the same reason: a tick left by one case
-    // would have the next one's Learn open on Who's learning?.
+    // would have the next one's Learn open on Who wants to learn?.
     runtime_->controllers().learners.forgetEveryone();
     settings_state_->setProperty("themeMode", "light");
     // Full, whatever the machine asks for: a hosted Windows runner reports

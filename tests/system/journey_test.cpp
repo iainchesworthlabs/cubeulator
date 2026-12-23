@@ -612,7 +612,7 @@ TEST_CASE("a camera that will not start can be asked for again from the scan scr
     CHECK(scan.cameraError().isEmpty());
     CHECK(scan.cameraErrorCode().isEmpty());
     CHECK(app.find("scan.retry") == nullptr);
-    CHECK(app.find_text(QStringLiteral("Starting the camera") + QChar(0x2026)) != nullptr);
+    CHECK(app.find_text(QStringLiteral("Wait for the camera") + QChar(0x2026)) != nullptr);
     CHECK(app.find_text("Camera unavailable") == nullptr);
     REQUIRE(app.wait_for([&]() { return !scan.cameraError().isEmpty() && !scan.starting(); }));
     REQUIRE(app.wait_for([&]() { return app.find("scan.retry") != nullptr; }));

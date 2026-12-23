@@ -9,7 +9,7 @@
 > on a cube of 4 or more (`solve.skip`), **Previous** and **Next turn** (Right
 > arrow, Space and Enter also step; Left arrow steps back), **Finish** to
 > Complete, **Check the colours** (for a cube that came from a scan; it opens
-> the colours screen, `solve.checkColours`), **Out of step? Rescan**, a way to
+> the colours screen, `solve.checkColours`), **No match? Scan again**, a way to
 > leave (a cross at the leading edge of the bar, `solve.leave`, named
 > `solve.menu.leave`; Esc and Android's Back do the same: to Home, asking
 > nothing), and a camera view that steps the solution on by itself, says which
@@ -25,7 +25,7 @@
 > and what the camera makes of the cube beside it (the turn's direction is
 > clockwise or anticlockwise as the person looks at the side, `solve.a11y.move`,
 > not the design's "to the left"); Tab reaches the cross, the method, **Check the
-> colours**, **Previous**, **Next turn** and **Out of step? Rescan** in that
+> colours**, **Previous**, **Next turn** and **No match? Scan again** in that
 > order, and the screen's keys act whatever has focus. Where it differs
 > from this page: the cube can be dragged, and the camera follows the turns,
 > which the spec lists as later. Every word on it asks for its string by id,
@@ -45,7 +45,7 @@ cube.** The device is propped up or lying flat and read from arm's
 length. So: two targets a knuckle can hit, type twice the usual size, a
 screen that stays awake, and nothing small anywhere.
 
-Entered from: `scan.complete`, `review.working`, **Carry on** on Home or
+Entered from: `scan.complete`, `review.working`, **Continue** on Home or
 in History (the app goes straight to the turn, with no hold step).
 
 ## Advancing a turn with both hands full
@@ -184,7 +184,7 @@ out are the screen's. What the screen has beyond this page:
 | What the camera says | The words under the move label | `solve.camera.matched`, `solve.camera.sideHidden` (a 3x3), `solve.camera.layerHidden` (a bigger cube), `solve.camera.matchedMove`, `solve.camera.unsure`, `solve.camera.wrongMove`, `solve.camera.wrongSide`, `solve.camera.showAgain`, `solve.camera.holdAny` | |
 | When the cube does not match | A note with a title, a sentence that names the side by the colour of its centre and, when it is not the side the move was on, where that side is, and a button | `solve.mistake.title.move`, `solve.mistake.title.side`, `solve.mistake.wayWrong`, `solve.mistake.sideWrong`, `solve.mistake.unknown`, `solve.mistake.rescan`, `solve.theSide.*`, `solve.mistake.place.*` | `solve.lost.*`: a sheet nobody opens |
 | A view that has turned | A note while the picture has swung round behind the cube | `solve.view.behind`, `solve.view.note` | |
-| The way out | **Out of step? Rescan** | `solve.rescan` | `solve.lost.rescan`, for the sheet |
+| The way out | **No match? Scan again** | `solve.rescan` | `solve.lost.rescan`, for the sheet |
 | The rest | The hint on the cube; the spinner's word | `solve.hint.drag`, `solve.solving` | |
 
 ## States
@@ -230,7 +230,7 @@ turn is named for a side *as held this way*, and nothing said so.
 
 ### `solve.hold-resume`
 
-The same step, entered by **Carry on**.
+The same step, entered by **Continue**.
 
 - Title `solve.holdResume.title` ("Carry on from turn 24"); body
   `solve.holdResume.body`. The cube shown is as it should be at that turn.
@@ -279,7 +279,7 @@ someone learning sees what the stage achieved.
   `solve.stageDone.title` ("White cross done"); `solve.stageDone.check` in
   bold; `solve.stageDone.next` ("Next: White corners") followed, when
   **Explain each stage** is on, by that stage's what and why.
-- **Carry on** (giant, primary; also a tap on the cube or a key): to
+- **Continue** (giant, primary; also a tap on the cube or a key): to
   `solve.move` or `solve.auto`.
 - **It does not match** (giant, secondary, equal width): to `solve.lost`.
 - Timer mode stops here too and waits.
@@ -312,13 +312,13 @@ Timer mode, paused. Also where the app returns after being in the
 background: it never resumes by itself.
 
 - The countdown is full and still.
-- **Carry on** (giant, primary) and **Previous** (giant, secondary).
+- **Continue** (giant, primary) and **Previous** (giant, secondary).
 
 ### `solve.menu`
 
 The pause menu. A sheet; the solve waits behind it.
 
-1. **Carry on** (primary).
+1. **Continue** (primary).
 2. **How to hold the cube**: to `help.holding`.
 3. **My cube does not match**: to `solve.lost`.
 4. **Settings**: to `settings.main`; back returns here.
@@ -383,7 +383,7 @@ visibly, and they can still press it themselves. Nothing else moves.
 6. **Sticker colours from the new tokens** (`../tokens.json`, `cube`).
    They are retuned; the old `faceU`..`faceR` names will point at them.
 7. **Jumping to a turn**: restoring a stored cube at a given turn, for
-   **Carry on** and for the solution screen. The solver is deterministic,
+   **Continue** and for the solution screen. The solver is deterministic,
    so storing the scanned cube and an index is enough.
 8. **The stage a turn belongs to**, and where each stage ends
    (`stageRanges`, already there).

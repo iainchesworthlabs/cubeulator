@@ -738,7 +738,7 @@ private:
     cube::app::LearnerStore::Place place_;
 };
 
-// Who's learning?, asking to pick a picture, for someone new or for the one who
+// Who wants to learn?, asking to pick a picture, for someone new or for the one who
 // is learning.
 void picking_a_picture(Screen& screen) {
     REQUIRE(QMetaObject::invokeMethod(screen.item(), "startChoosing",
@@ -781,7 +781,7 @@ void each_teaching_screen(const TeachingScreens& hold) {
         hold("LearnersScreen", picking_their_own);
     }
     {
-        // The web, where anyone may open it: Welcome back, and Start fresh.
+        // The web, where anyone may open it: Welcome back, and Start from the beginning.
         const Learning learning(DeviceKind::visitor);
         hold("LearnersScreen", {});
     }

@@ -95,7 +95,7 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 | Go back one | button | `learn.help.back` | `help.back` |
 | Show my cube again | button, ghost | `learn.help.scanAgain` | `help.rescan` |
 | Done | tick, heading and a line | `learn.help.done.title`, `learn.help.done.body` | `help.heading`, `help.body` |
-| I've done it | button, primary: ticks the lesson. **Carry on** if it is ticked already | `learn.lesson.iveDoneIt`, `common.carryOn` | `help.done` |
+| I did it | button, primary: ticks the lesson. **Continue** if it is ticked already | `learn.lesson.iveDoneIt`, `common.carryOn` | `help.done` |
 | Try another one | button, after the cube on screen | `learn.help.done.another` | `help.another` |
 | Read aloud | speaker button, only where the device has a voice | `learn.speak.*` | `help.speak` |
 
@@ -103,7 +103,7 @@ The cube is drawn as the learner is to hold it: yellow on top on a 3x3, and on a
 
 The last lesson's common slip is turning the whole cube to reach the next corner,
 instead of only its top layer. The engine spots it, and Help says so: "You turned
-your whole cube round. Only the top layer should turn." It then says how to hold
+your whole cube round. Turn only the top layer." It then says how to hold
 the cube,
 and gives the Twist as many times as undoes it, in three such steps at most,
 before the lesson carries on.
@@ -116,8 +116,7 @@ The app does not know the learner's cube: **Show my cube to the camera**, or
 **Use a cube on the screen**. Said again, with why, if the camera was refused. A
 cube that was read but makes no sense is asked for again here.
 
-So is a 2x2 whose colours the camera could not be sure of: "Some colours looked
-the same. Go somewhere bright. Then try again.", with **Try again**. Help gets
+So is a 2x2 whose colours the camera could not be sure of: "Some colours looked the same. Go to a bright place. Then try again.", with **Try again**. Help gets
 here after 45 seconds with all six sides seen, as Check my cube gives up.
 
 ### `hint.scanning`
@@ -157,5 +156,5 @@ is done the next starts straight away.
 
 ### `hint.done`
 
-The cube has what the lesson makes. **I've done it** ticks the lesson and the
+The cube has what the lesson makes. **I did it** ticks the lesson and the
 celebration follows.

@@ -244,9 +244,9 @@ const std::array<Button, 12> kButtons = {{
     {"learn.cube.turn.R3", "R3", "Turn the right side down"},
     {"learn.cube.turn.D3", "D3", "Turn the bottom layer to the left"},
     {"learn.cube.turn.D1", "D1", "Turn the bottom layer to the right"},
-    {"learn.cube.turn.F3", "F3", "Turn the front against the clock"},
+    {"learn.cube.turn.F3", "F3", "Turn the front the opposite way to a clock"},
     {"learn.cube.turn.F1", "F1", "Turn the front the way a clock goes"},
-    {"learn.cube.turn.B1", "B1", "Turn the back against the clock"},
+    {"learn.cube.turn.B1", "B1", "Turn the back the opposite way to a clock"},
     {"learn.cube.turn.B3", "B3", "Turn the back the way a clock goes"},
 }};
 

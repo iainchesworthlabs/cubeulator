@@ -54,7 +54,7 @@ wins and the prototype is wrong.
 | Scan | [scan.md](scan.md) | scan (proposal) | Partly: `DirectScanScreen.qml`. Dots, corner dots, the status panel, six chips, size buttons, **Check the colours**, **Switch camera**, **Try again**; no dialogs, More sheet, camera picker, stuck hint or hand entry |
 | Review and hand entry | [review.md](review.md) | scan (proposal) | Partly: `ColoursScreen.qml` (`colours.*`), which is the colours screen of 2×2 to 5×5 by hand, and of a misread scan put right. The 3x3 sketch's own states (`review.working`, `review.solve-failed`), its keyboard map and the unfolded overview are not built |
 | Another size of cube | [review.md](review.md#a-cube-of-another-size) | experience | Built: `EntryScreen.qml` (`entry.*`), from Home; it has no state in [journey.md](../journey.md) |
-| Solve | [solve.md](solve.md) | solve (proposal) | Partly: `SolveScreen.qml`. Stepping, the three methods, the camera following the turns, **Check the colours**, **Out of step? Rescan**; no hold step, pause menu, stage check, timer mode or 96-high buttons |
+| Solve | [solve.md](solve.md) | solve (proposal) | Partly: `SolveScreen.qml`. Stepping, the three methods, the camera following the turns, **Check the colours**, **No match? Scan again**; no hold step, pause menu, stage check, timer mode or 96-high buttons |
 | Complete | [complete.md](complete.md) | solve; chrome by experience | Partly: `CompleteScreen.qml`. No Done, no **My cube is not solved** |
 | The solution | [solution.md](solution.md) | experience | Built, as `SolutionScreen.qml`, for a cube of any size from 2×2 to 5×5 |
 | History | [history.md](history.md) | experience | Built, as `HistoryScreen.qml` |

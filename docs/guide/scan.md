@@ -65,16 +65,16 @@ The words at the top left are the guide. You will see them in this order:
 
 | It says | What happens, and what to do |
 | --- | --- |
-| *Starting the camera…* | The camera opens. |
+| *Wait for the camera…* | The camera opens. |
 | *Setting the camera's exposure and colour balance…* | Cubeulator fixes the camera to one setting, so that the colours do not change during the scan. This takes a moment. |
 | *Hold one side of the cube square to the camera* | Cubeulator waits for the first side. |
 | *Hold it still* | The camera can see a side, but the side moves. Keep the cube steady. |
-| *Reading this side. Hold it there* | The camera reads the side. Keep the cube still until the chip fills. |
+| *The camera reads this side. Hold it there* | The camera reads the side. Keep the cube still until the chip fills. |
 | *Turn to a side that is not filled in below, square to the camera* | The scan has that side. Show another side. |
 | *These six sides do not make a valid cube yet. Show each side again, square to the camera.* | The scan read one or more stickers wrongly, or it counted a side twice. Show each side again. If this message stays, press **Start over** and improve the light. |
 | *Turn the cube slowly to show the corner where Yellow, Green and Red meet.* | The 6 sides fit together in more than one way. This is true for about 1 scrambled cube in 80, and more often for a patterned cube. The colours in the message are the centres of the 3 sides that meet at one corner of your cube. Hold that corner towards the camera, with all 3 sides in view. Keep the cube still. When the camera sees the corner, it can tell which cube is yours. |
-| *These six sides fit together in more than one way. Turn the cube slowly so that two sides show at once.* | The 6 sides fit together in more than one way, and no one corner helps more than another. Turn the cube slowly. The camera must see 2 sides at the same time. |
-| *All six sides make a valid cube. Working out the solution…* | The scan is done. |
+| *These six sides fit together in more than one way. Turn the cube slowly to show two sides at the same time.* | The 6 sides fit together in more than one way, and no one corner helps more than another. Turn the cube slowly. The camera must see 2 sides at the same time. |
+| *All six sides make a valid cube. Wait for the solution…* | The scan is done. |
 
 ## The buttons
 
