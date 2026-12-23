@@ -1024,11 +1024,13 @@ TEST_CASE("a camera that will not start is said at once, and interrupts",
     app.click("launch.startScan");
     wait_for_screen(app, "scan");
     REQUIRE(app.wait_for([&]() { return !scan.cameraError().isEmpty() && !scan.starting(); }));
+    // What is said is the screen's own words, not the library's English in cameraError.
+    const QString reason = qtTrId("scan.camera.error.startFailed");
     INFO("said: " << Listening::everything().toStdString());
-    REQUIRE(app.wait_for([&]() { return Listening::said(scan.cameraError()); }, 5000));
+    REQUIRE(app.wait_for([&]() { return Listening::said(reason); }, 5000));
     bool interrupted = false;
     for (const Said& one : g_said) {
-        if (one.message.contains(scan.cameraError())) {
+        if (one.message.contains(reason)) {
             interrupted = one.politeness == QAccessible::AnnouncementPoliteness::Assertive;
         }
     }
