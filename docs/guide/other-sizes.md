@@ -6,7 +6,7 @@ not scan. Type the scramble of the cube, or paint its colours.
 Cubeulator calculates the solution and shows it as it does for a 3x3. The screen
 shows a 3D cube of the correct size, the layer to turn, and one move at a time.
 The layer to turn moves a small distance. The camera can also read these sizes.
-See *Scan it as an alternative* below. The camera gives the most satisfactory
+See *Scan the cube* below. The camera gives the most satisfactory
 results with a 3x3.
 
 <figure markdown="span">
@@ -60,7 +60,7 @@ to 5x5. Then do one of these:
   colours that you painted.</figcaption>
 </figure>
 
-The button **Scan it as an alternative** is there for each size. We did tests of
+The button **Scan the cube** is there for each size. We did tests of
 the camera with larger cubes only on cubes that a program drew on a screen. We did no
 tests with a larger cube in a hand. If the camera reads your cube incorrectly,
 press **Examine the colours** to correct the errors.

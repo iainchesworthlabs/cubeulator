@@ -176,11 +176,11 @@ at the same time. Cubeulator can then identify your cube.
 ## The solution on the screen does not agree with my cube { #the-screens-solution-does-not-match-my-cube }
 
 - **Do you hold the cube as shown?** The line at the top, for example
-  *Hold yellow on top, green at the front*, names the centres. Each move is for
+  *Hold yellow on top, green in front*, names the centres. Each move is for
   this position. Hold the cube as the line tells you.
 - **Did you turn a side in the incorrect direction?** Press *Previous*. The screen
   turns the last move back. Turn the move back on your cube also. If the camera saw
-  the incorrect move, the screen shows *That was not the correct move* and names
+  the incorrect move, the screen shows *Incorrect move* and names
   the side.
 - **Did you turn the full cube, or make more than one turn at a time?** Press
   **Is it different? Scan again**. Cubeulator reads the cube and solves it from

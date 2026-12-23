@@ -16,7 +16,7 @@ layer to turn moves on the picture, and the screen also gives the turn in words.
 Each move uses the name of a side as you hold the cube. Thus, hold the cube as
 shown in the picture first. The line along the top gives the position:
 
-> Hold yellow on top, green at the front
+> Hold yellow on top, green in front
 
 The colours are the centres of the sides. The centres do not move. Turn your cube
 until the side with the first centre is on top. Then turn it until the side with
@@ -24,7 +24,7 @@ the second centre is at the front. Your cube then agrees with the 3D cube on the
 screen.
 
 A different position is not a problem. After the camera sees the cube, the line
-changes to *You hold yellow on top, green at the front*. The 3D cube turns until
+changes to *You hold yellow on top, green in front*. The 3D cube turns until
 it agrees with the position of your cube. See
 [the camera](#the-camera-follows-you) below.
 
