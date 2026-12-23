@@ -458,8 +458,9 @@ TEST_CASE("check my cube asks again when it cannot tell a 2x2's colours apart",
         show_two_by_two(*solved, cube::test::dark_orange_drawing());
         lesson.expect(LessonCheck::Unseen);
         CHECK(lesson.check().why() == LessonCheck::ColoursAlike);
-        CHECK(lesson.text("check.message") ==
-              QStringLiteral("Some colours looked the same. Go to a bright place. Then try again."));
+        CHECK(
+            lesson.text("check.message") ==
+            QStringLiteral("Some colours looked the same. Go to a bright place. Then try again."));
         CHECK_FALSE(lesson.ticked(LearnController::TwistCorners2));
         CHECK(lesson.shown("check.iveDoneIt"));
 
@@ -711,7 +712,8 @@ TEST_CASE("the permission screen comes back to the check, allowed or not",
     lesson.expect(LessonCheck::Unseen);
     CHECK(lesson.check().why() == LessonCheck::NotAllowed);
     CHECK(lesson.text("check.message") ==
-          QStringLiteral(u"I need the camera to see your cube. Press “Try again”. Then allow the camera."));
+          QStringLiteral(
+              u"I need the camera to see your cube. Press “Try again”. Then allow the camera."));
 
     lesson.press("check.tryAgain");
     lesson.await_camera();
