@@ -257,6 +257,17 @@
       "inherits": ["ios-device-base", "release"]
     },
     {
+      "name": "ios-device-profiling",
+      "displayName": "iOS (device, app, Profiling - optimized, debug info, Tracy)",
+      "description": "The iPhone and iPad app with the Tracy client in it, started at launch, for measuring on a developer's own device over USB (docs/profiling.md, \"On an iPhone or iPad\"). Never for the App Store: packaging/ios/verify_ipa.sh refuses a store build that has Tracy in it. No CUBEULATOR_TRACY_TOOLS: the tools run on the computer the device is plugged into.",
+      "inherits": ["ios-device-base", "fastdebug"],
+      "cacheVariables": {
+        "CUBEULATOR_ENABLE_TRACY": "ON",
+        "CUBEULATOR_TRACY_AUTOSTART": "ON",
+        "CUBEULATOR_ENABLE_SANITIZERS": "OFF"
+      }
+    },
+    {
       "name": "web-emscripten-base",
       "hidden": true,
       "generator": "Ninja",
@@ -325,6 +336,7 @@
     { "name": "ios-clang-debug", "configurePreset": "ios-clang-debug" },
     { "name": "ios-clang-release", "configurePreset": "ios-clang-release" },
     { "name": "ios-device-release", "configurePreset": "ios-device-release", "configuration": "Release", "targets": ["cube_app"] },
+    { "name": "ios-device-profiling", "configurePreset": "ios-device-profiling", "configuration": "RelWithDebInfo", "targets": ["cube_app"] },
     { "name": "web-emscripten-debug", "configurePreset": "web-emscripten-debug" },
     { "name": "web-emscripten-release", "configurePreset": "web-emscripten-release" },
     { "name": "web-emscripten-diagnostics", "configurePreset": "web-emscripten-diagnostics" },

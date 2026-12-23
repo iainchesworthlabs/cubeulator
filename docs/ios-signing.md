@@ -91,6 +91,11 @@ run signs and has Apple validate the build; it never uploads.
 The certificate is imported into a keychain made for the job and removed at the end,
 whatever happened.
 
+Run by hand with `profiling` ticked, the workflow builds the `ios-device-profiling` preset
+instead, unsigned, and sends nothing to Apple. That build has the Tracy profiler in it and is
+for a developer's own device ([Profiling](profiling.md#on-an-iphone-or-ipad)); `verify_ipa.sh`
+fails any other build that has.
+
 ## When the signing runs out
 
 - **The profile lasts a year.** After its expiry date no new build can be signed with it.

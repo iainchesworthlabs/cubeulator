@@ -185,7 +185,7 @@ Review the solution.
 ## String inventory
 
 <!-- strings:begin -->
-1093 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
+1096 strings. Generated from `strings.json` by `tools/build.py`; edit that file, not this table.
 
 
 #### `app`
@@ -760,6 +760,9 @@ Review the solution.
 | `settings.dev.diagnostics` | Write diagnostics to a file | Developer builds only. A switch in Settings. While it is on, the app writes what it reads and decides - colours, how they were named, how the cube was put together - to a file a developer can open while the app runs. Off at every start. |
 | `settings.dev.diagnosticsFrames` | Also keep camera frames | Developer builds only. A switch in Settings, under the diagnostics switch; it only takes effect while that one is on. The frames show whatever the camera sees, which can be a person. |
 | `settings.dev.diagnosticsSnapshot` | Snapshot now | Developer builds only. A button in Settings. Writes the scan and the solve as they stand, in one record, to the diagnostics file. |
+| `settings.dev.profiler` | Profile with Tracy | Developer builds only. A switch in Settings. While it is on, the app starts the Tracy profiler each time it opens, so that a developer can measure it. Tracy is the name of a program; keep it. |
+| `settings.dev.profiler.listening` | Tracy can connect to %1 | Developer builds only. A line under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086. Tracy is the name of a program; keep it. |
+| `settings.dev.profiler.restart` | Restart Cubeulator for this to apply. | Developer builds only. A line under the Profile with Tracy switch, shown when it has been changed since the app opened. |
 | `settings.dev.testTurn` | Test turn | Developer builds only. Button in Settings, under the 3D cube: turns one layer of it at random so that the cube's drawing can be checked. |
 | `settings.dev.fps` | FPS %1 | Developer builds only. The frame rate in the corner of the window while Show frame rate (settings.dev.stats) is on. %1 is the number of frames drawn in the last second. FPS is frames per second; keep the letters unless your language has its own short form. |
 

@@ -149,6 +149,8 @@ To see the licence and the third-party notices in the app, tap Settings, About, 
 Answer **Data Not Collected**. It matches [Privacy](privacy.md): the picture is processed on the device and not
 kept, the history file and the settings stay on the device, and the app has no network calls, no account, no
 analytics, no crash upload and no tracking. `NSPrivacyTracking` is `false` in the privacy manifest to match.
+The Tracy profiler of the desktop builds, which listens on a port when it is switched on, is not in the App Store
+build: `verify_ipa.sh` checks ([Profiling](profiling.md#on-an-iphone-or-ipad)).
 
 ### Other questions App Store Connect asks
 

@@ -16,12 +16,15 @@
 //   2. the environment:   CUBEULATOR_PROFILE = 1 | true | on | yes   (start)
 //                                              0 | false | off | no  (do not)
 //                                              wait   (start, and wait)
-//   3. the build's default: on in a Debug build, off in every other (the
+//   3. the saved setting: Settings > Developer > Profile with Tracy, when the
+//      person has ever changed it (the application reads its own store)
+//   4. the build's default: on in a Debug build, off in every other (the
 //      CUBEULATOR_TRACY_AUTOSTART CMake option; docs/profiling.md)
 //
 // so a Debug build profiles without being asked and a Release build never does
-// unless someone sets the variable or passes the flag - no recompile, and a
-// shipped binary that is not asked behaves as one built without Tracy.
+// unless someone turns the switch on, sets the variable or passes the flag - no
+// recompile, and a shipped binary that is not asked behaves as one built
+// without Tracy.
 //
 // The decision is a pure function so it is unit-tested without starting
 // anything; Session is the RAII object main() holds for the process's life.
@@ -29,6 +32,7 @@
 #include <chrono>
 #include <cstdint>
 #include <functional>
+#include <optional>
 #include <span>
 #include <string_view>
 #include <vector>
@@ -36,7 +40,7 @@
 namespace cube::profile {
 
 // Where the decision came from, so the application can say so in its log.
-enum class switch_source : std::uint8_t { build_default, environment, command_line };
+enum class switch_source : std::uint8_t { build_default, setting, environment, command_line };
 
 struct startup_decision {
     bool enabled = false;
@@ -61,11 +65,13 @@ inline constexpr std::string_view wait_flag = "--profile-wait";
 [[nodiscard]] bool build_default_on() noexcept;
 
 // `environment` is the variable's value, or nullptr when it is unset;
-// `arguments` is argv[1..]. An empty or unrecognised value is ignored, so a
-// typo falls back to the build's default and does not silently start (or stop)
-// a profiler.
+// `arguments` is argv[1..]; `setting` is the saved setting, or nullopt when
+// nobody has changed it (or the program has none). An empty or unrecognised
+// value of the variable is ignored, so a typo falls back to the setting or the
+// build's default and does not silently start (or stop) a profiler.
 [[nodiscard]] startup_decision decide_startup(bool default_on, const char* environment,
-                                              std::span<const std::string_view> arguments) noexcept;
+                                              std::span<const std::string_view> arguments,
+                                              std::optional<bool> setting = std::nullopt) noexcept;
 
 // Polls `ready` every `poll` until it is true or `timeout` has passed; returns
 // whether it was. The waiting in wait_for_profiler, separated so that a test

@@ -2408,6 +2408,21 @@ In your hands.</source>
         <extracomment>Developer builds only. A button in Settings. Writes the scan and the solve as they stand, in one record, to the diagnostics file.</extracomment>
         <translation>لقطة الآن</translation>
     </message>
+    <message id="settings.dev.profiler">
+        <source>Profile with Tracy</source>
+        <extracomment>Developer builds only. A switch in Settings. While it is on, the app starts the Tracy profiler each time it opens, so that a developer can measure it. Tracy is the name of a program; keep it.</extracomment>
+        <translation>القياس باستخدام Tracy</translation>
+    </message>
+    <message id="settings.dev.profiler.listening">
+        <source>Tracy can connect to %1</source>
+        <extracomment>Developer builds only. A line under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086. Tracy is the name of a program; keep it.</extracomment>
+        <translation>يمكن لـ Tracy الاتصال بـ %1</translation>
+    </message>
+    <message id="settings.dev.profiler.restart">
+        <source>Restart Cubeulator for this to apply.</source>
+        <extracomment>Developer builds only. A line under the Profile with Tracy switch, shown when it has been changed since the app opened.</extracomment>
+        <translation>أعد تشغيل Cubeulator لتطبيق هذا التغيير.</translation>
+    </message>
     <message id="settings.dev.testTurn">
         <source>Test turn</source>
         <extracomment>Developer builds only. Button in Settings, under the 3D cube: turns one layer of it at random so that the cube's drawing can be checked.</extracomment>

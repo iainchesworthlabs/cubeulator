@@ -9,6 +9,7 @@
 #include <array>
 #include <chrono>
 #include <cstdint>
+#include <optional>
 #include <span>
 #include <string_view>
 
@@ -146,6 +147,29 @@ TEST_CASE("the command line outranks the environment, and the last flag wins",
     // Only the two flags, spelled exactly, count.
     REQUIRE(decide(false, nullptr, unrelated) ==
             startup_decision{.enabled = false, .source = switch_source::build_default});
+}
+
+TEST_CASE("the saved setting outranks the build's default and nothing else",
+          "[profiling][session]") {
+    constexpr std::array<std::string_view, 1> profile{"--profile"};
+    constexpr std::array<std::string_view, 1> no_profile{"--no-profile"};
+
+    REQUIRE(decide_startup(false, nullptr, {}, true) ==
+            startup_decision{.enabled = true, .source = switch_source::setting});
+    REQUIRE(decide_startup(true, nullptr, {}, false) ==
+            startup_decision{.enabled = false, .source = switch_source::setting});
+    // Never changed: the build's default, as before there was a setting.
+    REQUIRE(decide_startup(true, nullptr, {}, std::nullopt) ==
+            startup_decision{.enabled = true, .source = switch_source::build_default});
+
+    REQUIRE(decide_startup(false, "0", {}, true) ==
+            startup_decision{.enabled = false, .source = switch_source::environment});
+    REQUIRE(decide_startup(false, nullptr, no_profile, true) ==
+            startup_decision{.enabled = false, .source = switch_source::command_line});
+    REQUIRE(decide_startup(false, nullptr, profile, false).enabled);
+    // A variable that says nothing readable leaves the setting in charge.
+    REQUIRE(decide_startup(false, "maybe", {}, true) ==
+            startup_decision{.enabled = true, .source = switch_source::setting});
 }
 
 TEST_CASE("wait asks for the application to hold for a profiler", "[profiling][session]") {

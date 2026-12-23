@@ -47,7 +47,7 @@ Tracy is the one dependency that is **not** in the base list: it is the
 `profiling` manifest feature, which the top-level `CMakeLists.txt` adds to
 `VCPKG_MANIFEST_FEATURES` before `project()` (the way it already does for
 `tests`) whenever `CUBEULATOR_ENABLE_TRACY` is on - and it is on by default on
-the desktop, off for the browser, Android and iOS, where `-DCUBEULATOR_ENABLE_TRACY=OFF`
+the desktop, off for the browser, Android and iOS (all but the `ios-device-profiling` preset, which is not shipped), where `-DCUBEULATOR_ENABLE_TRACY=OFF`
 resolves none of it (a coverage build defaults to off too). The client ships in the desktop applications, dormant until
 the application is asked to profile (see [Profiling](profiling.md)).
 

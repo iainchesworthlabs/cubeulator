@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Check that an iOS application (a built .app, or an exported .ipa) is complete.
 #
-#   packaging/ios/verify_ipa.sh <Cubeulator.app | package.ipa> [--version <x.y.z>] [--signed [--store]]
+#   packaging/ios/verify_ipa.sh <Cubeulator.app | package.ipa> [--version <x.y.z>] [--signed [--store]] [--profiling]
 #
 # What it looks for:
 #
@@ -20,6 +20,8 @@
 #   * the executable is for arm64 and links nothing outside the system: Qt is
 #     static on iOS, so a link to a Qt framework or to a path on the build
 #     machine means the wrong kit was used;
+#   * the Tracy profiler is not in it: the App Store build opens no port. With --profiling
+#     (the ios-device-profiling preset) it must be there instead, and --store is refused;
 #   * with --signed: the code signature verifies, the profile is embedded, it is an
 #     ad-hoc one (it names devices and does not allow a debugger to attach) and it
 #     belongs to this bundle identifier. With --store it must be an App Store one
@@ -32,17 +34,20 @@ target=""
 version=""
 signed=false
 store=false
+profiling=false
 while [ $# -gt 0 ]; do
   case "$1" in
     --version) version="${2:?}"; shift 2 ;;
     --signed) signed=true; shift ;;
     --store) store=true; shift ;;
-    -h|--help) sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --profiling) profiling=true; shift ;;
+    -h|--help) sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "verify_ipa.sh: unknown argument '$1'" >&2; exit 2 ;;
     *) target="$1"; shift ;;
   esac
 done
-[ -e "$target" ] || { echo "usage: verify_ipa.sh <app|ipa> [--version v] [--signed [--store]]" >&2; exit 2; }
+[ -e "$target" ] || { echo "usage: verify_ipa.sh <app|ipa> [--version v] [--signed [--store]] [--profiling]" >&2; exit 2; }
+if $store && $profiling; then echo "verify_ipa.sh: a profiling build never goes to the store" >&2; exit 2; fi
 fail() { echo "FAILED: $*" >&2; exit 1; }
 
 bundle_id="com.iainchesworthlabs.cubeulator"
@@ -111,6 +116,18 @@ archs="$(lipo -archs "$app/$executable" 2>/dev/null || true)"
 bad="$(otool -L "$app/$executable" | tail -n +2 | awk '{print $1}' | grep -Ev '^(/usr/lib/|/System/Library/)' || true)"
 [ -z "$bad" ] || fail "the executable links outside the system: $bad"
 echo "    executable: arm64, links only the system"
+
+# The name Tracy's client gives its own thread, which no other code here contains. The
+# profiling build is held to having it, so a Tracy that renames it does not leave this
+# check passing on anything.
+tracy="$(strings -a "$app/$executable" | grep -c 'Tracy Profiler' || true)"
+if $profiling; then
+  [ "$tracy" -gt 0 ] || fail "a profiling build without the Tracy client in it (or Tracy renamed its thread: update this check)"
+  echo "    executable: has the Tracy profiler, so it is for a developer's own device only"
+else
+  [ "$tracy" -eq 0 ] || fail "the Tracy profiler is in the executable: only the ios-device-profiling preset may have it (CUBEULATOR_ENABLE_TRACY)"
+  echo "    executable: no profiler"
+fi
 
 if $signed; then
   codesign --verify --strict --verbose=2 "$app" || fail "the code signature does not verify"

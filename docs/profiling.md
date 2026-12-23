@@ -15,9 +15,10 @@ and is **dormant until the application is told to profile**:
 | Build | Profiling starts | How to change it |
 | --- | --- | --- |
 | **Debug** | at launch, with no flag | `--no-profile`, or `CUBEULATOR_PROFILE=0` |
-| **Release** (and every other configuration) | never, unless asked | `--profile`, or `CUBEULATOR_PROFILE=1` - no recompile, on the binary that was shipped |
+| **Release** (and every other configuration) | never, unless asked | **Settings > Developer > Profile with Tracy**, `--profile`, or `CUBEULATOR_PROFILE=1` - no recompile, on the binary that was shipped |
+| `ios-device-profiling` | at launch | the same switch in Settings; [On an iPhone or iPad](#on-an-iphone-or-ipad) |
 | `*-profiling` presets | at launch (they exist to take traces) | `--no-profile` |
-| web, Android and iOS presets, `linux-clang-fuzz`, coverage builds, Windows on ARM (configure it `OFF`) | not built in (the browser has its own [recorder](#in-the-browser)) | |
+| web, Android and the other iOS presets (the App Store build), `linux-clang-fuzz`, coverage builds, Windows on ARM (configure it `OFF`) | not built in (the browser has its own [recorder](#in-the-browser)) | |
 
 "Dormant" is meant literally - see [What a shipped build costs](#what-a-shipped-build-costs).
 
@@ -37,12 +38,18 @@ The switch is read once, at launch, by `main()` before anything else starts
    or `no` does not (case does not matter).
    Anything else, or empty, is ignored - a typo must not silently open (or
    close) a profiler.
-3. **The build's default**: on in a Debug build, off otherwise. It is the
+3. **The switch in the app**: **Settings > Developer > Profile with Tracy**.
+   It is for the next start, and says so until the app has been restarted;
+   while the app is being profiled a line under it gives the address to connect
+   to. It is stored as `developer/profile` once somebody has changed it, and
+   stays until it is changed back. A build with no Tracy client does not show
+   it (`cube::app::ProfilerSwitch`).
+4. **The build's default**: on in a Debug build, off otherwise. It is the
    `CUBEULATOR_TRACY_AUTOSTART` CMake option: `AUTO` (Debug only; the default),
    `ON` or `OFF`.
 
 ```sh
-# a Release binary from an installer, to diagnose something on a user's machine
+# a Release binary from an installer, without going through Settings
 Cubeulator.exe --profile                    # Windows
 CUBEULATOR_PROFILE=1 cubeulator             # Linux
 CUBEULATOR_PROFILE=1 open Cubeulator.app    # macOS (set it in the launching environment)
@@ -123,7 +130,7 @@ The measured cost of both states against a build with Tracy compiled out is in
 ## Building
 
 Nothing to configure for a desktop build: `CUBEULATOR_ENABLE_TRACY` defaults to
-`ON`; the web, Android and iOS presets turn it `OFF`, and so does a coverage build
+`ON`; the web, Android and iOS presets turn it `OFF` (but for `ios-device-profiling`), and so does a coverage build
 (the default is settled in the top-level `CMakeLists.txt`, before `project()`,
 because it selects a vcpkg feature, and the platform is not known until after
 it - which is why the presets, not CMake, name the platforms without Tracy).
@@ -222,6 +229,47 @@ Reading it, in the order a question usually goes:
   shader compile.
 - **Sections** (`startup`, `solve`) filter the timeline to one phase.
 - **Information** window: the commit, branch and whether the tree was dirty.
+
+### On an iPhone or iPad
+
+The App Store build has no Tracy in it: it opens no port, and
+`packaging/ios/verify_ipa.sh` fails a build that would. The preset for measuring
+on a device of your own is `ios-device-profiling` (RelWithDebInfo, Tracy started
+at launch), built on a Mac like `ios-device-release`
+([building](building.md#presets)) and signed with an ad-hoc profile that lists
+the device:
+
+```sh
+cmake --preset ios-device-profiling \
+  -DCUBEULATOR_IOS_SIGNING_TEAM=<team id> -DCUBEULATOR_IOS_SIGNING_PROFILE="<ad-hoc profile name>"
+cmake --build --preset ios-device-profiling
+```
+
+It has the bundle identifier of the store's app, so installing it replaces that
+one. The client listens on the device's own loopback interface, which the
+network cannot reach; `iproxy` (from
+[libimobiledevice](https://libimobiledevice.org), on Windows, macOS and Linux)
+carries the port over the USB cable:
+
+```sh
+iproxy 8086:8086 &                               # computer port : device port
+tracy-capture -o phone.tracy -a 127.0.0.1 -f     # or Connect to 127.0.0.1 in the GUI
+```
+
+Keep the app in front: iOS suspends one that is not, and the capture with it.
+There is no GPU zone on Metal ([below](#the-gpus-side-rendergpu)), so read
+`render.frame_ms` and the CPU zones.
+
+`gh workflow run ios-device.yml -f profiling=true` builds the preset on a hosted
+Mac, unsigned, to show that it still builds.
+
+!!! warning "Not yet done on a device"
+    No capture has been taken from a phone or a tablet. That `iproxy` reaches the
+    loopback listener, and that iOS does not ask for the local network
+    permission (Tracy's discovery message goes to `127.255.255.255`, which is not
+    a local network address as
+    [Apple's TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy)
+    defines one), are what to check first.
 
 ## What is instrumented
 
@@ -574,12 +622,11 @@ build does not select. `vulkan-headers` is header-only and links nothing.
   registry port does not expose (`vcpkg-overlay-ports/tracy`: `manual-lifetime`
   and `only-localhost`, each a single line in a copy of the registry's
   portfile); when the vcpkg baseline moves, re-copy it.
-- **The switch is the environment and the command line, not a settings
-  toggle.** A setting would need a running application to change it, and a
-  user with a problem is not going to find a menu; an environment variable can
-  be put in a shortcut or a service file, a flag in a command, and both can be
-  asked of a user in one sentence. Both are read once, so there is no state to
-  go stale.
+- **The switch is the command line, the environment and a setting.** The first
+  two can be put in a shortcut or a script, and profile one run without leaving
+  anything behind. The setting is for where neither can be given, a phone above
+  all, and ranks below them so that a script gets what it asked for. All three
+  are read once, at launch.
 - **Loopback only.** A profiler that a shipped binary can be made to open must
   not be reachable from the network; `TRACY_ONLY_LOCALHOST` is a compile-time
   switch of the client, so it is built in. Remote machines use an SSH tunnel.

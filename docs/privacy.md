@@ -61,9 +61,10 @@ The file is `%APPDATA%\Cubeulator\solve-history.json` on Windows,
 
 ## Developer recording and diagnostics
 
-Two things can write more to disk than the items above. Both are for people who
-build and test Cubeulator. Both are off unless someone turns them on. Neither
-sends anything anywhere.
+Two things can write more to disk than the items above, and one can share how
+fast the app runs with another program on the same computer. All three are for
+people who build and test Cubeulator. They are off unless someone turns them on.
+None of them sends anything to another device.
 
 **Recording a scan.** If you set the environment variable `CUBE_SCAN_RECORD_DIR`
 to a folder before the app starts, the app saves the frames of each scan under
@@ -91,6 +92,13 @@ keep camera frames. See
 [Live diagnostics](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/diagnostics.md).
 
 Frames can show the person who holds the cube. Keep each recording private.
+
+**Profiling.** **Settings > Profile with Tracy** starts a profiler with the app,
+from the next start until you turn it off. This switch is in the Windows, macOS
+and Linux versions only. A program on the same computer can connect to the
+profiler and read how long each part of the app takes. No other device can
+connect to it. The profiler gives times, counts and names, and no picture. See
+[Profiling](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/profiling.md).
 
 ## In a browser
 

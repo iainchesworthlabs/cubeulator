@@ -29,6 +29,7 @@ when Settings opens.
 | **About Cubeulator** | Shows the name, the version, the maker, the licence and the address of the source code. It also has a row for the [licences](#about-and-licences). On a Mac, it is in the Help menu. | |
 | **Show frame rate** | Shows a small counter over the 3D cube. It is for people who measure performance. | No |
 | **Write diagnostics to a file**, **Also keep camera frames**, **Snapshot now** | These are for people who find faults in a scan. They write what the scan reads and decides to a file on your device. They are off each time the app starts. See [Privacy](../privacy.md#developer-recording-and-diagnostics). | No |
+| **Profile with Tracy** | This is for people who measure performance. The next time Cubeulator starts, it starts a profiler too. A program on the same computer can then connect to it. The phone, tablet and browser versions do not have this switch. See [Privacy](../privacy.md#developer-recording-and-diagnostics). | Yes |
 
 A wide window also has a **Test turn** button under the cube. The button turns
 a random layer. Use it to see the cube style.

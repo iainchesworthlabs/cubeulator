@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "app_runtime.hpp"
+#include "controllers/profiler_switch.hpp"
 #include "controllers/scan_reading.hpp"
 #include "desktop/desktop_integration.hpp"
 #include "desktop/graphics_backend.hpp"
@@ -39,6 +40,8 @@ const char* profilingSwitchName(cube::profile::switch_source source) {
             return "--profile";
         case cube::profile::switch_source::environment:
             return "CUBEULATOR_PROFILE";
+        case cube::profile::switch_source::setting:
+            return "Settings > Developer";
         case cube::profile::switch_source::build_default:
             break;
     }
@@ -75,20 +78,23 @@ int main(int argc, char* argv[]) {
     // can name itself to it and the whole run is on the timeline. The Tracy
     // client linked into this binary is dormant: nothing listens and a zone is
     // one atomic load until this says otherwise - a Debug build by default, any
-    // other build when CUBEULATOR_PROFILE is set or --profile is passed (no
-    // recompile; docs/profiling.md). Declared first so it is destroyed last,
-    // after every worker has stopped.
+    // other build when Settings > Developer, CUBEULATOR_PROFILE or --profile
+    // asks (no recompile; docs/profiling.md). Declared first so it is destroyed
+    // last, after every worker has stopped. The names come before it because
+    // they say which store the setting is in.
+    QCoreApplication::setOrganizationName("Cubeulator");
+    QCoreApplication::setApplicationName("Cubeulator");
     const QByteArray profile_environment = qgetenv(cube::profile::environment_variable);
     const auto profile_arguments = cube::profile::arguments_of(argc, argv);
     const cube::profile::Session profiling(cube::profile::decide_startup(
         cube::profile::build_default_on(),
-        profile_environment.isNull() ? nullptr : profile_environment.constData(),
-        profile_arguments));
+        profile_environment.isNull() ? nullptr : profile_environment.constData(), profile_arguments,
+        cube::app::ProfilerSwitch::saved(QSettings())));
     if (profiling.running()) {
         cube::app::installQsgLogBridge();
-        qInfo("Tracy profiler started (%s): connect a Tracy 0.14 profiler to 127.0.0.1:%s",
+        qInfo("Tracy profiler started (%s): connect a Tracy 0.14 profiler to %s",
               profilingSwitchName(profiling.decision().source),
-              qPrintable(qEnvironmentVariable("TRACY_PORT", QStringLiteral("8086"))));
+              qPrintable(cube::app::ProfilerSwitch::listeningAddress()));
         if (profiling.decision().wait) {
             // Tracy records from the moment a profiler connects, so the
             // application holds here, before it builds anything, for one - and
@@ -128,8 +134,6 @@ int main(int argc, char* argv[]) {
         .available = std::move(available),
         .automatic = platform_info.automatic_graphics_backends,
     };
-    QCoreApplication::setOrganizationName("Cubeulator");
-    QCoreApplication::setApplicationName("Cubeulator");
     cube::app::graphics::Launch graphics(std::make_unique<QSettings>(), profile_arguments,
                                          std::move(offered), platform_info.software_graphics_api,
                                          cube::platform::graphics_probe::usable);

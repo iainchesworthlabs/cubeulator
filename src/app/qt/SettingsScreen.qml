@@ -438,6 +438,33 @@ Rectangle {
                 color: Theme.warning
                 width: parent.width; wrapMode: Text.WordWrap
             }
+
+            // The Tracy profiler (docs/profiling.md). It can only start with
+            // the app, so the switch is for the next start. Not shown in a
+            // build that has no profiler, which the store's is.
+            Toggle {
+                objectName: "settings.profiler"
+                visible: ProfilerSwitch.available
+                checked: ProfilerSwitch.enabled
+                label: qsTrId("settings.dev.profiler")
+                onToggled: ProfilerSwitch.enabled = !ProfilerSwitch.enabled
+            }
+            Text {
+                objectName: "settings.profilerAddress"
+                visible: ProfilerSwitch.address !== ""
+                text: qsTrId("settings.dev.profiler.listening").arg(ProfilerSwitch.address)
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
+                color: Theme.inkMuted(0.6)
+                width: parent.width; wrapMode: Text.WordWrap
+            }
+            Text {
+                objectName: "settings.profilerRestart"
+                visible: ProfilerSwitch.available && ProfilerSwitch.restartNeeded
+                text: qsTrId("settings.dev.profiler.restart")
+                font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
+                color: Theme.warning
+                width: parent.width; wrapMode: Text.WordWrap
+            }
         }
     }
 

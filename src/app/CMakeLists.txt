@@ -103,6 +103,8 @@ if(CUBEULATOR_BUILD_APP)
         qt/controllers/held_cube.cpp
         qt/controllers/platform_facts.hpp
         qt/controllers/platform_facts.cpp
+        qt/controllers/profiler_switch.hpp
+        qt/controllers/profiler_switch.cpp
         qt/controllers/solve_history_store.hpp
         qt/controllers/solve_history_store.cpp
         qt/controllers/solve_history.hpp

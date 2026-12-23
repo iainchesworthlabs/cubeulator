@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
+#include <optional>
 #include <thread>
 
 namespace cube::profile {
@@ -53,8 +54,12 @@ bool build_default_on() noexcept {
 }
 
 startup_decision decide_startup(bool default_on, const char* environment,
-                                std::span<const std::string_view> arguments) noexcept {
+                                std::span<const std::string_view> arguments,
+                                std::optional<bool> setting) noexcept {
     startup_decision decision{.enabled = default_on, .source = switch_source::build_default};
+    if (setting.has_value()) {
+        decision = {.enabled = *setting, .source = switch_source::setting};
+    }
 
     if (environment != nullptr) {
         switch (parse_switch(environment)) {

@@ -20,8 +20,8 @@
 > diagnostics folder) are shown in every build, and ask for their words by id
 > (`settings.dev.*`).
 > What persists today is `language/code`, `appearance/themeMode`,
-> `appearance/motion`, `solving/method`, `rendering/graphicsBackend` and
-> `history/keep`; the cube
+> `appearance/motion`, `solving/method`, `rendering/graphicsBackend`,
+> `developer/profile` and `history/keep`; the cube
 > style and auto-rotate are not kept, and the other keys in the persistence
 > table below are the design's.
 
@@ -183,7 +183,14 @@ section under `settings.section.developer`:
   `diagnostics.marker` (or `diagnostics.markerFrames` when camera frames
   are being kept as well), so that it is never silent. In the app these
   rows are offered wherever the platform has a diagnostics folder, which
-  is every desktop build and the browser, not only developer builds.
+  is every desktop build and the browser, not only developer builds;
+- the Tracy profiler, which `docs/profiling.md` describes and this design did
+  not: a switch, `settings.dev.profiler`, that is for the next start. Under it,
+  while the app is being profiled, where to connect
+  (`settings.dev.profiler.listening`), and, once the switch has been changed,
+  a caution line (`settings.dev.profiler.restart`). The rows are offered in every
+  build that has a Tracy client: the desktop ones and the iPhone and iPad
+  profiling build, not the App Store's and not the browser's.
 
 These strings may stay in English.
 
