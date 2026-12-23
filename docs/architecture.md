@@ -135,7 +135,7 @@ The other two items it listed are in the app: the review and hand-entry screen
 There is one renderer, and it is Qt's. The app shell's own 3D cube
 (`src/app/qt/Cube3DView.qml` for a 3x3, `CubeNView.qml` for another size; shown
 on the launch screen, in Settings and on the solve and solution screens) and its
-three render styles - Physically-Based Realism, Instructional Glow, Borderlands
+three render styles - Physically-Based Realism, Instructional Glow, Comic
 Cel-Shading - are implemented entirely in Qt Quick 3D. Quick 3D's own
 `CustomMaterial`/`Effect`/`ExtendedSceneEnvironment` extensibility covered all
 three (hard-banded cel shading, inverted-hull ink outlines via a front-face-culled

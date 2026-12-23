@@ -421,7 +421,7 @@ TEST_CASE("every shader style is drawn from the same three meshes", "[qml][cube-
     // A style changes what the meshes are drawn with, not what they are: the
     // vertices already carry each sticker's colour, so Glow and Cel-Shading read
     // it from there. Switching style rebuilds nothing, and costs no model but
-    // Borderlands' ink outline, which is made only while that style is in use
+    // The comic look's ink outline, which is made only while that style is in use
     // (the 3x3's is one per cubie, 26 of them, for the same reason).
     View view;
     const NCube cube = scrambled(4, 3);
@@ -455,7 +455,7 @@ TEST_CASE("every shader style is drawn from the same three meshes", "[qml][cube-
         INFO("style " << style);
         CHECK(builds() == built);
         CHECK(view.shows(cube));
-        // Borderlands has the ink round the cube as well.
+        // The comic look has the ink round the cube as well.
         check(style == 2 ? 2 : 1, style == 2 ? 4 : 3);
     }
 
@@ -463,7 +463,7 @@ TEST_CASE("every shader style is drawn from the same three meshes", "[qml][cube-
     view.guide(Face::F, 1, 1, 1);
     REQUIRE(wait_for([&]() { return view.get("held").isValid() && !view.get("held").isNull(); }));
     {
-        INFO("Borderlands, with layers in hand");
+        INFO("the comic look, with layers in hand");
         check(4, 5);
     }
     view.set("shaderStyle", 1);
