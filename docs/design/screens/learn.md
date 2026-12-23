@@ -9,7 +9,7 @@
 Lane: experience. The course as a line of steps, from meeting the cube to a solved one
 ([the design](../teaching/README.md#the-path)). A switch at the top chooses the 3x3 or the 2x2.
 
-Entered from: **Learn** on Home (`learn.home`), back from a lesson, and Who's learning?.
+Entered from: **Learn** on Home (`learn.home`), back from a lesson, and Who wants to learn?.
 It shows the course of the lesson the learner last had open.
 
 ## Layout
@@ -22,7 +22,7 @@ what it is. With the course done, that line says so instead.
 **Wide** (720 or more: an iPad either way up, a computer, a wide browser). The
 path stays down the leading side, 26% of the width (240 to 320), with the switch
 at its head. Beside it, on `surface`, the lesson the learner is up to: its title,
-what it makes, the cube it makes, and **Start** or **Carry on** under that. With
+what it makes, the cube it makes, and **Start** or **Continue** under that. With
 the course done, a drawing for it and the way to the other course.
 
 ## The steps
@@ -53,7 +53,7 @@ and **Solved**, filled in once every step is done. That end is not a button.
 | End of the line | text | `learn.path.solved` | - |
 | Up next (wide) | eyebrow, heading and a line | `learn.path.upNext`, `learn.lesson.*` | `learn.upNext` |
 | Its cube (wide) | the cube as the lesson leaves it; not turned by hand | `learn.lesson.cubeName` | `learn.upNextCube` |
-| Start or Carry on (wide) | button, primary | `learn.path.start`, `common.carryOn` | `learn.start` |
+| Start or Continue (wide) | button, primary | `learn.path.start`, `common.carryOn` | `learn.start` |
 | The other course (wide, course done) | button, primary | `learn.course.tryCube2`, `learn.course.tryCube3` | `learn.otherCourse` |
 
 ## States

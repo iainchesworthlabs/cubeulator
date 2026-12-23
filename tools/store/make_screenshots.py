@@ -55,7 +55,7 @@ FONT = ROOT / "src/app/qt/fonts/Archivo-ExtraBold.ttf"
 
 # (number, tour picture, theme). The theme picks the paper and the ink round the picture.
 # The number is the caption's (`store.caption.<number>`). There is no number 5: its caption,
-# "Colours you can tell apart", is about the marks on the cube colours in the dark theme, and
+# "Colours that you can identify", is about the marks on the cube colours in the dark theme, and
 # the tour's dark solve picture shows plain stickers. Put it back (as 5, "solve-middle", "dark")
 # once the tour shows the marks.
 SHOTS = [

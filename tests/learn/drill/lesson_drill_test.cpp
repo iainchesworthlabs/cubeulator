@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Practise this, and coming back (LessonDrill): that every practice can be done
+// Practice, and coming back (LessonDrill): that every practice can be done
 // on the screen and on a real cube, that coming back gets any cube to where a
 // lesson starts, and that leaving loses nothing.
 #include "learn/drill/lesson_drill.hpp"
@@ -468,7 +468,7 @@ TEST_CASE("a cube that could not be one is said, and can be read again", "[learn
     CHECK_FALSE(f.drill.unreadable());
 }
 
-TEST_CASE("Take me there walks any cube to where the lesson starts", "[learn][drill]") {
+TEST_CASE("Show the turns walks any cube to where the lesson starts", "[learn][drill]") {
     Fixture f;
     unsigned seed = 11;
     for (const LessonId lesson : practised()) {
@@ -722,7 +722,7 @@ TEST_CASE("a scan whose camera is closed before the drill hears of it is not fol
           "[learn][drill]") {
     Fixture f;
     f.show_to_camera(cube::solver::random_scramble(52));
-    // Check my cube lets go of the camera while the scan is still being passed
+    // Cube check lets go of the camera while the scan is still being passed
     // round.
     f.camera.setUse(LessonCamera::Off);
     f.camera.takeScan();

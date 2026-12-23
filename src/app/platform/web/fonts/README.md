@@ -9,8 +9,8 @@ desktops use the system's own faces, chosen by language
 
 | file | family | what it holds | licence |
 |---|---|---|---|
-| `NotoSansJP-Subset.ttf` | Noto Sans JP, variable weight 100-900 | the characters of the Japanese catalogue (736 glyphs, 359 KB) and language name, all hiragana and katakana, CJK punctuation, printable ASCII | `OFL-NotoSansJP.txt` |
-| `NotoSansSC-Subset.ttf` | Noto Sans SC, variable weight 100-900 | the characters of the Simplified Chinese catalogue (778 glyphs, 288 KB) and language name, CJK punctuation, printable ASCII | `OFL-NotoSansSC.txt` |
+| `NotoSansJP-Subset.ttf` | Noto Sans JP, variable weight 100-900 | the characters of the Japanese catalogue (737 characters, 360 KB) and language name, all hiragana and katakana, CJK punctuation, printable ASCII | `OFL-NotoSansJP.txt` |
+| `NotoSansSC-Subset.ttf` | Noto Sans SC, variable weight 100-900 | the characters of the Simplified Chinese catalogue (784 characters, 291 KB) and language name, CJK punctuation, printable ASCII | `OFL-NotoSansSC.txt` |
 
 They are the Noto Sans faces cut down by `tools/fonts/subset_cjk.py` to exactly
 the characters the app can show: a closed set, since every string is in a
@@ -49,7 +49,9 @@ names, kana and ASCII), from the unmodified fonts in the table below with
 fontTools 4.66.1. They were regenerated again on 2026-10-17, from the same
 fonts (the hashes below were checked first), when the N x N app's strings
 brought in 38 more characters, among them the multiplication sign of a size
-of cube; fontTools 4.63.0 this time.
+of cube; fontTools 4.63.0 this time. And on 2026-12-23, from
+the same fonts again, for the seven characters of the no-warranty line and the
+cube style's new name; fontTools 4.69.1.
 
 ## Where the full fonts came from
 
@@ -68,8 +70,8 @@ project ships:
 SHA-256 of what is in this folder:
 
 ```
-0c6ef95bb0d540d61bef01e54a19125bbffc5ee8c9000a52269d14897ea800d4  NotoSansJP-Subset.ttf
-5ce535b9efee47fba6db96154fce0449b8e900f1dcf742e5d8c5dacaf6f6afe8  NotoSansSC-Subset.ttf
+0d1ebec1d11271e15294f041232413969ec465f5d87918f53ce7b14130ff8669  NotoSansJP-Subset.ttf
+84881e0bfae54456e5653b4fa69cd80dec7f8c895faa1355124bcc807b0f8c18  NotoSansSC-Subset.ttf
 ```
 
 ## Notes

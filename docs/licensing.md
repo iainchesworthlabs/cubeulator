@@ -644,6 +644,11 @@ conclusion.
   keys `qt-modules.json` lists. An object that matches no pattern is
   *unresolved*, so a change in Qt's layout is a failure to look at.
   `notices_static_qt_selftest` runs the generator over such a link line.
+- **A library the SBOMs name no file for has an alias.** Qt Multimedia links
+  TLSF (`libQt6BundledTLSF.a`) on iOS; Qt's SBOM has the component and its
+  licence but lists no file for it, so `manifest.json` maps the library name to
+  the component (`fileAliases`). Xcode's codemodel lists a Debug and a Release
+  link line, and the generator reads that of the configuration being built.
 - **What is checked by hand** is only what the build cannot know:
   `manifest.json` lists icons and fonts (and is where vendored code or a model
   would be listed; there is none now), the licence elections (Qt taken under
@@ -742,6 +747,11 @@ Known gaps, so nobody mistakes them for done:
    that fails on an unclaimed font covers those two trees only; the web
    build's faces under `src/app/platform/web/fonts/` are claimed by manifest
    entries, but a font added anywhere else would ship unlisted.
+8. **An unresolved notice does not stop the iOS app.** The iOS build prints
+   the count in its log ("Show the third-party inventory" in
+   `ios-device.yml`), but neither that build nor the release's SBOM step, which
+   does not read the iOS inventory, fails on it. Read the count before a
+   release until one of them does.
 
 ## 7. About and Licences screens: the requirement
 
@@ -761,7 +771,7 @@ contract (every interactive item has an `objectName` and an accessible name).
 > |---|---|
 > | 1 Name and version | The name and `Version <n>`; not the commit hash (the `about.build` string exists, but the screen's own header says the build line is not built) |
 > | 2 Copyright | Not on About, which says "Made by Iain Chesworth Labs." (the publisher). The Licences screen's first row, Cubeulator, shows `Copyright (C) 2026 Iain Chesworth` |
-> | 3 No warranty | No |
+> | 3 No warranty | Yes, in the words of the table, translated (`about.warranty`) |
 > | 4 Licence grant | Yes, in the words of the 2026-10-30 decision, not the words in the table: "Free software under the GNU General Public License, version 3. Its source code may also be used under any later version." (`about.licence.binary`) |
 > | 5 View the licence | In part: the Licences screen's first row opens the full licence text. About has no button of its own and no gnu.org address |
 > | 6 Source | Yes: a Source code row opens the repository address |

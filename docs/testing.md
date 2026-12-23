@@ -43,7 +43,8 @@ The other ctest entries that are scripts rather than Catch2 cases: the `i18n_*`
 gates (label `i18n`, [Translation tests](#translation-tests)),
 `perf_tracy_check_selftest` (label `perf`, [Tracy](#tracy-per-zone-local-and-nightly-optional)),
 `release_tools_selftest` (label `release`: the changelog and release tooling,
-see [Cutting a release](releasing.md)), `notices_static_qt_selftest` and
+see [Cutting a release](releasing.md)), `tool_footers_selftest` (label `ci`: what
+`tool-footers.yml` removes, see [CI](ci.md#policy)), `notices_static_qt_selftest` and
 `third_party_notices_complete` (label `licensing`: the second fails when
 something that ships has no notice, see [Licensing](licensing.md)) and
 `vcpkg_root_selection` (no label: which vcpkg checkout a configure picks). The
@@ -586,7 +587,9 @@ way they were entered), `permission`, `complete`, `scan-camera-unavailable`,
 on each side's stickers), `scan-reading`, `scan-three-sides`, `scan-cube-read`,
 `solve-start`, `solve-middle`, `solve-end`, `complete`, and the solution
 reviewed from it: `solution-start`, `solution-middle`, `solution-end`; then the
-history: `history` (a finished solve and one left part-way) and `history-empty`;
+history: `history` (a finished solve and one left part-way), `hold` and
+`hold-differs` (the unfinished one carried on: does the cube match, and what to
+try when it does not) and `history-empty`;
 then a scan that cannot settle, six sides that fit together two ways:
 `scan-ambiguous` (what the scan says), `colours-turn` (the colours screen that
 *Check the colours* opens, offering the sides to turn) and `colours-doubt` (the

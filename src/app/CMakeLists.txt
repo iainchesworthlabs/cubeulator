@@ -174,6 +174,7 @@ if(CUBEULATOR_BUILD_APP)
             qt/ColoursScreen.qml
             qt/PermissionScreen.qml
             qt/DirectScanScreen.qml
+            qt/HoldScreen.qml
             qt/SolveScreen.qml
             qt/SolveMethodPicker.qml
             qt/SettingsScreen.qml

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Practise this, and coming back: the screens and states the reach gate wants seen (reach.hpp).
+// Practice, and coming back: the screens and states the reach gate wants seen (reach.hpp).
 // drill_system_test.cpp visits them.
 
 #include "reach.hpp"

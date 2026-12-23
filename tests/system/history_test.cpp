@@ -91,6 +91,16 @@ void open_history(App& app) {
     app.pump(80);
 }
 
+// Carrying on asks first whether the cube is as the picture has it: it is.
+void say_it_matches(App& app) {
+    REQUIRE(app.wait_for([&]() { return app.screen() == "hold"; }));
+    REQUIRE(app.wait_for([&]() { return !app.runtime().solve().isSolving(); }, 180'000));
+    app.settle();
+    app.click("hold.matches");
+    REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
+    app.settle();
+}
+
 }  // namespace
 
 TEST_CASE("History opens from Home, says so when nothing is kept, and goes back",
@@ -108,7 +118,7 @@ TEST_CASE("History opens from Home, says so when nothing is kept, and goes back"
         CHECK(app.find_text("History") != nullptr);
         // history.empty: the words, the way on, and nothing to clear.
         CHECK(app.find("history.empty") != nullptr);
-        CHECK(app.find_text("No solves yet") != nullptr);
+        CHECK(app.find_text("There are no solves") != nullptr);
         CHECK(app.find("history.list") == nullptr);
         CHECK(app.find("history.off") == nullptr);
         CHECK(app.find("history.clear") == nullptr);
@@ -220,7 +230,7 @@ TEST_CASE("solves are listed newest first, and deleted or cleared only after ask
         app.click("history.clear");
         CHECK(app.find("history.clearDialog") != nullptr);
         CHECK(app.find_text("Clear all history?") != nullptr);
-        CHECK(app.find_text("1 solve will be deleted from this device.") != nullptr);
+        CHECK(app.find_text("This deletes 1 solve from this device.") != nullptr);
         app.click("history.clearDialog.keep");
         CHECK(app.find("history.clearDialog") == nullptr);
         CHECK(history.count() == 1);
@@ -281,9 +291,7 @@ TEST_CASE("an unfinished solve is carried on from the turn it was left at", "[sy
         REQUIRE(app.wait_for([&]() { return app.screen() == "history"; }));
 
         app.click("history.row1");
-        REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
-        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, 180'000));
-        app.settle();
+        say_it_matches(app);
 
         // The same cube, the same method, the same turn.
         CHECK(solve.method() == method);
@@ -327,8 +335,7 @@ TEST_CASE("an unfinished solve is carried on from the turn it was left at", "[sy
 
         // Pressing it carries on.
         app.click("history.row2");
-        REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
-        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, 180'000));
+        say_it_matches(app);
         CHECK(solve.moveIndex() == 1);
         CHECK(solve.scannedCube().has_value());
         CHECK(*solve.scannedCube() == cube::systest::scramble(33));
@@ -413,7 +420,7 @@ TEST_CASE("Settings can switch history off and clear it, and History says so",
         app.pump(80);
         app.click("settings.clearHistory");
         CHECK(app.find("settings.clearDialog") != nullptr);
-        CHECK(app.find_text("1 solve will be deleted from this device.") != nullptr);
+        CHECK(app.find_text("This deletes 1 solve from this device.") != nullptr);
         app.click("settings.clearDialog.keep");
         CHECK(app.find("settings.clearDialog") == nullptr);
         CHECK(history.count() == 1);
@@ -528,9 +535,13 @@ TEST_CASE("a cube of another size is listed with its size, reviewed and carried 
 
         // The 5x5 carries on from turn 3, on the solution it kept.
         app.click("history.row1");
-        REQUIRE(app.wait_for([&]() { return app.screen() == "solve"; }));
+        REQUIRE(app.wait_for([&]() { return app.screen() == "hold"; }));
         CHECK_FALSE(solve.isSolving());
         app.settle();
+        QQuickItem* to_compare = app.find("hold.cube");
+        REQUIRE(to_compare != nullptr);
+        CHECK(to_compare->property("cubeSize").toInt() == 5);
+        say_it_matches(app);
         CHECK(solve.size() == 5);
         CHECK(solve.moveIndex() == 3);
         CHECK(solve.totalMoves() == five_turns);

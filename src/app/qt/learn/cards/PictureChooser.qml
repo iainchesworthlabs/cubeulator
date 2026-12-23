@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import Cubeulator
 
-// Making a card on Who's learning?: one of twelve pictures, and a name if the
+// Making a card on Who wants to learn?: one of twelve pictures, and a name if the
 // person wants one. The pictures are a set of choices, each named for a screen
 // reader and under its drawing; the chosen one has a heavy edge and a tick, so
 // that it is not told apart by colour.
