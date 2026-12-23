@@ -39,7 +39,7 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 | **Primary category** | Utilities (the build's `LSApplicationCategoryType` is already `public.app-category.utilities`) |
 | **Secondary category** | Education |
 | **Price** | Free, no in-app purchases |
-| **Copyright** | 2026 Iain Chesworth Labs |
+| **Copyright** | 2026 Iain Chesworth |
 | **Support URL** | `https://iainchesworthlabs.com/cubeulator/support/` |
 | **Marketing URL** | `https://iainchesworthlabs.com/cubeulator/` |
 | **Privacy policy URL** | `https://iainchesworthlabs.com/cubeulator/privacy/` |
@@ -155,7 +155,7 @@ analytics, no crash upload and no tracking. `NSPrivacyTracking` is `false` in th
 | Question | Answer |
 | --- | --- |
 | Encryption | The build says `ITSAppUsesNonExemptEncryption` is `false` (it uses none beyond the system's), so the question is not asked |
-| Content rights | The app contains no third-party content. The fonts and icons are open-licensed and listed in Licences |
+| Content rights | Yes, the app contains third-party content: the open-licensed fonts and icons listed in Licences. The owner has the necessary rights to it |
 | Advertising identifier | No |
 | Sign-in required | No |
 | Government or health apps, news, kids category | No |
