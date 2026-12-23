@@ -20,7 +20,9 @@
 #include <QTcpSocket>
 
 #include <chrono>
+#include <format>
 #include <optional>
+#include <string>
 #include <thread>
 
 using cube::app::ProfilerSwitch;
@@ -69,12 +71,43 @@ struct StandIn {
     }
 };
 
-// Whether something takes a connection on this port of the loopback interface.
-bool answers(quint16 port) {
+// One try at a connection to this port of the loopback interface.
+struct Connection {
+    bool made = false;
+    // The two ends' ports, or the error, for a check that fails to show.
+    std::string what;
+};
+
+Connection connection_to(quint16 port) {
     constexpr int kWaitMs = 2000;
     QTcpSocket socket;
     socket.connectToHost(QHostAddress(QHostAddress::LocalHost), port);
-    return socket.waitForConnected(kWaitMs);
+    const bool connected = socket.waitForConnected(kWaitMs);
+    // A socket can be given the very port it asks for as its own, and is then
+    // connected to itself: nobody has answered.
+    const bool to_itself = connected && socket.localPort() == port;
+    return {
+        .made = connected && !to_itself,
+        .what = std::format("connection to port {}: {}, local port {}, peer port {}", port,
+                            connected ? std::string{to_itself ? "to itself" : "made"}
+                                      : socket.errorString().toStdString(),
+                            socket.localPort(), socket.peerPort()),
+    };
+}
+
+// Who has this port: nobody, if it can be taken, or else why it cannot. The two
+// addresses are the two that Tracy's client listens on (one, where the build
+// keeps it to this device), and some systems let one be taken while another
+// socket has the other.
+std::string holder_of(quint16 port) {
+    for (const auto address : {QHostAddress::LocalHost, QHostAddress::Any}) {
+        QTcpServer server;
+        if (!server.listen(QHostAddress(address), port)) {
+            return std::format("{} port {}: {}", QHostAddress(address).toString().toStdString(),
+                               port, server.errorString().toStdString());
+        }
+    }
+    return "nobody";
 }
 
 }  // namespace
@@ -274,7 +307,9 @@ TEST_CASE("nothing listens until the switch is turned on, and then the profiler 
     ProfilerSwitch profiler;
     CHECK_FALSE(cube::profiling::connected());
     CHECK(profiler.status() == "off");
-    CHECK_FALSE(answers(port));
+    // Taking the port shows that nobody listens. That a connection fails would
+    // not: it can also be made by something other than a listener.
+    CHECK(holder_of(port) == "nobody");
 
     if (profiler.available()) {
         const cube::profile::Session session(cube::profile::startup_decision{});
@@ -284,14 +319,16 @@ TEST_CASE("nothing listens until the switch is turned on, and then the profiler 
         CHECK(cube::profile::running());
         CHECK(profiler.address().endsWith(QStringLiteral(":%1").arg(port)));
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds{20};
-        bool heard = false;
-        while (!heard && std::chrono::steady_clock::now() < deadline) {
-            heard = answers(port);
-            if (!heard) {
-                std::this_thread::sleep_for(std::chrono::milliseconds{50});
-            }
+        // Only connections until it answers: taking the port to look at it
+        // could be what keeps Tracy from it.
+        Connection connection = connection_to(port);
+        while (!connection.made && std::chrono::steady_clock::now() < deadline) {
+            std::this_thread::sleep_for(std::chrono::milliseconds{50});
+            connection = connection_to(port);
         }
-        CHECK(heard);
+        INFO(connection.what);
+        CHECK(connection.made);
+        CHECK(holder_of(port) != "nobody");
     }
     CHECK(profiler.status() == "off");
     if (before.isNull()) {
