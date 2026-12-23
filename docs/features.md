@@ -26,7 +26,7 @@ description: "Cubeulator reads a cube with the camera, solves it with 3 methods,
 
 <h2>Learn</h2>
 <ul class="icl-points">
-<li><h3>Two courses</h3><p>Learn shows you how to solve the 3&times;3 and the 2&times;2 without the app. It is for persons of approximately 8 years or more. Each short lesson has one step. <a href="../guide/learn/">Learn to solve it</a></p></li>
+<li><h3>Two courses</h3><p>Learn shows you how to solve the 3&times;3 and the 2&times;2 without the app. It is for persons of approximately 8 years or more. Each short lesson has one step. Cube words tells you about each move and each part of the cube. <a href="../guide/learn/">Learn to solve it</a></p></li>
 <li><h3>The camera examines your cube</h3><p>Try the step on your cube. Then press <em>Cube check</em>. The app tells you if the step is done, or gives the remaining work.</p></li>
 <li><h3>Help in 3 steps</h3><p>Help shows you the piece first. Then it tells you the movement that is necessary. Then it shows you the turns.</p></li>
 <li><h3>Practice and Listen</h3><p>Short drills let you do one step again, on your cube or on the screen. The app can read a lesson to you if your device has a voice for the language.</p></li>

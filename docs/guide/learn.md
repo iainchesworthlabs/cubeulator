@@ -45,6 +45,20 @@ The app then gives one of these results:
 The camera is not necessary. If you can see that the step is done, press **It is
 done**.
 
+## Cube words
+
+The lessons use special words for the moves and for the parts of the cube. Press
+**Cube words** at the top of a lesson, or in the list of lessons, to see them.
+
+- **Moves.** A move is a short set of turns. Cubeulator gives each move a name,
+  for example the Lift or the Slide. Cube words shows the turns of each move and
+  tells you when to use it. Other guides can use different names.
+- **Parts of the cube.** These are the centre, the edge piece, the corner, the
+  side and the layer. Each word has a short description.
+
+If a step gives the name of a move, it has a **Show this move** button. Press it
+to see that move in Cube words.
+
 ## If help is necessary { #if-you-need-help }
 
 Press **Help** in a lesson. Help gives you a small part of the answer at a time:
