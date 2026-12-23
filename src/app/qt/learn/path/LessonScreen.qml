@@ -174,7 +174,7 @@ Rectangle {
     Item {
         id: bar
         width: parent.width
-        height: Math.max(64, titleText.implicitHeight + 2 * Theme.space3)
+        height: Math.max(64, titleText.implicitHeight + 2 * Theme.space3, askWords.implicitHeight)
         // Over anything a panel draws: Back is never covered.
         z: 10
 
@@ -191,7 +191,7 @@ Rectangle {
             id: titleText
             objectName: "lesson.title"
             anchors.left: back.right; anchors.leftMargin: Theme.space2
-            anchors.right: parent.right; anchors.rightMargin: Theme.space3
+            anchors.right: askWords.left; anchors.rightMargin: Theme.space2
             anchors.verticalCenter: parent.verticalCenter
             text: root.titleWords
             wrapMode: Text.Wrap
@@ -199,6 +199,18 @@ Rectangle {
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
+        }
+        // In the bar, so that it is there over Check, Help and Practise too.
+        AppButton {
+            id: askWords
+            objectName: "lesson.cubeWords"
+            anchors.right: parent.right; anchors.rightMargin: Theme.space3
+            anchors.verticalCenter: parent.verticalCenter
+            variant: "ghost"; leadingIcon: "book"
+            // On a phone in two lines: the title needs the room.
+            maxWidth: root.wide ? 220 : 96
+            text: qsTrId("learn.words.title")
+            onClicked: cubeWords.show()
         }
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 2; color: Theme.divider }
     }
@@ -346,6 +358,7 @@ Rectangle {
                     y: root.wide ? Theme.space6 : Theme.space3
                     lesson: root.lesson
                     ticked: Learn.lessonTicked
+                    onWordsAsked: cubeWords.show()
                 }
             }
 
@@ -506,6 +519,11 @@ Rectangle {
                 return null;
             }
         }
+    }
+
+    CubeWords {
+        id: cubeWords
+        lesson: root.lesson
     }
 
     Component { id: checkPanel; CheckPanel {} }

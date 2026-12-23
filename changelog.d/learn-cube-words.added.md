@@ -1,0 +1,1 @@
+**Learn explains its words.** Press **Cube words** in a lesson, or on the list of lessons, to see what each move and each part of the cube is. Each move, such as the Lift or the Slide, now says what you use it for. A step that names a move has a **Show this move** button.

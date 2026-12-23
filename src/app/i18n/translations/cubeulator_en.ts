@@ -3225,6 +3225,11 @@ F1 opens Help.</translation>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>The Lift</translation>
     </message>
+    <message id="learn.pattern.lift.use">
+        <source>Use it to move a corner from the top layer down into its space.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>Use it to move a corner from the top layer down into its space.</translation>
+    </message>
     <message id="learn.pattern.lift.trick">
         <source>Up, left, down, right.</source>
         <extracomment>A memory trick for the pattern.</extracomment>
@@ -3234,6 +3239,11 @@ F1 opens Help.</translation>
         <source>The Slide to the right</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>The Slide to the right</translation>
+    </message>
+    <message id="learn.pattern.slideRight.use">
+        <source>Use it to move an edge piece from the top layer down into the middle layer, on the right.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>Use it to move an edge piece from the top layer down into the middle layer, on the right.</translation>
     </message>
     <message id="learn.pattern.slideRight.trick">
         <source>First turn the top layer away from the space for the piece.</source>
@@ -3245,6 +3255,11 @@ F1 opens Help.</translation>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>The Slide to the left</translation>
     </message>
+    <message id="learn.pattern.slideLeft.use">
+        <source>Use it to move an edge piece from the top layer down into the middle layer, on the left.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>Use it to move an edge piece from the top layer down into the middle layer, on the left.</translation>
+    </message>
     <message id="learn.pattern.slideLeft.trick">
         <source>Do the Slide to the right, but in the opposite direction.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
@@ -3254,6 +3269,11 @@ F1 opens Help.</translation>
         <source>The Door</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>The Door</translation>
+    </message>
+    <message id="learn.pattern.door.use">
+        <source>Use it to make the yellow cross on top.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>Use it to make the yellow cross on top.</translation>
     </message>
     <message id="learn.pattern.door.doLift">
         <source>Do the Lift</source>
@@ -3270,6 +3290,11 @@ F1 opens Help.</translation>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>The Fish</translation>
     </message>
+    <message id="learn.pattern.fish.use">
+        <source>Use it to put the yellow edge pieces above the centres of the same colour.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>Use it to put the yellow edge pieces above the centres of the same colour.</translation>
+    </message>
     <message id="learn.pattern.fish.trick">
         <source>The right side goes up and down. The top layer goes only to the left.</source>
         <extracomment>A memory trick for the pattern. Read aloud.</extracomment>
@@ -3279,6 +3304,11 @@ F1 opens Help.</translation>
         <source>The Chase</source>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>The Chase</translation>
+    </message>
+    <message id="learn.pattern.chase.use">
+        <source>Use it to move three top corners. The corner at the front, on the right, does not move.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>Use it to move three top corners. The corner at the front, on the right, does not move.</translation>
     </message>
     <message id="learn.pattern.chase.trick">
         <source>The top layer goes left, right, left, right. Use one hand, then the other.</source>
@@ -3290,10 +3320,85 @@ F1 opens Help.</translation>
         <extracomment>Name of a short run of turns the learner memorises. Choose a word that is easy to say; it need not be a literal translation.</extracomment>
         <translation>The Twist</translation>
     </message>
+    <message id="learn.pattern.twist.use">
+        <source>Use it to twist the corner at the front, on the right, until yellow is on top.</source>
+        <extracomment>What a move is for, in Cube words and on the lesson's card for it, under its name. Read aloud.</extracomment>
+        <translation>Use it to twist the corner at the front, on the right, until yellow is on top.</translation>
+    </message>
     <message id="learn.pattern.twist.trick">
         <source>Down, left, up, right.</source>
         <extracomment>A memory trick for the pattern.</extracomment>
         <translation>Down, left, up, right.</translation>
+    </message>
+    <message id="learn.words.title">
+        <source>Cube words</source>
+        <extracomment>Title of the page that says what the words in the lessons mean, and the button that opens it. A small dictionary. Short: on a phone the button is narrow.</extracomment>
+        <translation>Cube words</translation>
+    </message>
+    <message id="learn.words.whatMove">
+        <source>Show this move</source>
+        <extracomment>Button under a step that names a move, such as 'Do the Lift'. Opens Cube words.</extracomment>
+        <translation>Show this move</translation>
+    </message>
+    <message id="learn.words.here">
+        <source>In this lesson</source>
+        <extracomment>Small heading in Cube words above the move or moves that the lesson uses.</extracomment>
+        <translation>In this lesson</translation>
+    </message>
+    <message id="learn.words.moves">
+        <source>Moves</source>
+        <extracomment>Small heading in Cube words above all the moves of the course.</extracomment>
+        <translation>Moves</translation>
+    </message>
+    <message id="learn.words.otherMoves">
+        <source>Other moves</source>
+        <extracomment>Small heading in Cube words above the moves that the lesson does not use.</extracomment>
+        <translation>Other moves</translation>
+    </message>
+    <message id="learn.words.moveLine">
+        <source>A move is a short set of turns. Do turn 1, then turn 2, and continue to the last turn. Cubeulator gives each move a name, because a name is easy to learn. Other guides can use different names.</source>
+        <extracomment>In Cube words, above the moves: what a move is, and that the names are this app's own. Read aloud.</extracomment>
+        <translation>A move is a short set of turns. Do turn 1, then turn 2, and continue to the last turn. Cubeulator gives each move a name, because a name is easy to learn. Other guides can use different names.</translation>
+    </message>
+    <message id="learn.words.parts">
+        <source>Parts of the cube</source>
+        <extracomment>Small heading in Cube words above centre, edge piece, corner, side, layer and petal.</extracomment>
+        <translation>Parts of the cube</translation>
+    </message>
+    <message id="learn.words.side">
+        <source>Side</source>
+        <extracomment>A word explained in Cube words: one of the six sides of the cube.</extracomment>
+        <translation>Side</translation>
+    </message>
+    <message id="learn.words.sideLine">
+        <source>A cube has six sides. The right side is the one on the right when you hold the cube.</source>
+        <extracomment>Under learn.words.side. Read aloud.</extracomment>
+        <translation>A cube has six sides. The right side is the one on the right when you hold the cube.</translation>
+    </message>
+    <message id="learn.words.layer">
+        <source>Layer</source>
+        <extracomment>A word explained in Cube words: the pieces at one height.</extracomment>
+        <translation>Layer</translation>
+    </message>
+    <message id="learn.words.layerLine">
+        <source>All the pieces at the same height. A cube has a top layer, a middle layer and a bottom layer.</source>
+        <extracomment>Under learn.words.layer, for a 3x3. Read aloud.</extracomment>
+        <translation>All the pieces at the same height. A cube has a top layer, a middle layer and a bottom layer.</translation>
+    </message>
+    <message id="learn.words.layerLine2">
+        <source>All the pieces at the same height. A 2x2 has a top layer and a bottom layer.</source>
+        <extracomment>Under learn.words.layer, for a 2x2. Read aloud.</extracomment>
+        <translation>All the pieces at the same height. A 2x2 has a top layer and a bottom layer.</translation>
+    </message>
+    <message id="learn.words.petal">
+        <source>Petal</source>
+        <extracomment>A word explained in Cube words, beside a drawing of the daisy: a yellow middle with four white pieces round it.</extracomment>
+        <translation>Petal</translation>
+    </message>
+    <message id="learn.words.petalLine">
+        <source>A white edge piece on top that touches the yellow centre. Four petals make a daisy.</source>
+        <extracomment>Under learn.words.petal. Read aloud.</extracomment>
+        <translation>A white edge piece on top that touches the yellow centre. Four petals make a daisy.</translation>
     </message>
     <message id="learn.lesson.why">
         <source>Function of this lesson</source>
