@@ -14,6 +14,7 @@ include(DesktopPackaging)
 # --- the bundle and its Info.plist --------------------------------------------
 cube_string_from_inventory("permission.system.camera" CUBEULATOR_CAMERA_USAGE_DESCRIPTION)
 cube_string_from_inventory("permission.system.microphone" CUBEULATOR_MICROPHONE_USAGE_DESCRIPTION)
+cube_string_from_inventory("permission.system.network" CUBEULATOR_NETWORK_USAGE_DESCRIPTION)
 set(CUBEULATOR_BUNDLE_ID "${CUBEULATOR_APP_ID}")
 set(CUBEULATOR_BUNDLE_NAME "${CUBEULATOR_APP_DISPLAY_NAME}")
 set(CUBEULATOR_BUNDLE_EXECUTABLE "${CUBEULATOR_APP_DISPLAY_NAME}")

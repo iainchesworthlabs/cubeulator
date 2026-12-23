@@ -66,7 +66,7 @@
       ]
     },
     "profiling": {
-      "description": "The Tracy profiler client (CUBEULATOR_ENABLE_TRACY, on by default on the desktop): built for manual lifetime and loopback-only listening by the overlay port in vcpkg-overlay-ports/tracy, dormant until cube::profile::Session starts it",
+      "description": "The Tracy profiler client (CUBEULATOR_ENABLE_TRACY, on by default on the desktop): built for manual lifetime by the overlay port in vcpkg-overlay-ports/tracy, listening on the loopback interface only except on iOS, dormant until it is asked to start",
       "dependencies": [
         {
           "name": "tracy",
@@ -75,7 +75,10 @@
           "features": [
             "manual-lifetime",
             "on-demand",
-            "only-localhost"
+            {
+              "name": "only-localhost",
+              "platform": "!ios"
+            }
           ]
         },
         {

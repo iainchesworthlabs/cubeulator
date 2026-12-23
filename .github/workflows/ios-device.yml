@@ -26,9 +26,6 @@ name: iOS device build
 # higher than every earlier one for the version, and the number is the run number of
 # release.yml, which is the one counter that uploads.
 #
-# Run by hand with `profiling` ticked it builds the ios-device-profiling preset, unsigned:
-# the check that the app still builds with Tracy in it (docs/profiling.md).
-#
 # The library leg of CI (ios-build) compiles only cube::lib, without Qt. This one
 # builds the whole app against Qt's static iOS kit, so it is where a missing
 # static plugin or an unresolved symbol shows up.
@@ -70,12 +67,6 @@ on:
           with the crash's slice_uuid. Leave empty for an ordinary build.
         type: string
         default: ""
-      profiling:
-        description: >-
-          Build the ios-device-profiling preset instead (Tracy in it). Unsigned, and never sent
-          to Apple: it proves that the build works.
-        type: boolean
-        default: false
   # GitHub can dispatch a workflow only from the default branch, which a change to
   # this build reaches last, so a push to a branch of the iOS work runs it.
   # Branches with any other name do not cost a Mac.
@@ -105,11 +96,9 @@ jobs:
       BUNDLE_ID: com.iainchesworthlabs.cubeulator
       # The repository variable that turns signing on: the same one for every
       # project that builds for TestFlight.
-      # A profiling build is never signed here: the one profile is the App Store's.
-      SIGNED: ${{ vars.SIGN_IOS_UPLOAD == 'true' && inputs.profiling != true }}
-      PRESET: ${{ inputs.profiling == true && 'ios-device-profiling' || 'ios-device-release' }}
-      CONFIGURATION: ${{ inputs.profiling == true && 'RelWithDebInfo' || 'Release' }}
-      PROFILING: ${{ inputs.profiling == true }}
+      SIGNED: ${{ vars.SIGN_IOS_UPLOAD == 'true' }}
+      PRESET: ios-device-release
+      CONFIGURATION: Release
     steps:
       # fetch-depth: 0 so the version header can name the nearest tag.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -307,7 +296,6 @@ jobs:
           echo "path=$app" >> "$GITHUB_OUTPUT"
           args=(--version "$VERSION")
           if [ "$SIGNED" = true ]; then args+=(--signed --store); fi
-          if [ "$PROFILING" = true ]; then args+=(--profiling); fi
           bash packaging/ios/verify_ipa.sh "$app" "${args[@]}"
 
       - name: Name the IPA
@@ -378,7 +366,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ inputs.profiling == true && 'notices-ios-profiling' || 'notices-ios' }}
+          name: notices-ios
           path: build/${{ env.PRESET }}/third_party_notices/third-party-notices.json
           if-no-files-found: warn
           retention-days: 14

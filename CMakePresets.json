@@ -242,12 +242,14 @@
     {
       "name": "ios-device-base",
       "hidden": true,
-      "description": "The Qt app for an iPhone (arm64), built by Xcode from a Mac with Qt's iOS kit (QT_ROOT_DIR) and a desktop Qt of the same version for its host tools (QT_HOST_PATH). vcpkg's toolchain is the CMAKE_TOOLCHAIN_FILE as everywhere else and chains to Qt's. Unsigned unless CUBEULATOR_IOS_SIGNING_TEAM and CUBEULATOR_IOS_SIGNING_PROFILE are given (docs/ios-install.md). It asks CMake for an Xcode scheme per target, which `xcodebuild archive` needs.",
+      "description": "The Qt app for an iPhone (arm64), built by Xcode from a Mac with Qt's iOS kit (QT_ROOT_DIR) and a desktop Qt of the same version for its host tools (QT_HOST_PATH). vcpkg's toolchain is the CMAKE_TOOLCHAIN_FILE as everywhere else and chains to Qt's. Unsigned unless CUBEULATOR_IOS_SIGNING_TEAM and CUBEULATOR_IOS_SIGNING_PROFILE are given (docs/ios-install.md). It asks CMake for an Xcode scheme per target, which `xcodebuild archive` needs. The Tracy client is in it and never starts by itself: the Developer screen under About starts it (docs/profiling.md, \"On an iPhone or iPad\").",
       "inherits": ["ios-clang-base"],
       "cacheVariables": {
         "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "$env{QT_ROOT_DIR}/lib/cmake/Qt6/qt.toolchain.cmake",
         "QT_HOST_PATH": "$env{QT_HOST_PATH}",
         "CUBEULATOR_BUILD_APP": "ON",
+        "CUBEULATOR_ENABLE_TRACY": "ON",
+        "CUBEULATOR_TRACY_AUTOSTART": "OFF",
         "CMAKE_XCODE_GENERATE_SCHEME": "ON"
       }
     },
@@ -255,17 +257,6 @@
       "name": "ios-device-release",
       "displayName": "iOS (device, app, Release)",
       "inherits": ["ios-device-base", "release"]
-    },
-    {
-      "name": "ios-device-profiling",
-      "displayName": "iOS (device, app, Profiling - optimized, debug info, Tracy)",
-      "description": "The iPhone and iPad app with the Tracy client in it, started at launch, for measuring on a developer's own device over USB (docs/profiling.md, \"On an iPhone or iPad\"). Never for the App Store: packaging/ios/verify_ipa.sh refuses a store build that has Tracy in it. No CUBEULATOR_TRACY_TOOLS: the tools run on the computer the device is plugged into.",
-      "inherits": ["ios-device-base", "fastdebug"],
-      "cacheVariables": {
-        "CUBEULATOR_ENABLE_TRACY": "ON",
-        "CUBEULATOR_TRACY_AUTOSTART": "ON",
-        "CUBEULATOR_ENABLE_SANITIZERS": "OFF"
-      }
     },
     {
       "name": "web-emscripten-base",
@@ -336,7 +327,6 @@
     { "name": "ios-clang-debug", "configurePreset": "ios-clang-debug" },
     { "name": "ios-clang-release", "configurePreset": "ios-clang-release" },
     { "name": "ios-device-release", "configurePreset": "ios-device-release", "configuration": "Release", "targets": ["cube_app"] },
-    { "name": "ios-device-profiling", "configurePreset": "ios-device-profiling", "configuration": "RelWithDebInfo", "targets": ["cube_app"] },
     { "name": "web-emscripten-debug", "configurePreset": "web-emscripten-debug" },
     { "name": "web-emscripten-release", "configurePreset": "web-emscripten-release" },
     { "name": "web-emscripten-diagnostics", "configurePreset": "web-emscripten-diagnostics" },

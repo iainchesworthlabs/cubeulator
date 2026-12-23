@@ -18,6 +18,10 @@
   the App Store can refuse such an upload without the key. The app never asks
   for the microphone, so nobody is shown the text.
 
+  NSLocalNetworkUsageDescription (`permission.system.network`) is the text of the
+  local network prompt. iOS shows it when somebody turns on Profile with Tracy on
+  the Developer screen, and at no other time: nothing else uses the network.
+
   CFBundleShortVersionString is the plain X.Y.Z (iOS accepts no label), and
   CFBundleVersion is the build number: the workflow passes its run number, so
   that two builds of one version differ.
@@ -60,6 +64,8 @@
     <string>@CUBEULATOR_CAMERA_USAGE_DESCRIPTION@</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>@CUBEULATOR_MICROPHONE_USAGE_DESCRIPTION@</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>@CUBEULATOR_NETWORK_USAGE_DESCRIPTION@</string>
     <key>NSHumanReadableCopyright</key>
     <string>@CUBEULATOR_COPYRIGHT@</string>
     <key>ITSAppUsesNonExemptEncryption</key>

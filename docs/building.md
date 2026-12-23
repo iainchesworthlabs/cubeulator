@@ -21,7 +21,6 @@ Naming convention: `<os>-<compiler>-<config>`. A preset configures into
 | `android-clang-{debug,release}` | CI builds `release` only; builds the Qt/QML app via Qt for Android (arm64-v8a, API 28) |
 | `ios-clang-{debug,release}` | Xcode generator, so macOS only; CI (`ios-build`) builds `release` only; unsigned, `CUBEULATOR_BUILD_APP=OFF` (no Qt): the library and the platform layer for an iPhone (iOS 18 deployment target), which proves they compile and link there |
 | `ios-device-release` | Xcode generator, macOS only: the Qt app as an iPhone application, against Qt's iOS kit (`QT_ROOT_DIR`) and a desktop Qt of the same version for its host tools (`QT_HOST_PATH`). Unsigned unless `CUBEULATOR_IOS_SIGNING_TEAM` and `CUBEULATOR_IOS_SIGNING_PROFILE` are given. Built by `ios-device.yml`, which the Release workflow calls; see [iPhone build, signing and releasing](ios-signing.md) |
-| `ios-device-profiling` | The same app as RelWithDebInfo with [Tracy](profiling.md#on-an-iphone-or-ipad) in it, started at launch: for measuring on your own device, never for the App Store. Built, unsigned, by `ios-device.yml` run by hand with `profiling` ticked |
 | `web-emscripten-{debug,release}` | CI builds `release` only; the Qt/QML app as WebAssembly for a browser — see [WebAssembly (browser)](#webassembly-browser) |
 | `web-emscripten-diagnostics` | Release + the in-process recorder + the browser tests' read-only driver (`window.cubeulatorProfile`, `window.cubeulatorDriver`); built by the `web-test` and `web-perf` legs. For measuring and for `tests/web`, not for publishing |
 | `web-emscripten-tests` | The library and its unit, integration and performance binaries as WebAssembly, run under Node by `ctest` (`CUBEULATOR_BUILD_APP=OFF`); built by the `web-test` leg |
@@ -199,20 +198,21 @@ worker that adds the two headers and reloads the page once.
   or ASan (real MSVC Debug); disabled automatically under clang-cl.
 - `CUBEULATOR_ENABLE_COVERAGE` (default `OFF`) — gcov instrumentation; only
   the `linux-gcc-coverage` preset turns this on.
-- `CUBEULATOR_ENABLE_TRACY` (default `ON`; the web, Android, iOS and fuzz presets
-  set it `OFF`, all but `ios-device-profiling`, it defaults to `OFF` in coverage and recorder builds, and a
+- `CUBEULATOR_ENABLE_TRACY` (default `ON`; the web, Android, `ios-clang-*` and fuzz presets
+  set it `OFF`, `ios-device-release` has it `ON`, it defaults to `OFF` in coverage and recorder builds, and a
   Windows-on-ARM configure has to set it `OFF`) — the Tracy profiler
   client and its instrumentation (`cmake/Tracy.cmake`). Adds the `profiling`
   vcpkg manifest feature (the `tracy` overlay port in
   `vcpkg-overlay-ports/`, and the Vulkan headers where Qt can render with
   Vulkan). ON links a client that is **dormant** until the application is
-  started with `--profile` or `CUBEULATOR_PROFILE=1`, or with the switch in
-  Settings > Developer on (or is a Debug build);
+  started with `--profile` or `CUBEULATOR_PROFILE=1`, or with a switch in
+  About > Developer on (or is a Debug build);
   `-DCUBEULATOR_ENABLE_TRACY=OFF` compiles it all out and needs none of it.
   See [Profiling](profiling.md).
 - `CUBEULATOR_TRACY_AUTOSTART` (default `AUTO`) — whether a process given no
   switch starts the profiler: `AUTO` is Debug builds only, `ON` / `OFF` force
-  it. The `*-profiling` presets set `ON`.
+  it. The `*-profiling` presets set `ON`; `ios-device-release` sets
+  `OFF`, in every configuration.
 - `CUBEULATOR_TRACY_TOOLS` (default `OFF`) — also build Tracy's command-line
   tools (`tracy-capture`, `tracy-csvexport`) for the host (the
   `profiling-tools` vcpkg feature). The desktop `*-profiling` presets set `ON`.
