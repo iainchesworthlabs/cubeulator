@@ -88,7 +88,7 @@ corner. The solution continues to go to the next turn automatically when you mak
 the move. If you typed the cube, there is no scan and the camera is off.
 
 <figure markdown="span">
-  ![The Examine the colours screen with a cube that the camera read. Two stickers have a question mark. A note tells you that the camera was not sure of 2 stickers.](img/colours-doubt-wide-light.webp){ loading=lazy }
+  ![The Examine the colours screen with a cube that the camera read. Two stickers have a question mark, because the camera was not sure of their colours.](img/colours-doubt-wide-light.webp){ loading=lazy }
   <figcaption>The camera was not sure of 2 stickers. Each of the 2 stickers has a question mark.</figcaption>
 </figure>
 

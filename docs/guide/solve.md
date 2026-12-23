@@ -182,7 +182,7 @@ On the last move, the **Next turn** button changes to **Complete**. Press
 **Complete**. The screen shows **Solved**, the number of turns and the time.
 
 <figure markdown="span">
-  ![The Solved screen shows a solved cube, 98 turns, 8 seconds and 2 buttons.](img/complete-wide-light.webp){ loading=lazy }
+  ![The Solved screen shows a solved cube, 98 turns, 9 seconds and 2 buttons.](img/complete-wide-light.webp){ loading=lazy }
   <figcaption>The solved screen. The numbers here are from a test.</figcaption>
 </figure>
 

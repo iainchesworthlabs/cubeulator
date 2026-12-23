@@ -44,9 +44,9 @@ browser.
 during a scan or a solve. This prevents an accidental stop of the scan or solve.
 
 <figure markdown="span">
-  ![The About screen shows Cubeulator, Version 1.0.0-rc.1 and the name of the author. Below are the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-light.webp#only-light){ loading=lazy }
-  ![The About screen shows Cubeulator, Version 1.0.0-rc.1 and the name of the author. Below are the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-dark.webp#only-dark){ loading=lazy }
-  <figcaption>The About screen. Your screen shows your version. This picture shows 1.0.0-rc.1.</figcaption>
+  ![The About screen shows Cubeulator, Version 1.0.0-rc.3 and the name of the author. Below are the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-light.webp#only-light){ loading=lazy }
+  ![The About screen shows Cubeulator, Version 1.0.0-rc.3 and the name of the author. Below are the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-dark.webp#only-dark){ loading=lazy }
+  <figcaption>The About screen. Your screen shows your version. This picture shows 1.0.0-rc.3.</figcaption>
 </figure>
 
 **Licences** shows a list of Cubeulator and all the third-party components in this
