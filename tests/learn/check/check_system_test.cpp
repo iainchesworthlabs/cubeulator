@@ -711,8 +711,8 @@ TEST_CASE("the permission screen comes back to the check, allowed or not",
     lesson.expect(LessonCheck::Unseen);
     CHECK(lesson.check().why() == LessonCheck::NotAllowed);
     CHECK(lesson.text("check.message") ==
-          QStringLiteral(
-              u"I need the camera to see your cube. Press “Try again”. Then allow the camera."));
+          QStringLiteral(u"The camera is necessary to see your cube. Press “Try again”. Then let "
+                         u"the app use the camera."));
 
     lesson.press("check.tryAgain");
     lesson.await_camera();
