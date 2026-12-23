@@ -28,13 +28,11 @@ the title.
 | Back | ghost button | `common.back` | `developer.back` |
 | Title | top bar title | `developer.title` | `developer.title` |
 | Profile with Tracy | switch. Starts the profiler at once, and with the app from then on. Off is from the next start, because Tracy cannot stop in a running app | `developer.profiler` | `developer.profiler` |
-| Status | a line, always. Off: what the switch is for (`.note.local` on a computer, `.note.network` on an iPhone or an iPad). Running: the address, or that Tracy is connected, or that the device is on no network. Turned off while running: that it stops when the app is closed, in the caution colour | `developer.profiler.note.*`, `.listening`, `.connected`, `.offline`, `.stopping` | `developer.profilerStatus` |
+| Status | a line, always. Off: what the switch is for (`.note.local` on a computer, `.note.network` on an iPhone or an iPad). Running: the address, or that Tracy is connected, or that the device is on no network. Turned off while running: that it stops when the app is closed, in the caution colour | `developer.profiler.note.*`, `developer.profiler.listening`, `developer.profiler.connected`, `developer.profiler.offline`, `developer.profiler.stopping` | `developer.profilerStatus` |
 | Wait for Tracy | switch. For the next start only: it starts the profiler whatever the switch above says, waits for a connection, and is off again | `developer.wait` | `developer.wait` |
 | Its note | a line, always | `developer.wait.note` | `developer.waitNote` |
 | No profiler | a line in place of all the above, in a build with no Tracy client: Android's and the browser's | `developer.none` | `developer.none` |
 
-## States
-
-### `developer.default`
+## Leaving
 
 - Back, and Esc: to `about.default`.
