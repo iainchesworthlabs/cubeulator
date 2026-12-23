@@ -14,7 +14,7 @@ licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https:/
 | iPad | The build is for the iPhone and the iPad. The layout is tested at iPad sizes on a desktop; **nobody has run it on an iPad** |
 | Icon | One 1024 px icon from `docs/design/identity/icon.svg`, now a red top with a blue and a green side (it had two white sides). `packaging/make_platform_icons.py --ios-assets` makes the catalogue |
 | Privacy manifest | `packaging/ios/PrivacyInfo.xcprivacy`, in the bundle root; `verify_ipa.sh` checks it is there. **Not yet seen by Apple**: the first upload after this change tells whether a reason code is missing |
-| Listing text | Below. It now names Learn (Teaching Mode), which ships in 1.0.0 (decided 2026-12-10). **Not yet checked against the official ASD-STE100 dictionary**: the owner holds that copy (see the note under the description) |
+| Listing text | Below. It now names Learn (Teaching Mode), which ships in 1.0.0 (decided 2026-12-10). Checked against the ASD-STE100 dictionary, issue 9 (see the note under the description) |
 | Screenshots | Seven each for the 6.3-inch iPhone, the 6.9-inch iPhone and the iPad, in `docs/store/screenshots/`, retaken on 2026-12-16 with two for Learn (see [Screenshots](#screenshots)) |
 | Header and search images | `docs/store/creative/` (see [Header and search images](#header-and-search-images)) |
 | App Store Connect record | Made by the account holder (the *Apps*, **New App** step in [iPhone build: signing and releasing](ios-signing.md)) |
