@@ -644,6 +644,11 @@ conclusion.
   keys `qt-modules.json` lists. An object that matches no pattern is
   *unresolved*, so a change in Qt's layout is a failure to look at.
   `notices_static_qt_selftest` runs the generator over such a link line.
+- **A library the SBOMs name no file for has an alias.** Qt Multimedia links
+  TLSF (`libQt6BundledTLSF.a`) on iOS; Qt's SBOM has the component and its
+  licence but lists no file for it, so `manifest.json` maps the library name to
+  the component (`fileAliases`). Xcode's codemodel lists a Debug and a Release
+  link line, and the generator reads that of the configuration being built.
 - **What is checked by hand** is only what the build cannot know:
   `manifest.json` lists icons and fonts (and is where vendored code or a model
   would be listed; there is none now), the licence elections (Qt taken under
