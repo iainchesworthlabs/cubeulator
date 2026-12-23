@@ -39,6 +39,9 @@ cube, and the buttons. Wide, held upright: the camera above, the rest below it.
 below it, the buttons at the bottom under the thumbs. Wide: the words and buttons
 in a column, with a large cube beside them. **Couldn't see** has no cube.
 
+**The dots on the camera.** Yellow while a side is only seen, green while it
+counts. Where the device asks for no colour alone, a ring and then a full dot.
+
 ## What it looks for
 
 Every check is a full six-side scan, which needs no taps. Some 2x2 cubes show six
