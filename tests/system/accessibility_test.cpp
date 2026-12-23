@@ -147,6 +147,13 @@ struct Stand {
     if (key == "solve.cube" || key == "colours.cube") {
         return true;
     }
+    // The hold screen's cube is dragged to look at the sides facing away, and the words do
+    // not say what is on them. The three sides on show and how to hold the cube need no
+    // drag. Somebody who cannot see the colours cannot make the comparison, and can carry
+    // on without it (docs/design/screens/solve.md says the same of the stage check).
+    if (key == "hold.cube") {
+        return true;
+    }
     // The rows of the solution are stepped to with the screen's arrow keys, and a
     // screen reader can press them.
     if (key == "solution.list.row") {
@@ -504,6 +511,12 @@ void each_screen(App& app, const std::function<void(const QString&)>& visit) {
     auto& solve = app.runtime().solve();
     solve.solveCube(cube::systest::scramble(43));
     REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, 180'000));
+    app.go("hold");
+    app.settle();
+    visit("hold");
+    app.click("hold.differs");
+    app.pump(120);
+    visit("hold, when the cube does not match");
     app.go("solve");
     app.settle();
     visit("solve");

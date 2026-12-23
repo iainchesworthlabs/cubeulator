@@ -48,6 +48,7 @@ const std::vector<ScreenDef>& screen_inventory() {
          "no control leads here on a desktop: AppState.beginScan() skips it unless the platform is "
          "mobile"},
         {"scan", "DirectScanScreen.qml", ""},
+        {"hold", "HoldScreen.qml", ""},
         {"solve", "SolveScreen.qml", ""},
         {"settings", "SettingsScreen.qml", ""},
         {"history", "HistoryScreen.qml", ""},
@@ -180,6 +181,11 @@ const std::vector<StateDef>& state_inventory() {
          [](App& a) { return a.screen() == "scan" && a.runtime().directScan().complete(); }, ""},
         {"scan", "sides-conflict",
          [](App& a) { return a.screen() == "scan" && a.runtime().directScan().conflicted(); }, ""},
+
+        {"hold", "comparing",
+         [](App& a) { return a.screen() == "hold" && on_show(a, "hold.matches"); }, ""},
+        {"hold", "does-not-match",
+         [](App& a) { return a.screen() == "hold" && on_show(a, "hold.goBack"); }, ""},
 
         {"solve", "solving",
          [](App& a) { return a.screen() == "solve" && a.runtime().solve().isSolving(); },

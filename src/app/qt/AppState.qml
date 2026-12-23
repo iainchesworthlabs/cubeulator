@@ -11,7 +11,7 @@ import Cubeulator
 QtObject {
     id: state
 
-    property string screen: "launch" // launch | entry | colours | permission | scan | solve | settings | history | about | licences | complete | solution | learners | learn | lesson
+    property string screen: "launch" // launch | entry | colours | permission | scan | hold | solve | settings | history | about | licences | complete | solution | learners | learn | lesson
 
     // Camera-access screens exist only for mobile platforms, where the OS
     // requires an explicit in-app permission prompt. Desktop platforms grant
@@ -244,8 +244,9 @@ QtObject {
     // (which becomes the method from now on, as choosing it on the solve
     // screen would), and the clock carries on from the time it had. There is no
     // scan this session for the camera to be matched against, so the solve
-    // screen keeps it off, as the solve demo does. False if there is nothing
-    // that can be carried on under that id.
+    // screen keeps it off, as the solve demo does. How to hold the cube, and whether
+    // it still matches, is asked first (HoldScreen.qml), and the clock waits for the
+    // answer. False if there is nothing that can be carried on under that id.
     function resumeSolve(id) {
         var entry = SolveHistory.entry(id);
         if (!entry.carryOn) {
@@ -257,8 +258,14 @@ QtObject {
         }
         elapsedSeconds = entry.seconds;
         solveCamera = false;
-        screen = "solve";
+        screen = "hold";
         return true;
+    }
+
+    // The cube in the hand is the one on the hold screen, or near enough: on to the
+    // turn it was left at.
+    function startResumed() {
+        screen = "solve";
     }
 
     // The size chosen on the entry screen, kept while the screens for it come and

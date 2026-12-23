@@ -1406,32 +1406,32 @@ In deinen Händen.</translation>
         <translation>Halte den Würfel so</translation>
     </message>
     <message id="solve.hold.body">
-        <source>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</source>
+        <source>Yellow centre on top. Green centre at the front. Keep the cube in this position for the full solve.</source>
         <extracomment>Body. Three short sentences.</extracomment>
         <translation>Gelbe Mitte oben. Grüne Mitte zu dir. Halte ihn während der ganzen Lösung so herum.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube should match the picture.</source>
+        <source>Your cube must agree with the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>Dein Würfel sollte zum Bild passen.</translation>
     </message>
     <message id="solve.hold.ready">
-        <source>I am holding it like this</source>
+        <source>The cube is in this position</source>
         <extracomment>The main button. Starts the first turn.</extracomment>
         <translation>Ich halte ihn so</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Something looks wrong? Check the colours</source>
+        <source>Is a colour incorrect? Examine the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>Sieht etwas falsch aus? Farben prüfen</translation>
     </message>
     <message id="solve.holdResume.title">
-        <source>Carry on from turn %1</source>
+        <source>Continue from turn %1</source>
         <extracomment>Headline when returning to an unfinished solve.</extracomment>
         <translation>Weiter bei Drehung %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre facing you. It should match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre at the front. It must agree with the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>Halte den Würfel mit der gelben Mitte oben und der grünen Mitte zu dir. Er sollte zum Bild passen.</translation>
     </message>
@@ -1641,17 +1641,17 @@ In deinen Händen.</translation>
         <translation>Aus dem Tritt? Neu scannen</translation>
     </message>
     <message id="solve.lost.title">
-        <source>Cube and picture do not match</source>
-        <extracomment>Headline. The strings of a sheet the app does not have (a pause menu, not built). The controls the built screen has for the same things are solve.rescan and solve.mistake.rescan; these are not their rivals.</extracomment>
+        <source>The cube is different from the picture</source>
+        <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>Würfel und Bild passen nicht zusammen</translation>
     </message>
     <message id="solve.lost.body">
-        <source>One turn probably went the wrong way. Try these in order.</source>
+        <source>It is possible that you made one turn in the incorrect direction. Try these steps in sequence.</source>
         <extracomment>Body.</extracomment>
         <translation>Wahrscheinlich ging eine Drehung in die falsche Richtung. Probiere Folgendes der Reihe nach.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Check how you are holding it: yellow centre on top, green centre facing you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must be at the front.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>Prüfe, wie du ihn hältst: gelbe Mitte oben, grüne Mitte zu dir.</translation>
     </message>
@@ -1661,7 +1661,7 @@ In deinen Händen.</translation>
         <translation>Gehe eine Drehung zurück und vergleiche erneut.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it from where it is now.</source>
+        <source>Scan the cube again. Cubeulator then calculates a new solution.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>Scanne den Würfel erneut. Cubeulator löst ihn von dem Stand aus, den er jetzt hat.</translation>
     </message>
@@ -1672,11 +1672,11 @@ In deinen Händen.</translation>
     </message>
     <message id="solve.lost.rescan">
         <source>Scan the cube again</source>
-        <extracomment>Button. For the sheet of solve.lost.title, not built: the built screen's button is solve.rescan.</extracomment>
+        <extracomment>Button, under solve.lost.title. The solve screen's own button is solve.rescan.</extracomment>
         <translation>Würfel erneut scannen</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Carry on anyway</source>
+        <source>Continue</source>
         <extracomment>Button.</extracomment>
         <translation>Trotzdem weitermachen</translation>
     </message>
