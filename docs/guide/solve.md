@@ -24,7 +24,7 @@ the second centre is at the front. Your cube then agrees with the 3D cube on the
 screen.
 
 A different position is not a problem. After the camera sees the cube, the line
-changes to *You hold yellow on top, green in front*. The 3D cube turns until
+changes to *Cube: yellow on top, green in front*. The 3D cube turns until
 it agrees with the position of your cube. See
 [the camera](#the-camera-follows-you) below.
 
