@@ -68,6 +68,6 @@ description: "What Cubeulator does: reads a cube with the camera, solves it in 3
 <li><h3>Bigger cubes</h3><p>The design of the scan is for a 3&times;3. You can scan a 2&times;2 up to a 5&times;5 too. Use <em>Check the colours</em> to correct what the scan misreads, or type in the scramble.</p></li>
 <li><h3>The first time you open it</h3><p>Windows and macOS ask you to confirm, because the installers do not have a Microsoft or Apple certificate yet. <a href="../guide/install/#first-run">The install guide</a> shows where to click. <a href="../guide/verify/">Verifying a download</a> shows how to know that a file is genuine.</p></li>
 <li><h3>Android</h3><p>There is no Android app yet.</p></li>
-<li><h3>The App Store</h3><p>Cubeulator is not in the App Store yet. Version 1.0 for iPhone and iPad will be a free app there. There is no plan for the Mac App Store. See the <a href="../faq/#why-gpl">FAQ</a>.</p></li>
+<li><h3>The App Store</h3><p>Cubeulator is not in the App Store yet. Version 1.0 for iPhone and iPad will be a free app there. See the <a href="../faq/#why-gpl">FAQ</a>.</p></li>
 </ul>
 </div></section>
