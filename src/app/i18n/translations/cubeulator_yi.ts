@@ -1406,7 +1406,7 @@ In your hands.</source>
         <translation>געלער צענטער אױבן. גרינער צענטער פֿאַר אײַך. האַלט זי אַזױ אַרום די גאַנצע לײזונג.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube should match the picture.</source>
+        <source>Your cube must match the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>אײַער קוביע דאַרף זײַן װי דאָס בילד.</translation>
     </message>
@@ -1416,17 +1416,17 @@ In your hands.</source>
         <translation>איך האַלט זי אַזױ</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Something looks wrong? Check the colours</source>
+        <source>Does something look wrong? Check the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>עפּעס זעט אױס פֿאַלש? קוקט איבער די פֿאַרבן</translation>
     </message>
     <message id="solve.holdResume.title">
-        <source>Carry on from turn %1</source>
+        <source>Continue from turn %1</source>
         <extracomment>Headline when returning to an unfinished solve.</extracomment>
         <translation>גײט װײַטער פֿון דרײ %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre facing you. It should match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>האַלט די קוביע מיטן געלן צענטער אױבן און מיטן גרינעם צענטער פֿאַר אײַך. זי דאַרף זײַן װי דאָס בילד.</translation>
     </message>
@@ -1637,16 +1637,16 @@ In your hands.</source>
     </message>
     <message id="solve.lost.title">
         <source>Cube and picture do not match</source>
-        <extracomment>Headline. The strings of a sheet the app does not have (a pause menu, not built). The controls the built screen has for the same things are solve.rescan and solve.mistake.rescan; these are not their rivals.</extracomment>
+        <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>די קוביע און דאָס בילד פּאַסן נישט</translation>
     </message>
     <message id="solve.lost.body">
-        <source>One turn probably went the wrong way. Try these in order.</source>
+        <source>You probably made one turn the wrong way. Try these steps in order.</source>
         <extracomment>Body.</extracomment>
         <translation>מסתּמא איז אַ דרײ געגאַנגען אין דער פֿאַלשער ריכטונג. פּרובירט די דאָזיקע אין סדר.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Check how you are holding it: yellow centre on top, green centre facing you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>קוקט װי אַזױ איר האַלט זי: געלער צענטער אױבן, גרינער צענטער פֿאַר אײַך.</translation>
     </message>
@@ -1656,7 +1656,7 @@ In your hands.</source>
         <translation>גײט אַ דרײ צוריק און פֿאַרגלײַכט נאָך אַ מאָל.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it from where it is now.</source>
+        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>סקאַנירט די קוביע נאָך אַ מאָל. Cubeulator לײזט זי אױף פֿון װוּ זי געפֿינט זיך איצט.</translation>
     </message>
@@ -1667,11 +1667,11 @@ In your hands.</source>
     </message>
     <message id="solve.lost.rescan">
         <source>Scan the cube again</source>
-        <extracomment>Button. For the sheet of solve.lost.title, not built: the built screen's button is solve.rescan.</extracomment>
+        <extracomment>Button, under solve.lost.title. The solve screen's own button is solve.rescan.</extracomment>
         <translation>סקאַנירט די קוביע נאָך אַ מאָל</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Carry on anyway</source>
+        <source>Continue anyway</source>
         <extracomment>Button.</extracomment>
         <translation>װײַטער טראָץ דעם</translation>
     </message>

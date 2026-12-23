@@ -1406,7 +1406,7 @@ En tus manos.</translation>
         <translation>Centro amarillo arriba. Centro verde hacia ti. Mantenlo así durante toda la resolución.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube should match the picture.</source>
+        <source>Your cube must match the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>Tu cubo debería coincidir con la imagen.</translation>
     </message>
@@ -1416,17 +1416,17 @@ En tus manos.</translation>
         <translation>Lo sujeto así</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Something looks wrong? Check the colours</source>
+        <source>Does something look wrong? Check the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>¿Algo no cuadra? Revisa los colores</translation>
     </message>
     <message id="solve.holdResume.title">
-        <source>Carry on from turn %1</source>
+        <source>Continue from turn %1</source>
         <extracomment>Headline when returning to an unfinished solve.</extracomment>
         <translation>Continuar desde el giro %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre facing you. It should match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>Sujeta el cubo con el centro amarillo arriba y el centro verde hacia ti. Debería coincidir con la imagen.</translation>
     </message>
@@ -1637,16 +1637,16 @@ En tus manos.</translation>
     </message>
     <message id="solve.lost.title">
         <source>Cube and picture do not match</source>
-        <extracomment>Headline. The strings of a sheet the app does not have (a pause menu, not built). The controls the built screen has for the same things are solve.rescan and solve.mistake.rescan; these are not their rivals.</extracomment>
+        <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>El cubo y la imagen no coinciden</translation>
     </message>
     <message id="solve.lost.body">
-        <source>One turn probably went the wrong way. Try these in order.</source>
+        <source>You probably made one turn the wrong way. Try these steps in order.</source>
         <extracomment>Body.</extracomment>
         <translation>Probablemente un giro fue en el sentido equivocado. Prueba esto en orden.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Check how you are holding it: yellow centre on top, green centre facing you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>Comprueba cómo lo sujetas: centro amarillo arriba, centro verde hacia ti.</translation>
     </message>
@@ -1656,7 +1656,7 @@ En tus manos.</translation>
         <translation>Vuelve un giro atrás y compara de nuevo.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it from where it is now.</source>
+        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>Escanea el cubo de nuevo. Cubeulator lo resuelve desde donde está ahora.</translation>
     </message>
@@ -1667,11 +1667,11 @@ En tus manos.</translation>
     </message>
     <message id="solve.lost.rescan">
         <source>Scan the cube again</source>
-        <extracomment>Button. For the sheet of solve.lost.title, not built: the built screen's button is solve.rescan.</extracomment>
+        <extracomment>Button, under solve.lost.title. The solve screen's own button is solve.rescan.</extracomment>
         <translation>Escanear el cubo de nuevo</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Carry on anyway</source>
+        <source>Continue anyway</source>
         <extracomment>Button.</extracomment>
         <translation>Continuar de todos modos</translation>
     </message>

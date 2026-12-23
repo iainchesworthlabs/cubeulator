@@ -557,6 +557,16 @@ void from_a_scan(Screen& screen) {
     REQUIRE(check->isVisible());
 }
 
+// The hold screen once the cube was said not to match: what to try, and the three
+// ways on, which is the longest it gets.
+void not_matching(Screen& screen) {
+    REQUIRE(QMetaObject::invokeMethod(screen.item(), "showAdvice"));
+    screen.settle();
+    const QQuickItem* back = screen.item_named(QStringLiteral("hold.goBack"));
+    REQUIRE(back != nullptr);
+    REQUIRE(back->isVisible());
+}
+
 // Whether `item` stands at an angle on the screen: it, or something it is in
 // below the screen, is turned by other than half-turns.
 [[nodiscard]] bool is_turned(const QQuickItem* item, const QQuickItem* screen) {
@@ -852,6 +862,9 @@ void holds_the_layout_in(const char* language) {
     holds_the_layout_of(language,
                         {"PermissionScreen", "CompleteScreen", "LaunchScreen", "SettingsScreen",
                          "HistoryScreen", "SolutionScreen", "EntryScreen", "ColoursScreen"});
+    // Carrying a solve on: the question, and the advice when the cube does not match.
+    holds_the_layout_of(language, {"HoldScreen"});
+    holds_the_layout_of(language, {"HoldScreen"}, not_matching);
     have_a_big_solution();
     holds_the_layout_of(language, {"SolutionScreen", "SolveScreen"});
     have_a_wide_solution();

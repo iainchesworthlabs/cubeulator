@@ -31,6 +31,7 @@ ApplicationWindow {
             case "colours": return coloursScreen;
             case "permission": return permissionScreen;
             case "scan": return scanScreen;
+            case "hold": return holdScreen;
             case "solve": return solveScreen;
             case "settings": return settingsScreen;
             case "history": return historyScreen;
@@ -96,6 +97,7 @@ ApplicationWindow {
     Component { id: coloursScreen; ColoursScreen {} }
     Component { id: permissionScreen; PermissionScreen {} }
     Component { id: scanScreen; DirectScanScreen {} }
+    Component { id: holdScreen; HoldScreen {} }
     Component { id: solveScreen; SolveScreen {} }
     Component { id: settingsScreen; SettingsScreen {} }
     Component { id: historyScreen; HistoryScreen {} }

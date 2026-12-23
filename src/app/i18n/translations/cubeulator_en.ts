@@ -1406,9 +1406,9 @@ In your hands.</translation>
         <translation>Yellow centre on top. Green centre facing you. Keep it this way round for the whole solve.</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube should match the picture.</source>
+        <source>Your cube must match the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
-        <translation>Your cube should match the picture.</translation>
+        <translation>Your cube must match the picture.</translation>
     </message>
     <message id="solve.hold.ready">
         <source>I am holding it like this</source>
@@ -1416,19 +1416,19 @@ In your hands.</translation>
         <translation>I am holding it like this</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Something looks wrong? Check the colours</source>
+        <source>Does something look wrong? Check the colours</source>
         <extracomment>Secondary button.</extracomment>
-        <translation>Something looks wrong? Check the colours</translation>
+        <translation>Does something look wrong? Check the colours</translation>
     </message>
     <message id="solve.holdResume.title">
-        <source>Carry on from turn %1</source>
+        <source>Continue from turn %1</source>
         <extracomment>Headline when returning to an unfinished solve.</extracomment>
-        <translation>Carry on from turn %1</translation>
+        <translation>Continue from turn %1</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre facing you. It should match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
         <extracomment>Body.</extracomment>
-        <translation>Hold the cube with the yellow centre on top and the green centre facing you. It should match the picture.</translation>
+        <translation>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</translation>
     </message>
     <message id="solve.matches">
         <source>It matches</source>
@@ -1637,18 +1637,18 @@ In your hands.</translation>
     </message>
     <message id="solve.lost.title">
         <source>Cube and picture do not match</source>
-        <extracomment>Headline. The strings of a sheet the app does not have (a pause menu, not built). The controls the built screen has for the same things are solve.rescan and solve.mistake.rescan; these are not their rivals.</extracomment>
+        <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>Cube and picture do not match</translation>
     </message>
     <message id="solve.lost.body">
-        <source>One turn probably went the wrong way. Try these in order.</source>
+        <source>You probably made one turn the wrong way. Try these steps in order.</source>
         <extracomment>Body.</extracomment>
-        <translation>One turn probably went the wrong way. Try these in order.</translation>
+        <translation>You probably made one turn the wrong way. Try these steps in order.</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Check how you are holding it: yellow centre on top, green centre facing you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
         <extracomment>First thing to try.</extracomment>
-        <translation>Check how you are holding it: yellow centre on top, green centre facing you.</translation>
+        <translation>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</translation>
     </message>
     <message id="solve.lost.step2">
         <source>Go back one turn and compare again.</source>
@@ -1656,9 +1656,9 @@ In your hands.</translation>
         <translation>Go back one turn and compare again.</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it from where it is now.</source>
+        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
         <extracomment>Third thing to try.</extracomment>
-        <translation>Scan the cube again. Cubeulator solves it from where it is now.</translation>
+        <translation>Scan the cube again. Cubeulator solves it as it is now.</translation>
     </message>
     <message id="solve.lost.goBack">
         <source>Go back one turn</source>
@@ -1667,13 +1667,13 @@ In your hands.</translation>
     </message>
     <message id="solve.lost.rescan">
         <source>Scan the cube again</source>
-        <extracomment>Button. For the sheet of solve.lost.title, not built: the built screen's button is solve.rescan.</extracomment>
+        <extracomment>Button, under solve.lost.title. The solve screen's own button is solve.rescan.</extracomment>
         <translation>Scan the cube again</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Carry on anyway</source>
+        <source>Continue anyway</source>
         <extracomment>Button.</extracomment>
-        <translation>Carry on anyway</translation>
+        <translation>Continue anyway</translation>
     </message>
     <message id="solve.a11y.menu">
         <source>Pause and options</source>

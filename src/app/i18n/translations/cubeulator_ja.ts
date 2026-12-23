@@ -1401,7 +1401,7 @@ In your hands.</source>
         <translation>黄色の中心を上に、緑の中心を自分に向けます。解いている間ずっと、この向きを保ってください。</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube should match the picture.</source>
+        <source>Your cube must match the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>キューブが図と同じになっているか確認してください。</translation>
     </message>
@@ -1411,17 +1411,17 @@ In your hands.</source>
         <translation>この向きで持っています</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Something looks wrong? Check the colours</source>
+        <source>Does something look wrong? Check the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>おかしいですか？色を確認</translation>
     </message>
     <message id="solve.holdResume.title">
-        <source>Carry on from turn %1</source>
+        <source>Continue from turn %1</source>
         <extracomment>Headline when returning to an unfinished solve.</extracomment>
         <translation>%1回転目から続ける</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre facing you. It should match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>黄色の中心を上に、緑の中心を自分に向けて持ってください。図と同じになっているはずです。</translation>
     </message>
@@ -1632,16 +1632,16 @@ In your hands.</source>
     </message>
     <message id="solve.lost.title">
         <source>Cube and picture do not match</source>
-        <extracomment>Headline. The strings of a sheet the app does not have (a pause menu, not built). The controls the built screen has for the same things are solve.rescan and solve.mistake.rescan; these are not their rivals.</extracomment>
+        <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>キューブと図が合っていません</translation>
     </message>
     <message id="solve.lost.body">
-        <source>One turn probably went the wrong way. Try these in order.</source>
+        <source>You probably made one turn the wrong way. Try these steps in order.</source>
         <extracomment>Body.</extracomment>
         <translation>どこかの回転が逆向きだった可能性があります。次の順に試してください。</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Check how you are holding it: yellow centre on top, green centre facing you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>持ち方を確認します。黄色の中心を上に、緑の中心を自分に向けます。</translation>
     </message>
@@ -1651,7 +1651,7 @@ In your hands.</source>
         <translation>1回転戻って、もう一度見比べます。</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it from where it is now.</source>
+        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>キューブをもう一度スキャンします。Cubeulatorは、今の状態から解き直します。</translation>
     </message>
@@ -1662,11 +1662,11 @@ In your hands.</source>
     </message>
     <message id="solve.lost.rescan">
         <source>Scan the cube again</source>
-        <extracomment>Button. For the sheet of solve.lost.title, not built: the built screen's button is solve.rescan.</extracomment>
+        <extracomment>Button, under solve.lost.title. The solve screen's own button is solve.rescan.</extracomment>
         <translation>キューブをもう一度スキャン</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Carry on anyway</source>
+        <source>Continue anyway</source>
         <extracomment>Button.</extracomment>
         <translation>そのまま続ける</translation>
     </message>

@@ -1401,7 +1401,7 @@ In your hands.</source>
         <translation>黄色中心在上，绿色中心朝向你。整个还原过程中都保持这个方向。</translation>
     </message>
     <message id="solve.hold.match">
-        <source>Your cube should match the picture.</source>
+        <source>Your cube must match the picture.</source>
         <extracomment>Line under the picture of the cube.</extracomment>
         <translation>你的魔方应当与图片一致。</translation>
     </message>
@@ -1411,17 +1411,17 @@ In your hands.</source>
         <translation>我已这样握好</translation>
     </message>
     <message id="solve.hold.check">
-        <source>Something looks wrong? Check the colours</source>
+        <source>Does something look wrong? Check the colours</source>
         <extracomment>Secondary button.</extracomment>
         <translation>看起来不对？检查颜色</translation>
     </message>
     <message id="solve.holdResume.title">
-        <source>Carry on from turn %1</source>
+        <source>Continue from turn %1</source>
         <extracomment>Headline when returning to an unfinished solve.</extracomment>
         <translation>从第 %1 步继续</translation>
     </message>
     <message id="solve.holdResume.body">
-        <source>Hold the cube with the yellow centre on top and the green centre facing you. It should match the picture.</source>
+        <source>Hold the cube with the yellow centre on top and the green centre towards you. It must match the picture.</source>
         <extracomment>Body.</extracomment>
         <translation>请让黄色中心朝上、绿色中心朝向你。魔方应当与图片一致。</translation>
     </message>
@@ -1632,16 +1632,16 @@ In your hands.</source>
     </message>
     <message id="solve.lost.title">
         <source>Cube and picture do not match</source>
-        <extracomment>Headline. The strings of a sheet the app does not have (a pause menu, not built). The controls the built screen has for the same things are solve.rescan and solve.mistake.rescan; these are not their rivals.</extracomment>
+        <extracomment>Headline, on the screen that asks whether the cube still matches when a solve is carried on, once the person says it does not. The solve screen itself says the same things with solve.rescan and solve.mistake.rescan.</extracomment>
         <translation>魔方与图片不一致</translation>
     </message>
     <message id="solve.lost.body">
-        <source>One turn probably went the wrong way. Try these in order.</source>
+        <source>You probably made one turn the wrong way. Try these steps in order.</source>
         <extracomment>Body.</extracomment>
         <translation>可能有一步转错了方向。请按顺序尝试以下办法。</translation>
     </message>
     <message id="solve.lost.step1">
-        <source>Check how you are holding it: yellow centre on top, green centre facing you.</source>
+        <source>Look at how you hold the cube. The yellow centre must be on top. The green centre must face you.</source>
         <extracomment>First thing to try.</extracomment>
         <translation>检查握持方式：黄色中心在上，绿色中心朝向你。</translation>
     </message>
@@ -1651,7 +1651,7 @@ In your hands.</source>
         <translation>退回一步，再次对照。</translation>
     </message>
     <message id="solve.lost.step3">
-        <source>Scan the cube again. Cubeulator solves it from where it is now.</source>
+        <source>Scan the cube again. Cubeulator solves it as it is now.</source>
         <extracomment>Third thing to try.</extracomment>
         <translation>重新扫描魔方。Cubeulator 会从它现在的状态重新计算还原步骤。</translation>
     </message>
@@ -1662,11 +1662,11 @@ In your hands.</source>
     </message>
     <message id="solve.lost.rescan">
         <source>Scan the cube again</source>
-        <extracomment>Button. For the sheet of solve.lost.title, not built: the built screen's button is solve.rescan.</extracomment>
+        <extracomment>Button, under solve.lost.title. The solve screen's own button is solve.rescan.</extracomment>
         <translation>重新扫描魔方</translation>
     </message>
     <message id="solve.lost.carryOn">
-        <source>Carry on anyway</source>
+        <source>Continue anyway</source>
         <extracomment>Button.</extracomment>
         <translation>仍然继续</translation>
     </message>

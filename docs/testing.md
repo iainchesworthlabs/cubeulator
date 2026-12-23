@@ -586,7 +586,9 @@ way they were entered), `permission`, `complete`, `scan-camera-unavailable`,
 on each side's stickers), `scan-reading`, `scan-three-sides`, `scan-cube-read`,
 `solve-start`, `solve-middle`, `solve-end`, `complete`, and the solution
 reviewed from it: `solution-start`, `solution-middle`, `solution-end`; then the
-history: `history` (a finished solve and one left part-way) and `history-empty`;
+history: `history` (a finished solve and one left part-way), `hold` and
+`hold-differs` (the unfinished one carried on: does the cube match, and what to
+try when it does not) and `history-empty`;
 then a scan that cannot settle, six sides that fit together two ways:
 `scan-ambiguous` (what the scan says), `colours-turn` (the colours screen that
 *Check the colours* opens, offering the sides to turn) and `colours-doubt` (the

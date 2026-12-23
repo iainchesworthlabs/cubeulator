@@ -20,8 +20,8 @@
 > with `.keep` and `.confirm`). It shows whenever the history holds an
 > unfinished solve that can be carried on, which is the newest one. It sits
 > above the two choices, in both layouts, and its buttons come first in the Tab
-> order. **Carry on** goes straight to the solve at the turn reached, with no
-> camera, as the row in History does (`solve.hold-resume` is not built).
+> order. **Carry on** goes to the hold step (`solve.hold-resume`) and from there
+> to the solve at the turn reached, with no camera, as the row in History does.
 > **Discard** asks first, and then deletes the solve from the history too, so
 > it leaves no unfinished row behind. A screen reader is told "Solve deleted."
 > Where the spec says **Scan a cube** is drawn secondary while the card shows,
