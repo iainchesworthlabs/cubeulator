@@ -80,6 +80,7 @@ USED = [
     ("settings", "narrow", ("light",)),
     ("about", "wide", ("light", "dark")),
     ("licences", "wide", ("light", "dark")),
+    ("learn-path", "wide", ("light",)),
 ]
 
 
