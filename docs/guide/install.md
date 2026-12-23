@@ -1,58 +1,58 @@
-# Installing
+# Install the app
 
-Cubeulator has an installer for each desktop system. You do not need to
-register and you do not need an account.
+Cubeulator has an installer for each desktop system. An account is not
+necessary, and you do not register.
 
 Download the installer for your system from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
 newest version is the first on the list. In the names below, `<version>` is the
 number of the release, for example `1.0.0-rc.1`.
 
-| System | File | Needs |
+| System | File | Necessary system |
 | --- | --- | --- |
-| Windows | `Cubeulator-<version>-windows-x64.exe` | Windows 10 or later, 64-bit |
-| macOS | `Cubeulator-<version>-macos-arm64.dmg` | macOS 14.4 or later, on a Mac with Apple silicon (M1 or later) |
-| Debian, Ubuntu | `Cubeulator-<version>-linux-x64.deb` | Debian 13 or later, or Ubuntu 24.04 or later. 64-bit x86, X11 or XWayland |
+| Windows | `Cubeulator-<version>-windows-x64.exe` | Windows 10 or newer, 64-bit |
+| macOS | `Cubeulator-<version>-macos-arm64.dmg` | macOS 14.4 or newer, on a Mac with Apple silicon (M1 or newer) |
+| Debian, Ubuntu | `Cubeulator-<version>-linux-x64.deb` | Debian 13 or newer, or Ubuntu 24.04 or newer. 64-bit x86, X11 or XWayland |
 | Fedora | `Cubeulator-<version>-linux-x64.rpm` | 64-bit x86, X11 or XWayland |
 
 The app for iPhone and iPad goes to TestFlight for testers that the author
 invited. See [the iPhone and iPad build](iphone.md).
 
-Every release also has a `SHA512SUMS` file and GPG signatures. You do not need
-them to use the app. [Verifying a download](verify.md) shows how to check that a
-download is the file that this project built.
+Each release also has a `SHA512SUMS` file and GPG signatures. They are not
+necessary to use the app. [Verify a download](verify.md) shows how to make sure
+that a download is the file that this project made.
 
-## First run
+## When you first start the app { #first-run }
 
-Cubeulator does not sign the installers with a certificate from Microsoft or
-Apple yet. So each system asks you before it runs the app for the first time.
-This is normal.
+The installers do not have a certificate from Microsoft or Apple. Thus, each
+system shows a warning before it starts the app for the first time. This is
+usual.
 
 === "Windows"
 
-    1. Run the installer. It asks for administrator permission, because it
-       installs the app for every user. It puts the app in
-       `C:\Program Files\Cubeulator` and adds one entry to the Start menu.
-    2. If Windows says **Windows protected your PC**, choose *More info*. Then
-       choose *Run anyway*.
+    1. Start the installer. Windows tells you that administrator permission is
+       necessary, because the app is for all users. The installer puts the app in
+       `C:\Program Files\Cubeulator` and adds one item to the Start menu.
+    2. If Windows shows **Windows protected your PC**, select *More info*. Then
+       select *Run anyway*.
     3. Start **Cubeulator** from the Start menu.
 
-    The first time the app opens the camera, Windows can ask if the app can use
-    the camera. If the scan screen says *Camera unavailable*, check *Settings >
+    When the app first opens the camera, Windows can show a question about camera
+    access. If the scan screen shows *Camera not available*, look at *Settings >
     Privacy & security > Camera*. **Camera access** and **Let desktop apps access
-    your camera** must both be on.
+    your camera** must be on.
 
     To remove the app, use *Settings > Apps > Installed apps*.
 
 === "macOS"
 
     1. Open the disk image. Drag **Cubeulator** onto **Applications**.
-    2. The app does not have notarisation from Apple. The first time, right-click
-       the app in Applications and choose *Open*. Then choose *Open* again. You
-       can also try to open the app. Then choose *Open Anyway* in *System
+    2. The app does not have notarisation from Apple. For the first start, right-click
+       the app in Applications and select *Open*. Then select *Open* again. As an
+       alternative, try to open the app. Then select *Open Anyway* in *System
        Settings > Privacy & Security*.
-    3. The first time the app opens the camera, macOS asks you. Choose *OK*. If
-       you chose *Don't Allow*, turn Cubeulator on in *System Settings > Privacy
+    3. When the app first opens the camera, macOS shows a question. Select *OK*. If
+       you selected *Don't Allow*, turn Cubeulator on in *System Settings > Privacy
        & Security > Camera*. Then start the app again.
 
     To remove the app, drag it from Applications to the Bin.
@@ -64,9 +64,9 @@ This is normal.
     ```
 
     Start **Cubeulator** from the application menu, or run `cubeulator`.
-    Cubeulator reads the camera through Video4Linux. A webcam that appears as
-    `/dev/video0` works. Your user must have permission to open the webcam. On
-    most desktops this is automatic.
+    Cubeulator reads the camera through Video4Linux. You can use a webcam that shows
+    as `/dev/video0`. Your user must have permission to open the webcam. On most
+    desktops this is automatic.
 
     To remove the app, run `sudo apt remove cubeulator`.
 
@@ -77,31 +77,31 @@ This is normal.
     ```
 
     Start **Cubeulator** from the application menu, or run `cubeulator`.
-    Cubeulator reads the camera through Video4Linux. A webcam that appears as
-    `/dev/video0` works.
+    Cubeulator reads the camera through Video4Linux. You can use a webcam that shows
+    as `/dev/video0`.
 
     To remove the app, run `sudo dnf remove $(rpm -qa | grep -i '^cubeulator')`.
 
-The Linux packages draw with X11. On a Wayland desktop, this means XWayland.
-Japanese and Chinese need a CJK font on the system. The packages recommend
-Noto Sans CJK: `fonts-noto-cjk` on Debian and Ubuntu, and
+The Linux packages draw with X11. On a Wayland desktop, this is XWayland.
+For Japanese and Chinese, a CJK font on the system is necessary. The packages
+recommend Noto Sans CJK: `fonts-noto-cjk` on Debian and Ubuntu, and
 `google-noto-sans-cjk-fonts` on Fedora.
 
 ## In a browser
 
-You do not need to install anything. [Open Cubeulator in your browser](web.md).
-It is the same app, and it runs on your device. For the camera, it needs a
-current browser and a secure page.
+No installation is necessary. [Open Cubeulator in your browser](web.md). It is the
+same app, and it runs on your device. To use the camera, you must have a new
+version of the browser and an https page.
 
 Each release also has the same site as `Cubeulator-<version>-web.zip`. Use this
-file to host the site yourself. See
-[Hosting it yourself](web.md#hosting-it-yourself).
+file to host the site on your server. See
+[How to host the app](web.md#hosting-it-yourself).
 
-## Updating
+## Updates { #updating }
 
-Cubeulator never checks for updates and never contacts a server. To update,
-download the newer package. Install it over the old one. Cubeulator keeps your
-settings.
+Cubeulator does not look for updates and does not connect to a server. To update,
+download the newer package. Then install it. It replaces the previous version.
+Cubeulator keeps your settings.
 
 ## Next
 
