@@ -278,10 +278,10 @@ TEST_CASE("nothing listens until the switch is turned on, and then the profiler 
 
     if (profiler.available()) {
         const cube::profile::Session session(cube::profile::startup_decision{});
-        CHECK_FALSE(session.running());
+        CHECK_FALSE(cube::profile::running());
         profiler.setEnabled(true);
         // The session stops at the end what the switch has started.
-        CHECK(session.running());
+        CHECK(cube::profile::running());
         CHECK(profiler.address().endsWith(QStringLiteral(":%1").arg(port)));
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds{20};
         bool heard = false;

@@ -175,7 +175,10 @@ TEST_CASE("the saved setting outranks the build's default and nothing else",
 TEST_CASE("the saved request to wait starts the profiler and waits, at the setting's rank",
           "[profiling][session]") {
     constexpr startup_decision waits{
-        .enabled = true, .source = switch_source::setting, .wait = true};
+        .enabled = true,
+        .source = switch_source::setting,
+        .wait = true,
+    };
     // Whatever the saved switch says, or if nobody has touched it.
     REQUIRE(decide_startup(false, nullptr, {}, std::nullopt, true) == waits);
     REQUIRE(decide_startup(false, nullptr, {}, false, true) == waits);
@@ -248,7 +251,7 @@ TEST_CASE("waiting for a profiler gives up at the timeout and never longer",
 
     // A session whose profiler is not running does not wait at all.
     const cube::profile::Session idle(startup_decision{.enabled = false});
-    REQUIRE_FALSE(idle.wait_for_profiler(milliseconds{5000}));
+    REQUIRE_FALSE(cube::profile::wait_for_profiler(milliseconds{5000}));
 }
 
 TEST_CASE("arguments_of skips the program name", "[profiling][session]") {
@@ -281,7 +284,7 @@ TEST_CASE("a process that never starts the profiler leaves every macro inert",
     const std::uint32_t section = CUBE_SECTION_ENTER("test.inert_section");
     CUBE_SECTION_LEAVE(section);
     cube::profile::Session session(startup_decision{.enabled = false});
-    REQUIRE_FALSE(session.running());
+    REQUIRE_FALSE(cube::profile::running());
 }
 
 namespace {

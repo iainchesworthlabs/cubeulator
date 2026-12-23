@@ -130,11 +130,11 @@ Session::Session(startup_decision decision) noexcept : decision_(decision) {
     }
 }
 
-bool Session::running() const noexcept {
+bool running() noexcept {
     return !cube::profiling::to_recorder && cube::profiling::active();
 }
 
-bool Session::wait_for_profiler(std::chrono::milliseconds timeout) const {
+bool wait_for_profiler(std::chrono::milliseconds timeout) {
     if (!running()) {
         return false;
     }

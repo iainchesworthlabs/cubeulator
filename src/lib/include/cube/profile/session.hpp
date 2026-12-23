@@ -47,7 +47,7 @@ struct startup_decision {
     bool enabled = false;
     switch_source source = switch_source::build_default;
     // Start, and then hold the application until a profiler has connected
-    // (Session::wait_for_profiler): Tracy records from the moment a profiler
+    // (wait_for_profiler): Tracy records from the moment a profiler
     // connects, so what happens before - the start-up zones - is lost to a
     // profiler that is attached by hand a second after launch.
     bool wait = false;
@@ -96,6 +96,14 @@ struct wait_policy {
 // that this library has no <cstdlib> getenv for MSVC to call unsafe.
 [[nodiscard]] std::vector<std::string_view> arguments_of(int argc, const char* const* argv);
 
+// Whether this process's profiler is running now, whoever started it.
+[[nodiscard]] bool running() noexcept;
+
+// Blocks until a profiler has connected, or `timeout` has passed so that a user
+// is never left with a window that does not open. Returns whether one connected;
+// false at once if the profiler is not running.
+[[nodiscard]] bool wait_for_profiler(std::chrono::milliseconds timeout);
+
 // Holds the profiler for the life of the process: starts it if the decision is
 // to, and flushes and stops it at the end, whoever started it - the switch on
 // the Developer screen can, later on. Declare it first in main() so it is
@@ -111,14 +119,7 @@ public:
     Session(Session&&) = delete;
     Session& operator=(Session&&) = delete;
 
-    // The profiler is running now.
-    [[nodiscard]] bool running() const noexcept;
     [[nodiscard]] const startup_decision& decision() const noexcept { return decision_; }
-
-    // Blocks until a profiler has connected, or `timeout` has passed so that a
-    // user is never left with a window that does not open. Returns whether one
-    // connected; false at once if the profiler is not running.
-    [[nodiscard]] bool wait_for_profiler(std::chrono::milliseconds timeout) const;
 
 private:
     startup_decision decision_;

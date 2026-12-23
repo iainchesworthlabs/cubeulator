@@ -12,11 +12,13 @@ QStringList device_addresses() {
     QList<NetworkInterface> found;
     for (const QNetworkInterface& link : QNetworkInterface::allInterfaces()) {
         const QNetworkInterface::InterfaceFlags flags = link.flags();
-        NetworkInterface seen{.up = flags.testFlag(QNetworkInterface::IsUp),
-                              .running = flags.testFlag(QNetworkInterface::IsRunning),
-                              .loopback = flags.testFlag(QNetworkInterface::IsLoopBack),
-                              .point_to_point = flags.testFlag(QNetworkInterface::IsPointToPoint),
-                              .addresses = {}};
+        NetworkInterface seen{
+            .up = flags.testFlag(QNetworkInterface::IsUp),
+            .running = flags.testFlag(QNetworkInterface::IsRunning),
+            .loopback = flags.testFlag(QNetworkInterface::IsLoopBack),
+            .point_to_point = flags.testFlag(QNetworkInterface::IsPointToPoint),
+            .addresses = {},
+        };
         for (const QNetworkAddressEntry& entry : link.addressEntries()) {
             seen.addresses.push_back(entry.ip());
         }

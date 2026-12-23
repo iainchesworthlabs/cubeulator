@@ -68,9 +68,9 @@ void introduceToProfiler() {
 // profiling Session, so main() declares it right after the application.
 class ProfilerQuiesce {
 public:
-    explicit ProfilerQuiesce(const cube::profile::Session& session) : session_(session) {}
+    ProfilerQuiesce() = default;
     ~ProfilerQuiesce() {
-        if (session_.running()) {
+        if (cube::profile::running()) {
             constexpr int kWaitMs = 5000;
             QThreadPool::globalInstance()->waitForDone(kWaitMs);
         }
@@ -79,9 +79,6 @@ public:
     ProfilerQuiesce& operator=(const ProfilerQuiesce&) = delete;
     ProfilerQuiesce(ProfilerQuiesce&&) = delete;
     ProfilerQuiesce& operator=(ProfilerQuiesce&&) = delete;
-
-private:
-    const cube::profile::Session& session_;
 };
 
 }  // namespace
@@ -104,7 +101,7 @@ int main(int argc, char* argv[]) {
         cube::profile::build_default_on(),
         profile_environment.isNull() ? nullptr : profile_environment.constData(), profile_arguments,
         cube::app::ProfilerSwitch::saved(store), cube::app::ProfilerSwitch::takeWait(store)));
-    if (profiling.running()) {
+    if (cube::profile::running()) {
         cube::app::installQsgLogBridge();
         announceProfiler(profilingSwitchName(profiling.decision().source));
         if (profiling.decision().wait) {
@@ -121,7 +118,7 @@ int main(int argc, char* argv[]) {
                   static_cast<long long>(wait.count()),
                   from_setting ? "About > Developer, this start only"
                                : "--profile-wait, CUBEULATOR_PROFILE=wait");
-            const bool connected = profiling.wait_for_profiler(wait);
+            const bool connected = cube::profile::wait_for_profiler(wait);
             qInfo("%s",
                   connected ? "A profiler connected" : "No profiler connected: starting anyway");
         }
@@ -158,7 +155,7 @@ int main(int argc, char* argv[]) {
 
     // Destroyed before the application (and its global thread pool) and after
     // the runtime that owns the workers: see ProfilerQuiesce.
-    const ProfilerQuiesce profiling_quiesce(profiling);
+    const ProfilerQuiesce profiling_quiesce;
 
     // The fonts compiled into the app (:/fonts) are registered before any QML
     // asks for a family. A build that has none is unaffected.
