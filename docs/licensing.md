@@ -747,6 +747,11 @@ Known gaps, so nobody mistakes them for done:
    that fails on an unclaimed font covers those two trees only; the web
    build's faces under `src/app/platform/web/fonts/` are claimed by manifest
    entries, but a font added anywhere else would ship unlisted.
+8. **An unresolved notice does not stop the iOS app.** The iOS build prints
+   the count in its log ("Show the third-party inventory" in
+   `ios-device.yml`), but neither that build nor the release's SBOM step, which
+   does not read the iOS inventory, fails on it. Read the count before a
+   release until one of them does.
 
 ## 7. About and Licences screens: the requirement
 
