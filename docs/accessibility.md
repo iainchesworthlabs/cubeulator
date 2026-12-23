@@ -56,7 +56,8 @@ screen reader, [tell us](#tell-me-about-a-barrier) what you find.
 - **Increase Contrast.** When your device asks for more contrast, the app draws grey text and lines darker.
 - **Colours without colour vision, on iPhone and iPad.** Turn on *Differentiate Without Colour* in the accessibility
   settings of your device. Each colour then has a shape on the colours screen and next to a move. Yellow has a ring,
-  orange a slash, red a plus, green a dot and blue a bar. White has no shape.
+  orange a slash, red a plus, green a dot and blue a bar. White has no shape. The marks that the camera puts on your cube,
+  in the scan and in *Learn*, are rings until the side counts. Then they are full dots.
 - **VoiceOver gestures.** Scrub with two fingers to go back. Double-tap with two fingers for the next move.
 - **Smart Invert.** The app keeps its own colours, so the cube on screen agrees with your cube.
 - **Touch targets.** A button accepts a tap in an area of at least 44 points. Some buttons look smaller than that area.

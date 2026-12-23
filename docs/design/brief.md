@@ -12,7 +12,8 @@
 > size of cube* and the colours screen, at 2×2 to 5×5 as well as 3×3); keeps a
 > history, carries an unfinished solve on from it and reviews a solution; and
 > has About and Licences screens (on desktop and in the browser). It has no
-> Help, Privacy or first-run screen, no hold step, stage check, timer or pause
+> Help, Privacy or first-run screen, no hold step before a first turn (there is
+> one when a solve is carried on), no stage check, timer or pause
 > menu, no marks on cube colours, no sound or haptics, and no text-size or
 > motion settings; its cube style and graphics backend are still Settings rows
 > in every build. Android compiles and has no camera backend yet.

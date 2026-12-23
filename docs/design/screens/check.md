@@ -39,6 +39,9 @@ cube, and the buttons. Wide, held upright: the camera above, the rest below it.
 below it, the buttons at the bottom under the thumbs. Wide: the words and buttons
 in a column, with a large cube beside them. **Couldn't see** has no cube.
 
+**The dots on the camera.** Yellow while a side is only seen, green while it
+counts. Where the device asks for no colour alone, a ring and then a full dot.
+
 ## What it looks for
 
 Every check is a full six-side scan, which needs no taps. Some 2x2 cubes show six
@@ -93,7 +96,7 @@ By lesson, and in the words of `learn.check.*`:
 | Answer | what the app says | `learn.check.*` | `check.message`, `check.more` |
 | Read aloud | speaker button, only where the device has a voice | `learn.speak.*` | `check.speak` |
 | It is done | button, while looking and when it couldn't see. Ticks the lesson | `learn.lesson.iveDoneIt` | `check.iveDoneIt` |
-| Carry on | button, primary, when done | `common.carryOn` | `check.carryOn` |
+| Continue | button, primary, when done | `common.carryOn` | `check.carryOn` |
 | Back to the lesson | button, in every state but done. Primary when nearly | `learn.check.back` | `check.back` |
 | Help me | button, when nearly. Opens help | `learn.check.helpMe` | `check.help` |
 | Show how to correct it | button, primary, when something came undone or the whole cube was turned. Opens help | `learn.check.putItBack` | `check.putItBack` |

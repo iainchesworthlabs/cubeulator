@@ -265,6 +265,18 @@ void tour_layout(const std::string& layout) {
         REQUIRE(app.wait_for([&]() { return app.screen() == "history"; }));
         app.pump(120);
         tour.shoot("history");
+        // Carrying the unfinished one on: the question, and what to try.
+        app.click("history.row1");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "hold"; }));
+        REQUIRE(app.wait_for([&]() { return !solve.isSolving(); }, 180'000));
+        tour.shoot("hold");
+        app.click("hold.differs");
+        tour.shoot("hold-differs");
+        app.key(Qt::Key_Escape);
+        app.key(Qt::Key_Escape);
+        REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
+        app.click("launch.solveHistory");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "history"; }));
         app.runtime().history().clear();
         app.pump(120);
         tour.shoot("history-empty");
@@ -445,9 +457,9 @@ void tour_layout(const std::string& layout) {
         }
     }
 
-    // Thirty pictures a variant, two variants a layout.
+    // Thirty-two pictures a variant, two variants a layout.
     CHECK(variants == 2);
-    CHECK(all.size() == 30 * variants);
+    CHECK(all.size() == 32 * variants);
 }
 
 }  // namespace

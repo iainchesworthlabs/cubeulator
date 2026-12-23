@@ -46,7 +46,7 @@ One column that scrolls, under the top bar.
 | Remove, under a card | ghost button | `learn.cards.remove`, `learn.cards.remove.name` | `learners.remove1`, and so on |
 | New person | card button with a plus | `learn.cards.someoneNew` | `learners.someoneNew` |
 | Where they were, on the web | line | `learn.cards.welcome.upTo` | `learners.upTo` |
-| Carry on | primary button | `common.carryOn` | `learners.carryOn` |
+| Continue | primary button | `common.carryOn` | `learners.carryOn` |
 | Not me | secondary button, with one card | `learn.cards.notMe` | `learners.notMe` |
 | Start from lesson 1 | secondary button, on the web | `learn.cards.startFresh` | `learners.startFresh` |
 | The twelve pictures | a set of choices, each named | `learn.cards.picture.*` | `learners.picture0` to `learners.picture11` |

@@ -15,9 +15,9 @@
 > nothing), and a camera view that steps the solution on by itself, says which
 > turn was made wrong, and says when the cube and the picture part (the camera
 > follows a bigger cube's turns too, but cannot see a layer behind the side in
-> view, and then waits for **Next turn**). Not built: the hold step (a solve
-> that was left is carried on from Home or History and goes straight to its turn,
-> with no camera), the pause menu and its sheets (the cross stands in for its
+> view, and then waits for **Next turn**). The hold step is built for a solve that
+> is carried on (`solve.hold-resume`, below; it then goes to its turn, with no
+> camera). Not built: the hold step before a first turn, the pause menu and its sheets (the cross stands in for its
 > **Close this solve**), the stage check, timer mode, the 96-high buttons, the
 > three-line instruction block, notation, sound, and keeping the screen awake. For a screen reader the screen is a pane named by the hold line,
 > the cube a graphic named by the turn in words (`solve.a11y.cube`), and each
@@ -46,7 +46,7 @@ length. So: two targets a knuckle can hit, type twice the usual size, a
 screen that stays awake, and nothing small anywhere.
 
 Entered from: `scan.complete`, `review.working`, **Continue** on Home or
-in History (the app goes straight to the turn, with no hold step).
+in History (through `solve.hold-resume`).
 
 ## Advancing a turn with both hands full
 
@@ -120,7 +120,7 @@ away.
 | Layer words | The move line of a layer inside a big cube, in words | `solve.move.layer`, `solve.move.layers` | `solve.move` |
 | Stage list | Five stage rows (expanded only) | `stage.*` | `solve.stages` |
 | Stage check | A panel on `accentTint` with a check, replacing the instruction | `solve.stageDone.title`, `solve.stageDone.check`, `solve.stageDone.next`, `stage.*` | `solve.stageCheck` |
-| Carry on | button, primary, giant | `common.carryOn` | `solve.carryOn` |
+| Continue | button, primary, giant | `common.carryOn` | `solve.carryOn` |
 | It is different | button, secondary, giant | `solve.differs` | `solve.differs` |
 | Countdown | countdown bar | - | `solve.countdown` |
 | Pause (timer) | button, secondary, giant, pause icon | `solve.auto.tapToPause`, `solve.auto.keysToPause` | `solve.autoPause` |
@@ -182,7 +182,7 @@ out are the screen's. What the screen has beyond this page:
 | Stage headings | "STAGES" over the wide layout's list, "STAGE 1 OF 5" over the move: the capitals are the app's | `solve.stages`, `solve.stageOf` | |
 | The move in words | "Top · quarter turn", "Right · half turn": the side words are `side.*`; the amount is lower case after a dot, a string of its own because a capital after a separator is each language's own | `side.*`, `solve.amount.quarter`, `solve.amount.half` | `amount.quarter`, `amount.half` are the same amounts as labels |
 | What the camera says | The words under the move label | `solve.camera.matched`, `solve.camera.sideHidden` (a 3x3), `solve.camera.layerHidden` (a bigger cube), `solve.camera.matchedMove`, `solve.camera.unsure`, `solve.camera.wrongMove`, `solve.camera.wrongSide`, `solve.camera.showAgain`, `solve.camera.holdAny` | |
-| When the cube does not match | A note with a title, a sentence that names the side by the colour of its centre and, when it is not the side the move was on, where that side is, and a button | `solve.mistake.title.move`, `solve.mistake.title.side`, `solve.mistake.wayWrong`, `solve.mistake.sideWrong`, `solve.mistake.unknown`, `solve.mistake.rescan`, `solve.theSide.*`, `solve.mistake.place.*` | `solve.lost.*`: a sheet nobody opens |
+| When the cube does not match | A note with a title, a sentence that names the side by the colour of its centre and, when it is not the side the move was on, where that side is, and a button | `solve.mistake.title.move`, `solve.mistake.title.side`, `solve.mistake.wayWrong`, `solve.mistake.sideWrong`, `solve.mistake.unknown`, `solve.mistake.rescan`, `solve.theSide.*`, `solve.mistake.place.*` | `solve.lost.*`: on the hold step only (`HoldScreen.qml`) |
 | A view that has turned | A note while the picture has swung round behind the cube | `solve.view.behind`, `solve.view.note` | |
 | The way out | **Is it different? Scan again** | `solve.rescan` | `solve.lost.rescan`, for the sheet |
 | The rest | The hint on the cube; the spinner's word | `solve.hint.drag`, `solve.solving` | |
@@ -223,19 +223,28 @@ turn is named for a side *as held this way*, and nothing said so.
 - `solve.hold.title`; `solve.hold.body`; then `solve.hold.match` in
   `inkSecondary`. The picture is the person's own cube, so its pattern can
   be matched even by someone who cannot tell the colours apart.
-- **I am holding it like this**: giant, primary, the only large target.
+- **The cube is in this position**: giant, primary, the only large target.
   To `solve.move` (or `solve.move-hint` the first time, or `solve.auto`).
-- **Something looks wrong? Examine the colours**: ghost. To `review.valid`.
+- **Is a colour incorrect? Examine the colours**: ghost. To `review.valid`.
 - Back: to Home; the solve is kept (`home.resume`).
 
 ### `solve.hold-resume`
 
 The same step, entered by **Continue**.
 
-- Title `solve.holdResume.title` ("Carry on from turn 24"); body
+- Title `solve.holdResume.title` ("Continue from turn 24"); body
   `solve.holdResume.body`. The cube shown is as it should be at that turn.
 - **It is the same** (giant, primary): to `solve.move` at that turn.
 - **It is different** (thumb, secondary): to `solve.lost`.
+
+**Built**, as a screen of its own (`HoldScreen.qml`, `hold.*`), so that the
+solve's clock and keys wait for the answer. The turn in the title is the one Home
+and History show. A cube with no centres (an even size) is held by
+`solve.holdLine.hold`. `solve.lost` is not built as a sheet: its words and its
+three buttons take the place of the question, with the picture still up, and
+**Go back one turn** returns to the question at the turn before. Space, Enter and
+the forward arrow say that it matches; with the advice up they do nothing. Back
+goes from the advice to the question, and from the question to Home.
 
 ### `solve.move`
 
@@ -338,7 +347,7 @@ The cube and the picture disagree. A sheet: `solve.lost.title`,
 - **Scan the cube again** (primary): to the scan. The new scan replaces
   this solve; the solver starts from wherever the cube now is. This is
   the way out that always works.
-- **Carry on anyway** (ghost): closes the sheet.
+- **Continue** (ghost): closes the sheet.
 
 ## Interruptions
 

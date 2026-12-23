@@ -14,8 +14,8 @@ Lane: experience. New. In the first release by the maintainer's decision of
 
 **Status: built** (`HistoryScreen.qml`, `SolveHistory`). What is not yet:
 the **thumbnail has no marks** (the marks are the kit's, and the app has no
-kit yet), and **`solve.hold-resume`** is not in the app, so carrying on goes
-straight to `solve.move` on the turn that was reached, with the camera off
+kit yet). Carrying on goes to **`solve.hold-resume`** (`HoldScreen.qml`), and
+from there to `solve.move` on the turn that was reached, with the camera off
 (nothing was scanned this session to match it against).
 
 The cubes solved on this device, newest first, and a way back into an

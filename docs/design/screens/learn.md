@@ -52,7 +52,7 @@ and **Solved**, filled in once every step is done. That end is not a button.
 | End of the line | text | `learn.path.solved` | - |
 | Up next (wide) | eyebrow, heading and a line | `learn.path.upNext`, `learn.lesson.*` | `learn.upNext` |
 | Its cube (wide) | the cube as the lesson leaves it; not turned by hand | `learn.lesson.cubeName` | `learn.upNextCube` |
-| Start or Carry on (wide) | button, primary | `learn.path.start`, `common.carryOn` | `learn.start` |
+| Start or Continue (wide) | button, primary | `learn.path.start`, `common.carryOn` | `learn.start` |
 | The other course (wide, course done) | button, primary | `learn.course.tryCube2`, `learn.course.tryCube3` | `learn.otherCourse` |
 
 ## States

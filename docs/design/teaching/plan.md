@@ -318,8 +318,8 @@ three read the learner's cube from `LessonCamera`. A change to `Learn`,
 | files | |
 |---|---|
 | Every `CMakeLists.txt`, `Main.qml`, `AppState.qml`, `controllers/app_controllers.*`, `app_runtime.*` | The wiring |
-| `src/app/qt/learn/common/` | `files.cmake`, `lesson_camera.hpp`, `lesson_camera.cpp`, `lesson_parts.hpp`, `LessonCameraView.qml` |
-| `tests/learn/common/` | `files.cmake`, `wiring_test.cpp`, `wiring_system_test.cpp` |
+| `src/app/qt/learn/common/` | `files.cmake`, `lesson_camera.hpp`, `lesson_camera.cpp`, `lesson_parts.hpp`, `LessonCameraView.qml`, `CameraDot.qml` |
+| `tests/learn/common/` | `files.cmake`, `wiring_test.cpp`, `camera_dot_test.cpp`, `wiring_system_test.cpp` |
 | `tests/system/` | The shared sweeps (layout, accessibility, reach) already visit the three new screens; P12 adds them to the tour |
 | `tests/i18n/screen_test.cpp` | P11 adds the Learn screens to the languages' layout check |
 | Generated: the `.ts` catalogues, `docs/design/content.md`, `prototype/cubeulator-prototype.html` | Regenerated at each merge |
