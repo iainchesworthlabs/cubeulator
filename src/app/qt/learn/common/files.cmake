@@ -9,4 +9,5 @@ target_sources(cube_app_controllers PRIVATE
     qt/learn/common/lesson_parts.hpp)
 
 qt_target_qml_sources(cube_app_qml QML_FILES
+    qt/learn/common/CameraDot.qml
     qt/learn/common/LessonCameraView.qml)

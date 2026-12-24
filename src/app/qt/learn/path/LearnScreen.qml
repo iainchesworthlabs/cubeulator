@@ -110,10 +110,22 @@ Rectangle {
             }
         }
 
+        AppButton {
+            id: askWords
+            objectName: "learn.cubeWords"
+            anchors.top: courses.bottom; anchors.topMargin: Theme.space2
+            x: Theme.space4
+            width: courses.width
+            variant: "ghost"; block: true
+            leadingIcon: "book"
+            text: qsTrId("learn.words.title")
+            onClicked: cubeWords.show()
+        }
+
         PathList {
             objectName: "learn.path"
             rowName: "learn.row"
-            anchors.top: courses.bottom; anchors.topMargin: Theme.space3
+            anchors.top: askWords.bottom; anchors.topMargin: Theme.space2
             anchors.bottom: parent.bottom
             width: parent.width
             hereLesson: root.upNext
@@ -130,6 +142,8 @@ Rectangle {
             color: Theme.divider
         }
     }
+
+    CubeWords { id: cubeWords }
 
     // Beside the path when wide: what is next, or that the course is done.
     Rectangle {

@@ -35,7 +35,7 @@ namespace cube::app {
 // COMING BACK (docs/design/screens/comeback.md)
 //
 // The lesson needs a cube further along than the one in the learner's hand. Warm
-// up (the earlier skills again, one at a time), Take me there (the turns, one at
+// up (the earlier skills again, one at a time), Show the turns (the turns, one at
 // a time, until cube::teach::check no longer says EarlierBroken), or the cube on
 // screen, which is practice.
 //

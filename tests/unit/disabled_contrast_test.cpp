@@ -20,7 +20,7 @@
 //     where the page is the picture);
 //   - the chosen one has the ring and no other has it.
 //
-// The scan screen's own Start over, which really is switched off until a side is
+// The scan screen's own Start again, which really is switched off until a side is
 // read, is checked the same way. It needs neither a GPU nor a display.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -101,9 +101,9 @@ constexpr Spec kLooks[] = {
     {"ghost", "ghost", false, false, false, false},
     {"ghost with its icons", "ghost", false, false, true, false},
     {"primary, whole width, with its icons", "primary", false, false, true, true},
-    {"scan screen, secondary (Cancel, Start over)", "secondary", false, true, false, false},
+    {"scan screen, secondary (Cancel, Start again)", "secondary", false, true, false, false},
     {"scan screen, chosen size", "primary", true, true, false, false},
-    {"scan screen, primary (Check the colours)", "primary", false, true, false, false},
+    {"scan screen, primary (Examine the colours)", "primary", false, true, false, false},
 };
 
 [[nodiscard]] std::unique_ptr<QQuickItem> make_button(const Spec& spec, bool enabled) {
@@ -349,13 +349,13 @@ TEST_CASE("a switched-off button looks switched off, and one that is on is whole
     }
 }
 
-TEST_CASE("the scan screen's Start over is the same plate, whatever the camera shows",
+TEST_CASE("the scan screen's Start again is the same plate, whatever the camera shows",
           "[qml][button][theme][direct-scan]") {
     for (const char* mode : {"light", "dark"}) {
         const ThemeMode theme{QString::fromUtf8(mode)};
         INFO(mode);
 
-        // No side is read, so Start over is switched off.
+        // No side is read, so Start again is switched off.
         cube::test::app_controllers().directScan.restart();
         QQmlComponent component(&cube::test::qml_engine());
         component.loadFromModule("Cubeulator", "DirectScanScreen");

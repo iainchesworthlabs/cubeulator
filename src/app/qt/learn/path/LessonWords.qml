@@ -14,6 +14,8 @@ Column {
     // A Learn.Lesson.
     property int lesson: Learn.lesson
     property bool ticked: false
+    // A step names a move, and the learner asks what it is: Cube words.
+    signal wordsAsked()
 
     spacing: Theme.space6
 
@@ -39,6 +41,13 @@ Column {
         wrapMode: Text.WordWrap
         font.family: Theme.fontHeading; font.weight: Font.ExtraBold; font.pixelSize: Theme.px(19)
         color: Theme.ink
+    }
+
+    component WhatMove: AppButton {
+        variant: "secondary"
+        leadingIcon: "book"
+        text: qsTrId("learn.words.whatMove")
+        onClicked: root.wordsAsked()
     }
 
     // Read aloud, where the device has a voice: it takes no room where not.
@@ -236,8 +245,7 @@ Column {
         Body { width: parent.width; text: LessonText.why(root.lesson) }
     }
 
-    // The move to remember: its name, when to use it where that is drawn, the
-    // turns as pictures and in words, and the trick.
+    // The move to remember (MoveCard).
     Column {
         visible: moves.count > 0
         width: parent.width
@@ -246,74 +254,10 @@ Column {
         Repeater {
             id: moves
             model: LessonText.patterns(root.lesson)
-            Rectangle {
-                id: card
+            MoveCard {
                 required property string modelData
-                objectName: "lesson.pattern." + modelData
                 width: parent ? parent.width : 0
-                height: cardWords.implicitHeight + 2 * Theme.space4
-                color: "transparent"
-                border.width: 2
-                border.color: Theme.divider
-                Column {
-                    id: cardWords
-                    x: Theme.space4; y: Theme.space4
-                    width: parent.width - 2 * Theme.space4
-                    spacing: Theme.space3
-                    Strong { width: parent.width; text: LessonText.patternName(card.modelData) }
-                    LessonArt {
-                        objectName: visible ? "lesson.art." + drawing : ""
-                        visible: drawing !== ""
-                        drawing: LessonText.patternDrawing(card.modelData)
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        width: Math.min(parent.width, 180); height: width
-                    }
-                    // One small cube a turn, as many across as can each be seen:
-                    // the drawing arranges them in the room it is given.
-                    LessonArt {
-                        id: strip
-                        objectName: "lesson.art." + card.modelData
-                        drawing: card.modelData
-                        cubeSize: Learn.cubeSize
-                        readonly property int turns: scene.turns ? scene.turns.length : 4
-                        readonly property int across: Math.max(1, Math.min(turns, 4, Math.floor(width / 68)))
-                        width: parent.width
-                        height: Math.ceil(turns / across) * Math.min(96, width / across)
-                    }
-                    // The turns, one to a line and numbered, to be followed with
-                    // a finger; side by side in twos where there is room.
-                    Grid {
-                        id: turnList
-                        objectName: "lesson.turns." + card.modelData
-                        width: parent.width
-                        columns: width >= 400 ? 2 : 1
-                        columnSpacing: Theme.space3
-                        rowSpacing: Theme.space1
-                        Repeater {
-                            model: LessonText.patternTurns(card.modelData)
-                            Body {
-                                required property string modelData
-                                required property int index
-                                width: Math.floor((turnList.width - (turnList.columns - 1) * turnList.columnSpacing)
-                                                  / turnList.columns)
-                                text: root.digits(index + 1) + ". " + modelData
-                                font.pixelSize: Theme.px(17)
-                            }
-                        }
-                    }
-                    // The memory trick, which is the part to take away.
-                    Row {
-                        width: parent.width
-                        spacing: Theme.space3
-                        Rectangle { width: 4; height: trick.height; color: Theme.accent }
-                        Strong {
-                            id: trick
-                            width: parent.width - 4 - Theme.space3
-                            text: LessonText.patternTrick(card.modelData)
-                            font.pixelSize: Theme.px(17)
-                        }
-                    }
-                }
+                move: modelData
             }
         }
     }
@@ -344,7 +288,7 @@ Column {
         }
     }
 
-    // What to do: the numbered steps, one action each.
+    // Do these steps: the numbered steps, one action each.
     Column {
         visible: steps.count > 0
         width: parent.width
@@ -399,6 +343,12 @@ Column {
                     x: 30 + Theme.space3
                     width: 150; height: 150
                 }
+                WhatMove {
+                    objectName: visible ? "lesson.whatMove" : ""
+                    visible: LessonText.stepNamesMove(root.lesson, step.index)
+                    x: 30 + Theme.space3
+                    maxWidth: parent.width - x
+                }
             }
         }
     }
@@ -443,6 +393,11 @@ Column {
             }
         }
         Body { width: parent.width; text: LessonText.shapesOutro(root.lesson) }
+        WhatMove {
+            objectName: visible ? "lesson.whatMove" : ""
+            visible: root.lesson === Learn.YellowCross
+            maxWidth: parent.width
+        }
     }
 
     Column {

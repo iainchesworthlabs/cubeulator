@@ -3,7 +3,7 @@
 import QtQuick
 import Cubeulator
 
-// A card to press on Who's learning?: a person's, with their picture, their name
+// A card to press on Who wants to learn?: a person's, with their picture, their name
 // and the lesson they are up to, or the one for someone new, with a plus.
 //
 // It is a button to a screen reader and to the keyboard, as AppButton is.

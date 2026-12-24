@@ -6,16 +6,16 @@
 > 5×5 is listed with its size, a finished one opens its solution, an unfinished
 > one is carried on, and Settings has **Keep a history of solves** and **Clear
 > history**. Esc and the back key go back. What is not yet is under **Status:
-> built** below; there is no unfinished-solve card on Home, so History is the
-> only way to carry on.
+> built** below. The unfinished solve is also offered on Home, by a card
+> ([home.md](home.md)); History is the other way to carry it on.
 
 Lane: experience. New. In the first release by the maintainer's decision of
 2026-10-13; the "Solve history" button on Home did nothing before.
 
 **Status: built** (`HistoryScreen.qml`, `SolveHistory`). What is not yet:
 the **thumbnail has no marks** (the marks are the kit's, and the app has no
-kit yet), and **`solve.hold-resume`** is not in the app, so carrying on goes
-straight to `solve.move` on the turn that was reached, with the camera off
+kit yet). Carrying on goes to **`solve.hold-resume`** (`HoldScreen.qml`), and
+from there to `solve.move` on the turn that was reached, with the camera off
 (nothing was scanned this session to match it against).
 
 The cubes solved on this device, newest first, and a way back into an
@@ -153,8 +153,8 @@ Dialog: `history.delete.title`.
 
 ### `history.confirm-clear`
 
-Dialog: `history.clear.title`, `history.clear.body` ("4 solves will be
-deleted from this device.").
+Dialog: `history.clear.title`, `history.clear.body` ("This deletes 4
+solves from this device.").
 
 - **Keep them**: the safe choice.
 - **Clear**: to `history.empty`. An unfinished solve goes too, and with

@@ -38,7 +38,7 @@ constexpr Screen kScreens[] = {
     {"launch", false},   {"permission", false}, {"scan", false},     {"solve", true},
     {"settings", false}, {"history", false},    {"complete", false}, {"solution", true},
     {"about", false},    {"licences", false},   {"learners", false}, {"learn", false},
-    {"lesson", false},
+    {"lesson", false},   {"developer", false},  {"hold", true},
 };
 
 // Puts `screen` up the way the tests that cannot walk to it do.
@@ -268,7 +268,7 @@ TEST_CASE("the solve screen keeps its cube clear of the camera preview and the m
     // English that is the one that says the side facing you cannot be seen
     // (SolveScreen.qml, cameraWords).
     const QString longest =
-        "Matched. The camera cannot see the side facing you: press Next turn after this move.";
+        "Your cube agrees. The camera cannot see the front side. Press Next turn after this move.";
     for (const bool longest_words : {false, true}) {
         if (longest_words) {
             QQuickItem* words = app.find("solve.words");

@@ -62,6 +62,9 @@ set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/posix/tracy_gpu_direct3d_
 set(CUBEULATOR_PLATFORM_PROFILING_VULKAN OFF)
 set(CUBEULATOR_PLATFORM_PROFILING_OPENGL OFF)
 
+# Qt can list the device's network interfaces (qt/controllers/device_addresses.cpp).
+set(CUBEULATOR_PLATFORM_NETWORK_INTERFACES ON)
+
 # The vector kernels follow the architecture (cmake/Simd.cmake).
 set(CUBEULATOR_PLATFORM_SIMD auto)
 
@@ -151,12 +154,12 @@ macro(cube_platform_configure_packaging)
 endmacro()
 
 # A phone has no desktop shell of its own: the OS owns the window and the
-# process's identity. The shared library still builds, with the implementation
-# that does nothing (the screens' keep-awake request is answered "not held"
-# until E4b).
+# process's identity. What it does have is an idle timer, which the screens'
+# keep-awake request holds off.
 function(cube_platform_configure_desktop_shell target)
     target_sources(${target} PRIVATE
-        "${PROJECT_SOURCE_DIR}/src/app/platform/posix/desktop_shell_mobile.cpp")
+        "${PROJECT_SOURCE_DIR}/src/app/platform/ios/desktop_shell_ios.mm")
+    target_link_libraries(${target} PRIVATE "-framework UIKit")
 endfunction()
 
 # Nothing to install: Real packaging is Xcode's archive+export, not CMake.

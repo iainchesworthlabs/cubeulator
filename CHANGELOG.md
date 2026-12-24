@@ -12,6 +12,40 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0-rc.4] - 2026-12-24
+
+The fourth release candidate for 1.0.0, and the first with everything that is planned for it. An unfinished solve can be continued from the start screen, Learn explains its words, the screen stays on while your hands are on the cube, and every screen is in simpler English. A profiler for developers is in every desktop, iPhone and iPad build, and is off until you turn it on.
+
+### Added
+
+- **About says that there is no warranty.** The GNU General Public License asks an app to say so where a person can see it. The line is under the licence, in all nine languages.
+- **Carry on from the start screen.** When you leave a solve part-way, the start screen now shows an **Unfinished solve** card with the turn you reached. **Continue** goes back to that turn. **Discard** deletes the solve, after it asks you first. [History](docs/guide/history.md) still carries on the same solve.
+- **Learn explains its words.** Press **Cube words** in a lesson, or on the list of lessons, to see what each move and each part of the cube is. Each move, such as the Lift or the Slide, now says what you use it for. A step that names a move has a **Show this move** button.
+- **Profile the app from About.** Press the version in *Settings > About
+  Cubeulator* five times and a *Developer* row appears. *Profile with Tracy* starts
+  the Tracy profiler at once and each time the app opens, and the screen shows the
+  address to connect to. *Wait for Tracy* makes the next start wait up to 10 seconds
+  for a connection, to record how the app opens. Both are off unless you turn them
+  on. On Windows, macOS and Linux only a program on the same computer can connect.
+  The iPhone and iPad build has the profiler too: while it is on, a computer on the
+  same network can connect. See [Profiling](docs/profiling.md).
+
+### Changed
+
+- **The third cube style is now called Comic Cel-Shading.** It was named after a video game. The style looks the same, and your choice in Settings is kept.
+- **Continue checks your cube first.** When you go back to an unfinished solve, the app now shows how to hold the cube and what it should look like at that turn, and asks if yours matches. If it does not, you can go back one turn, scan the cube again or continue. See [Following the solution](docs/guide/solve.md).
+- **The words in the app are simpler.** Every screen, Learn included, now follows the rules of Simplified Technical
+  English: short sentences, one instruction at a time, and words from its dictionary. **Carry on** is now **Continue**,
+  **Out of step? Rescan** is now **Is it different? Scan again**, **Check my cube** in Learn is now **Cube check**, and
+  **I've done it** is now **It is done**. The other eight languages keep their translations.
+
+### Fixed
+
+- **The screen stays on while you scan, solve or follow a lesson.** Your hands are on the cube then, so an iPhone, an iPad or a computer could dim and lock its screen between two turns. The screen can go off as usual on every other screen, and when Cubeulator is not in front.
+- **Learn's camera marks can be read without colour.** When *Differentiate Without Colour* is on, the marks that the camera puts on your cube in Learn are rings while a side is only seen, and full dots once it counts, as they are on the scan screen. This is in **Cube check**, in Help and in practice. Before, only yellow and green told the two apart.
+
+> **Pre-release.** A fourth release candidate. What is new in it has been checked by automated tests and not on an iPhone or iPad: that the screen stays on past the Auto-Lock time, that a computer can connect to the profiler over Wi-Fi, and how the new screens read at the largest text size and with VoiceOver are the first things to try from TestFlight. Learn is in English only. The other eight languages are machine-made first drafts that no fluent reader has been through. The Windows files are test-signed with a certificate that only the author's machines trust, and the macOS and Linux packages are not signed by Apple or by a Linux vendor, so SmartScreen and Gatekeeper will ask before they run; the GPG signatures, attestations and SBOMs are how to check them instead.
+
 ## [1.0.0-rc.3] - 2026-12-17
 
 The third release candidate for 1.0.0. It is the second with **Learn**, and it fixes what the first tries of Learn on an iPad and in other languages showed: Learn now follows the text size and the other accessibility settings of an iPhone or iPad, its lessons read properly in Hebrew, Arabic and Yiddish, and the cube on the start screen and in Settings is seen from above.

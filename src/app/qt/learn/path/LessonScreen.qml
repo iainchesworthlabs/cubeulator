@@ -4,7 +4,7 @@ import QtQuick
 import Cubeulator
 
 // One lesson: which cube to use, a picture of what it will look like when it is
-// done, the words, and Check, Help, Practise and I've done it
+// done, the words, and Check, Help, Practise and It is done
 // (docs/design/screens/lesson.md).
 //
 // Across the top, which cube: the learner's own, or the one on the screen.
@@ -14,7 +14,7 @@ import Cubeulator
 // (an iPad held upright). It is one set of items, moved: turning an iPad keeps
 // the cube and the place in the words.
 //
-// "Meet your cube" is two pages: the three kinds of piece, and then turning the
+// "Look at your cube" is two pages: the three kinds of piece, and then turning the
 // cube on the screen (TurnPractice).
 //
 // The panels are files of their own, one package's each, and which is up is
@@ -34,7 +34,7 @@ Rectangle {
 
     readonly property int lesson: Learn.lesson
     readonly property string titleWords: LessonText.title(lesson)
-    // "Meet your cube" and its 2x2: nothing to check, help with or practise.
+    // "Look at your cube" and its 2x2: nothing to check, help with or practise.
     readonly property bool meeting: LessonText.isMeeting(lesson)
     // The first lesson is done by making two turns on the cube on screen,
     // after reading about the pieces.
@@ -174,7 +174,7 @@ Rectangle {
     Item {
         id: bar
         width: parent.width
-        height: Math.max(64, titleText.implicitHeight + 2 * Theme.space3)
+        height: Math.max(64, titleText.implicitHeight + 2 * Theme.space3, askWords.implicitHeight)
         // Over anything a panel draws: Back is never covered.
         z: 10
 
@@ -191,7 +191,7 @@ Rectangle {
             id: titleText
             objectName: "lesson.title"
             anchors.left: back.right; anchors.leftMargin: Theme.space2
-            anchors.right: parent.right; anchors.rightMargin: Theme.space3
+            anchors.right: askWords.left; anchors.rightMargin: Theme.space2
             anchors.verticalCenter: parent.verticalCenter
             text: root.titleWords
             wrapMode: Text.Wrap
@@ -199,6 +199,18 @@ Rectangle {
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
+        }
+        // In the bar, so that it is there over Check, Help and Practise too.
+        AppButton {
+            id: askWords
+            objectName: "lesson.cubeWords"
+            anchors.right: parent.right; anchors.rightMargin: Theme.space3
+            anchors.verticalCenter: parent.verticalCenter
+            variant: "ghost"; leadingIcon: "book"
+            // On a phone in two lines: the title needs the room.
+            maxWidth: root.wide ? 220 : 96
+            text: qsTrId("learn.words.title")
+            onClicked: cubeWords.show()
         }
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 2; color: Theme.divider }
     }
@@ -346,6 +358,7 @@ Rectangle {
                     y: root.wide ? Theme.space6 : Theme.space3
                     lesson: root.lesson
                     ticked: Learn.lessonTicked
+                    onWordsAsked: cubeWords.show()
                 }
             }
 
@@ -372,7 +385,7 @@ Rectangle {
             }
 
             // Under the thumbs: Help and Check at the very bottom, Practise and
-            // I've done it above them. In the first lesson, the way from the
+            // It is done above them. In the first lesson, the way from the
             // pieces to the turning and back.
             Item {
                 id: actions
@@ -506,6 +519,11 @@ Rectangle {
                 return null;
             }
         }
+    }
+
+    CubeWords {
+        id: cubeWords
+        lesson: root.lesson
     }
 
     Component { id: checkPanel; CheckPanel {} }

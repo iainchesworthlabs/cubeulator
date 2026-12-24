@@ -454,7 +454,7 @@ Item {
                 DirectScan.start(CameraController.selectedDeviceId);
             }
         }
-        // In place of Start over when the camera would not start: the same
+        // In place of Start again when the camera would not start: the same
         // start the screen made on entry (AppState.onScreenChanged), so a
         // permission now granted or a camera now free works without going
         // back to the launch screen.

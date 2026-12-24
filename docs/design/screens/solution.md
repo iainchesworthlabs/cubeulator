@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Status in 0.2.0-beta.4:** Built, as `SolutionScreen.qml`, opened from
-> **Review the solution** on Complete and from a finished entry in History, for
+> **Look at the solution again** on Complete and from a finished entry in History, for
 > a cube of any size from 2×2 to 5×5. Where it differs from this page is under
 > [Built](#built): two layout classes, not three; the cube is looked at and not
 > handled; and Esc and the back key go back. Reduced motion and notation are
@@ -11,14 +11,14 @@
 > Its `objectName`s are the table's.
 
 Lane: experience, drawing the solve lane's cube. This is what the
-**Review the solution** button opens (`SolutionScreen.qml`; what is built
+**Look at the solution again** button opens (`SolutionScreen.qml`; what is built
 and what waits for another lane is under [Built](#built)).
 
 Every turn of a finished solve, grouped by stage, with the explanations in
 full. Hands are free here, so it is where someone learning the method
 reads what each stage did and steps through it at their own speed.
 
-Entered from: **Review the solution** on Complete; a finished entry in
+Entered from: **Look at the solution again** on Complete; a finished entry in
 History.
 
 ## Layout
@@ -121,7 +121,7 @@ to show the cube at any turn: `SolveController.stickersAt(turn)`, which is
 
 ## Built
 
-`SolutionScreen.qml`, opened by **Review the solution** on Complete
+`SolutionScreen.qml`, opened by **Look at the solution again** on Complete
 (`AppState.openSolution()`; back is `AppState.closeSolution()`, to the
 screen it was opened from). What is the same as above is not repeated;
 what is not:

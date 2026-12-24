@@ -557,6 +557,16 @@ void from_a_scan(Screen& screen) {
     REQUIRE(check->isVisible());
 }
 
+// The hold screen once the cube was said not to match: what to try, and the three
+// ways on, which is the longest it gets.
+void not_matching(Screen& screen) {
+    REQUIRE(QMetaObject::invokeMethod(screen.item(), "showAdvice"));
+    screen.settle();
+    const QQuickItem* back = screen.item_named(QStringLiteral("hold.goBack"));
+    REQUIRE(back != nullptr);
+    REQUIRE(back->isVisible());
+}
+
 // Whether `item` stands at an angle on the screen: it, or something it is in
 // below the screen, is turned by other than half-turns.
 [[nodiscard]] bool is_turned(const QQuickItem* item, const QQuickItem* screen) {
@@ -738,7 +748,7 @@ private:
     cube::app::LearnerStore::Place place_;
 };
 
-// Who's learning?, asking to pick a picture, for someone new or for the one who
+// Who wants to learn?, asking to pick a picture, for someone new or for the one who
 // is learning.
 void picking_a_picture(Screen& screen) {
     REQUIRE(QMetaObject::invokeMethod(screen.item(), "startChoosing",
@@ -781,7 +791,7 @@ void each_teaching_screen(const TeachingScreens& hold) {
         hold("LearnersScreen", picking_their_own);
     }
     {
-        // The web, where anyone may open it: Welcome back, and Start fresh.
+        // The web, where anyone may open it: Good to see you again, and Start from lesson 1.
         const Learning learning(DeviceKind::visitor);
         hold("LearnersScreen", {});
     }
@@ -815,8 +825,8 @@ void each_teaching_screen(const TeachingScreens& hold) {
         }
     }
 
-    // A lesson with each panel over it (Check my cube starts looking, Help at its
-    // first step, Practise this and Coming back where they begin).
+    // A lesson with each panel over it (Cube check starts looking, Help at its
+    // first step, Practice and Coming back where they begin).
     REQUIRE(learn.openLesson(LearnController::WhiteCross));
     for (const char* panel : {"check", "help", "drill", "comeBack"}) {
         INFO("panel " << panel);
@@ -852,6 +862,9 @@ void holds_the_layout_in(const char* language) {
     holds_the_layout_of(language,
                         {"PermissionScreen", "CompleteScreen", "LaunchScreen", "SettingsScreen",
                          "HistoryScreen", "SolutionScreen", "EntryScreen", "ColoursScreen"});
+    // Carrying a solve on: the question, and the advice when the cube does not match.
+    holds_the_layout_of(language, {"HoldScreen"});
+    holds_the_layout_of(language, {"HoldScreen"}, not_matching);
     have_a_big_solution();
     holds_the_layout_of(language, {"SolutionScreen", "SolveScreen"});
     have_a_wide_solution();
@@ -877,6 +890,16 @@ void holds_the_layout_in(const char* language) {
     }
     holds_the_layout_of(language, {"HistoryScreen"});
     {
+        // The solve left part-way is offered on Home, on a card above the two
+        // choices: the title, "turn 12 of ...", and its two buttons.
+        REQUIRE(t::controllers().history.carryOnId() != 0);
+        Screen screen("LaunchScreen", 900, 640);
+        REQUIRE(screen.item_named(QStringLiteral("launch.resumeCard")) != nullptr);
+        REQUIRE(screen.item_named(QStringLiteral("launch.carryOn")) != nullptr);
+        REQUIRE(screen.item_named(QStringLiteral("launch.discard")) != nullptr);
+    }
+    holds_the_layout_of(language, {"LaunchScreen"});
+    {
         // Switched off: with the rows still kept, a notice above the list; and
         // with none, the notice is the whole screen.
         const KeepOff off;
@@ -887,7 +910,7 @@ void holds_the_layout_in(const char* language) {
     t::controllers().history.clear();
     // About, and the notices under it: the list, a notice open (at the longest
     // name), and the notices missing.
-    holds_the_layout_of(language, {"AboutScreen", "LicencesScreen"});
+    holds_the_layout_of(language, {"AboutScreen", "LicencesScreen", "DeveloperScreen"});
     holds_the_layout_of(language, {"LicencesScreen"}, reading_the_longest_name);
     {
         const NoticesMissing missing;
@@ -1071,7 +1094,7 @@ TEST_CASE("every size of type on Teaching mode's screens follows the device's te
             INFO(type << ", " << width << "x" << height);
             // By the words, a word said in more than one size (a lesson's name in
             // the bar and on the path) with its sizes in order: what a screen says
-            // while it waits (the camera of Check my cube starting, or looking) is
+            // while it waits (the camera of Cube check starting, or looking) is
             // not the same at the two.
             const auto by_words = [](const std::vector<std::pair<QString, int>>& all) {
                 std::map<QString, std::vector<int>> sizes;
@@ -1765,6 +1788,9 @@ TEST_CASE("About names the app, its version and its publisher; Licences lists wh
               version);
         CHECK(about.item_named(QStringLiteral("about.author"))->property("text").toString() ==
               qtTrId("about.author").arg(t::controllers().about.publisher()));
+        // The GPL's notices: the licence, and that there is no warranty.
+        CHECK(shown.contains(qtTrId("about.licence.binary")));
+        CHECK(shown.contains(qtTrId("about.warranty")));
         CHECK(shown.contains(qtTrId("about.licences")));
         CHECK(shown.contains(qtTrId("about.source")));
         // The address is shown whole, so that it can be read and typed.

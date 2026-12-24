@@ -20,6 +20,9 @@
 #   * the executable is for arm64 and links nothing outside the system: Qt is
 #     static on iOS, so a link to a Qt framework or to a path on the build
 #     machine means the wrong kit was used;
+#   * the Tracy profiler is in it, and so is the text of the local network prompt that
+#     iOS shows when somebody turns the profiler on (docs/profiling.md). That it is off
+#     until then is held by the tests, not here;
 #   * with --signed: the code signature verifies, the profile is embedded, it is an
 #     ad-hoc one (it names devices and does not allow a debugger to attach) and it
 #     belongs to this bundle identifier. With --store it must be an App Store one
@@ -37,7 +40,7 @@ while [ $# -gt 0 ]; do
     --version) version="${2:?}"; shift 2 ;;
     --signed) signed=true; shift ;;
     --store) store=true; shift ;;
-    -h|--help) sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "verify_ipa.sh: unknown argument '$1'" >&2; exit 2 ;;
     *) target="$1"; shift ;;
   esac
@@ -72,6 +75,7 @@ key() { /usr/libexec/PlistBuddy -c "Print :$1" "$plist" 2>/dev/null || true; }
 [ "$(key CFBundleExecutable)" = "$executable" ] || fail "CFBundleExecutable is '$(key CFBundleExecutable)'"
 [ -n "$(key NSCameraUsageDescription)" ] || fail "Info.plist has no NSCameraUsageDescription"
 [ -n "$(key NSMicrophoneUsageDescription)" ] || fail "Info.plist has no NSMicrophoneUsageDescription (the App Store wants it)"
+[ -n "$(key NSLocalNetworkUsageDescription)" ] || fail "Info.plist has no NSLocalNetworkUsageDescription (the text of the prompt that turning the profiler on brings up)"
 [ "$(key CFBundleIconName)" = "AppIcon" ] || fail "CFBundleIconName is '$(key CFBundleIconName)'"
 [ -n "$(key UILaunchScreen)" ] || fail "Info.plist has no UILaunchScreen (iOS would run the program in a legacy window)"
 [ "$(key DTPlatformName)" = "iphoneos" ] || fail "DTPlatformName is '$(key DTPlatformName)'; this is not a device build"
@@ -96,7 +100,7 @@ fi
 if [ -n "$version" ]; then
   [ "$(key CFBundleShortVersionString)" = "$version" ] || fail "CFBundleShortVersionString is '$(key CFBundleShortVersionString)', expected $version"
 fi
-echo "    Info.plist: identifier, executable, version, icon, camera text, launch screen, iPhone and iPad, iOS $(key MinimumOSVersion) or later"
+echo "    Info.plist: identifier, executable, version, icon, camera and local network texts, launch screen, iPhone and iPad, iOS $(key MinimumOSVersion) or later"
 
 for required in "$app/$executable" "$app/Assets.car" "$app/PrivacyInfo.xcprivacy"; do
   [ -e "$required" ] || fail "missing ${required#"$app"/}"
@@ -111,6 +115,11 @@ archs="$(lipo -archs "$app/$executable" 2>/dev/null || true)"
 bad="$(otool -L "$app/$executable" | tail -n +2 | awk '{print $1}' | grep -Ev '^(/usr/lib/|/System/Library/)' || true)"
 [ -z "$bad" ] || fail "the executable links outside the system: $bad"
 echo "    executable: arm64, links only the system"
+
+# The name Tracy's client gives its own thread, which no other code here contains.
+tracy="$(strings -a "$app/$executable" | grep -c 'Tracy Profiler' || true)"
+[ "$tracy" -gt 0 ] || fail "the Tracy profiler is not in the executable, so the Developer screen has nothing to switch on (CUBEULATOR_ENABLE_TRACY; or Tracy renamed its thread: update this check)"
+echo "    executable: has the Tracy profiler, which the Developer screen starts"
 
 if $signed; then
   codesign --verify --strict --verbose=2 "$app" || fail "the code signature does not verify"

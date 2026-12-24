@@ -14,6 +14,15 @@ ApplicationWindow {
     // VoiceOver's two-finger gestures (ScreenReader.hpp).
     Component.onCompleted: ScreenReader.install(root)
 
+    // The display stays on while the person's hands are on the cube, not on the
+    // device (docs/design/platforms.md, "Keep awake"). KeepAwake lets go by
+    // itself when the app is not in front.
+    Binding {
+        target: KeepAwake
+        property: "active"
+        value: ["scan", "solve", "lesson"].includes(AppState.screen)
+    }
+
     Loader {
         id: screens
         anchors.fill: parent
@@ -31,11 +40,13 @@ ApplicationWindow {
             case "colours": return coloursScreen;
             case "permission": return permissionScreen;
             case "scan": return scanScreen;
+            case "hold": return holdScreen;
             case "solve": return solveScreen;
             case "settings": return settingsScreen;
             case "history": return historyScreen;
             case "about": return aboutScreen;
             case "licences": return licencesScreen;
+            case "developer": return developerScreen;
             case "complete": return completeScreen;
             case "solution": return solutionScreen;
             case "learners": return learnersScreen;
@@ -96,11 +107,13 @@ ApplicationWindow {
     Component { id: coloursScreen; ColoursScreen {} }
     Component { id: permissionScreen; PermissionScreen {} }
     Component { id: scanScreen; DirectScanScreen {} }
+    Component { id: holdScreen; HoldScreen {} }
     Component { id: solveScreen; SolveScreen {} }
     Component { id: settingsScreen; SettingsScreen {} }
     Component { id: historyScreen; HistoryScreen {} }
     Component { id: aboutScreen; AboutScreen {} }
     Component { id: licencesScreen; LicencesScreen {} }
+    Component { id: developerScreen; DeveloperScreen {} }
     Component { id: completeScreen; CompleteScreen {} }
     Component { id: learnersScreen; LearnersScreen {} }
     Component { id: learnScreen; LearnScreen {} }

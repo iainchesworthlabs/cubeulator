@@ -48,11 +48,13 @@ const std::vector<ScreenDef>& screen_inventory() {
          "no control leads here on a desktop: AppState.beginScan() skips it unless the platform is "
          "mobile"},
         {"scan", "DirectScanScreen.qml", ""},
+        {"hold", "HoldScreen.qml", ""},
         {"solve", "SolveScreen.qml", ""},
         {"settings", "SettingsScreen.qml", ""},
         {"history", "HistoryScreen.qml", ""},
         {"about", "AboutScreen.qml", ""},
         {"licences", "LicencesScreen.qml", ""},
+        {"developer", "DeveloperScreen.qml", ""},
         {"entry", "EntryScreen.qml", ""},
         {"colours", "ColoursScreen.qml", ""},
         {"complete", "CompleteScreen.qml", ""},
@@ -121,6 +123,10 @@ namespace {
 const std::vector<StateDef>& state_inventory() {
     static const std::vector<StateDef> own = {
         {"launch", "idle", [](App& a) { return a.screen() == "launch"; }, ""},
+        {"launch", "unfinished-solve",
+         [](App& a) { return a.screen() == "launch" && on_show(a, "launch.resumeCard"); }, ""},
+        {"launch", "confirm-discard",
+         [](App& a) { return a.screen() == "launch" && on_show(a, "launch.discardDialog"); }, ""},
 
         {"permission", "asking", [](App& a) { return a.screen() == "permission"; }, ""},
         {"permission", "denied",
@@ -175,6 +181,11 @@ const std::vector<StateDef>& state_inventory() {
          [](App& a) { return a.screen() == "scan" && a.runtime().directScan().complete(); }, ""},
         {"scan", "sides-conflict",
          [](App& a) { return a.screen() == "scan" && a.runtime().directScan().conflicted(); }, ""},
+
+        {"hold", "comparing",
+         [](App& a) { return a.screen() == "hold" && on_show(a, "hold.matches"); }, ""},
+        {"hold", "does-not-match",
+         [](App& a) { return a.screen() == "hold" && on_show(a, "hold.goBack"); }, ""},
 
         {"solve", "solving",
          [](App& a) { return a.screen() == "solve" && a.runtime().solve().isSolving(); },
@@ -234,6 +245,9 @@ const std::vector<StateDef>& state_inventory() {
         {"history", "off",
          [](App& a) { return a.screen() == "history" && !a.runtime().history().keep(); }, ""},
         {"about", "default", [](App& a) { return a.screen() == "about"; }, ""},
+        {"about", "developer-listed",
+         [](App& a) { return a.screen() == "about" && on_show(a, "about.developer"); }, ""},
+        {"developer", "default", [](App& a) { return a.screen() == "developer"; }, ""},
         {"licences", "list",
          [](App& a) {
              QQuickItem* item = a.screen_item();

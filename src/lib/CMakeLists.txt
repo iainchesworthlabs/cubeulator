@@ -108,9 +108,10 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/src/learner/files.cmake")
 
 # What a process with no profiling switch does (cube/profile/session.hpp) is a
 # build-configuration fact, so it reaches session.cpp as a compile definition
-# computed by CMake (cmake/Tracy.cmake) and not as an #ifdef on NDEBUG.
+# computed by CMake (cmake/Tracy.cmake) and not as an #ifdef on NDEBUG. So does
+# who can connect to the profiler.
 set_source_files_properties(src/profile/session.cpp PROPERTIES
-    COMPILE_DEFINITIONS "CUBE_PROFILE_DEFAULT_ON=${CUBEULATOR_PROFILE_DEFAULT_ON}")
+    COMPILE_DEFINITIONS "CUBE_PROFILE_DEFAULT_ON=${CUBEULATOR_PROFILE_DEFAULT_ON};CUBE_PROFILE_LOOPBACK_ONLY=${CUBEULATOR_PROFILE_LOOPBACK_ONLY}")
 
 # The Tracy GPU contexts (cube::profiling::GpuContext): built only when
 # Tracy is on, because the per-backend headers they include (<d3d11.h> on

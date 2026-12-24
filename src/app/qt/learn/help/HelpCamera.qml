@@ -18,7 +18,6 @@ Rectangle {
     readonly property bool cubeInView: points.length === size * size
 
     readonly property color good: "#3FE05A"
-    readonly property color seen: "#FFD21F"
     readonly property color sightColor: {
         switch (LessonHeld.sight) {
         case "matched": return good;
@@ -48,15 +47,11 @@ Rectangle {
         // One dot per sticker of the side in view.
         Repeater {
             model: root.cubeInView ? root.size * root.size : 0
-            delegate: Rectangle {
+            delegate: CameraDot {
                 required property int index
-                readonly property point where: view.at(root.points[index] ?? Qt.point(0, 0))
-                width: 12; height: 12; radius: 6
-                x: where.x - width / 2
-                y: where.y - height / 2
-                color: (root.following ? LessonHeld.sight === "matched" : DirectScan.reading)
-                    ? root.good : root.seen
-                border.color: "#141312"; border.width: 2
+                objectName: "help.dot"
+                where: view.at(root.points[index] ?? Qt.point(0, 0))
+                good: root.following ? LessonHeld.sight === "matched" : DirectScan.reading
             }
         }
         // A corner of the cube, which settles a scan that fits two ways: a dot

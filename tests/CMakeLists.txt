@@ -293,7 +293,9 @@ if(CUBEULATOR_BUILD_APP)
         unit/frame_image_provider_test.cpp
         unit/held_cube_controller_test.cpp
         unit/misscan_review_test.cpp
+        unit/network_addresses_test.cpp
         unit/platform_facts_test.cpp
+        unit/profiler_switch_test.cpp
         unit/scan_reading_test.cpp
         unit/solve_controller_test.cpp
         unit/solve_history_test.cpp)
@@ -528,6 +530,12 @@ if(Python3_Interpreter_FOUND)
                 "${CMAKE_SOURCE_DIR}/tools/release/test_release_tools.py")
     set_tests_properties(release_tools_selftest
         PROPERTIES LABELS "release" ENVIRONMENT "PYTHONUTF8=1")
+
+    # What tool-footers.yml takes off a comment or a description, and what it leaves.
+    add_test(NAME tool_footers_selftest
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/ci/remove_tool_footers_test.py")
+    set_tests_properties(tool_footers_selftest
+        PROPERTIES LABELS "ci" ENVIRONMENT "PYTHONUTF8=1")
 
     # The notices generator on a static Qt's link line (the browser build):
     # QML plugin registration objects and resource bundles are linked as

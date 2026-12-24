@@ -11,7 +11,7 @@ on the 3D cube, and its words ([the design](../teaching/README.md#inside-a-lesso
 The words are in [the lessons](../teaching/lessons.md), written to
 [the rules for a beginner](../teaching/lessons.md#how-we-write-for-a-beginner).
 
-Entered from: a step of the path, **Start** or **Carry on** beside it, and the
+Entered from: a step of the path, **Start** or **Continue** beside it, and the
 lesson before it once that is done. Check, Help, Practise and coming back open
 over it ([check](check.md), [hint](hint.md), [drill](drill.md),
 [comeback](comeback.md)).
@@ -26,10 +26,10 @@ A band of colour across the top of the lesson, under the title, with a picture:
 | the lesson is done on | colour | picture | says |
 |---|---|---|---|
 | The learner's own cube (every lesson but the first) | `accent` | a cube in a hand | **Use the cube in your hand** (**Use the 2x2 in your hand** in that course) |
-| The cube on the screen (the turning in Meet your cube) | `detected` | a cube on a screen | **Use the cube on the screen** |
+| The cube on the screen (the turning in Look at your cube) | `detected` | a cube on a screen | **Use the cube on the screen** |
 
 The picture jumps twice as the lesson opens (not with reduced motion). The
-celebration after Meet your cube also says that a real cube is needed next.
+celebration after Look at your cube also says that a real cube is needed next.
 
 ## Layout
 
@@ -39,8 +39,8 @@ in the words and whatever is open.
 **Narrow** (under 720 wide). Top to bottom: the band; the cube, about a quarter
 of the height (120 to 320), with its caption; a line; the words, which scroll;
 and the buttons, which do not. In a window under 600 tall the band keeps only its
-first line. **Practise this** and **I've done it**, and under
-them, at the very bottom and under the thumbs, **Help** and **Check my cube**.
+first line. **Practice** and **It is done**, and under
+them, at the very bottom and under the thumbs, **Help** and **Cube check**.
 The trailing one of each pair is the wider.
 
 **Wide, with room across** (the space beside the path is at least 560 wide and
@@ -53,7 +53,7 @@ turning is done on the one in the learner's hands.
 **Wide, held upright.** The path down the leading side; beside it the band, the
 cube and then the words, with the buttons at the foot.
 
-## Meet your cube
+## Look at your cube
 
 Two pages, so that there is one thing to do at a time. Neither makes anything, so
 neither has a caption, Check, Help or Practise.
@@ -71,7 +71,7 @@ red, and the layer leans the way it goes with a red arrow along it. Every turn i
 teaching mode is said that way
 ([How we say a turn](../teaching/lessons.md#how-we-say-a-turn)).
 
-Any other turn is said to be wrong ("Oops, wrong way!", or "Oops! You turned the
+Any other turn is said to be wrong ("That is the incorrect direction.", or "That is the wrong side. You turned the
 left side."), with **Undo**, and the arrow and the leaning layer now show the way
 back. Nothing else counts until the cube is back where it was, whether by Undo or
 by turning it back. So taking back a wrong turn is never mistaken for making a
@@ -84,7 +84,7 @@ The first lesson of the 2x2 is one page: its corner, drawn, and three lines.
 
 In this order, each only where the lesson has it: read aloud; that the lesson is
 done; what will be made; the pieces; before and after (the white cross); a
-drawing; why; the move to remember (its name, for each Slide the upside-down T
+drawing; why; the move to remember (its name, what it is for, for each Slide the upside-down T
 that calls for it, a drawing of its turns, the turns in words and the memory
 trick, with the turns listed one to a line); a warning; the numbered steps, one
 action each, some with a drawing; the cases to look for; what to do when stuck; and what to watch out for. The 2x2's
@@ -105,6 +105,25 @@ The drawings (`LessonArt`) say nothing to a screen reader, so each is beside the
 words that say what it shows. In the 2x2 course they are drawn on a 2x2. Read
 aloud says the same words in the same order, with which cube to pick up after the
 title.
+
+## Cube words
+
+What the words in the lessons mean (`CubeWords.qml`). The names of the moves
+(the Lift, the Slide) are this course's own, so a learner cannot look them up
+anywhere else, and one who scrolled past a move's card meets only its name in the
+steps and in Practise.
+
+**Cube words** is in the top bar, and so over Check, Help and Practise as well.
+**Show this move** is under the step that first names a move. The path has
+**Cube words** under the course switch. All of them open one page over the whole
+window, 640 wide at most, and closing it leaves everything beneath as it was.
+
+In order: the moves the lesson uses (the Door with the Lift, which is inside it);
+the parts of the cube; and the other moves of the course on show. The first
+lessons, and the path, have the parts first and then all the moves. A move has the
+card the lesson gives it (`MoveCard.qml`): its name, what it is for, its turns and
+its trick. The 2x2 course leaves out what a 2x2 does not have. Up and Down scroll
+it, and Tab stays in it.
 
 ## The cube
 
@@ -138,7 +157,11 @@ so that Esc still works.
 | Read aloud | speaker button, only where the device has a voice | `learn.speak.*` | `lesson.speak` |
 | Done already | tick and a line | `learn.lesson.ticked` | `lesson.ticked` |
 | Headings | eyebrow | `learn.lesson.why`, `learn.lesson.move`, `learn.lesson.haveAGo`, `learn.lesson.slip` | - |
-| The move | a card for each: name, drawings, turns and trick | `learn.pattern.*` | `lesson.pattern.lift` and so on |
+| The move | a card for each: name, what it is for, drawings, turns and trick | `learn.pattern.*` | `lesson.pattern.lift` and so on |
+| Cube words | button, ghost, in the top bar | `learn.words.title` | `lesson.cubeWords` |
+| Show this move | button, secondary, under the first step that names a move | `learn.words.whatMove` | `lesson.whatMove` |
+| The page of words | a panel over the window: headings, the moves and the parts | `learn.words.*`, `learn.pattern.*`, `learn.lesson.meet3.*` | `words.sheet`, `words.page`; `words.pattern.lift`, `words.word.edge` and so on |
+| Its buttons | Close; read aloud | `common.close`, `learn.speak.*` | `words.close`, `words.speak` |
 | Drawings | 180 square; a case 104 to 144; the turns as many across as can be seen, four at most | - | `lesson.art.daisy` and so on |
 | Try some turns | button, primary, under the pieces | `learn.lesson.meet3.tryIt` | `lesson.try` |
 | The three pieces | button, ghost, on the turning page | `learn.lesson.meet3.pieces` | `lesson.pieces` |
@@ -147,11 +170,11 @@ so that Esc still works.
 | Undo | button, primary, after a turn that was not asked for | `learn.lesson.try.undo` | `lesson.undo` |
 | The cube to turn | `TurnableCube`, with an arrow for the turn | `learn.cube.*` | `lesson.turnable` |
 | Its turns | buttons for the top and the right side | `learn.say.*` | `learn.cube.turn.U1` and so on |
-| Practise this | button, ghost | `learn.drill.title` | `lesson.drill` |
-| I've done it | button, secondary (primary in the 2x2's first lesson). Ticks the lesson | `learn.lesson.iveDoneIt` | `lesson.done` |
-| Next lesson | button, where I've done it was, once the lesson is done | `learn.lesson.next` | `lesson.next` |
+| Practice | button, ghost | `learn.drill.title` | `lesson.drill` |
+| It is done | button, secondary (primary in the 2x2's first lesson). Ticks the lesson | `learn.lesson.iveDoneIt` | `lesson.done` |
+| Next lesson | button, where It is done was, once the lesson is done | `learn.lesson.next` | `lesson.next` |
 | Help | button, secondary | `common.help` | `lesson.help` |
-| Check my cube | button, primary | `learn.check.title` | `lesson.check` |
+| Cube check | button, primary | `learn.check.title` | `lesson.check` |
 | Celebration | drawing, heading and a line | `learn.lesson.wellDone`, `learn.lesson.finished`, `learn.lesson.nextOwnCube`, `learn.course.*` | `lesson.celebration` |
 | On to the next | button, primary, naming it | `learn.lesson.nextNamed` | `lesson.celebrate.next` |
 | The other course | button, primary, when a course is finished | `learn.course.tryCube2`, `learn.course.tryCube3` | `lesson.celebrate.otherCourse` |
@@ -162,30 +185,35 @@ so that Esc still works.
 ### `lesson.default`
 
 Which cube, the goal, the words and the buttons, for a lesson not yet done.
-**Check my cube**, **Help** and **Practise this** open their panel over the
+**Cube check**, **Help** and **Practice** open their panel over the
 lesson, under the top bar and beside the path; the lesson underneath cannot be
 pressed until it is closed. Back: closes a panel, and otherwise goes to the path.
+
+### `lesson.words`
+
+[Cube words](#cube-words) is open over the lesson. Back, Esc, **Close** and a
+press outside close it, and only it: a panel that was up is still up.
 
 ### `lesson.meet`
 
 The first lesson of a course: its pieces. In the 3x3's, **Try some turns**; in
-the 2x2's, **I've done it**.
+the 2x2's, **It is done**.
 
 ### `lesson.turning`
 
 The turning in the 3x3's first lesson: one turn asked for, the cube and its
-buttons. Both turns, or **I've done it**, tick the lesson. A turn that was not
+buttons. Both turns, or **It is done**, tick the lesson. A turn that was not
 asked for puts up **Undo** until it is taken back. Back: to the pieces.
 
 ### `lesson.ticked`
 
-A lesson already done says so, and **Next lesson** is where **I've done it**
+A lesson already done says so, and **Next lesson** is where **It is done**
 was: it goes to the next lesson of the course that is not done, going round to
 the start. It is not there when every one is done.
 
 ### `lesson.celebrating`
 
-A lesson has just been ticked for the first time, by **I've done it**, by the
+A lesson has just been ticked for the first time, by **It is done**, by the
 two turns, or by a check (which calls `Learn.tick`: the celebration comes up
 once its panel is closed). Its drawing bursts open once; with reduced motion it
 is a still picture. A screen reader is told. **Next:**

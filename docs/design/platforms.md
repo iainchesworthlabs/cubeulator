@@ -26,7 +26,7 @@ Checked against `src/app`, `packaging/` and `CHANGELOG.md` for 0.2.0-beta.4.
   and quit, and the macOS menu bar (`DesktopShell.qml`). The menu bar has not
   been run on a Mac. In it, **Enter Colours by Hand** and **Cubeulator Help**
   are disabled (nothing sets `handEntryAvailable` or `helpAvailable`; hand
-  entry is reached through *Another size of cube*, and there is no Help), and
+  entry is reached through *Different size of cube*, and there is no Help), and
   About is in the Help menu: it relies on Qt moving it to the application menu
   by its wording, which is unchecked.
 - The camera: no desktop shows the permission screen, macOS included
@@ -34,8 +34,7 @@ Checked against `src/app`, `packaging/` and `CHANGELOG.md` for 0.2.0-beta.4.
   `permission.ask` first.
 - The bundled Archivo and IBM Plex Mono (below).
 - Not built: back handling (Esc goes back on some screens only; Alt+Left, Cmd+[
-  and the mouse back button do nothing); keep-awake (`KeepAwake` is registered
-  and no screen asks for it); sound; the text-size and reduced-motion helpers;
+  and the mouse back button do nothing); sound; the text-size and reduced-motion helpers;
   the title bar following the app theme; the camera-blocked state.
 
 **iPhone** (0.2.0-beta.1 on; iOS 18 or later;
@@ -52,7 +51,7 @@ Checked against `src/app`, `packaging/` and `CHANGELOG.md` for 0.2.0-beta.4.
   camera's colours and the 3D cube's other looks have not been tried on a phone
   by anyone but the author.
 - Not built: safe-area insets, the shell's back stack and the edge swipe,
-  keep-awake, sound and haptics, text size and reduced motion, About and
+  sound and haptics, text size and reduced motion, About and
   Licences (the Settings row is offered on desktop and in the browser only).
 
 **Android**
@@ -105,7 +104,7 @@ that builds them must check.
 | **Camera permission** | No prompt. Windows can block camera access for desktop apps in its privacy settings: `scan.camera-blocked` | The system prompts on first use. `permission.ask` is shown first to explain | No prompt outside a sandbox. In Flatpak, the camera portal asks |
 | **Insets** | None | None, except full screen on a notched display: keep the top bar below the notch | None |
 | **Window** | Default 960 x 680. Minimum 360 x 560. Size, position and maximised state are remembered; a remembered position that is off every screen is ignored | The same. Full screen is offered (green button, Ctrl+Cmd+F) | The same |
-| **Keep awake** | While the scan or solve screen is showing | The same | The same |
+| **Keep awake** | While the scan, solve or lesson screen is showing | The same | The same |
 | **Sound** | Yes | Yes | Yes |
 | **Haptics** | No | No | No |
 | **Icon** | `.ico` with 16, 20, 24, 32, 40, 48, 64 and 256 px | `.icns`, 16 to 1024 px | `hicolor` theme: one scalable SVG and 48, 64, 128, 256 px PNGs |
@@ -127,7 +126,7 @@ and shows its permission screen and then a scan that cannot start.
 | **Camera permission** | Asked in context, from `permission.ask`. After two refusals Android stops showing its prompt: `permission.refused` offers the system settings | Asked once, from `permission.ask`. After a refusal only the Settings app can change it |
 | **Insets** | Edge to edge. Status bar, navigation bar and display cut-outs are insets | Notch or Dynamic Island, home indicator, and the rounded corners in landscape |
 | **Orientation** | Both. Follows the device | Both. Follows the device; not upside-down on a phone |
-| **Keep awake** | While the scan or solve screen is showing | The same |
+| **Keep awake** | While the scan, solve or lesson screen is showing | The same |
 | **Sound** | Yes; follows the media volume | Yes; silent when the ring switch is off |
 | **Haptics** | Yes | Yes |
 | **Language** | Declares its languages to the system, so the per-app language setting (Android 13 and later) works. The in-app choice also works | Declares its languages, so Settings > Cubeulator > Language works. The in-app choice also works |
@@ -144,7 +143,7 @@ work, not a platform flag.
 
 | | Browser |
 |---|---|
-| **Camera permission** | No prompt in advance: the browser asks when the camera is first opened, in its own UI, and shows its own indicator while it is on. Until it has been allowed the browser hides every camera's name, so the list says *Back camera* and *Front camera* (or just *Camera* when it can see only one, which is opened as "a camera facing away if there is one": a browser given no facing, iOS Safari among them, opens the front camera). Once a camera is open the list is read again with the real names, back cameras first, and the scan screen's **Switch camera** button steps through it (`PlatformInfo::camera_switch_on_scan_screen`). A read that is still going when the camera opens is not what is shown last: the request to read again is kept, and one more read runs as soon as the first ends (however many requests came meanwhile), carrying the chosen camera over; a read that has not ended after a minute is given up on, so a later request runs. The app cannot send a person to a settings page: a refusal is changed from the address bar's site settings |
+| **Camera permission** | No prompt in advance: the browser asks when the camera is first opened, in its own UI, and shows its own indicator while it is on. Until it has been allowed the browser hides every camera's name, so the list says *Back camera* and *Front camera* (or just *Camera* when it can see only one, which is opened as "a camera facing away if there is one": a browser given no facing, iOS Safari among them, opens the front camera). Once a camera is open the list is read again with the real names, back cameras first, and the scan screen's **Change camera** button steps through it (`PlatformInfo::camera_switch_on_scan_screen`). A read that is still going when the camera opens is not what is shown last: the request to read again is kept, and one more read runs as soon as the first ends (however many requests came meanwhile), carrying the chosen camera over; a read that has not ended after a minute is given up on, so a later request runs. The app cannot send a person to a settings page: a refusal is changed from the address bar's site settings |
 | **Settings** | Kept in the browser's `localStorage` for the site (`QSettings`' native format on this platform), so they survive a reload and are lost with the site's data |
 | **Exposure and white balance** | Held when the browser and the camera allow it: the page lists the track's controls (`getCapabilities()`), asks for `exposureMode` and `whiteBalanceMode` `manual` at the values the automatics settled on, and reads `getSettings()` back before it claims anything. A camera or browser without the controls (Firefox and Safari offer a page none) is reported `unsupported`, a camera that refuses `rejected`; either way the scan runs on the automatics. `photometry_control_supported()` is true only for a camera on which a lock was read back as holding, so it is an answer about the open camera, not about the browser |
 | **Fonts** | The browser build has no system fonts. Latin, Hebrew, Arabic and Yiddish are drawn with the face Qt bundles, DejaVu Sans (checked in a build with the real German, French, Spanish, Hebrew, Arabic and Yiddish translations: accents drawn, no boxes, Arabic joined and shaped, Yiddish points placed; `i18n.md`, "Hebrew, Arabic and Yiddish: the drafts"); Japanese and Simplified Chinese with Noto Sans JP and Noto Sans SC, compiled in under `:/fonts` and cut down to the characters the catalogues and the language list use, about 350 and 270 KB (`src/app/platform/web/fonts`, `tools/fonts/subset_cjk.py`). A translation that brings in a character they lack fails `i18n_web_cjk_subsets_cover_catalogues`; regenerating is a documented one-liner |
@@ -230,9 +229,11 @@ view is told the new size and nothing else.
 
 The screen must not dim or lock while the person's hands are on the cube.
 
-- **On** while `scan` or `solve` is the current screen and the app is in
-  front. **Off** everywhere else, when a sheet has been open for two
-  minutes, and when the app goes to the background.
+- **On** while `scan`, `solve` or `lesson` is the current screen and the app
+  is in front (`Main.qml`). **Off** everywhere else and when the app goes to
+  the background. Not built: off when a sheet has been open for two minutes.
+- Built on Windows, macOS, Linux and iOS. Android and the browser answer "not
+  held".
 - There is no cross-platform Qt API for this *(checked against Qt 6.8.3's
   headers, E4a: there is no public one)*. A `KeepAwake`
   helper, one implementation per platform: a keep-screen-on window flag on
@@ -314,6 +315,7 @@ value.
 | Publisher | Iain Chesworth Labs | From `Packaging.cmake`. The copyright line stays in the person's name (`family.md` D1). One variable, `CUBEULATOR_PUBLISHER` in `cmake/AppIdentity.cmake`, read by the version resource, the AppStream developer and CPack |
 | Category | Windows, macOS, iOS: Utilities. Android: Tools. Linux: `Game;LogicGame;` | macOS and Linux are built; on Linux `Utility` was dropped, because two main categories list the app twice in a menu. The rest are proposed |
 | Camera usage string (iOS, macOS) | `permission.system.camera` in `strings.json`, in all nine languages | iOS: an `InfoPlist.strings` for each of the nine, written at configure time. macOS: English only, set in `Info.plist`; the other languages' `InfoPlist.strings` are E5's |
+| Local network usage string (iOS) | `permission.system.network` in `strings.json`, in all nine languages | As the camera's. For the profiler of the [Developer](screens/developer.md) screen, which is all that uses the network |
 | Code signing | Windows: unsigned installers trip SmartScreen. macOS: unsigned apps will not open without a workaround. Both need a certificate | **Open**, for E4a and E6 |
 
 ## Per platform, the things that are easy to miss

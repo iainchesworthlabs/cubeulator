@@ -23,6 +23,7 @@
     "expectedQtVersion": "6.12",
     "fileAliases": {
       "_comment": "Only for libraries the Qt SBOMs do not list as packaged binaries; qt-modules.json 'files' is generated and covers every plugin and module library the SBOMs name.",
+      "qt6bundledtlsf": "qtmultimedia/BundledTLSF",
       "qt6entrypoint": "qtbase/EntryPointPrivate"
     },
     "filePrefixes": {

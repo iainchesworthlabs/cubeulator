@@ -9,7 +9,8 @@ import Cubeulator
 // One scrolling column at every size, at most 640 wide, centred from medium up,
 // under a top bar of back and the title. Back is Esc: to where About was opened
 // from. Built here: the lock-up's name and version, the three paragraphs, the
-// Licences and Source code rows and the small print. Not built, because what
+// Licences and Source code rows, the Developer row that pressing the version
+// five times shows, and the small print. Not built, because what
 // they lead to is not: Privacy, the build line with Copy, and Copy details.
 Rectangle {
     id: root
@@ -17,6 +18,22 @@ Rectangle {
 
     function goBack() {
         AppState.closeAbout();
+    }
+
+    // Five presses of the version - a tap, Return or Space on it, or a screen
+    // reader's activate - show the way to Developer. Nothing hints at it; a
+    // person who cannot see the row appear is told that it has.
+    property string announcement: ""
+    function pressVersion() {
+        const listed = AppState.developerListed;
+        AppState.versionPresses += 1;
+        if (AppState.developerListed && !listed)
+            root.announcement = qsTrId("developer.title");
+    }
+
+    Announcer {
+        objectName: "about.announcement"
+        message: root.announcement
     }
 
     // Hands are on the keys: back leaves.
@@ -112,6 +129,16 @@ Rectangle {
                         selectionColor: Theme.accent
                         Accessible.role: Accessible.StaticText
                         Accessible.name: text
+                        Accessible.onPressAction: root.pressVersion()
+                        Keys.onPressed: (event) => {
+                            if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                                event.accepted = true;
+                                if (!event.isAutoRepeat)
+                                    root.pressVersion();
+                            }
+                        }
+                        // Beside the selecting, not in place of it.
+                        TapHandler { onTapped: root.pressVersion() }
                     }
                 }
 
@@ -139,6 +166,14 @@ Rectangle {
                     font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
                     color: Theme.inkMuted(0.7)
                 }
+                Text {
+                    objectName: "about.warranty"
+                    width: parent.width
+                    text: qsTrId("about.warranty")
+                    wrapMode: Text.Wrap
+                    font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
+                    color: Theme.inkMuted(0.7)
+                }
 
                 // The rows run to the column's edges, not its margins, as a
                 // list does: they are in the scroller's width, not the body's.
@@ -162,13 +197,28 @@ Rectangle {
                         id: sourceRow
                         objectName: "about.source"
                         handlesMoves: true
-                        onMoved: (delta) => { if (delta < 0) licencesRow.forceActiveFocus(Qt.BacktabFocusReason); }
+                        onMoved: (delta) => {
+                            if (delta < 0)
+                                licencesRow.forceActiveFocus(Qt.BacktabFocusReason);
+                            else if (developerRow.visible)
+                                developerRow.forceActiveFocus(Qt.TabFocusReason);
+                        }
                         title: qsTrId("about.source")
                         value: AboutInfo.sourceUrl
                         inset: Theme.space6
                         link: true
                         chevron: false
                         onClicked: Qt.openUrlExternally(AboutInfo.sourceUrl)
+                    }
+                    ListRow {
+                        id: developerRow
+                        objectName: "about.developer"
+                        visible: AppState.developerListed
+                        handlesMoves: true
+                        onMoved: (delta) => { if (delta < 0) sourceRow.forceActiveFocus(Qt.BacktabFocusReason); }
+                        title: qsTrId("developer.title")
+                        inset: Theme.space6
+                        onClicked: AppState.openDeveloper()
                     }
                 }
 

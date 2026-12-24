@@ -13,16 +13,15 @@
 # instrumentation and does not even need Tracy present.
 #
 # ON by default (settled in the top-level CMakeLists.txt, before project(),
-# because it selects a vcpkg feature; the web, Android and iOS presets turn it
-# OFF, so does a coverage build, and so must a Windows-on-ARM configure). ON
-# does not mean running:
-# the client is the overlay port's (vcpkg-overlay-ports/tracy), built for MANUAL LIFETIME and
-# loopback-only listening, so a process that never calls
-# cube::profiling::start() has no Tracy thread, no socket and no broadcast, and
-# each zone is one relaxed atomic load. Whether the application starts it is
+# because it selects a vcpkg feature; the web and Android presets and the iOS
+# library-only ones turn it OFF, so does a coverage build, and so must a
+# Windows-on-ARM configure). ON does not mean running: the client is the overlay
+# port's (vcpkg-overlay-ports/tracy), built for MANUAL LIFETIME, so a process
+# that never calls cube::profiling::start() has no Tracy thread, no socket and no
+# broadcast, and each zone is one atomic load. Whether the application starts it is
 # cube::profile::Session's decision at launch (CUBEULATOR_PROFILE, --profile,
-# and this file's CUBEULATOR_TRACY_AUTOSTART) - no recompile to turn it on in a
-# release build. docs/profiling.md has the whole story.
+# and this file's CUBEULATOR_TRACY_AUTOSTART) or the Developer screen's - no recompile to turn
+# it on in a release build. docs/profiling.md has the whole story.
 #
 # Tracy itself is a vcpkg manifest feature ("profiling" in vcpkg.json) that the
 # top-level CMakeLists.txt adds to VCPKG_MANIFEST_FEATURES when this option is
@@ -56,6 +55,9 @@ if(NOT CUBEULATOR_ENABLE_TRACY)
     set(CUBEULATOR_PROFILE_DEFAULT_ON "0")
 endif()
 
+# With no client there is nothing to reach.
+set(CUBEULATOR_PROFILE_LOOPBACK_ONLY 1)
+
 add_library(cube_tracy INTERFACE)
 add_library(cube::tracy ALIAS cube_tracy)
 
@@ -71,6 +73,21 @@ if(CUBEULATOR_ENABLE_TRACY)
     # client's compile-time master switch and must be defined where the
     # headers are read, which is exactly this INTERFACE target's job.
     target_compile_definitions(cube_tracy INTERFACE TRACY_ENABLE)
+
+    # Who can connect to it once it runs. It is a fact of the client library
+    # (vcpkg.json asks for only-localhost everywhere but on iOS, where nothing
+    # on the device could connect), so it is read off the library. A desktop
+    # build that anybody on the network could connect to is a mistake.
+    get_target_property(_tracy_definitions Tracy::TracyClient INTERFACE_COMPILE_DEFINITIONS)
+    if(NOT "TRACY_ONLY_LOCALHOST" IN_LIST _tracy_definitions)
+        set(CUBEULATOR_PROFILE_LOOPBACK_ONLY 0)
+        if(CUBEULATOR_PLATFORM_DESKTOP)
+            message(FATAL_ERROR
+                "The Tracy client was built without TRACY_ONLY_LOCALHOST, so the "
+                "network could reach the profiler of a desktop build. Use the port in "
+                "vcpkg-overlay-ports/tracy with its only-localhost feature.")
+        endif()
+    endif()
 
     # A number taken from a coverage build, or from an AddressSanitizer one,
     # is not a number about the program. Not an error - Debug builds profile

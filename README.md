@@ -9,16 +9,15 @@
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-blue)](docs/architecture.md)
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-A camera-driven, on-device Rubik's Cube solver: hold each side of a scrambled
-cube up to the camera, and Cubeulator works out the cube, solves it, and shows
-you the solution turn by turn on a 3D cube.
+A Rubik's Cube solver that uses a camera and operates on your device. Hold
+each side of a scrambled cube in front of the camera. Cubeulator reads the cube,
+solves it, and shows you the solution one turn at a time on a 3D cube.
 
-> **Status: pre-release.** For Windows, macOS and Linux, and in a browser; an iPhone app is on
-> TestFlight for invited testers. The scan has been checked on recorded sessions and a webcam, not
-> yet across cameras, rooms and cubes; a sticker read wrongly is put right by hand on the colours
-> screen.
-> [CHANGELOG.md](CHANGELOG.md) says
-> what each release does and what is not yet proven.
+> **Status: pre-release.** Cubeulator runs on Windows, macOS and Linux, and in a browser. An app for
+> iPhone and iPad is on TestFlight for invited testers. We did tests of the scan with recorded sessions
+> and one webcam, but not with many cameras, rooms and cubes. You can correct a sticker by hand on the
+> colours screen.
+> [CHANGELOG.md](CHANGELOG.md) gives the changes in each release and the parts that have no tests.
 
 The pages, with a [user guide](https://iainchesworthlabs.com/cubeulator/guide/) that has pictures of every screen, are at
 **[iainchesworthlabs.com/cubeulator](https://iainchesworthlabs.com/cubeulator/)**.
@@ -30,53 +29,51 @@ The pages, with a [user guide](https://iainchesworthlabs.com/cubeulator/guide/) 
 ## Install
 
 Download the package for your system from the
-[Releases page](https://github.com/iainchesworthlabs/cubeulator/releases)
-(releases are pre-releases for now, so the newest is the first one listed).
-You need a camera; a webcam is enough.
+[Releases page](https://github.com/iainchesworthlabs/cubeulator/releases).
+The newest release is the first on the list. All the releases are pre-releases
+at this time. A camera is necessary, and a webcam is sufficient.
 
-| Platform | Package | The first time |
+| Platform | Package | The first start |
 | --- | --- | --- |
-| Windows 10 and later, 64-bit | `Cubeulator-<version>-windows-x64.exe` | SmartScreen may say "Windows protected your PC": *More info*, then *Run anyway* |
-| macOS 14.4 and later, Apple Silicon | `Cubeulator-<version>-macos-arm64.dmg` | Drag it to Applications; right-click it and choose *Open* (it is not notarised) |
+| Windows 10 and newer, 64-bit | `Cubeulator-<version>-windows-x64.exe` | If SmartScreen shows "Windows protected your PC", select *More info*, then *Run anyway* |
+| macOS 14.4 and newer, Apple silicon | `Cubeulator-<version>-macos-arm64.dmg` | Drag it to Applications. Right-click it and select *Open*. It has no notarisation |
 | Debian, Ubuntu | `Cubeulator-<version>-linux-x64.deb` | `sudo apt install ./Cubeulator-<version>-linux-x64.deb` |
 | Fedora | `Cubeulator-<version>-linux-x64.rpm` | `sudo dnf install ./Cubeulator-<version>-linux-x64.rpm` |
-| A current browser | nothing to install: [open it online](https://iainchesworthlabs.com/cubeulator/app/), or host `Cubeulator-<version>-web.zip` yourself | needs https (or localhost) for the camera; [what it needs and how it differs](https://iainchesworthlabs.com/cubeulator/guide/web/) |
-| iPhone, iOS 18 and later | TestFlight, for testers the author has invited; there is no public link | [the iPhone build](https://iainchesworthlabs.com/cubeulator/guide/iphone/) |
+| A new version of a browser | No installation. [Open it online](https://iainchesworthlabs.com/cubeulator/app/), or host `Cubeulator-<version>-web.zip` on your server | The page must use https (or localhost) for the camera. See [the browser version](https://iainchesworthlabs.com/cubeulator/guide/web/) |
+| iPhone and iPad, iOS or iPadOS 18 and newer | TestFlight, for testers that the author invited. There is no public link | See [the iPhone and iPad build](https://iainchesworthlabs.com/cubeulator/guide/iphone/) |
 
-The packages are **not signed with a Windows (Authenticode) or Apple
-(Developer ID) certificate** in this release, which is why Windows
-(SmartScreen) and macOS (Gatekeeper) ask before they run one: *More info*, then
-*Run anyway* on Windows; right-click, then *Open* on a Mac. Nothing is wrong
-with the file, but you do not have to take that on trust. Every release carries
-a SHA-512 manifest with GPG signatures from the project's key, a
-build-provenance attestation for every file (which repository, workflow and
-commit built it), and SPDX and CycloneDX bills of materials.
-[Verifying a download](https://iainchesworthlabs.com/cubeulator/guide/verify/) (and the
-[security policy](docs/SECURITY.md#verifying-build-authenticity)) has the
-commands to check each, and the key's fingerprint to check it against.
+The packages in this release have **no Windows (Authenticode) or Apple
+(Developer ID) certificate**. Thus, Windows (SmartScreen) and macOS (Gatekeeper)
+show a warning for the first start. You can make sure that the file is safe. Each
+release has a SHA-512 manifest with GPG signatures from the key of the project.
+It also has SPDX and CycloneDX bills of materials, and a build-provenance
+attestation for each file. The attestation gives the repository, the workflow and
+the commit that made the file.
+[Verify a download](https://iainchesworthlabs.com/cubeulator/guide/verify/) and the
+[security policy](docs/SECURITY.md#verifying-build-authenticity) have the
+commands and the fingerprint of the key.
 
-## Using it
+## Use the app
 
-1. Open Cubeulator and choose **Scan a cube**. The first time, your system
-   asks whether it may use the camera: allow it.
-2. Hold each side of the cube square to the camera, one after another, in any
-   order, until its chip along the bottom of the screen fills. Six chips, six
-   sides.
-3. With six sides read, it solves the cube. The method is *Beginner* (layer by
-   layer, about 100 moves) unless you changed it; switch to *Intermediate*
-   (CFOP, about 50) or *Advanced* (the fewest, about 20) on the solve screen at
-   any time.
-4. Follow the 3D cube one turn at a time. The camera stays on, so it sees the
-   side you turned and steps on by itself; **Next turn** (or the right arrow)
-   steps when it cannot.
+1. Open Cubeulator and select **Scan a cube**. The first time, your system
+   shows a question about the camera. Give camera access.
+2. Hold each side of the cube square to the camera, one after the other. All
+   sequences are correct. Wait until the chip of each side fills.
+3. After 6 sides, Cubeulator solves the cube. The default method is *Beginner*
+   (one layer after the other, approximately 100 turns). You can change to
+   *Intermediate* (CFOP, approximately 50) or *Advanced* (the smallest number,
+   approximately 20) on the solve screen at all times.
+4. Do the turns on the 3D cube one at a time. The camera stays on. When it sees
+   your turn, the solution goes to the next turn automatically. If the camera
+   cannot see the turn, press **Next turn** or the right arrow.
 
-A sticker the camera got wrong is put right on **Check the colours**, without
-scanning again. For a 2×2 up to a 5×5, choose **Another size of cube** on the
-start screen and scan it, or type the scramble or the colours in. The camera is proven on a 3×3 and
-much less on the other sizes.
+If the camera reads a sticker incorrectly, correct it on **Examine the colours**.
+It is not necessary to scan again. For a 2×2 to a 5×5, select **Different size of
+cube** on the start screen. Then scan the cube, or type the scramble or the colours.
+The camera is most accurate with a 3×3. We did fewer tests with the other sizes.
 
-The [user guide](https://iainchesworthlabs.com/cubeulator/guide/) goes through each screen, and says what to do when
-a side will not read.
+The [user guide](https://iainchesworthlabs.com/cubeulator/guide/) shows each screen. It also helps you if the camera
+does not read a side.
 
 ## Build from source
 
@@ -112,7 +109,7 @@ documentation stays in this repository, where GitHub shows it.
 
 | | |
 | --- | --- |
-| [User guide](https://iainchesworthlabs.com/cubeulator/guide/) | Installing, scanning, following the solution, settings, privacy, troubleshooting |
+| [User guide](https://iainchesworthlabs.com/cubeulator/guide/) | Installation, the scan, the solve screen, settings, privacy, troubleshooting |
 | [Try it in your browser](https://iainchesworthlabs.com/cubeulator/guide/web/) | The app as WebAssembly: what it needs, how it differs |
 | [Getting started](docs/getting-started.md) | Building from source: requirements, cloning, first build |
 | [Building & packaging](docs/building.md) | Every preset, sanitizers, `cpack` |
@@ -136,5 +133,4 @@ and `main` holds tagged releases only) and how PRs get reviewed. Please also rea
 The source is GPL-3.0-or-later; the binaries, which include Qt Quick 3D, are
 GPL-3.0-only. See [LICENSE](LICENSE) — and
 [LICENSE-NOTE.md](LICENSE-NOTE.md) for the question of app store
-distribution: the Apple stores are deferred, and it is settled before any
-Apple submission.
+distribution and the decision to put version 1.0 in the Apple App Store.

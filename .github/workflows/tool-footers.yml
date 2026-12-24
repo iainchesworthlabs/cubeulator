@@ -1,0 +1,57 @@
+name: Tool footers
+
+# The repository carries no AI tool's name in a commit, a pull request, an issue or a comment (AGENTS.md).
+# The Policy job of ci.yml checks commits, and a pull request's title and description on each push.
+# This covers what Policy does not see: issues, comments, reviews, and a description that is edited
+# later. GitHub cannot refuse any of them, so a footer is taken off just after it is posted.
+#
+# An edit made with GITHUB_TOKEN starts no workflow, so this cannot start itself. It is not a
+# required check, so it has no merge_group trigger (docs/branch-protection.md).
+
+# issues and issue_comment run with a write token for anybody's text. It is safe here: the run checks
+# out develop, never a pull request, and the script takes the text from the API, never through a shell.
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment: # zizmor: ignore[dangerous-triggers]
+    types: [created, edited]
+  pull_request_review_comment:
+    types: [created, edited]
+  pull_request_review:
+    types: [submitted, edited]
+  pull_request:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: tool-footers-${{ github.event_name }}-${{ github.event.comment.id || github.event.review.id || github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    name: Remove tool footers
+    # Dependabot quotes other projects' release notes, and its runs have a read-only token. A fork's
+    # pull request has one too, so nothing can be edited there from its own events.
+    if: >-
+      github.event.sender.login != 'dependabot[bot]'
+      && github.event.pull_request.user.login != 'dependabot[bot]'
+      && (github.event_name == 'issues'
+          || github.event_name == 'issue_comment'
+          || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write # edit an issue, or edit or delete a comment on one
+      pull-requests: write # edit a description, a review, or a comment on a pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Remove tool footers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/remove_tool_footers.py

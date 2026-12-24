@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "app_runtime.hpp"
+#include "controllers/profiler_switch.hpp"
 #include "controllers/scan_reading.hpp"
 #include "desktop/desktop_integration.hpp"
 #include "desktop/graphics_backend.hpp"
@@ -39,10 +40,25 @@ const char* profilingSwitchName(cube::profile::switch_source source) {
             return "--profile";
         case cube::profile::switch_source::environment:
             return "CUBEULATOR_PROFILE";
+        case cube::profile::switch_source::setting:
+            return "About > Developer";
         case cube::profile::switch_source::build_default:
             break;
     }
     return "this build profiles by default";
+}
+
+void announceProfiler(const char* by) {
+    qInfo("Tracy profiler started (%s): connect a Tracy 0.14 profiler to %s", by,
+          qPrintable(cube::app::ProfilerSwitch::listeningAddresses().join(QStringLiteral(", "))));
+}
+
+// Who this process is, for every trace: the GUI thread's name and the build's
+// identity, so that a capture says which commit it measured. Called on the GUI
+// thread.
+void introduceToProfiler() {
+    CUBE_THREAD_NAME("main");
+    CUBE_APP_INFO(cube::version_details());
 }
 
 // Holds the profiler's shutdown back until the pool threads that may be inside
@@ -52,9 +68,9 @@ const char* profilingSwitchName(cube::profile::switch_source source) {
 // profiling Session, so main() declares it right after the application.
 class ProfilerQuiesce {
 public:
-    explicit ProfilerQuiesce(const cube::profile::Session& session) : session_(session) {}
+    ProfilerQuiesce() = default;
     ~ProfilerQuiesce() {
-        if (session_.running()) {
+        if (cube::profile::running()) {
             constexpr int kWaitMs = 5000;
             QThreadPool::globalInstance()->waitForDone(kWaitMs);
         }
@@ -63,9 +79,6 @@ public:
     ProfilerQuiesce& operator=(const ProfilerQuiesce&) = delete;
     ProfilerQuiesce(ProfilerQuiesce&&) = delete;
     ProfilerQuiesce& operator=(ProfilerQuiesce&&) = delete;
-
-private:
-    const cube::profile::Session& session_;
 };
 
 }  // namespace
@@ -75,31 +88,37 @@ int main(int argc, char* argv[]) {
     // can name itself to it and the whole run is on the timeline. The Tracy
     // client linked into this binary is dormant: nothing listens and a zone is
     // one atomic load until this says otherwise - a Debug build by default, any
-    // other build when CUBEULATOR_PROFILE is set or --profile is passed (no
-    // recompile; docs/profiling.md). Declared first so it is destroyed last,
-    // after every worker has stopped.
+    // other build when About > Developer, CUBEULATOR_PROFILE or --profile
+    // asks (no recompile; docs/profiling.md). Declared first so it is destroyed
+    // last, after every worker has stopped. The names come before it because
+    // they say which store the setting is in.
+    QCoreApplication::setOrganizationName("Cubeulator");
+    QCoreApplication::setApplicationName("Cubeulator");
     const QByteArray profile_environment = qgetenv(cube::profile::environment_variable);
     const auto profile_arguments = cube::profile::arguments_of(argc, argv);
+    QSettings store;
     const cube::profile::Session profiling(cube::profile::decide_startup(
         cube::profile::build_default_on(),
-        profile_environment.isNull() ? nullptr : profile_environment.constData(),
-        profile_arguments));
-    if (profiling.running()) {
+        profile_environment.isNull() ? nullptr : profile_environment.constData(), profile_arguments,
+        cube::app::ProfilerSwitch::saved(store), cube::app::ProfilerSwitch::takeWait(store)));
+    if (cube::profile::running()) {
         cube::app::installQsgLogBridge();
-        qInfo("Tracy profiler started (%s): connect a Tracy 0.14 profiler to 127.0.0.1:%s",
-              profilingSwitchName(profiling.decision().source),
-              qPrintable(qEnvironmentVariable("TRACY_PORT", QStringLiteral("8086"))));
+        announceProfiler(profilingSwitchName(profiling.decision().source));
         if (profiling.decision().wait) {
             // Tracy records from the moment a profiler connects, so the
             // application holds here, before it builds anything, for one - and
             // for no longer than this, so that a profiler that never comes
             // costs a user half a minute and not their window.
             constexpr std::chrono::seconds kProfilerWait{30};
-            qInfo(
-                "Waiting up to %lld s for a profiler to connect (--profile-wait, "
-                "CUBEULATOR_PROFILE=wait)",
-                static_cast<long long>(kProfilerWait.count()));
-            const bool connected = profiling.wait_for_profiler(kProfilerWait);
+            const bool from_setting =
+                profiling.decision().source == cube::profile::switch_source::setting;
+            const std::chrono::seconds wait =
+                from_setting ? cube::app::ProfilerSwitch::kWait : kProfilerWait;
+            qInfo("Waiting up to %lld s for a profiler to connect (%s)",
+                  static_cast<long long>(wait.count()),
+                  from_setting ? "About > Developer, this start only"
+                               : "--profile-wait, CUBEULATOR_PROFILE=wait");
+            const bool connected = cube::profile::wait_for_profiler(wait);
             qInfo("%s",
                   connected ? "A profiler connected" : "No profiler connected: starting anyway");
         }
@@ -128,8 +147,6 @@ int main(int argc, char* argv[]) {
         .available = std::move(available),
         .automatic = platform_info.automatic_graphics_backends,
     };
-    QCoreApplication::setOrganizationName("Cubeulator");
-    QCoreApplication::setApplicationName("Cubeulator");
     cube::app::graphics::Launch graphics(std::make_unique<QSettings>(), profile_arguments,
                                          std::move(offered), platform_info.software_graphics_api,
                                          cube::platform::graphics_probe::usable);
@@ -138,16 +155,13 @@ int main(int argc, char* argv[]) {
 
     // Destroyed before the application (and its global thread pool) and after
     // the runtime that owns the workers: see ProfilerQuiesce.
-    const ProfilerQuiesce profiling_quiesce(profiling);
+    const ProfilerQuiesce profiling_quiesce;
 
     // The fonts compiled into the app (:/fonts) are registered before any QML
     // asks for a family. A build that has none is unaffected.
     cube::app::kit::installBundledFonts();
 
-    // Tracy names the GUI thread and carries the build's identity into every
-    // trace, so a capture says which commit it measured (cube/profiling.hpp).
-    CUBE_THREAD_NAME("main");
-    CUBE_APP_INFO(cube::version_details());
+    introduceToProfiler();
 
     // The "startup" section brackets everything up to the first window: the
     // GUI can filter a capture to it, and it is where app.i18n_install and
@@ -191,6 +205,21 @@ int main(int argc, char* argv[]) {
     if (window != nullptr && cube::profiling::active()) {
         cube::app::RenderProfiler::install(*window);
     }
+
+    // The Developer screen's switch can start the profiler in the middle of a
+    // run. Threads that are already there keep no name in the trace, and the
+    // start-up is not in it: that is what Wait for Tracy is for.
+    cube::app::ProfilerSwitch& profiler = runtime.controllers().profiler;
+    QObject::connect(&profiler, &cube::app::ProfilerSwitch::started, &app, [window]() {
+        cube::app::installQsgLogBridge();
+        announceProfiler(profilingSwitchName(cube::profile::switch_source::setting));
+        introduceToProfiler();
+        if (window != nullptr) {
+            cube::app::RenderProfiler::install(*window);
+        }
+    });
+    QObject::connect(&app, &QGuiApplication::applicationStateChanged, &profiler,
+                     &cube::app::ProfilerSwitch::setApplicationState);
 
     // CUBE_SOLVE_DEMO=<number>: open on the solve screen with a cube
     // scrambled from that seed, no camera and no scan. For working on the

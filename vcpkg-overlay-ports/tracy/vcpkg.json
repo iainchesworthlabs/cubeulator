@@ -1,7 +1,7 @@
 {
   "name": "tracy",
   "version": "0.14.1",
-  "port-version": 2,
+  "port-version": 3,
   "description": "A real time, nanosecond resolution, remote telemetry, hybrid frame and sampling profiler for games and other applications.",
   "homepage": "https://github.com/wolfpld/tracy",
   "license": "BSD-3-Clause",
@@ -91,7 +91,7 @@
       "description": "Enable on-demand profiling"
     },
     "only-localhost": {
-      "description": "Listen on the loopback interface only (cubeulator: a shipped build never opens the profiler to the network)"
+      "description": "Listen on the loopback interface only (cubeulator: a desktop build never opens the profiler to the network)"
     },
     "verbose": {
       "description": "Enables verbose logging",

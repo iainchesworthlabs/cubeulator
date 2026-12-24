@@ -7,11 +7,11 @@ import Cubeulator
 // own cube, showing how it is done, or taking them to where a lesson starts.
 // Which cube is said every time. On their own cube the camera follows where it
 // can, and there is always Next; on the cube on screen they make the turn
-// themselves, or press Do it for me.
+// themselves, or press Do it automatically.
 DrillPage {
     id: root
 
-    // "My cube looks different": read it again.
+    // "The cube is different": read it again.
     signal lookAgainChosen()
 
     readonly property bool onScreen: LessonDrill.onScreen

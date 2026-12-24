@@ -111,6 +111,7 @@ void AppControllers::registerWithQml() {
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "DirectScan", &directScan);
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "AboutInfo", &about);
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "PlatformFacts", &platform);
+    qmlRegisterSingletonInstance("Cubeulator", 1, 0, "ProfilerSwitch", &profiler);
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "SolveController", &solve);
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "HeldCube", &held);
     qmlRegisterSingletonInstance("Cubeulator", 1, 0, "SolveHistory", &history);

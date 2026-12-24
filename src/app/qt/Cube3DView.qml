@@ -33,7 +33,7 @@ Item {
     property bool autoRotate: true
     property real autoRotateSpeed: 0.35 // degrees per animation tick while idle
     // 0 = Physically-Based Realism (default), 1 = Instructional Glow,
-    // 2 = Borderlands Cel-Shading
+    // 2 = Comic Cel-Shading
     property int shaderStyle: 0
     property bool showStats: false
     // Lights the cube alike from every side and takes the gloss off the
@@ -671,7 +671,7 @@ Item {
             // lights instead.
             probeExposure: root.evenLight ? 0.35 : 1.0
 
-            // Borderlands Cel-Shading's vignette + halftone/grunge post
+            // Comic Cel-Shading's vignette + halftone/grunge post
             // pass. Both come from ExtendedSceneEnvironment/Effect, which is
             // why this is that type rather than a plain SceneEnvironment
             // even though the other two styles don't use either property.
@@ -1026,7 +1026,7 @@ Item {
                                                 }
                                             }
 
-                                            // Style 2: Borderlands
+                                            // Style 2: Comic Cel-Shading
                                             // Cel-Shading. Hard 2-step banding
                                             // (cel.frag, no colour rim - the
                                             // outline mesh above provides the

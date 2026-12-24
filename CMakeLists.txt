@@ -26,15 +26,16 @@ if(NOT DEFINED CUBEULATOR_BUILD_TESTS OR CUBEULATOR_BUILD_TESTS)
     list(APPEND VCPKG_MANIFEST_FEATURES "tests")
 endif()
 
-# Tracy is built into the desktop applications (Windows, Linux, macOS) and
+# Tracy is built into the applications (Windows, Linux, macOS, iOS) and
 # dormant in them: the one switch CUBEULATOR_ENABLE_TRACY (declared in
 # cmake/Tracy.cmake) both makes the profiler client resolvable and turns the
 # instrumentation macros real, and cube::profile::Session decides at run time
 # whether the client is started (docs/profiling.md). The default has to be
 # settled here, before project(), because it selects a vcpkg manifest feature -
 # and the platform is not known until Platform.cmake, after project(), so which
-# platforms have no Tracy is the presets' say, not this file's: the web,
-# Android and iOS presets set CUBEULATOR_ENABLE_TRACY=OFF (the browser has the
+# platforms have no Tracy is the presets' say, not this file's: the web and
+# Android presets set CUBEULATOR_ENABLE_TRACY=OFF, and so do the iOS ones that
+# build the library alone (the browser has the
 # in-process recorder instead). It defaults off for a coverage build, whose
 # timings are not about the program; configure Windows on ARM (the port does
 # not support it) with -DCUBEULATOR_ENABLE_TRACY=OFF.
@@ -55,7 +56,8 @@ if(CUBEULATOR_ENABLE_TRACY)
         list(APPEND VCPKG_MANIFEST_FEATURES "profiling-tools")
     endif()
     # The tracy port is an overlay (vcpkg-overlay-ports/tracy): the registry's has no
-    # feature for manual lifetime or loopback-only listening.
+    # feature for manual lifetime or loopback-only listening, and closes for good
+    # once iOS has suspended the application.
     list(APPEND VCPKG_OVERLAY_PORTS "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg-overlay-ports")
 endif()
 
@@ -72,7 +74,7 @@ project(Cubeulator
 # named for the version - the packages, the version resource, version.hpp's
 # version_string - uses CUBEULATOR_VERSION_FULL, so a beta is never a package
 # called by the final's name.
-set(CUBEULATOR_VERSION_PRERELEASE "rc.3")
+set(CUBEULATOR_VERSION_PRERELEASE "rc.4")
 set(CUBEULATOR_VERSION_FULL "${PROJECT_VERSION}")
 if(NOT CUBEULATOR_VERSION_PRERELEASE STREQUAL "")
     if(NOT CUBEULATOR_VERSION_PRERELEASE MATCHES "^(alpha|beta|rc)\\.[1-9][0-9]*$")

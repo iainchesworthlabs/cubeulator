@@ -7,7 +7,7 @@
         --catalogues src/app/i18n --out build/packaging/ios/lproj
 
 The text iOS shows in its own permission prompts is the Info.plist's usage
-descriptions (the camera's, and the microphone's), which the system reads from
+descriptions (the camera's, the microphone's and the local network's), which the system reads from
 <language>.lproj/InfoPlist.strings of the app bundle, in the language of the
 device and not the one chosen inside the app. The wording is the strings
 `permission.system.*` of docs/design/strings.json, so it is read from the
@@ -35,6 +35,7 @@ from xml.etree import ElementTree
 STRINGS = (
     ("permission.system.camera", "NSCameraUsageDescription"),
     ("permission.system.microphone", "NSMicrophoneUsageDescription"),
+    ("permission.system.network", "NSLocalNetworkUsageDescription"),
 )
 
 # Apple's name for a language directory where it differs from the app's code.

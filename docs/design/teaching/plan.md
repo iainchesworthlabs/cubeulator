@@ -86,9 +86,9 @@ repair step, so "take me there" is following `next_step` while `check` says
 
 | id | package | also needs | done when |
 |---|---|---|---|
-| **P8** | Check my cube | P7 | All four answers reachable in tests with the fake camera |
+| **P8** | Cube check | P7 | All four answers reachable in tests with the fake camera |
 | **P9** | Help in three layers, with Show me followed by the camera | | A learner can finish both courses on Show me alone |
-| **P10** | Practise this, and coming back (warm up, take me there, on-screen) | P6 | Drills work on screen and on a real cube (the two Twist lessons on screen only, L15); leaving loses nothing. `TurnableCube` is always yellow up and green in front, so a 2x2 drill needs it to hold the cube as `Step.up` and `Step.front` say: P10 may change it |
+| **P10** | Practice, and coming back (warm up, take me there, on-screen) | P6 | Drills work on screen and on a real cube (the two Twist lessons on screen only, L15); leaving loses nothing. `TurnableCube` is always yellow up and green in front, so a 2x2 drill needs it to hold the cube as `Step.up` and `Step.front` say: P10 may change it |
 
 ### Wave 3: finishing
 
@@ -198,8 +198,8 @@ All made in `AppControllers`. The headers say what each member means.
 
 | call | does |
 |---|---|
-| `openLearn()` | From Home: the path, Who's learning? or straight into the learner's lesson, as `LearnerStore.opensOn` says |
-| `openLearners()`, `openPath()`, `closeLearn()` | Who's learning?, the path, Home |
+| `openLearn()` | From Home: the path, Who wants to learn? or straight into the learner's lesson, as `LearnerStore.opensOn` says |
+| `openLearners()`, `openPath()`, `closeLearn()` | Who wants to learn?, the path, Home |
 | `openLesson(n)`, `closeLesson()` | A lesson; back to the path |
 | `openLessonPanel(p)`, `closeLessonPanel()` | `"check"`, `"help"`, `"drill"` or `"comeBack"` over the lesson (`lessonPanel` says which). Closing also lets the camera go |
 | `useLessonCamera(u)` | `"scan"`, `"watch"` or `""`. Handles the permission screen, and the camera stops by itself when the lesson is left |
@@ -276,7 +276,7 @@ Where wave 1 packages meet, and the coordinator settles it at the merge:
   voice, and from then `system.reach` wants it pressed: P5 writes that system
   test, with a voice that makes no sound.
 - **P3 and the panels:** P3 puts the buttons on the lesson that call
-  `openLessonPanel("check")`, `("help")` and `("drill")`, with **I've done it**.
+  `openLessonPanel("check")`, `("help")` and `("drill")`, with **It is done**.
   Wave 2 then need not touch the lesson screen. A button needs a system test
   that presses it, from the day it is there.
 - **P2 and P3:** the path screen is P3's, and what the learners offer from it
@@ -318,8 +318,8 @@ three read the learner's cube from `LessonCamera`. A change to `Learn`,
 | files | |
 |---|---|
 | Every `CMakeLists.txt`, `Main.qml`, `AppState.qml`, `controllers/app_controllers.*`, `app_runtime.*` | The wiring |
-| `src/app/qt/learn/common/` | `files.cmake`, `lesson_camera.hpp`, `lesson_camera.cpp`, `lesson_parts.hpp`, `LessonCameraView.qml` |
-| `tests/learn/common/` | `files.cmake`, `wiring_test.cpp`, `wiring_system_test.cpp` |
+| `src/app/qt/learn/common/` | `files.cmake`, `lesson_camera.hpp`, `lesson_camera.cpp`, `lesson_parts.hpp`, `LessonCameraView.qml`, `CameraDot.qml` |
+| `tests/learn/common/` | `files.cmake`, `wiring_test.cpp`, `camera_dot_test.cpp`, `wiring_system_test.cpp` |
 | `tests/system/` | The shared sweeps (layout, accessibility, reach) already visit the three new screens; P12 adds them to the tour |
 | `tests/i18n/screen_test.cpp` | P11 adds the Learn screens to the languages' layout check |
 | Generated: the `.ts` catalogues, `docs/design/content.md`, `prototype/cubeulator-prototype.html` | Regenerated at each merge |
@@ -462,9 +462,9 @@ Raised by read aloud (P5), none checkable on this machine:
   manifest; it is not there.
 - Nobody has heard it yet: everything ran at volume zero.
 
-From Check my cube (P8):
+From Cube check (P8):
 
-- To try with a real 2x2 by lamplight: how often Check my cube and Help ask to
+- To try with a real 2x2 by lamplight: how often Cube check and Help ask to
   see it again. Since 2026-12-11 neither judges a 2x2 from sides whose colours the
   camera is not sure of, which in made-up warm lamplight is about one check in
   five more with no answer

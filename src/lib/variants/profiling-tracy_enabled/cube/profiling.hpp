@@ -16,11 +16,12 @@
 //
 // The client is built for MANUAL LIFETIME (the overlay tracy port in vcpkg-overlay-ports/tracy):
 // nothing is started, listened on or broadcast until the application calls
-// start() - which cube::profile::Session does, once, from main(), when the
-// build's default or the run-time switch (CUBEULATOR_PROFILE, --profile) says
-// so. Before that - and in every process that never asks, which is a release
-// build in the field - Tracy's own state does not exist, so every macro below
-// first checks active(), one relaxed atomic load, and does nothing. Tracy's
+// start() - which cube::profile::Session does from main(), when the build's
+// default or the run-time switch (CUBEULATOR_PROFILE, --profile) says so, and
+// the switch on the Developer screen does in the middle of a run. Before that -
+// and in every process that never asks, which is a release build in the field -
+// Tracy's own state does not exist, so every macro below first checks active(),
+// one atomic load, and does nothing. Tracy's
 // on-demand mode then spares the work while no profiler is attached to a
 // running client.
 
@@ -49,9 +50,10 @@ inline std::atomic<bool> running{false};
 
 // True once start() has run. Every entry point of this header that reaches
 // Tracy asks first, because with manual lifetime Tracy's state does not exist
-// until then.
+// until then. Acquire, to pair with start(): the client may be started while
+// other threads run, and one that sees the flag must see the client too.
 [[nodiscard]] inline bool active() noexcept {
-    return detail::running.load(std::memory_order_relaxed);
+    return detail::running.load(std::memory_order_acquire);
 }
 
 // True once a profiler has connected to the running client. Tracy records
@@ -61,10 +63,11 @@ inline std::atomic<bool> running{false};
     return active() && tracy::GetProfiler().IsConnected();
 }
 
-// Starts the Tracy client: its worker thread, the loopback listener and the
-// discovery broadcast. Call once, before the threads that should be profiled
-// start (a thread names itself with CUBE_THREAD_NAME as it begins). Idempotent
-// on one thread; not meant to race with itself.
+// Starts the Tracy client: its worker thread, the listener and the discovery
+// broadcast. At any time, but best before the threads that should be profiled
+// start: a thread names itself with CUBE_THREAD_NAME as it begins, and one that
+// is already running stays without a name. A zone that is open when it runs is
+// not recorded. Idempotent on one thread; not meant to race with itself.
 inline void start() noexcept {
     if (!detail::running.load(std::memory_order_acquire)) {
         tracy::StartupProfiler();
@@ -78,6 +81,14 @@ inline void start() noexcept {
 inline void stop() noexcept {
     if (detail::running.exchange(false, std::memory_order_acq_rel)) {
         tracy::ShutdownProfiler();
+    }
+}
+
+// Opens the listener's port again, once nobody is connected: iOS takes it from
+// an application that it suspends (vcpkg-overlay-ports/tracy/listen-again.patch).
+inline void listen_again() noexcept {
+    if (active()) {
+        tracy::ListenAgain();
     }
 }
 

@@ -18,7 +18,7 @@
 namespace cube::app {
 
 // The people learning on this device, each with how far they have got
-// (docs/design/teaching/README.md, "Who's learning?", and
+// (docs/design/teaching/README.md, "Who wants to learn?", and
 // docs/design/screens/learners.md). Kept on the device; nothing is sent
 // anywhere. QML knows it as `LearnerStore`, and the screens that only need to
 // read it ask `Learn`.
@@ -108,7 +108,7 @@ public:
     // Clears the current learner's ticks, back to the first lesson.
     Q_INVOKABLE void startAgain();
 
-    // What the path's menu asks Who's learning? to do when it opens: "add"
+    // What the path's menu asks Who wants to learn? to do when it opens: "add"
     // (someone new) or "picture" (the current learner's own).
     Q_INVOKABLE void request(const QString& what);
     // The request, which is then forgotten. "" when there is none.

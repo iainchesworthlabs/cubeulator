@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Iain Chesworth
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Who's learning? and the path's menu: the screens and states the reach gate
+// Who wants to learn? and the path's menu: the screens and states the reach gate
 // wants seen (reach.hpp).
 
 #include "reach.hpp"
@@ -11,7 +11,7 @@ namespace {
 
 using cube::systest::App;
 
-// Who's learning? showing this (LearnersScreen.view).
+// Who wants to learn? showing this (LearnersScreen.view).
 [[nodiscard]] bool learners_showing(App& a, const char* view) {
     return a.screen() == "learners" && a.screen_item() != nullptr &&
            a.screen_item()->property("view").toString() == view;
