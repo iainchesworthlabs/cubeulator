@@ -81,7 +81,7 @@ jobs:
       # save harmlessly).
       - name: Set up vcpkg
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+        uses: iainchesworthlabs/icl-common-infra/actions/setup-vcpkg@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
         with:
           cache-key-suffix: x64-linux
 
@@ -138,7 +138,7 @@ jobs:
       # 380 "high" alerts in the vcpkg checkout's buildtrees/ that no one here can fix.
       - name: Initialize CodeQL
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: cpp
           build-mode: manual
@@ -171,7 +171,7 @@ jobs:
 
       - name: Perform CodeQL Analysis
         if: ${{ steps.changed.outputs.code == 'true' }}
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: "/language:cpp"
 
@@ -182,4 +182,4 @@ jobs:
       - name: Save vcpkg binaries
         if: ${{ steps.changed.outputs.code == 'true' && (always()) }}
         continue-on-error: true
-        uses: iainchesworthlabs/icl-common-infra/actions/save-vcpkg-cache@ef9a4d1d529ce5b971e2fe21dba59dc39b233d75 # v0.1.40
+        uses: iainchesworthlabs/icl-common-infra/actions/save-vcpkg-cache@2a5d8f888875ec2e09b32ccf6effc107be88160b # v0.1.44
