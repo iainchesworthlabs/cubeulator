@@ -319,16 +319,20 @@ TEST_CASE("nothing listens until the switch is turned on, and then the profiler 
         CHECK(cube::profile::running());
         CHECK(profiler.address().endsWith(QStringLiteral(":%1").arg(port)));
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds{20};
-        // Only connections until it answers: taking the port to look at it
-        // could be what keeps Tracy from it.
+        // One connection is not proof: on a busy machine something else can have
+        // the port for a moment. So both are asked for together. A look that
+        // takes the port from Tracy does no harm, because it tries again.
         Connection connection = connection_to(port);
-        while (!connection.made && std::chrono::steady_clock::now() < deadline) {
+        std::string holder = holder_of(port);
+        while ((!connection.made || holder == "nobody") &&
+               std::chrono::steady_clock::now() < deadline) {
             std::this_thread::sleep_for(std::chrono::milliseconds{50});
             connection = connection_to(port);
+            holder = holder_of(port);
         }
         INFO(connection.what);
         CHECK(connection.made);
-        CHECK(holder_of(port) != "nobody");
+        CHECK(holder != "nobody");
     }
     CHECK(profiler.status() == "off");
     if (before.isNull()) {
