@@ -3,13 +3,28 @@ template: marketing.html
 layout: prose
 title: What's new
 title_tag: "What's new in Cubeulator"
-description: "The changes in each Cubeulator version. The newest is 1.0.0-rc.3, a release candidate for 1.0."
+description: "The changes in each Cubeulator version. The newest is 1.0.0-rc.4, a release candidate for 1.0."
 ---
 # What's new
 
-The newest version is **1.0.0-rc.3** of 17 December 2026. It is a release candidate for 1.0. Download it from the
+The newest version is **1.0.0-rc.4** of 24 December 2026. It is a release candidate for 1.0. Download it from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
 [changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md) is the full record of all the changes.
+
+## 1.0.0-rc.4 (24 December 2026)
+
+This is the fourth release candidate for 1.0. It adds an easy way back to an unfinished solve, and the words of the app are simpler.
+
+- **Continue from the start screen.** If you stop during a solve, the start screen shows an **Unfinished solve** card. Push **Continue** to go back to the same turn. First, the app asks if your cube agrees with the picture.
+- **Learn explains its words.** Push **Cube words** to see each move and each part of the cube. If a step gives the name of a move, push **Show this move** to see the move.
+- **The screen stays on** while you scan, solve or do a lesson.
+- **The words of the app are simpler.** Some buttons have new names. For example, **Carry on** is now **Continue**.
+- **You can read the camera marks in Learn without colour.** With *Differentiate Without Colour* on, the marks are rings, and then full dots.
+- **The third cube style has a new name,** Comic Cel-Shading. It looks the same.
+- **About tells you that there is no warranty.**
+- **There is a profiler for developers.** It is off until you set it to on. The [Settings page](guide/settings.md) tells you how it uses the network.
+
+These changes are not tested on an iPhone or an iPad.
 
 ## 1.0.0-rc.3 (17 December 2026)
 
