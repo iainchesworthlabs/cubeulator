@@ -6,7 +6,7 @@ necessary, and you do not register.
 Download the installer for your system from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
 newest version is the first on the list. In the names below, `<version>` is the
-number of the release, for example `1.0.0-rc.1`.
+number of the release, for example `1.0.0`.
 
 | System | File | Necessary system |
 | --- | --- | --- |

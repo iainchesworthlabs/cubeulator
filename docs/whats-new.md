@@ -3,13 +3,27 @@ template: marketing.html
 layout: prose
 title: What's new
 title_tag: "What's new in Cubeulator"
-description: "The changes in each Cubeulator version. The newest is 1.0.0-rc.4, a release candidate for 1.0."
+description: "The changes in each Cubeulator version. The newest is 1.0.0."
 ---
 # What's new
 
-The newest version is **1.0.0-rc.4** of 24 December 2026. It is a release candidate for 1.0. Download it from the
+The newest version is **1.0.0** of 25 December 2026. Download it from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
 [changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md) is the full record of all the changes.
+
+## 1.0.0 (25 December 2026)
+
+This is version 1.0. The app is the same as in 1.0.0-rc.4. These are the primary changes after the last beta, 0.2.0-beta.4.
+
+- **You can learn to solve the cube without the app.** [Learn](guide/learn.md) has lessons for the 3x3 and the 2x2. Learn is only in English.
+- **You can stop a solve and continue it later.** The start screen shows an unfinished solve.
+- **Cubeulator runs on the iPad,** in a vertical or horizontal position.
+- **You can use the app with a keyboard, a screen reader, larger text and less motion.** See [Accessibility](accessibility.md).
+- **The words of the app are simpler.**
+- **The scan is better** when a part of the cube is solved, and when the light changes.
+
+The app for iPhone and iPad is on TestFlight for invited testers. It is not in the App Store at this time. Machine
+translation helped to make the 8 languages other than English, and some words can be unusual.
 
 ## 1.0.0-rc.4 (24 December 2026)
 
