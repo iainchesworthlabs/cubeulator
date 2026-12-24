@@ -25,7 +25,7 @@ Which items are necessary?
 :   A cube, a camera and stable light on the side that you hold. The webcam of a laptop is sufficient. The app runs on Windows 10 or newer (64-bit), or on a Mac with Apple silicon and macOS 14.4 or newer. It also runs on Debian 13 or newer, Ubuntu 24.04 or newer, or Fedora. In a new version of a browser, no installation is necessary. See [the user guide](guide/index.md#what-you-need).
 
 Can I use it on a phone?
-:   Yes, in the browser of the phone. [Open it](guide/web.md) and use the rear camera. There is an app for iPhone and iPad on TestFlight for invited testers. Version 1.0 will be a free app in the App Store. See [the iPhone and iPad build](guide/iphone.md). There is no Android app.
+:   Yes, in the browser of the phone. [Open it](guide/web.md) and use the rear camera. There is an app for iPhone and iPad on TestFlight for invited testers. The app will be free in the App Store, but it is not there at this time. See [the iPhone and iPad build](guide/iphone.md). There is no Android app.
 
 Can I enter the colours by hand?
 :   Yes. If the camera reads a sticker incorrectly, press *Examine the colours* after the scan. Then paint the sticker, or type a full side as letters. If you have no scan of the cube, select *Different size of cube*, then *Enter colours by hand*. See [When the camera reads a colour incorrectly](guide/troubleshooting.md#when-the-camera-misreads-a-colour).

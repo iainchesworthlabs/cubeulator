@@ -80,10 +80,10 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 <li>
 <p class="cu-state">Invited testers</p>
 <h3>iPhone and iPad</h3>
-<p>The app is on TestFlight for invited testers. There is no public link. Version 1.0 will be a free app in the App Store. Use iOS 18 or newer, or iPadOS 18 or newer. Before version 1.0, you can use the browser version on a phone or a tablet.</p>
+<p>The app is on TestFlight for invited testers. There is no public link. The app will be free in the App Store, but it is not there at this time. Use iOS 18 or newer, or iPadOS 18 or newer. You can also use the browser version on a phone or a tablet.</p>
 <a class="icl-button icl-button--ghost" href="guide/iphone/">About the iPhone and iPad build</a>
 </li>
 </ul>
 <p>There is no Android app. On an Android phone, use the browser version.</p>
-<p>The newest version is 1.0.0-rc.4, of 24 December 2026. It is a release candidate for 1.0. <a href="whats-new/">What's new</a> &middot; <a href="features/#good-to-know">Read this before you start</a></p>
+<p>The newest version is 1.0.0, of 25 December 2026. <a href="whats-new/">What's new</a> &middot; <a href="features/#good-to-know">Read this before you start</a></p>
 </div></section>

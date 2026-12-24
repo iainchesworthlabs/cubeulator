@@ -24,11 +24,11 @@ One shared trunk, and a branch that holds releases:
 - Pull requests are squashed into `develop`, one commit each, so its history is
   linear.
 - **`main`** holds published releases only. A release is a `v*` tag on a
-  `develop` commit, and the release bot is to fast-forward `main` to that commit
+  `develop` commit, and the release bot fast-forwards `main` to that commit
+  after a final release, but not after a pre-release
   ([Branch protection](branch-protection.md)). Nobody opens a pull request into
   `main`, and there is no promotion or sync-back, because `main` is always an
-  ancestor of `develop`. The release workflow has no such step yet: `main` still
-  stands at `v0.2.0-beta.1`, and the releases since are tags on `develop`.
+  ancestor of `develop`.
 - A fix for an old release goes on a `release/x.y` branch cut from its tag,
   only when `develop` has moved on.
 - Work branches start with `feature/`, `bugfix/`, `docs/`, `chore/` or
