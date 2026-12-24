@@ -18,7 +18,7 @@
 | `docs.yml` | The company site's pages of Cubeulator, <https://iainchesworthlabs.com/cubeulator/> ([The Cubeulator pages](#the-cubeulator-pages)). A pull request builds the pages with `--strict` and puts a preview at `_preview/cubeulator/pr-<n>/`, removed when the pull request closes. A push to the branch `site` builds the pages, takes the web app (built with `.github/actions/web-build`, the same action `ci.yml`'s Web leg uses, only when something it is built from changed) and publishes both: the app under `/cubeulator/app/` | N/A (pull requests and pushes to `site`) | No |
 | `publish-site.yml` | A push to `develop` that changes a page or another site file (or by hand): lists what would change, then pushes one commit of site files only to the branch `site`, which starts the publication of `docs.yml` ([Publishing the site between releases](#publishing-the-site-between-releases)). It is the shared workflow of the same name in `icl-common-infra` | N/A (pushes to `develop` that change site files, and manual runs) | No |
 | `dependabot-auto-merge.yml` | Enables auto-merge on Dependabot's minor/patch PRs for GitHub Actions and pip | No (acts on Dependabot PRs only) | No |
-| `tool-footers.yml` | Takes an AI tool's footer off a comment, a review or an edited pull request description, which `Policy` does not see ([Policy](#policy)). A mention elsewhere in a comment is a warning; in a description it fails the run | No | No |
+| `tool-footers.yml` | Takes an AI tool's footer off an issue, a comment, a review or an edited pull request description, which `Policy` does not see ([Policy](#policy)). A mention elsewhere in an issue or a comment is a warning; in a description it fails the run | No | No |
 | `cache-hygiene.yml` | Prunes the Actions cache quota: closed PRs' and deleted branches' entries, superseded vcpkg and Qt generations ([below](#the-vcpkg-binary-cache)) | No (acts on the cache only) | No |
 
 See [Branch protection and the merge queue](branch-protection.md) for which
@@ -56,10 +56,10 @@ The three workflows were removed once the rulesets stopped requiring `Validate g
 required check whose workflow is gone never reports and blocks every pull request. Unlike the old changelog check,
 which was advisory, the fragment check inside `Policy` blocks, as `CI Status` does.
 
-`Policy` reads a description as it was at the last push, and never reads a comment. `tool-footers.yml` runs
+`Policy` reads a description as it was at the last push, and never reads an issue or a comment. `tool-footers.yml` runs
 `tools/ci/remove_tool_footers.py` on those. It removes footer lines at the start and the end of the text, deletes a
-comment that held nothing else, and does not touch a mention inside the text. A run for a comment always passes,
-because it reports on the tip of `develop`, where a red check would stop a release.
+comment that held nothing else, and does not touch a mention inside the text. A run for an issue or a comment
+always passes, because it reports on the tip of `develop`, where a red check would stop a release.
 
 ### CodeQL
 

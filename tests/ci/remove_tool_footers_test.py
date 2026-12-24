@@ -63,6 +63,7 @@ class Handle(unittest.TestCase):
     def test_each_event_writes_to_its_own_place(self):
         number = {"pull_request": {"number": 7}}
         for name, event, method, path in (
+                ("issues", {"issue": {"number": 7}}, "PATCH", "issues/7"),
                 ("issue_comment", {"comment": {"id": 5}}, "PATCH", "issues/comments/5"),
                 ("pull_request_review_comment", {"comment": {"id": 5}, **number}, "PATCH", "pulls/comments/5"),
                 ("pull_request_review", {"review": {"id": 5}, **number}, "PUT", "pulls/7/reviews/5"),
@@ -80,6 +81,10 @@ class Handle(unittest.TestCase):
         writes, _ = self.run_event("pull_request_review", {"review": {"id": 5}, "pull_request": {"number": 7}},
                                    GENERATED)
         self.assertEqual(writes, [("PUT", f"repos/{REPO}/pulls/7/reviews/5", "Footer removed.")])
+
+    def test_an_issue_that_is_only_a_footer_is_emptied(self):
+        writes, _ = self.run_event("issues", {"issue": {"number": 7}}, GENERATED)
+        self.assertEqual(writes, [("PATCH", f"repos/{REPO}/issues/7", "")])
 
     def test_clean_text_is_not_written(self):
         self.assertEqual(self.run_event("issue_comment", {"comment": {"id": 5}}, "Text."), ([], []))
