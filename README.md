@@ -13,7 +13,7 @@ A Rubik's Cube solver that uses a camera and operates on your device. Hold
 each side of a scrambled cube in front of the camera. Cubeulator reads the cube,
 solves it, and shows you the solution one turn at a time on a 3D cube.
 
-> **Status: pre-release.** Cubeulator runs on Windows, macOS and Linux, and in a browser. An app for
+> **Status: version 1.0.** Cubeulator runs on Windows, macOS and Linux, and in a browser. An app for
 > iPhone and iPad is on TestFlight for invited testers. We did tests of the scan with recorded sessions
 > and one webcam, but not with many cameras, rooms and cubes. You can correct a sticker by hand on the
 > colours screen.
@@ -30,8 +30,8 @@ The pages, with a [user guide](https://iainchesworthlabs.com/cubeulator/guide/) 
 
 Download the package for your system from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases).
-The newest release is the first on the list. All the releases are pre-releases
-at this time. A camera is necessary, and a webcam is sufficient.
+The newest release is the first on the list. A camera is necessary, and a
+webcam is sufficient.
 
 | Platform | Package | The first start |
 | --- | --- | --- |
