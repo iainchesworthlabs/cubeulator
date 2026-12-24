@@ -1,9 +1,11 @@
 # Writing the site pages
 
 The pages of the company site (the home page, Features, FAQ, Privacy, Support, What's new, Accessibility, Press) and the
-user guide (`docs/guide/`) are written in Simplified Technical English, ASD-STE100. This page is the short form of the
-rules that a script can check and a writer can keep in mind. It is not the specification. Get the specification and its
-dictionary from ASD (<https://www.asd-ste100.org/>); they are ASD's copyright and are not copied here.
+user guide (`docs/guide/`) are written in Simplified Technical English, ASD-STE100. The text
+of the app and the App Store text use the same rules. This page is the short form of the rules. It is not the
+specification. We used Issue 9 of the specification (January 2025) and its dictionary. Get them free from ASD
+(<https://www.asd-ste100.org/>). They are ASD's copyright. Do not put the PDF, or a word list copied from it, in this
+repository.
 
 This page is for the people who work on Cubeulator, so it is not published (`exclude_docs` in `mkdocs.yml`).
 
@@ -54,8 +56,8 @@ Clarity
 - A **technical name** stays as it is: Cubeulator, Rubik's Cube, CFOP, WebAssembly, TestFlight, GitHub, Qt Quick 3D,
   the names of keys and the names of the moves (R, U', Rw).
 - A **label on a screen** is quoted as the app shows it, in the same case, in bold or in italics as the page does
-  today. The text of the app (`docs/design/strings.json`) is not part of this work. If a label is wrong for STE, the
-  label is a change to the app and the owner decides it.
+  today. The text of the app is in `docs/design/strings.json`. When a label changes there, change it on the pages also.
+- A **message of a different product** is quoted as that product shows it, for example "Windows protected your PC".
 - A **fact** is not changed: a number, a version, a date, a licence name, a limit or a promise. A rewrite that
   changes a fact is a fault, and so is one that adds a fact the page did not state.
 - The **page structure** is not changed: the front matter keys, the HTML classes, the picture markup (`width`,
@@ -66,8 +68,25 @@ Clarity
   the app agree on this.
 - A **picture's alt text** is text: write it by the same rules, in a full sentence of 10 characters or more.
 
+## Words of this project
+
+The dictionary lets a project add its technical nouns and technical verbs. These are ours:
+
+- Nouns for the cube: side, sticker, centre, corner, edge piece, layer, move, turn, stage, scramble, notation, solution,
+  and the names of the moves and the stages.
+- Nouns for the app: scan, camera, screen, button, chip, lesson, drill, history, settings, and the usual words for
+  computers, such as browser, download, licence and signature.
+- Verbs: scan, solve, scramble, paint, tap, drag, press, type, paste, download, install, upload, sign, verify, host.
+
+Use the same word each time for the same thing. On these pages, a person selects an item, examines the colours and does
+the turns. The cube agrees with the picture, or it is different. A colour, a side or a direction is correct or
+incorrect. A number that is not accurate is approximate. A version is newer, not later.
+
+A heading that changed for this keeps its old anchor, for example `## Limits { #what-is-not-here-yet }`.
+
 ## Check
 
 `python tools/ci/check_site_pages.py` builds the site and checks its structure. It does not check the language.
-No script here can check the words against the STE dictionary, because the dictionary is not in the repository. A
-writer or a reviewer who has the dictionary, or a licensed STE checker, does that last check.
+No script here can compare the words with the STE dictionary, because the dictionary is not in the repository. For new
+text, a writer or a reviewer does this with their copy of the dictionary. ASD does not certify a checker program or a
+text, so do not write that a text has a certificate.
