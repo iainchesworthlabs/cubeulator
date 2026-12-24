@@ -592,7 +592,7 @@ history: `history` (a finished solve and one left part-way), `hold` and
 try when it does not) and `history-empty`;
 then a scan that cannot settle, six sides that fit together two ways:
 `scan-ambiguous` (what the scan says), `colours-turn` (the colours screen that
-*Check the colours* opens, offering the sides to turn) and `colours-doubt` (the
+*Examine the colours* opens, offering the sides to turn) and `colours-doubt` (the
 same screen over a cube with two stickers the camera was unsure of, each marked
 "?"; the reading is loaded through the controller, as the drawn frames are
 never misread); then a cube of another size: `entry` (a 5x5's scramble typed

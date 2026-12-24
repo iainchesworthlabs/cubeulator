@@ -1,173 +1,178 @@
 # Settings and shortcuts
 
-Open **Settings** from the start screen. Or press <kbd>Ctrl</kbd>+<kbd>,</kbd>
-(<kbd>⌘</kbd>+<kbd>,</kbd> on a Mac) on any screen. **Back** returns you to the
-screen you came from. A solution stays where you left it. A scan that was in
-progress starts again from the first side, because Cubeulator closes the camera
-when Settings opens.
+Open **Settings** from the start screen. You can also press <kbd>Ctrl</kbd>+<kbd>,</kbd>
+(<kbd>⌘</kbd>+<kbd>,</kbd> on a Mac) on all screens. **Back** goes back to the
+previous screen. A solution keeps its position. A scan starts again from the
+first side, because Cubeulator closes the camera when Settings opens.
 
 <figure markdown="span">
-  ![The Settings screen with a 3D cube beside the list. The list has Camera, Solving, Appearance, Language, History, Cube style and Cube motion. The Motion row is in Appearance. Clear history and the three speeds of Cube motion are greyed out.](img/settings-wide-light.webp#only-light){ loading=lazy }
-  ![The Settings screen with a 3D cube beside the list. The list has Camera, Solving, Appearance, Language, History, Cube style and Cube motion. The Motion row is in Appearance. Clear history and the three speeds of Cube motion are greyed out.](img/settings-wide-dark.webp#only-dark){ loading=lazy }
+  ![The Settings screen with a 3D cube adjacent to the list. The list has Camera, Solving, Appearance, Language, History, Cube style and Cube motion. The Motion row is in Appearance. Clear history and the three speeds of Cube motion are grey.](img/settings-wide-light.webp#only-light){ loading=lazy }
+  ![The Settings screen with a 3D cube adjacent to the list. The list has Camera, Solving, Appearance, Language, History, Cube style and Cube motion. The Motion row is in Appearance. Clear history and the three speeds of Cube motion are grey.](img/settings-wide-dark.webp#only-dark){ loading=lazy }
   <figcaption>The top of Settings in a desktop window. The list continues below
-  with Rendering, About and the rows for developers. You can scroll the list.</figcaption>
+  with Rendering, About and the Developer rows. You can scroll the list.</figcaption>
 </figure>
 
-## What is there
+## The settings { #what-is-there }
 
-| Section | What it does | Kept for next time? |
+| Section | Function | Does the app keep it? |
 | --- | --- | --- |
-| **Camera** | Lists the cameras that Cubeulator found. Cubeulator uses the camera that you pick. **Look again** searches again. Press it after you plug in a camera. | No |
-| **Solving** | Sets the method: *Beginner*, *Intermediate* or *Advanced*. The solve screen has the same buttons. See [Following the solution](solve.md#three-ways-to-solve-it). | Yes |
-| **Appearance** | Choose *Same as this device*, *Light* or *Dark*. The choice applies immediately. | Yes |
-| **Language** | Choose *Same as this device* or one of 9 languages. The choice applies immediately. See below. | Yes |
-| **History** | *Keep a history of solves* is on by default. **Clear history** is the other control. [Past solves](history.md) describes both. | Yes |
-| **Cube style** | Sets the shading of the 3D cube. The default is *Physically-Based Realism*. The other styles are *Instructional Glow* and *Comic Cel-Shading*. The style applies to the cube on the start, solve and review screens, at every size of cube. | No |
-| **Cube motion** | Sets if the cube on the start and settings screens turns automatically when nobody touches it. Also sets how fast it turns. | No |
-| **Motion** | Choose *Same as this device* (the default), *Reduced* or *Full*. *Reduced* stops the automatic turns of the cube and reduces the animations. Turns are instant. The layer to turn does not swing. The finished screen does not move up and down. The fades are short. *Same as this device* follows the request of the device for less motion, if the app can read the request. This row always works. The choice applies immediately. See [Accessibility](../accessibility.md). | Yes |
-| **Rendering** | Chooses the graphics system that draws the window. The choices are Automatic, Direct3D 11 or 12, Vulkan and OpenGL. Your system decides which of them you see. Use Automatic unless the cube does not draw. If the first choice cannot start on your computer, Automatic uses another system. See [how it chooses](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/graphics-api.md). A change applies the next time Cubeulator starts. | Yes |
-| **About Cubeulator** | Shows the name, the version, the maker, the licence and the address of the source code. It also has a row for the [licences](#about-and-licences). On a Mac, it is in the Help menu. | |
-| **Show frame rate** | Shows a small counter over the 3D cube. It is for people who measure performance. | No |
-| **Write diagnostics to a file**, **Also keep camera frames**, **Snapshot now** | These are for people who find faults in a scan. They write what the scan reads and decides to a file on your device. They are off each time the app starts. See [Privacy](../privacy.md#developer-recording-and-diagnostics). | No |
+| **Camera** | Shows a list of the cameras that Cubeulator found. Cubeulator uses the camera that you select. **Look again** looks for cameras again. Press it after you connect a camera. | No |
+| **Solving** | Sets the method: *Beginner*, *Intermediate* or *Advanced*. The solve screen has the same buttons. See [The solve screen](solve.md#three-ways-to-solve-it). | Yes |
+| **Appearance** | Select *Same as this device*, *Light* or *Dark*. The change occurs immediately. | Yes |
+| **Language** | Select *Same as this device* or one of 9 languages. The change occurs immediately. See below. | Yes |
+| **History** | *Keep a history of solves* is on by default. **Clear history** is the other control. See [History](history.md). | Yes |
+| **Cube style** | Sets the shading of the 3D cube. The default is *Physically-Based Realism*. The other styles are *Instructional Glow* and *Comic Cel-Shading*. The style is for the cube on the start, solve and solution screens, for all sizes of cube. | No |
+| **Cube motion** | Sets if the cube on the start and settings screens turns automatically when you do not touch it. Also sets the speed of the turn. | No |
+| **Motion** | The default is *Same as this device*. *Decreased* stops the automatic turns of the cube and removes most of the animations. Each turn occurs immediately. The layer to turn does not move. The solved screen does not move up and down. *Full* shows all the animations. *Same as this device* uses the motion setting of the device, if the app can read it. The change occurs immediately. See [Accessibility](../accessibility.md). | Yes |
+| **Rendering** | Selects the graphics system that draws the window: Automatic, Direct3D 11 or 12, Vulkan or OpenGL. The list shows only the systems that your computer has. Use Automatic, but select a different system if the cube does not show. If the first system cannot start, Automatic uses a different one. See [how it selects](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/graphics-api.md). A change starts when you start Cubeulator again. | Yes |
+| **About Cubeulator** | Shows the name, the version, the author, the licence and the address of the source code. It also has a row for the [licences](#about-and-licences). On a Mac, it is in the Help menu. | |
+| **Show frame rate** | Shows a small counter on the 3D cube. It is for persons who measure performance. | No |
+| **Write diagnostics to a file**, **Also keep camera frames**, **Snapshot now** | These are for persons who find faults in a scan. They write the results of the scan to a file on your device. They are off each time the app starts. See [Privacy](../privacy.md#developer-recording-and-diagnostics). | No |
 
-A wide window also has a **Test turn** button under the cube. The button turns
-a random layer. Use it to see the cube style.
+A wide window also has a **Test turn** button below the cube. The button turns
+one of the layers. Use it to see the cube style.
 
 ## About and licences
 
 **About Cubeulator** is at the end of the list in Settings. On a Mac, it is also
-in the Help menu. It shows the name of the app and its version, and who made it.
-It says that the app is free software under the GNU General Public License. It
-gives the address of the source code. The address opens in your browser when you
-press it.
+in the Help menu. It shows the name of the app, its version and its author. It
+tells you that the app is free software with the GNU General Public License. It
+gives the address of the source code. When you press the address, it opens in your
+browser.
 
-**Back** or <kbd>Esc</kbd> returns to where you opened About. Cubeulator does not
-show About during a scan or a solve, because you lose your place if you leave.
+**Back** or <kbd>Esc</kbd> goes back to the previous screen. You cannot open About
+during a scan or a solve. This prevents an accidental stop of the scan or solve.
 
 <figure markdown="span">
-  ![The About screen shows Cubeulator, Version 1.0.0-rc.1, the name of the maker, the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-light.webp#only-light){ loading=lazy }
-  ![The About screen shows Cubeulator, Version 1.0.0-rc.1, the name of the maker, the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-dark.webp#only-dark){ loading=lazy }
-  <figcaption>The About screen. Your screen shows your version. This picture shows 1.0.0-rc.1.</figcaption>
+  ![The About screen shows Cubeulator, Version 1.0.0-rc.3 and the name of the author. Below are the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-light.webp#only-light){ loading=lazy }
+  ![The About screen shows Cubeulator, Version 1.0.0-rc.3 and the name of the author. Below are the GNU General Public License notice, a Licences row and the address of the source code.](img/about-wide-dark.webp#only-dark){ loading=lazy }
+  <figcaption>The About screen. Your screen shows your version. This picture shows 1.0.0-rc.3.</figcaption>
 </figure>
 
-**Licences** lists Cubeulator and every third-party component in this build.
-Each row has the name of the component and the licence that the component uses.
-The components are the libraries, the parts of Qt, and the typefaces Archivo and
-IBM Plex Mono. Press a row to read its copyright notice and licence in full.
-The same notices are in the installed package, in `THIRD-PARTY-NOTICES.txt`.
+**Licences** shows a list of Cubeulator and all the third-party components in this
+build. Each row has the name of the component and its licence. The components are
+the libraries, the parts of Qt, and the typefaces Archivo and IBM Plex Mono. Press
+a row to read its full copyright notice and licence. The same notices are in the
+installed package, in `THIRD-PARTY-NOTICES.txt`.
 
-### Developer
+These are legal texts, in the words of their authors. There is no translation of
+them, and they go from left to right in all languages.
 
-This screen is for people who measure how fast the app runs. To see it, open
-**About Cubeulator** and press the version number 5 times. You can also press it
-with <kbd>Space</kbd>, <kbd>Enter</kbd> or a screen reader. A **Developer** row
-then appears. It goes away when you close the app.
-
-| Switch | What it does | Kept for next time? |
-| --- | --- | --- |
-| **Profile with Tracy** | Starts a profiler immediately, and each time you open the app. The screen shows the address that the Tracy program must connect to. After you turn the switch off, the profiler stops when you close the app. | Yes |
-| **Wait for Tracy** | The next time you open the app, it starts the profiler and waits up to 10 seconds for Tracy. Use it to record how the app starts. | One time |
-
-On a computer, only a program on the same computer can connect. On an iPhone or
-an iPad, any computer on the same network can connect while the profiler is on.
-The Android and browser versions have no profiler. See
-[Privacy](../privacy.md#developer-recording-and-diagnostics).
-
-These texts are legal texts. They are in the words of their authors. They are not
-translated, and they run left to right in every language. You can scroll them
-with the arrow keys and the page keys. You can also select and copy them.
+You can scroll them with the arrow keys and the page keys. You can also select and
+copy them.
 <kbd>Esc</kbd> goes back one step at a time: from the text to the list, and from
 the list to About.
 
 <figure markdown="span">
-  ![The Licences screen lists Cubeulator and its components with the licence of each, for example aglfn, Archivo and blake2.](img/licences-wide-light.webp#only-light){ loading=lazy }
-  ![The Licences screen lists Cubeulator and its components with the licence of each, for example aglfn, Archivo and blake2.](img/licences-wide-dark.webp#only-dark){ loading=lazy }
-  <figcaption>The Licences screen lists every component in your build with its licence. Press a row to read the notice.</figcaption>
+  ![The Licences screen shows a list of Cubeulator and its components with the licence of each, for example aglfn, Archivo and blake2.](img/licences-wide-light.webp#only-light){ loading=lazy }
+  ![The Licences screen shows a list of Cubeulator and its components with the licence of each, for example aglfn, Archivo and blake2.](img/licences-wide-dark.webp#only-dark){ loading=lazy }
+  <figcaption>The Licences screen shows all the components in your build. Press a row to read the notice.</figcaption>
 </figure>
+
+### Developer
+
+This screen is for persons who measure the speed of the app. To see it, open **About
+Cubeulator** and press the version number 5 times. You can also press it with
+<kbd>Space</kbd>, <kbd>Enter</kbd> or a screen reader. Then a **Developer** row shows.
+The row goes away when you close the app.
+
+| Switch | Function | Does the app keep it? |
+| --- | --- | --- |
+| **Profile with Tracy** | Starts a profiler immediately, and then each time you open the app. The screen shows the address for the Tracy program. After you turn off the switch, the profiler stops when you close the app. | Yes |
+| **Wait for Tracy** | When you open the app again, it starts the profiler and waits a maximum of 10 seconds for Tracy. Use this to measure the start of the app. | One time |
+
+On a computer, only a program on the same computer can connect. On an iPhone or an
+iPad, all computers on the same network can connect while the profiler is on. The
+Android and browser versions have no profiler. See
+[Privacy](../privacy.md#developer-recording-and-diagnostics).
 
 ## Language
 
-Cubeulator has 9 languages. Each language shows its name in that language, so
-you can find yours when the screen is in a different language:
+Cubeulator has 9 languages. The list shows the name of each language in that
+language. Thus, you can find your language when the screen is in a different one:
 
 English, Deutsch, Français, Español, 日本語, 简体中文, עברית, العربية, ייִדיש
 
-When you choose a language, the words, the numbers and the plurals change
-immediately. The direction of the layout changes too. Hebrew, Arabic and Yiddish
-read from right to left, so the screen mirrors. **Same as this device** follows
-the language of the system.
+When you select a language, the words and the numbers change immediately. The
+direction of the layout also changes. Hebrew, Arabic and Yiddish go from right to
+left. For these languages, the screen is a mirror image. **Same as this device**
+uses the language of the system.
 
 About the languages:
 
-- **English** came first and is the source of every other language.
+- **English** is the source of all the other languages.
 - **The other 8** are Deutsch, Français, Español, Japanese, Simplified
   Chinese, Hebrew, Arabic and Yiddish. Machine translation helped to make them.
-  Every screen is in these languages, the scan screen and the solve screen too.
-  Some of the wording can look strange to a native speaker. The words for the
-  colours, the sides and the directions are the most likely to look strange. If
-  you find a word like this, [tell us](../support.md).
-- **What stays the same in every language** is not wording. It is the name
-  *Cubeulator*, the notation letters (R U R'), key names such as Space, and the
-  names of graphics systems and cameras. These names are the ones that your
-  computer gives.
+  All the screens are in these languages, but the screens of Learn are only in
+  English.
 
-The app draws Japanese and Chinese in the fonts of your system. The browser
-version has its own fonts. On Linux, install a CJK font such as Noto Sans CJK.
+    Some words can be unusual to a person who speaks the language. This is most
+    possible for the words for the colours, the sides and the directions. If you
+    find an unusual word, [tell us](../support.md).
+
+- **Some items stay the same in all languages.** These are the name
+  *Cubeulator*, the notation letters (R U R') and key names such as Space. The
+  names of graphics systems and cameras also stay the same. Your computer gives
+  these names.
+
+The app draws Japanese and Chinese with the fonts of your system. The browser
+version includes its fonts. On Linux, install a CJK font such as Noto Sans CJK.
 
 ## Keyboard
 
 | | Windows, Linux | macOS | Where |
 | --- | --- | --- | --- |
-| Settings | <kbd>Ctrl</kbd>+<kbd>,</kbd> | <kbd>⌘</kbd>+<kbd>,</kbd> | Anywhere but Settings |
-| New scan | <kbd>Ctrl</kbd>+<kbd>N</kbd> | <kbd>⌘</kbd>+<kbd>N</kbd> | The start screen and the solved screen. It does not work during a scan or a solve, because you lose your place |
-| Full screen | <kbd>F11</kbd> | <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd> | Anywhere |
-| Quit | <kbd>Ctrl</kbd>+<kbd>Q</kbd> | <kbd>⌘</kbd>+<kbd>Q</kbd> | Anywhere |
-| Close window, Minimise | | <kbd>⌘</kbd>+<kbd>W</kbd>, <kbd>⌘</kbd>+<kbd>M</kbd> | Anywhere |
+| Settings | <kbd>Ctrl</kbd>+<kbd>,</kbd> | <kbd>⌘</kbd>+<kbd>,</kbd> | All screens other than Settings |
+| New scan | <kbd>Ctrl</kbd>+<kbd>N</kbd> | <kbd>⌘</kbd>+<kbd>N</kbd> | The start screen and the solved screen. It does not operate during a scan or a solve, to prevent an accidental stop |
+| Full screen | <kbd>F11</kbd> | <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd> | All screens |
+| Quit | <kbd>Ctrl</kbd>+<kbd>Q</kbd> | <kbd>⌘</kbd>+<kbd>Q</kbd> | All screens |
+| Close window, Minimise | | <kbd>⌘</kbd>+<kbd>W</kbd>, <kbd>⌘</kbd>+<kbd>M</kbd> | All screens |
 | Next turn | <kbd>→</kbd>, <kbd>Space</kbd>, <kbd>Enter</kbd> | the same | The solve screen |
 | Previous move | <kbd>←</kbd> | the same | The solve screen |
-| Play or pause, first turn, solved cube | <kbd>Space</kbd>, <kbd>Home</kbd>, <kbd>End</kbd> | the same | The solution screen. See [Following the solution](solve.md#reviewing-the-solution) |
-| Move between buttons, choices and switches, and press one | <kbd>Tab</kbd> to move on, <kbd>Shift</kbd>+<kbd>Tab</kbd> to go back, <kbd>Enter</kbd> or <kbd>Space</kbd> to press | the same | Every screen. A ring shows where you are |
-| Back | <kbd>Esc</kbd> | the same | The Settings, history, solution, About, Licences, *Another size of cube* and colours screens. Also a question that asks before it deletes: <kbd>Esc</kbd> gives the safe choice |
-| Cancel the scan, or not now | <kbd>Esc</kbd> | the same | **Cancel** on the scan screen. **Not now** on the camera permission screen |
-| Paint the stickers of a side | arrow keys, <kbd>Space</kbd>, <kbd>Backspace</kbd>, <kbd>1</kbd> to <kbd>6</kbd>, <kbd>Page&nbsp;Up</kbd> and <kbd>Page&nbsp;Down</kbd> | the same | The colours screen. The stickers are one stop for Tab. The arrow keys move over them. Space paints and Backspace clears. Keys 1 to 6 pick the colour. Page Up and Page Down change the side |
+| Play or pause, first turn, solved cube | <kbd>Space</kbd>, <kbd>Home</kbd>, <kbd>End</kbd> | the same | The solution screen. See [The solve screen](solve.md#reviewing-the-solution) |
+| Move between controls, and press one | <kbd>Tab</kbd> to go forward, <kbd>Shift</kbd>+<kbd>Tab</kbd> to go back, <kbd>Enter</kbd> or <kbd>Space</kbd> to press | the same | All screens. A ring shows your position |
+| Back | <kbd>Esc</kbd> | the same | The Settings, history, solution, About, Licences, *Different size of cube* and colours screens. Also a question before the app deletes: <kbd>Esc</kbd> gives the safe answer |
+| Cancel the scan, or do not give access | <kbd>Esc</kbd> | the same | **Cancel** on the scan screen. **Not at this time** on the camera permission screen |
+| Paint the stickers of a side | arrow keys, <kbd>Space</kbd>, <kbd>Backspace</kbd>, <kbd>1</kbd> to <kbd>6</kbd>, <kbd>Page&nbsp;Up</kbd> and <kbd>Page&nbsp;Down</kbd> | the same | The colours screen. Tab goes to the stickers as one item. The arrow keys move between them. Space paints and Backspace clears. Keys 1 to 6 select the colour. Page Up and Page Down change the side |
 | Move between the rows of About and Licences, and open one | <kbd>Tab</kbd>, <kbd>↑</kbd> and <kbd>↓</kbd> to move, <kbd>Enter</kbd> or <kbd>Space</kbd> to open | the same | About and Licences |
-| Diagnostics on or off, snapshot | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd> | Anywhere. See [Privacy](../privacy.md#developer-recording-and-diagnostics) |
+| Diagnostics on or off, snapshot | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>⌘</kbd> as an alternative to <kbd>Ctrl</kbd> | All screens. See [Privacy](../privacy.md#developer-recording-and-diagnostics) |
 
-*Esc* goes back on Settings and on the screens in the table. It does nothing on
+*Esc* goes back on Settings and on the screens in the table. It has no function on
 the start, solve and solved screens. On those screens, use the **Back**,
-**Cancel** and **Finish** buttons. A click or a tap does not move the keyboard
-focus. The keys of the solve screen work after a click on any button.
+**Cancel** and **Complete** buttons. A click or a tap does not move the keyboard
+focus. After a click on a button, the keys of the solve screen continue to
+operate.
 
-In Hebrew, Arabic and Yiddish the layout mirrors. On the solution screen the
-arrow keys mirror too. <kbd>←</kbd> goes forward and <kbd>→</kbd> goes
-back. This is the same as the layout of the buttons.
+In Hebrew, Arabic and Yiddish the layout is a mirror image. On the solution
+screen, the arrow keys agree with the buttons. <kbd>←</kbd> goes forward and
+<kbd>→</kbd> goes back.
 
-On a Mac, the same actions are in the menu bar. The menu bar has the menus File,
+On a Mac, the same functions are in the menu bar. The menu bar has the menus File,
 View, Window and Help. The Help item is not available, because this release
 has no help screen.
 
 ## The window
 
-The window opens at 960 by 680 pixels. It remembers its size, its position and
-if you maximised it. A position can be off every screen after you unplug a
-monitor. Cubeulator ignores that position. You can make the window as small as
+The window opens at 960 by 680 pixels. The app keeps its size, its position and
+its maximised condition. If you disconnect a monitor, a position can be off all
+screens. Cubeulator does not use that position. The minimum size of the window is
 360 by 560 pixels.
 
-If the window is less than 720 pixels wide, the screens use the narrow layout.
-This layout has one column, as on a phone, with the same controls one above the
-other. A browser on a phone shows this layout too.
+If the window is less than 720 pixels wide, the screens use the phone layout. This
+layout has one column, with the same controls one above the other. A browser on a
+phone also shows this layout.
 
-## Where the settings are kept
+## Location of the settings { #where-the-settings-are-kept }
 
-Cubeulator keeps the settings in the usual store of the system for each user:
+Cubeulator keeps the settings in the usual location of the system for each user:
 
 - On Windows, the registry key `HKEY_CURRENT_USER\Software\Cubeulator\Cubeulator`.
 - On macOS, a preferences file.
 - On Linux, `~/.config/Cubeulator/Cubeulator.conf`.
 - In a browser, the local storage of the browser for the site.
 
-The settings stay on your device. See [Privacy](../privacy.md). Uninstalling
-does not remove the settings.
+The settings stay on your device. See [Privacy](../privacy.md). If you uninstall
+the app, the settings stay.
 
 ## Next
 

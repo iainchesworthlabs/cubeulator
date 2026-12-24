@@ -1,5 +1,5 @@
 site_name: Cubeulator
-site_description: A Rubik's Cube solver that uses your camera, for Windows, macOS, Linux and the browser. Nothing is uploaded.
+site_description: A Rubik's Cube solver that uses your camera, for Windows, macOS, Linux and the browser. The camera picture stays on your device.
 repo_url: https://github.com/iainchesworthlabs/cubeulator
 repo_name: iainchesworthlabs/cubeulator
 # The one place that holds the site's address. Pages write {{ site_url }} where they need it. The web app is served under
@@ -85,18 +85,19 @@ nav:
   - Guide:
       - Guide contents: guide/index.md
       - Start:
-          - Installing: guide/install.md
+          - Install the app: guide/install.md
           - In your browser: guide/web.md
-          - The iPhone build: guide/iphone.md
-          - Verifying a download: guide/verify.md
+          - The iPhone and iPad build: guide/iphone.md
+          - Verify a download: guide/verify.md
       - Use:
-          - Scanning a cube: guide/scan.md
-          - Following the solution: guide/solve.md
-          - Another size of cube: guide/other-sizes.md
-          - Past solves: guide/history.md
+          - Scan a cube: guide/scan.md
+          - The solve screen: guide/solve.md
+          - Learn to solve it: guide/learn.md
+          - Different size of cube: guide/other-sizes.md
+          - History: guide/history.md
       - Reference:
           - Settings and shortcuts: guide/settings.md
-          - How it works: guide/how-it-works.md
+          - How the app operates: guide/how-it-works.md
           - Privacy: privacy.md
       - Help:
           - Troubleshooting: guide/troubleshooting.md

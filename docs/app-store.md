@@ -16,7 +16,7 @@ licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https:/
 | Privacy manifest | `packaging/ios/PrivacyInfo.xcprivacy`, in the bundle root; `verify_ipa.sh` checks it is there. **Not yet seen by Apple**: the first upload after this change tells whether a reason code is missing |
 | Local network text | `NSLocalNetworkUsageDescription`, from `permission.system.network` in `docs/design/strings.json`, in all nine languages. Only the Developer screen's profiler uses the network; `verify_ipa.sh` checks that the text and the profiler are both there ([Profiling](profiling.md#on-an-iphone-or-ipad)) |
 | Listing text | Below. It now names Learn (Teaching Mode), which ships in 1.0.0 (decided 2026-12-10). Checked against the ASD-STE100 dictionary, issue 9 (see the note under the description) |
-| Screenshots | Seven each for the 6.3-inch iPhone, the 6.9-inch iPhone and the iPad, in `docs/store/screenshots/`, retaken on 2026-12-16 with two for Learn (see [Screenshots](#screenshots)) |
+| Screenshots | Seven each for the 6.3-inch iPhone, the 6.9-inch iPhone and the iPad, in `docs/store/screenshots/`, retaken on 2026-12-24 with the wording of 1.0 (see [Screenshots](#screenshots)) |
 | Header and search images | `docs/store/creative/` (see [Header and search images](#header-and-search-images)) |
 | App Store Connect record | Made by the account holder (the *Apps*, **New App** step in [iPhone build: signing and releasing](ios-signing.md)) |
 
@@ -198,9 +198,9 @@ The shots and their captions are the table in [Identity](design/identity/README.
 as the camera picture: **no camera frame of a real room or a person is ever used.** There are **seven** shots, numbered 1 to 4 and 6 to 8. The caption "Colours that you can identify" (number 5) is about the marks on the cube colours in the dark theme, and the
 tour's dark picture does not show them, so it is left out until the tour does. Shots 7 and 8 are Learn's path and one lesson, with the captions "Learn to solve the cube" and "Short lessons with pictures" (`store.caption.7` and `store.caption.8`). The solved picture (shot 6 in the file
 name) carries the caption "Solved", the same word as its own heading. The camera picture in shots 2 and 3 is the
-tour's drawn stand-in room, a grey wall with coloured rectangles. Regenerate them with
+tour's drawn stand-in room, a plain grey wall. Regenerate them with
 `tools/store/make_screenshots.py` (the script's own header says how). Look at every picture before uploading: the
-tour is checked for being written and not blank, not for being right. One thing to look at on 2026-12-16: in shot 8 the caption under the second drawing is cut off by the buttons, as the lesson is scrolled. The first shot (the start screen) was retaken after the pull request that shows the cube from above had merged, so it shows the top of the cube.
+tour is checked for being written and not blank, not for being right.
 
 **The order to upload them in** is 1, 7, 8, 2, 3, 4, 6: the start screen, the two shots of Learn, then the scan, the solve and the finish. The first three are the ones that show in a search.
 

@@ -51,7 +51,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXED = ["index.html", "privacy/index.html", "support/index.html", "features/index.html", "faq/index.html",
          "whats-new/index.html", "accessibility/index.html", "press/index.html", "guide/index.html",
          "guide/install/index.html", "guide/web/index.html", "guide/iphone/index.html", "guide/verify/index.html",
-         "guide/scan/index.html", "guide/solve/index.html", "guide/other-sizes/index.html", "guide/history/index.html",
+         "guide/scan/index.html", "guide/solve/index.html", "guide/learn/index.html", "guide/other-sizes/index.html", "guide/history/index.html",
          "guide/settings/index.html", "guide/how-it-works/index.html", "guide/troubleshooting/index.html",
          "theme.css", "icl-app.json", "assets/icl.css", "assets/cubeulator.css", "assets/guide.css",
          "assets/img/icon.svg", "assets/img/icon-dark.svg", "assets/img/icon-mono.svg"]
