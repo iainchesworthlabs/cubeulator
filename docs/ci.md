@@ -235,7 +235,7 @@ to; `privacy/` and `support/` never move once a store listing prints them.
   puts `data-app="cubeulator"` on any page that lacks it (the guide's) and copies `icl.css` to `assets/icl.css` of the site. To move
   to a newer kit, copy the files of its `/assets/v1/` folder over the copy, with the same layout (the checksum file is
   `kit/SHA256SUMS.txt`, the version `kit/VERSION.txt`), run `check_site_kit.py` and note the version in the pull request. The copy
-  is kit 1.1.2.
+  is kit 1.3.0.
 - `docs/theme.css` is the Cubeulator palette: eight colour roles, light and dark, in one file. Its colours are the app's own, from
   `docs/design/tokens.json` (see the comment at the top of the file). To change a colour, change that file only.
 - `docs/assets/cubeulator.css` is the layout the shell does not have, and `docs/assets/guide.css` sets Material's colours from the
