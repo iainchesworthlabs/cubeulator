@@ -25,8 +25,9 @@ to solve the cube without the app.
 - **A computer:** Windows 10 or newer (64-bit), macOS 14.4 or newer on a Mac with
   Apple silicon, or Linux. For Linux, use Debian 13 or newer, Ubuntu 24.04 or
   newer, or Fedora. You can also use [a browser](web.md), and then no
-  installation is necessary. An app for iPhone and iPad is available for invited
-  testers. See [the iPhone and iPad build](iphone.md). There is no Android app.
+  installation is necessary.
+- **An iPhone or an iPad:** iOS 18 or newer, or iPadOS 18 or newer. See
+  [the iPhone and iPad app](iphone.md). There is no Android app.
 
 ## Short procedure { #the-short-version }
 
