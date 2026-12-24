@@ -14,6 +14,7 @@ licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https:/
 | iPad | The build is for the iPhone and the iPad. The layout is tested at iPad sizes on a desktop; **nobody has run it on an iPad** |
 | Icon | One 1024 px icon from `docs/design/identity/icon.svg`, now a red top with a blue and a green side (it had two white sides). `packaging/make_platform_icons.py --ios-assets` makes the catalogue |
 | Privacy manifest | `packaging/ios/PrivacyInfo.xcprivacy`, in the bundle root; `verify_ipa.sh` checks it is there. **Not yet seen by Apple**: the first upload after this change tells whether a reason code is missing |
+| Local network text | `NSLocalNetworkUsageDescription`, from `permission.system.network` in `docs/design/strings.json`, in all nine languages. Only the Developer screen's profiler uses the network; `verify_ipa.sh` checks that the text and the profiler are both there ([Profiling](profiling.md#on-an-iphone-or-ipad)) |
 | Listing text | Below. It now names Learn (Teaching Mode), which ships in 1.0.0 (decided 2026-12-10). Checked against the ASD-STE100 dictionary, issue 9 (see the note under the description) |
 | Screenshots | Seven each for the 6.3-inch iPhone, the 6.9-inch iPhone and the iPad, in `docs/store/screenshots/`, retaken on 2026-12-16 with two for Learn (see [Screenshots](#screenshots)) |
 | Header and search images | `docs/store/creative/` (see [Header and search images](#header-and-search-images)) |
@@ -34,7 +35,7 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 | --- | --- |
 | **Name** (10) | Cubeulator |
 | **Subtitle** (27) | Scan. Solve. In your hands. |
-| **Promotional text** (169) | Show your cube to the camera. Then do one turn at a time until it is solved. You can also learn to solve the cube, with short lessons. The app is free and sends no data. |
+| **Promotional text** (166) | Show your cube to the camera. Then do one turn at a time until it is solved. You can also learn to solve the cube, with short lessons. The app is free and has no ads. |
 | **Keywords** (99) | cube,puzzle,solver,solve,3x3,2x2,4x4,5x5,scan,camera,speedcube,beginner,CFOP,learn,lessons,tutorial |
 | **Primary category** | Utilities (the build's `LSApplicationCategoryType` is already `public.app-category.utilities`) |
 | **Secondary category** | Education |
@@ -129,7 +130,7 @@ This is the first release on the App Store.
 ```text
 Cubeulator has no account and no sign-in. Thus there is no demo account.
 
-The scan screen uses the camera to read the colours of a 3x3 puzzle cube. The solve screen uses the camera to see your turns. The app examines each picture in memory. It does not save the pictures or send them. The code of Cubeulator makes no network connections.
+The scan screen uses the camera to read the colours of a 3x3 puzzle cube. The solve screen uses the camera to see your turns. The app examines each picture in memory. It does not save the pictures or send them. The app does not use the internet, and it sends no data to us.
 
 If you do not have a cube, you can see the solve screen as follows:
 1. On the start screen, tap “Different size of cube”.
@@ -142,13 +143,30 @@ Learn is a mode with lessons for the solution. To see it, tap “Learn to solve 
 
 The source code is public, with the GPL licence: https://github.com/iainchesworthlabs/cubeulator
 To see the licence and the third-party notices in the app, tap Settings, About, Licences.
+
+DEVELOPER TOOL AND LOCAL NETWORK
+The app includes Tracy, an open-source profiler for developers. It measures the speed of the app. It is off by default. When it is off, the app opens no network port and sends no data.
+
+To see it:
+1. On the start screen, tap Settings, then About Cubeulator.
+2. Tap the version number 5 times. The app then shows a Developer row.
+3. Tap Developer. Then turn on “Profile with Tracy”.
+
+The screen then shows an address on the local network. The Tracy program on a computer on the same network can connect to that address. The app sends it times, the names of tasks and data about the device. It does not send pictures. Only this tool uses the local network, and iOS asks for access when you turn it on. This access is not necessary to use the app. After you turn the switch off, the profiler stops when you close the app.
 ```
 
 ### App Privacy ("nutrition label")
 
-Answer **Data Not Collected**. It is the same [Privacy](privacy.md): the picture is processed on the device and not
-kept, the history file and the settings stay on the device, and the app has no network calls, no account, no
-analytics, no crash upload and no tracking. `NSPrivacyTracking` is `false` in the privacy manifest to match.
+Answer **Data Not Collected**. It matches [Privacy](privacy.md): the picture is processed on the device and not
+kept, the history file and the settings stay on the device, and the app has no account, no analytics, no crash upload
+and no tracking. `NSPrivacyTracking` is `false` in the privacy manifest to match.
+
+The build contains the Tracy profiler ([Profiling](profiling.md#on-an-iphone-or-ipad)), which can send data off the
+device, so the answer was checked against it. Apple's
+[definition](https://developer.apple.com/app-store/app-privacy-details/) of *collect* is to send data off the device in
+a way that lets the developer or a partner of the developer keep access to it. The profiler does not do that. It is off until a person
+finds the Developer screen and turns it on, and it then answers a computer on that person's own network. Nothing goes
+to us or to a partner. If the app ever sends a measurement to a server, this answer changes.
 
 ### Other questions App Store Connect asks
 

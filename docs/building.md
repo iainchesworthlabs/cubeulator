@@ -198,22 +198,24 @@ worker that adds the two headers and reloads the page once.
   or ASan (real MSVC Debug); disabled automatically under clang-cl.
 - `CUBEULATOR_ENABLE_COVERAGE` (default `OFF`) — gcov instrumentation; only
   the `linux-gcc-coverage` preset turns this on.
-- `CUBEULATOR_ENABLE_TRACY` (default `ON`; the web, Android, iOS and fuzz presets
-  set it `OFF`, it defaults to `OFF` in coverage and recorder builds, and a
+- `CUBEULATOR_ENABLE_TRACY` (default `ON`; the web, Android, `ios-clang-*` and fuzz presets
+  set it `OFF`, `ios-device-release` has it `ON`, it defaults to `OFF` in coverage and recorder builds, and a
   Windows-on-ARM configure has to set it `OFF`) — the Tracy profiler
   client and its instrumentation (`cmake/Tracy.cmake`). Adds the `profiling`
   vcpkg manifest feature (the `tracy` overlay port in
   `vcpkg-overlay-ports/`, and the Vulkan headers where Qt can render with
   Vulkan). ON links a client that is **dormant** until the application is
-  started with `--profile` or `CUBEULATOR_PROFILE=1` (or is a Debug build);
+  started with `--profile` or `CUBEULATOR_PROFILE=1`, or with a switch in
+  About > Developer on (or is a Debug build);
   `-DCUBEULATOR_ENABLE_TRACY=OFF` compiles it all out and needs none of it.
   See [Profiling](profiling.md).
 - `CUBEULATOR_TRACY_AUTOSTART` (default `AUTO`) — whether a process given no
   switch starts the profiler: `AUTO` is Debug builds only, `ON` / `OFF` force
-  it. The `*-profiling` presets set `ON`.
+  it. The `*-profiling` presets set `ON`; `ios-device-release` sets
+  `OFF`, in every configuration.
 - `CUBEULATOR_TRACY_TOOLS` (default `OFF`) — also build Tracy's command-line
   tools (`tracy-capture`, `tracy-csvexport`) for the host (the
-  `profiling-tools` vcpkg feature). The `*-profiling` presets set `ON`.
+  `profiling-tools` vcpkg feature). The desktop `*-profiling` presets set `ON`.
 - `CUBEULATOR_ENABLE_PROFILE_RECORDER` (default `OFF`) — the same zone macros
   recorded in-process (`cmake/ProfileRecorder.cmake`) and exported as a Chrome
   trace, a CSV and a summary, for where Tracy's client cannot run: a browser.

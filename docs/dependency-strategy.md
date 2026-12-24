@@ -47,15 +47,17 @@ Tracy is the one dependency that is **not** in the base list: it is the
 `profiling` manifest feature, which the top-level `CMakeLists.txt` adds to
 `VCPKG_MANIFEST_FEATURES` before `project()` (the way it already does for
 `tests`) whenever `CUBEULATOR_ENABLE_TRACY` is on - and it is on by default on
-the desktop, off for the browser, Android and iOS, where `-DCUBEULATOR_ENABLE_TRACY=OFF`
-resolves none of it (a coverage build defaults to off too). The client ships in the desktop applications, dormant until
+the desktop and in the App Store build (`ios-device-release`), off for the browser,
+Android and the library-only `ios-clang-*` presets. `-DCUBEULATOR_ENABLE_TRACY=OFF`
+resolves none of it (a coverage build defaults to off too). The client ships in the applications, dormant until
 the application is asked to profile (see [Profiling](profiling.md)).
 
-The `profiling` feature asks for `tracy[manual-lifetime,on-demand,only-localhost]`
-for the target - **from an overlay port**, `vcpkg-overlay-ports/tracy/`, a copy
+The `profiling` feature asks for `tracy[manual-lifetime,on-demand]`, and
+`only-localhost` everywhere but iOS, for the target - **from an overlay port**, `vcpkg-overlay-ports/tracy/`, a copy
 of the registry's port (`ports/tracy` of the vcpkg checkout) with the two features the
 registry's lacks, each one line mapping a feature to the Tracy CMake option of
-the same name - and `vulkan-headers` (header-only) where Qt can render with
+the same name, and a patch (`listen-again.patch`) that opens the port again after iOS
+has closed it - and `vulkan-headers` (header-only) where Qt can render with
 Vulkan. `tracy[cli-tools]` is the separate `profiling-tools` feature, a `host`
 dependency so a cross-build for a phone builds the capture/export tools for the
 machine that will run them; a shipped build does not select it, which is why
@@ -64,10 +66,10 @@ machine that will run them; a shipped build does not select it, which is why
 **Keeping the overlay current:** when the vcpkg baseline moves its `tracy` port
 (`ports/tracy/vcpkg.json` of the checkout at the new baseline changes its `version` / `port-version`), copy
 the registry's files over `vcpkg-overlay-ports/tracy/` and put the header
-comment, the two feature lines in `vcpkg.json` and the two in `portfile.cmake`
-back (`git diff --no-index <vcpkg checkout>/ports/tracy vcpkg-overlay-ports/tracy`
-shows exactly those). The overlay's `port-version` is the registry's plus one,
-so that the notices (`tracy 0.14.1#2`) show it is not the registry's build.
+comment, the two feature lines in `vcpkg.json`, the two in `portfile.cmake` and the
+patch back (`git diff --no-index <vcpkg checkout>/ports/tracy vcpkg-overlay-ports/tracy`
+shows exactly those). The overlay's `port-version` is above the registry's,
+so that the notices (`tracy 0.14.1#3`) show it is not the registry's build.
 
 ## bgfx: removed
 
