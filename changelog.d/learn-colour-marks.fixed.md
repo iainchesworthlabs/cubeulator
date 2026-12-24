@@ -1,1 +1,0 @@
-**Learn's camera marks can be read without colour.** When *Differentiate Without Colour* is on, the marks that the camera puts on your cube in Learn are rings while a side is only seen, and full dots once it counts, as they are on the scan screen. This is in **Cube check**, in Help and in practice. Before, only yellow and green told the two apart.

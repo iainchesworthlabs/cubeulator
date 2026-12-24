@@ -85,5 +85,5 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 </li>
 </ul>
 <p>There is no Android app. On an Android phone, use the browser version.</p>
-<p>The newest version is 1.0.0-rc.3, of 17 December 2026. It is a release candidate for 1.0. <a href="whats-new/">What's new</a> &middot; <a href="features/#good-to-know">Read this before you start</a></p>
+<p>The newest version is 1.0.0-rc.4, of 24 December 2026. It is a release candidate for 1.0. <a href="whats-new/">What's new</a> &middot; <a href="features/#good-to-know">Read this before you start</a></p>
 </div></section>
