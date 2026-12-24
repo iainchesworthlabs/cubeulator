@@ -11,7 +11,11 @@
   The reason codes are Apple's: C617.1 reads the timestamps of files inside the app's
   own container (settings, the history file), 35F9.1 measures time since boot (event
   timestamps), E174.1 checks free space before writing a file, and CA92.1 reads and
-  writes the app's own user defaults (QSettings). If Apple's upload email names a
+  writes the app's own user defaults (QSettings). The Tracy profiler
+  (docs/profiling.md), which is linked in and off until somebody turns it on, uses two
+  of them: mach_absolute_time to time events, and stat on the program's own file. What
+  it measures goes to a computer that its user connects, never to us, so it is not
+  collected data. If Apple's upload email names a
   category that is missing here, add it: docs/app-store.md says how.
 -->
 <plist version="1.0">

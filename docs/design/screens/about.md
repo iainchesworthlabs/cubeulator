@@ -49,6 +49,7 @@ from medium up. A top bar: back and the title.
 | Licences | list row | `about.licences` | `about.licences` |
 | Privacy | list row | `about.privacy` | `about.privacy` |
 | Source code | list row; its value is the address, shown in full so that it can be read and typed. Role: link | `about.source` | `about.source` |
+| Developer | list row, only after the version has been pressed five times (and always in a build that profiles by default). A screen reader is told that it has appeared | `developer.title` | `about.developer`, `about.announcement` |
 | Small print | `small`, `inkSecondary` | `about.trademark` | `about.trademark` |
 | Build line | `numeral`, `inkSecondary`. Platform and the first eight characters of the source revision, from the build (`version_details()`); `+dirty` is appended in developer builds only | `about.build` | `about.build` |
 | Copy | ghost button beside the build line. Copies the version and the build line as one line, `cubeulator 1.0.0 · windows-x64 · built from a1b2c3d4`. Its label becomes `about.copied` for two seconds | `about.copyBuild`, `about.copied` | `about.copyBuild` |
@@ -84,6 +85,10 @@ not a level down.
 - **Source code**: opens the address in the system's browser. This is the
   only place the app hands off to the internet, and it does so only when
   pressed.
+- **The version**, pressed five times by touch, a mouse, Space or Enter, or a
+  screen reader's activate: the **Developer** row appears. Nothing on the screen
+  hints at it. The row goes when the app is closed.
+- **Developer**: to [`developer.default`](developer.md).
 - Back: to where it was opened from.
 
 There is one state. With no network the screen is the same; the browser

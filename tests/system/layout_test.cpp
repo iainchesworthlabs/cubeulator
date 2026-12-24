@@ -38,7 +38,7 @@ constexpr Screen kScreens[] = {
     {"launch", false},   {"permission", false}, {"scan", false},     {"solve", true},
     {"settings", false}, {"history", false},    {"complete", false}, {"solution", true},
     {"about", false},    {"licences", false},   {"learners", false}, {"learn", false},
-    {"lesson", false},   {"hold", true},
+    {"lesson", false},   {"developer", false},  {"hold", true},
 };
 
 // Puts `screen` up the way the tests that cannot walk to it do.

@@ -36,6 +36,7 @@ add_executable(cube_system_tests
     known_today_test.cpp
     history_test.cpp
     licences_test.cpp
+    developer_test.cpp
     entry_test.cpp
     review_test.cpp
     accessibility_test.cpp

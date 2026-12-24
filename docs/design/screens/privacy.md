@@ -34,10 +34,10 @@ build:
 
 | claim | kept true by |
 |---|---|
-| The camera picture is used on this device only | There is no network code in the app (plan decision 7) |
+| The camera picture is used on this device only | No code sends a picture (plan decision 7). The Tracy profiler, off until it is turned on from [Developer](developer.md), sends times and no picture |
 | No picture is saved | Release builds have no recording path. A developer build that records shows `settings.dev.recording` on its scan screen and in Settings, and hides `permission.point2` |
 | History stays on this device, and holds no picture | `history.md`, "What is kept" |
-| It does not use the internet | No accounts, adverts, analytics or crash upload. The one hand-off is the **Source code** row in About, which opens the browser when pressed |
+| It does not use the internet | No accounts, adverts, analytics or crash upload. The one hand-off is the **Source code** row in About, which opens the browser when pressed. The profiler answers a computer on the local network only |
 
 A test in the release configuration should assert that the recording code
 is not compiled in. That is for the scan lane and E0a; it is noted here
