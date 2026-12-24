@@ -1,1 +1,0 @@
-**Carry on from the start screen.** When you leave a solve part-way, the start screen now shows an **Unfinished solve** card with the turn you reached. **Continue** goes back to that turn. **Discard** deletes the solve, after it asks you first. [History](docs/guide/history.md) still carries on the same solve.

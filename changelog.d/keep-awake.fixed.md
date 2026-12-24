@@ -1,1 +1,0 @@
-**The screen stays on while you scan, solve or follow a lesson.** Your hands are on the cube then, so an iPhone, an iPad or a computer could dim and lock its screen between two turns. The screen can go off as usual on every other screen, and when Cubeulator is not in front.
