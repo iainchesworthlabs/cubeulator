@@ -9,6 +9,7 @@
 #include "controllers/direct_scan.hpp"
 #include "controllers/held_cube.hpp"
 #include "controllers/platform_facts.hpp"
+#include "controllers/profiler_switch.hpp"
 #include "controllers/solve_history.hpp"
 #include "learn/cards/learner_store.hpp"
 #include "learn/check/lesson_check.hpp"
@@ -61,6 +62,8 @@ struct AppControllers {
     // What the platform says about itself; QML binds to it instead of
     // testing Qt.platform.os.
     PlatformFacts platform;
+    // About > Developer: starts Tracy, now and with later launches.
+    ProfilerSwitch profiler;
     SolveController solve;
     // How the cube is held while it is solved: the solve screen turns its
     // cube to match and words each move from it. It watches the camera's

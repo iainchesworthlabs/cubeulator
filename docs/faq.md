@@ -40,7 +40,7 @@ How many turns does a solution have?
 :   The number is different for each method. *Beginner* solves one layer after the other, in approximately 100 turns. *Intermediate* uses CFOP, the method of fast solvers, in approximately 50 turns. *Advanced* uses the smallest number of turns, approximately 20. You can change the method at all times, and the solution continues from the position of the cube. See [The solve screen](guide/solve.md#three-ways-to-solve-it).
 
 Is there an update check?
-:   No. Cubeulator does not connect to a server. To update, download the newer package. Then install it. It replaces the previous version. The app keeps your settings.
+:   No. Cubeulator does not use the internet. To update, download the newer package. Then install it. It replaces the previous version. The app keeps your settings.
 
 Which languages does it use?
 :   It uses 9 languages: English, Deutsch, Français, Español, Japanese, Simplified Chinese, Hebrew, Arabic and Yiddish. All the screens have all 9 languages, but the screens of Learn are only in English.

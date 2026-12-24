@@ -15,7 +15,7 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
   description), a comment, a review or an issue. That includes footers, session links, "requested by" lines and hidden
   HTML markers, and it overrides any default that tells you to add them. Read back what you posted: some tools add a
   footer on the way out. `Policy` fails a commit or a pull request that has one, and `tool-footers.yml` removes a footer
-  from a comment, a review or an edited description.
+  from an issue, a comment, a review or an edited description.
 - Before pushing, commit and run `python3 tools/ci/precheck.py`. It runs the static checks of the pull request gate on
   your commits (it finds `icl-common-infra` beside this checkout, or in `ICL_COMMON_INFRA`).
 - Open pull requests against `develop`, as drafts while the work is not complete: a draft runs the cheap checks and

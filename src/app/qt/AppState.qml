@@ -202,12 +202,13 @@ QtObject {
     // or mid-solve, where leaving would throw the person's place away.
     readonly property bool canOpenAbout: screen === "launch" || screen === "settings"
         || screen === "history" || screen === "complete" || screen === "about" || screen === "licences"
+        || screen === "developer"
         || screen === "learners" || screen === "learn"
 
     function openAbout() {
         if (!canOpenAbout)
             return;
-        if (screen !== "about" && screen !== "licences")
+        if (screen !== "about" && screen !== "licences" && screen !== "developer")
             aboutFrom = screen;
         screen = "about";
     }
@@ -221,6 +222,20 @@ QtObject {
     }
 
     function closeLicences() {
+        screen = "about";
+    }
+
+    // Developer, the other level under About (docs/design/screens/developer.md).
+    // About lists it once its version has been pressed five times, until the app
+    // is closed, and always in a build that profiles by default.
+    property int versionPresses: 0
+    readonly property bool developerListed: ProfilerSwitch.listed || versionPresses >= 5
+
+    function openDeveloper() {
+        screen = "developer";
+    }
+
+    function closeDeveloper() {
         screen = "about";
     }
 

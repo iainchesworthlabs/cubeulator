@@ -19,7 +19,7 @@ are in [Releasing to the App Store](app-store.md).
     Verified on a hosted Mac (CI): the app configures, builds, links with Qt's static
     iOS kit, is signed with the Apple Distribution certificate and the App Store profile,
     the checks in `packaging/ios/verify_ipa.sh` pass on the exported IPA (bundle
-    identifier, version, build number, export compliance, camera text, icon, arm64,
+    identifier, version, build number, export compliance, camera and local network texts, icon, arm64,
     nothing linked outside the system, a valid signature, an App Store profile for this
     App ID), and Apple validates the build.
 
@@ -90,6 +90,10 @@ run signs and has Apple validate the build; it never uploads.
 
 The certificate is imported into a keychain made for the job and removed at the end,
 whatever happened.
+
+The build that goes to the App Store has the Tracy profiler in it, off until somebody turns it on
+([Profiling](profiling.md#on-an-iphone-or-ipad)). `verify_ipa.sh` fails a build that lacks it, or that lacks the
+text iOS shows when the app asks for the local network.
 
 ## When the signing runs out
 

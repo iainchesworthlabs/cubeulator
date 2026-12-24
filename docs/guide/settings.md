@@ -58,8 +58,8 @@ installed package, in `THIRD-PARTY-NOTICES.txt`.
 These are legal texts, in the words of their authors. There is no translation of
 them, and they go from left to right in all languages.
 
-You can scroll them
-with the arrow keys and the page keys. You can also select and copy them.
+You can scroll them with the arrow keys and the page keys. You can also select and
+copy them.
 <kbd>Esc</kbd> goes back one step at a time: from the text to the list, and from
 the list to About.
 
@@ -68,6 +68,23 @@ the list to About.
   ![The Licences screen shows a list of Cubeulator and its components with the licence of each, for example aglfn, Archivo and blake2.](img/licences-wide-dark.webp#only-dark){ loading=lazy }
   <figcaption>The Licences screen shows all the components in your build. Press a row to read the notice.</figcaption>
 </figure>
+
+### Developer
+
+This screen is for persons who measure the speed of the app. To see it, open **About
+Cubeulator** and press the version number 5 times. You can also press it with
+<kbd>Space</kbd>, <kbd>Enter</kbd> or a screen reader. Then a **Developer** row shows.
+The row goes away when you close the app.
+
+| Switch | Function | Does the app keep it? |
+| --- | --- | --- |
+| **Profile with Tracy** | Starts a profiler immediately, and then each time you open the app. The screen shows the address for the Tracy program. After you turn off the switch, the profiler stops when you close the app. | Yes |
+| **Wait for Tracy** | When you open the app again, it starts the profiler and waits a maximum of 10 seconds for Tracy. Use this to measure the start of the app. | One time |
+
+On a computer, only a program on the same computer can connect. On an iPhone or an
+iPad, all computers on the same network can connect while the profiler is on. The
+Android and browser versions have no profiler. See
+[Privacy](../privacy.md#developer-recording-and-diagnostics).
 
 ## Language
 

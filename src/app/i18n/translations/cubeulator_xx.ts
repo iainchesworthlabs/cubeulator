@@ -800,6 +800,11 @@ In your hands.</source>
         <extracomment>The reason shown by iOS and macOS inside their own permission prompt (NSCameraUsageDescription). One or two sentences.</extracomment>
         <translation>[Cubeulator ûsés thé càmérà tõ réàd thé cõlõûrs õn yõûr cûbé. Pîctûrés stày õn thîs dévîcé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
+    <message id="permission.system.network">
+        <source>The profiler lets a computer on this network measure the speed of Cubeulator. It sends times and data about this device. It does not send data to the internet. The profiler is not necessary to use Cubeulator.</source>
+        <extracomment>The reason shown by iOS inside its own permission prompt (NSLocalNetworkUsageDescription). It is shown only when somebody has turned on Profile with Tracy on the Developer screen.</extracomment>
+        <translation>[Thé prõfîlér léts à cõmpûtér õn thîs nétwõrk méàsûré thé spééd õf Cubeulator. Ît sénds tîmés ànd dàtà àbõût thîs dévîcé. Ît dõés nõt sénd dàtà tõ thé întérnét. Thé prõfîlér îs nõt nécéssàry tõ ûsé Cubeulator. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
     <message id="permission.system.microphone">
         <source>Cubeulator does not record sound. It uses sound only to read lessons to you.</source>
         <extracomment>The reason iOS would show in a microphone prompt (NSMicrophoneUsageDescription). The app never asks for the microphone; Apple wants the text because of the library that reads lessons aloud.</extracomment>
@@ -2466,6 +2471,61 @@ In your hands.</source>
         <source>Copied</source>
         <extracomment>Replaces the button's label for two seconds after either copy, and is announced to a screen reader.</extracomment>
         <translation>[Cõpîéd ~~]</translation>
+    </message>
+    <message id="developer.title">
+        <source>Developer</source>
+        <extracomment>Title of the screen under About for people who work on the app, and the row in About that leads to it. The row is not shown until the version has been pressed five times. A screen reader says it when the row appears.</extracomment>
+        <translation>[Dévélõpér ~~~~]</translation>
+    </message>
+    <message id="developer.profiler">
+        <source>Profile with Tracy</source>
+        <extracomment>Developer screen. A switch. It starts the Tracy profiler at once, and each time the app opens, so that a developer can measure the app. Tracy is the name of a program; keep it.</extracomment>
+        <translation>[Prõfîlé wîth Tràcy ~~~~~ ~~]</translation>
+    </message>
+    <message id="developer.profiler.note.local">
+        <source>When this is on, Tracy on this computer can measure the speed of Cubeulator. It does not send data to the internet.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch while it is off, on a computer. Tracy is the name of a program; keep it.</extracomment>
+        <translation>[Whén thîs îs õn, Tràcy õn thîs cõmpûtér càn méàsûré thé spééd õf Cubeulator. Ît dõés nõt sénd dàtà tõ thé întérnét. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+    </message>
+    <message id="developer.profiler.note.network">
+        <source>When this is on, Tracy on a computer on the same network can measure the speed of Cubeulator. It can also read data about this device. It does not send data to the internet.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch while it is off, on an iPhone or an iPad. Tracy is the name of a program; keep it.</extracomment>
+        <translation>[Whén thîs îs õn, Tràcy õn à cõmpûtér õn thé sàmé nétwõrk càn méàsûré thé spééd õf Cubeulator. Ît càn àlsõ réàd dàtà àbõût thîs dévîcé. Ît dõés nõt sénd dàtà tõ thé întérnét. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="developer.profiler.listening">
+        <source>Tracy can connect to %1</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, while the app is being profiled. %1 is an address on this device, such as 127.0.0.1:8086, or two of them with a comma between. Tracy is the name of a program; keep it.</extracomment>
+        <translation>[Tràcy càn cõnnéct tõ %1 ~~~~~ ~~~~]</translation>
+    </message>
+    <message id="developer.profiler.connected">
+        <source>Tracy is connected.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, while a computer is measuring the app. Tracy is the name of a program; keep it.</extracomment>
+        <translation>[Tràcy îs cõnnéctéd. ~~~~~ ~~~]</translation>
+    </message>
+    <message id="developer.profiler.offline">
+        <source>This device is not on a network.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, when the app is being profiled and no computer can connect, because the phone or tablet has no Wi-Fi.</extracomment>
+        <translation>[Thîs dévîcé îs nõt õn à nétwõrk. ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="developer.profiler.stopping">
+        <source>The profiler stops when you close Cubeulator.</source>
+        <extracomment>Developer screen. Under the Profile with Tracy switch, when it has just been turned off. The profiler cannot stop while the app is open.</extracomment>
+        <translation>[Thé prõfîlér stõps whén yõû clõsé Cubeulator. ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+    </message>
+    <message id="developer.wait">
+        <source>Wait for Tracy</source>
+        <extracomment>Developer screen. A switch, explained by the line under it (developer.wait.note). Tracy is the name of a program; keep it.</extracomment>
+        <translation>[Wàît fõr Tràcy ~~~~~ ~]</translation>
+    </message>
+    <message id="developer.wait.note">
+        <source>The next time you open Cubeulator, it starts the profiler. It waits up to %1 seconds for Tracy to connect, to record the full start. It does this one time.</source>
+        <extracomment>Developer screen. Under the Wait for Tracy switch. %1 is a number of seconds, 10. Tracy is the name of a program; keep it.</extracomment>
+        <translation>[Thé néxt tîmé yõû õpén Cubeulator, ît stàrts thé prõfîlér. Ît wàîts ûp tõ %1 sécõnds fõr Tràcy tõ cõnnéct, tõ récõrd thé fûll stàrt. Ît dõés thîs õné tîmé. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~]</translation>
+    </message>
+    <message id="developer.none">
+        <source>This build has no profiler.</source>
+        <extracomment>Developer screen. In place of the switches, in a version of the app that was made without the profiler.</extracomment>
+        <translation>[Thîs bûîld hàs nõ prõfîlér. ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="licences.title">
         <source>Licences</source>

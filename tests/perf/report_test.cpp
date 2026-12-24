@@ -178,7 +178,7 @@ TEST_CASE("report: what one profiling macro costs", "[.perf-report-zone-cost]") 
     const cube::profile::Session session(cube::profile::decide_startup(false, profile, {}));
     std::println("profiling macros: {}; started: {}",
                  cube::profiling::enabled ? "compiled in" : "compiled out",
-                 session.running() ? "yes" : "no");
+                 cube::profile::running() ? "yes" : "no");
 
     constexpr std::uint64_t kIterations = 20'000'000;
     volatile std::uint64_t sink = 0;

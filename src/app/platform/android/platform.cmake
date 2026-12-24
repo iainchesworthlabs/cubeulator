@@ -48,6 +48,9 @@ set(CUBEULATOR_PLATFORM_PROFILING_GPU_SOURCES platform/posix/tracy_gpu_direct3d_
 set(CUBEULATOR_PLATFORM_PROFILING_VULKAN OFF)
 set(CUBEULATOR_PLATFORM_PROFILING_OPENGL OFF)
 
+# Qt can list the device's network interfaces (qt/controllers/device_addresses.cpp).
+set(CUBEULATOR_PLATFORM_NETWORK_INTERFACES ON)
+
 # The vector kernels follow the architecture (cmake/Simd.cmake).
 set(CUBEULATOR_PLATFORM_SIMD auto)
 

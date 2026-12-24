@@ -99,7 +99,7 @@ file to host the site on your server. See
 
 ## Updates { #updating }
 
-Cubeulator does not look for updates and does not connect to a server. To update,
+Cubeulator does not look for updates and does not use the internet. To update,
 download the newer package. Then install it. It replaces the previous version.
 Cubeulator keeps your settings.
 

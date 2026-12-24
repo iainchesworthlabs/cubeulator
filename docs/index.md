@@ -44,7 +44,7 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 <li><h3>Three methods</h3><p>You can change the method at all times, also in the middle of a solution. The solution then starts from the position of the cube at that time.</p></li>
 <li><h3>2&times;2 to 5&times;5</h3><p>You can scan the cube, or type the scramble or the colours. The 3D cube has the same number of layers as your cube.</p></li>
 <li><h3>Sees your turns</h3><p>Make the turn in view of the camera. The solution then goes to the next turn. It does not go to the next turn while the cube and the solution do not agree.</p></li>
-<li><h3>Private</h3><p>Your device reads the camera picture and does not keep it. There is no account, no telemetry and no update check. The code that this project wrote for the app does not use the network.</p></li>
+<li><h3>Private</h3><p>Your device reads the camera picture and does not keep it. There is no account, no telemetry and no update check. The app does not use the internet.</p></li>
 <li><h3>Free software</h3><p>The source is on GitHub with the GNU General Public License. Each release has signatures, build attestations and bills of materials.</p></li>
 </ul>
 <p><a href="features/">All the features</a></p>

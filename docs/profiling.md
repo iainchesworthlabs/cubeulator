@@ -10,14 +10,15 @@ and the held-cube judging, the recorder, startup, the whole Qt Quick frame
 every stage of the solver.
 
 The Tracy client is **built into every desktop build** (Windows, Linux, macOS)
-and is **dormant until the application is told to profile**:
+and into the **iPhone and iPad build that goes to the App Store**, and is **dormant until the application is told to profile**:
 
 | Build | Profiling starts | How to change it |
 | --- | --- | --- |
 | **Debug** | at launch, with no flag | `--no-profile`, or `CUBEULATOR_PROFILE=0` |
-| **Release** (and every other configuration) | never, unless asked | `--profile`, or `CUBEULATOR_PROFILE=1` - no recompile, on the binary that was shipped |
+| **Release** (and every other configuration) | never, unless asked | **About > Developer > Profile with Tracy**, `--profile`, or `CUBEULATOR_PROFILE=1` - no recompile, on the binary that was shipped |
+| `ios-device-release` (the App Store build), in every configuration | never, unless asked | the same switch; [On an iPhone or iPad](#on-an-iphone-or-ipad) |
 | `*-profiling` presets | at launch (they exist to take traces) | `--no-profile` |
-| web, Android and iOS presets, `linux-clang-fuzz`, coverage builds, Windows on ARM (configure it `OFF`) | not built in (the browser has its own [recorder](#in-the-browser)) | |
+| web, Android, the library-only `ios-clang-*` presets, `linux-clang-fuzz`, coverage builds, Windows on ARM (configure it `OFF`) | not built in (the browser has its own [recorder](#in-the-browser)) | |
 
 "Dormant" is meant literally - see [What a shipped build costs](#what-a-shipped-build-costs).
 
@@ -26,7 +27,7 @@ What a capture of the application found, and what was done about it, is in
 
 ## Turning it on
 
-The switch is read once, at launch, by `main()` before anything else starts
+`main()` decides once, at launch, before anything else starts
 (`cube::profile::Session`, `cube/profile/session.hpp`). In order of priority:
 
 1. **The command line**: `--profile` starts the profiler, `--no-profile` does
@@ -37,12 +38,21 @@ The switch is read once, at launch, by `main()` before anything else starts
    or `no` does not (case does not matter).
    Anything else, or empty, is ignored - a typo must not silently open (or
    close) a profiler.
-3. **The build's default**: on in a Debug build, off otherwise. It is the
+3. **The switches in the app**: **About > Developer** (Settings > About
+   Cubeulator, press the version five times, open **Developer**). A build that
+   profiles by default lists the row without the presses.
+   **Profile with Tracy** starts the profiler at once and at every launch from
+   then on; turned off, it stops with the app. **Wait for Tracy** is for one
+   launch: it starts the profiler, waits up to 10 seconds for a connection and is
+   off again. The screen shows the address to connect to, or that Tracy is
+   connected. They are stored as `developer/profile` and `developer/profile-wait`
+   (`cube::app::ProfilerSwitch`).
+4. **The build's default**: on in a Debug build, off otherwise. It is the
    `CUBEULATOR_TRACY_AUTOSTART` CMake option: `AUTO` (Debug only; the default),
    `ON` or `OFF`.
 
 ```sh
-# a Release binary from an installer, to diagnose something on a user's machine
+# a Release binary from an installer, without going through the Developer screen
 Cubeulator.exe --profile                    # Windows
 CUBEULATOR_PROFILE=1 cubeulator             # Linux
 CUBEULATOR_PROFILE=1 open Cubeulator.app    # macOS (set it in the launching environment)
@@ -81,17 +91,21 @@ capture first (it keeps retrying until the application is listening), or press
 Connect in the GUI within the half minute. Without a profiler to wait for (a
 build with Tracy compiled out, or `--no-profile`) the option does nothing.
 
-The profiler only starts at launch. Turning it on in a running process is not
-supported: Tracy's client is started once (and its thread names, which are
-written at thread start, would be missing for threads that already exist).
-The graphics backend is chosen at launch too, so a trace names which one it
+**Wait for Tracy** on the Developer screen is the same thing where there is no
+command line, with a limit of 10 seconds.
+
+The Developer screen can also start the profiler in a running application. The
+trace then has no start-up in it, and threads that were already running have a
+number and no name, because a thread names itself as it starts. A running
+client cannot be stopped: Tracy's client starts once in the life of a process.
+The graphics backend is chosen at launch, so a trace names which one it
 measured (see [The render pass](#the-render-pass-cpu-and-gpu)).
 
-### The profiler listens on the loopback interface only
+### On a computer, the profiler listens on the loopback interface only
 
 A running Tracy client opens a TCP data port (8086; `TRACY_PORT` in the
-environment changes it) and answers UDP discovery broadcasts. The client is
-built with `TRACY_ONLY_LOCALHOST` (the overlay port, below), so both are
+environment changes it) and answers UDP discovery broadcasts. On a
+computer the client is built with `TRACY_ONLY_LOCALHOST` (the overlay port, below), so both are
 bound to `127.0.0.1`: a profiling session on a user's machine is not visible
 to the network, and connecting from another machine is an SSH tunnel
 (`ssh -L 8086:127.0.0.1:8086 host`) to the loopback port.
@@ -106,12 +120,12 @@ until `cube::profiling::start()` runs. So a Release process that was not asked
 to profile has
 
 - no Tracy thread, no socket, no broadcast and no allocation;
-- one **relaxed atomic load and a not-taken branch** at each zone, frame mark,
+- one **atomic load (acquire) and a not-taken branch** at each zone, frame mark,
   plot, message and thread name (`cube::profiling::active()`; every macro in
   `cube/profiling.hpp` checks it first, because with manual lifetime Tracy's
   own state cannot be touched before it starts);
 - no `RenderProfiler`, no log hook and no Qt logging categories switched on:
-  `main()` installs those only when the profiler is running.
+  `main()` installs those only when the profiler starts.
 
 Once started, Tracy runs in **on-demand** mode: it records nothing until a
 profiler connects, so a profiling session nobody is watching costs the same
@@ -123,7 +137,7 @@ The measured cost of both states against a build with Tracy compiled out is in
 ## Building
 
 Nothing to configure for a desktop build: `CUBEULATOR_ENABLE_TRACY` defaults to
-`ON`; the web, Android and iOS presets turn it `OFF`, and so does a coverage build
+`ON`; the web, Android and `ios-clang-*` presets turn it `OFF`, and so does a coverage build
 (the default is settled in the top-level `CMakeLists.txt`, before `project()`,
 because it selects a vcpkg feature, and the platform is not known until after
 it - which is why the presets, not CMake, name the platforms without Tracy).
@@ -136,7 +150,8 @@ The option adds the `profiling` vcpkg manifest feature, which supplies
 - the Tracy **client** the application links (an overlay of the registry's port,
   `vcpkg-overlay-ports/tracy`, which adds two features the registry's lacks:
   `manual-lifetime` and `only-localhost`, each just the Tracy CMake option of
-  the same name - both are compile-time switches of the client library, which
+  the same name, and a small patch, `listen-again.patch` ([below](#on-an-iphone-or-ipad)) -
+  the options are compile-time switches of the client library, which
   is why they cannot be set from this project), and
 - the Vulkan headers (`vulkan-headers`, header-only) on the platforms whose Qt
   can render with Vulkan - Tracy's Vulkan context is compiled against them
@@ -222,6 +237,60 @@ Reading it, in the order a question usually goes:
   shader compile.
 - **Sections** (`startup`, `solve`) filter the timeline to one phase.
 - **Information** window: the commit, branch and whether the tree was dirty.
+
+### On an iPhone or iPad
+
+The App Store build has Tracy in it, off. Until somebody turns it on there is no
+listener, no broadcast and no Tracy thread. TestFlight builds are the same: nothing
+starts by itself.
+
+1. In the app, open Settings, then **About Cubeulator**. Tap the version five times.
+2. Open **Developer** and turn on **Profile with Tracy**. The line under the switch
+   gives the address of the device, for example `192.168.1.20:8086`.
+3. On a computer on the same network, enter that address in the Tracy GUI and press
+   **Connect**, or run `tracy-capture -o phone.tracy -a 192.168.1.20 -f`.
+4. Turn the switch off when you have the trace, and close the app.
+
+To record the start, turn on **Wait for Tracy**, close the app, start the capture
+on the computer, and open the app.
+
+!!! warning "Anybody on the network can connect"
+    The client is built without `TRACY_ONLY_LOCALHOST` for iOS, and Tracy has no
+    password. While the profiler is on, any computer that can reach the device can
+    read the trace: times, zone names, and what Tracy reports of the host (processor,
+    memory, system version, host and user name). There is no picture in it. Use a
+    network you trust.
+
+- **The address** is the IPv4 one of each interface that is up, but for loopback,
+  link-local, mobile data and VPN ones, or the IPv6 one where there is no IPv4
+  (`cube::app::device_addresses()`). With more than one, try each. It is looked up again every second while the
+  screen is open.
+- **The local network permission.** iOS shows `NSLocalNetworkUsageDescription`
+  (`permission.system.network`) when an app sends to the local network, which
+  Tracy's discovery broadcast does.
+  [Apple's TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy)
+  says that to accept a connection needs no permission, so refusing it does not close
+  the port: the switch does.
+- **The device is not in the GUI's list of clients.** The same note says that a
+  broadcast needs the `com.apple.developer.networking.multicast` entitlement, which
+  Apple grants on request and this app does not have. Connect by address.
+- **Keep the app in front.** iOS suspends an app that is not, and can close its
+  sockets. The app opens the port again when it comes back
+  (`listen-again.patch` in the overlay port, `cube::profiling::listen_again()`).
+- There is no GPU zone on Metal ([below](#the-gpus-side-rendergpu)), so read
+  `render.frame_ms` and the CPU zones.
+- **Apple's privacy manifest** already declares what Tracy uses: `mach_absolute_time`
+  (`35F9.1`) and `stat`/`fstat` (`C617.1`). Tracy reads no disk space and no user
+  defaults.
+
+`packaging/ios/verify_ipa.sh` fails a build that lacks the client or the permission
+text. To measure without a network, `iproxy 8086:8086` (from
+[libimobiledevice](https://libimobiledevice.org)) carries the port over the USB cable.
+
+!!! warning "Not yet done on a device"
+    No capture has been taken from a phone or a tablet. Check first that the prompt
+    appears, that a computer can connect by address with the permission allowed and
+    refused, and that the port opens again after the app has been in the background.
 
 ## What is instrumented
 
@@ -436,7 +505,7 @@ the measurement.
 The rest of a dormant process is what is *not* there: no Tracy thread, no
 socket and no broadcast (checked: a Release `Cubeulator.exe` with no switch has
 36 threads and no UDP endpoint; with `--profile` it has 39 threads, the TCP
-listener on the loopback address only, and a UDP endpoint), no `RenderProfiler`,
+listener on the loopback address only, and a UDP endpoint; measured on Windows), no `RenderProfiler`,
 no Qt logging category turned on. A connection from the machine's LAN address
 to the data port is refused with the profiler running.
 
@@ -540,13 +609,13 @@ scan take in the browser, and the report each run leaves - are in
 ## Licence
 
 Tracy is BSD-3-Clause. Since the client is built into the desktop applications
-it **is** a shipped component: it is linked into `Cubeulator` (on Windows as
+and the iPhone and iPad one it **is** a shipped component: it is linked into `Cubeulator` (on Windows as
 `TracyClient.dll`, which the installer's runtime-dependency step copies like
 OpenCV's DLLs) and appears in the generated
 [third-party notices](licensing.md#6-how-the-notices-are-produced) with its
 licence text - nothing is added by hand; the notices are derived from the
 application's link line, so a version change shows up in them by itself
-(`tracy 0.14.1#2`: the port version is part of the string). `capstone`, `ppqsort`
+(`tracy 0.14.1#3`: the port version is part of the string). `capstone`, `ppqsort`
 and `zstd`, which the port depends on for its command-line tools, are not
 dragged in: the tools are a separate `profiling-tools` feature that a shipped
 build does not select. `vulkan-headers` is header-only and links nothing.
@@ -564,7 +633,7 @@ build does not select. `vulkan-headers` is header-only and links nothing.
   principle decides which graphics backends are built: the platform fragment
   lists the Direct3D 11 source (Windows only) and says whether the platform has
   Vulkan (`CUBEULATOR_PLATFORM_PROFILING_VULKAN`); no source tests the OS.
-- **Built into every desktop binary, dormant until asked.** The request was a
+- **Built into the shipped binary, dormant until asked.** The request was a
   profiler that can be turned on in a *shipped* release build to diagnose an
   issue, with no recompile and no cost while idle. The only way to have that is
   to ship the client and decide at launch. Tracy's *manual lifetime* is what
@@ -574,15 +643,20 @@ build does not select. `vulkan-headers` is header-only and links nothing.
   registry port does not expose (`vcpkg-overlay-ports/tracy`: `manual-lifetime`
   and `only-localhost`, each a single line in a copy of the registry's
   portfile); when the vcpkg baseline moves, re-copy it.
-- **The switch is the environment and the command line, not a settings
-  toggle.** A setting would need a running application to change it, and a
-  user with a problem is not going to find a menu; an environment variable can
-  be put in a shortcut or a service file, a flag in a command, and both can be
-  asked of a user in one sentence. Both are read once, so there is no state to
-  go stale.
-- **Loopback only.** A profiler that a shipped binary can be made to open must
+- **The switch is the command line, the environment and a setting.** The first
+  two can be put in a shortcut or a script, and profile one run without leaving
+  anything behind. The setting is for where neither can be given, a phone above
+  all, and ranks below them so that a script gets what it asked for. It is on a
+  screen of its own that five presses of the version lead to, as in the family's
+  other games, because it is of no use to a person who solves a cube.
+- **Loopback only, on a computer.** A profiler that a shipped binary can be made to open must
   not be reachable from the network; `TRACY_ONLY_LOCALHOST` is a compile-time
-  switch of the client, so it is built in. Remote machines use an SSH tunnel.
+  switch of the client, so it is built in. Remote machines use an SSH tunnel. An iPhone
+  or iPad is the exception, by the maintainer's decision (2026-12-23): there is no Tracy
+  program on the device to connect from. It is off until somebody asks for it, and
+  the screen says that a computer on the network can read it. `vcpkg.json` chooses
+  (`only-localhost` is not asked for on `ios`), and `cmake/Tracy.cmake` refuses to
+  configure a desktop build whose client could be reached from the network.
 - **An opt-in vcpkg feature, not a base dependency.** `opencv4` already makes
   a cold build heavy; `-DCUBEULATOR_ENABLE_TRACY=OFF` never resolves Tracy, and
   the tools (`capstone`, `zstd`, ...) are a second feature for the people who

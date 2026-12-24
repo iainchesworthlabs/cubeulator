@@ -15,7 +15,9 @@ data it keeps.
 - The app uses the camera picture **only on your device**.
 - **Cubeulator does not save the picture.** It does not upload or share it.
 - There is **no account, no telemetry, no crash upload and no update check.**
-  The code that this project wrote for the app does not use the network.
+  The app does not use the internet.
+- A tool for developers can send measurements to a computer near you. It is **off
+  until you turn it on**. See [Profiling](#developer-recording-and-diagnostics).
 - The app keeps some settings, the list of cubes that you solved and your position
   in Learn. It keeps them on your device.
 
@@ -73,9 +75,10 @@ the lessons again.
 
 ## Developer recording and diagnostics
 
-Two functions can write more data to disk than the items above. They are for persons
-who make and test Cubeulator. They are off until a person turns them on. They do not
-send data.
+Three functions are for persons who make and test Cubeulator. Two of them can write
+more data to disk than the items above. The third measures the speed of the app. All
+three are off until a person turns them on. Only the third can send data to a different
+device, and only from an iPhone or an iPad.
 
 **Record a scan.** Set `CUBE_SCAN_RECORD_DIR` in the environment
 to a folder before the app starts. The app then saves the frames of each scan in
@@ -105,6 +108,28 @@ keep camera frames. See
 
 Frames can show the person who holds the cube. Do not share a recording.
 
+**Profiling.** Cubeulator includes Tracy, a profiler that measures the speed of the
+app. It is off by default. While it is off, the app opens no network port and sends no
+data. To find the switch, open **Settings > About Cubeulator**. Press the version
+number 5 times. Then open **Developer**.
+
+**Profile with Tracy** starts the profiler immediately. Then the profiler starts each
+time you open the app, until you turn off the switch. **Wait for Tracy** starts it one
+time, when you open the app again. The screen shows the address of the profiler.
+
+- **On Windows, macOS and Linux**, only a program on the same computer can connect.
+- **On an iPhone or an iPad**, all computers on the same network can connect while the
+  profiler is on. There is no password. Turn it on only on a network that is safe. Turn
+  it off after you measure.
+
+The program that connects gets times, counts and the names of the tasks of the app. It
+also gets data about the device: the processor, the memory, the version of the system,
+and the names that the system gives for the device and the user. It gets no picture.
+
+The profiler does not send data to us or to the internet. The Android and browser
+versions do not have a profiler. See
+[Profiling](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/profiling.md).
+
 ## In a browser
 
 [The browser version](guide/web.md) is a set of files with no server program. The
@@ -114,10 +139,15 @@ browser keeps the settings in its local storage for that site.
 
 ## Permissions
 
-The only permission is the camera. The macOS permission prompt shows:
+The app must have permission to use the camera. The permission prompt of macOS and iOS
+shows:
 *Cubeulator uses the camera to read the colours on your cube. Pictures stay on
 this device.* You can remove the permission at all times in the privacy
 settings of your system. The scan screen will then show *Camera not available*.
+
+An iPhone or an iPad can also ask for permission to use the local network. This occurs
+only after you turn on **Profile with Tracy**. The section above tells you about this
+switch. All the other functions of the app operate without this permission.
 
 ## Third-party code
 

@@ -18,7 +18,7 @@
 | `docs.yml` | The company site's pages of Cubeulator, <https://iainchesworthlabs.com/cubeulator/> ([The Cubeulator pages](#the-cubeulator-pages)). A pull request builds the pages with `--strict` and puts a preview at `_preview/cubeulator/pr-<n>/`, removed when the pull request closes. A push to the branch `site` builds the pages, takes the web app (built with `.github/actions/web-build`, the same action `ci.yml`'s Web leg uses, only when something it is built from changed) and publishes both: the app under `/cubeulator/app/` | N/A (pull requests and pushes to `site`) | No |
 | `publish-site.yml` | A push to `develop` that changes a page or another site file (or by hand): lists what would change, then pushes one commit of site files only to the branch `site`, which starts the publication of `docs.yml` ([Publishing the site between releases](#publishing-the-site-between-releases)). It is the shared workflow of the same name in `icl-common-infra` | N/A (pushes to `develop` that change site files, and manual runs) | No |
 | `dependabot-auto-merge.yml` | Enables auto-merge on Dependabot's minor/patch PRs for GitHub Actions and pip | No (acts on Dependabot PRs only) | No |
-| `tool-footers.yml` | Takes an AI tool's footer off a comment, a review or an edited pull request description, which `Policy` does not see ([Policy](#policy)). A mention elsewhere in a comment is a warning; in a description it fails the run | No | No |
+| `tool-footers.yml` | Takes an AI tool's footer off an issue, a comment, a review or an edited pull request description, which `Policy` does not see ([Policy](#policy)). A mention elsewhere in an issue or a comment is a warning; in a description it fails the run | No | No |
 | `cache-hygiene.yml` | Prunes the Actions cache quota: closed PRs' and deleted branches' entries, superseded vcpkg and Qt generations ([below](#the-vcpkg-binary-cache)) | No (acts on the cache only) | No |
 
 See [Branch protection and the merge queue](branch-protection.md) for which
@@ -56,10 +56,10 @@ The three workflows were removed once the rulesets stopped requiring `Validate g
 required check whose workflow is gone never reports and blocks every pull request. Unlike the old changelog check,
 which was advisory, the fragment check inside `Policy` blocks, as `CI Status` does.
 
-`Policy` reads a description as it was at the last push, and never reads a comment. `tool-footers.yml` runs
+`Policy` reads a description as it was at the last push, and never reads an issue or a comment. `tool-footers.yml` runs
 `tools/ci/remove_tool_footers.py` on those. It removes footer lines at the start and the end of the text, deletes a
-comment that held nothing else, and does not touch a mention inside the text. A run for a comment always passes,
-because it reports on the tip of `develop`, where a red check would stop a release.
+comment that held nothing else, and does not touch a mention inside the text. A run for an issue or a comment
+always passes, because it reports on the tip of `develop`, where a red check would stop a release.
 
 ### CodeQL
 
@@ -617,7 +617,7 @@ actions of `icl-common-infra` read the same file.
 | Android | NDK r28c (28.2.13676358), JDK 21, platform 36, build-tools 36.0.0 | r30 exists. r28c is newer than the r27c Qt 6.12 names and builds its libraries with: Qt recommends matching it but does not rule a newer NDK out, so this is outside Qt's tested configuration on purpose (r27c is the fallback). r28c's libc++ has `std::expected::transform`/`and_then`, `std::format`/`std::print`, `ranges::contains`/`fold_left` and `mdspan`, which r26b lacks; it still lacks float `from_chars`, `views::enumerate` and `flat_map`. |
 | CMake | 4.4.2, exact (`lukka/get-cmake`'s catalog; the project's policies go to 4.4) | Yes: Kitware has 4.4.4, which the pinned action cannot install until it is bumped (see [What CI pins](#what-ci-pins)). |
 | mkdocs / mkdocs-material | 1.6.x / 9.8.x, exact (`docs/requirements.txt`, from `docs/requirements.in`) | mkdocs 2.0 is still only a development release and mkdocs-material has no series newer than 9, so the pins stay on those lines. |
-| vcpkg libraries | OpenCV 4.x, fmt, Catch2 (the `tests` feature), Tracy (the `profiling` feature, on by default on the desktop, built from the overlay port in `vcpkg-overlay-ports/tracy`) | Upstream is ahead (OpenCV 5.0) but vcpkg's registry has no newer major, so it cannot move without a port of our own. A newer baseline only brings minors. |
+| vcpkg libraries | OpenCV 4.x, fmt, Catch2 (the `tests` feature), Tracy (the `profiling` feature, on by default on the desktop and in the iPhone and iPad app, built from the overlay port in `vcpkg-overlay-ports/tracy`) | Upstream is ahead (OpenCV 5.0) but vcpkg's registry has no newer major, so it cannot move without a port of our own. A newer baseline only brings minors. |
 | iOS deployment target | 18.0 (`CMakePresets.json`) | No - 18 is Qt 6.12's minimum iOS (it was 16.3 for Qt 6.8), built with Xcode 16's iOS 18 SDK. iOS CI is build-only and does not build Qt, so this is the project's own floor, not something Qt exercises there. |
 
 ## What CI pins

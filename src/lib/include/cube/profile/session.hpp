@@ -16,12 +16,16 @@
 //   2. the environment:   CUBEULATOR_PROFILE = 1 | true | on | yes   (start)
 //                                              0 | false | off | no  (do not)
 //                                              wait   (start, and wait)
-//   3. the build's default: on in a Debug build, off in every other (the
+//   3. the saved setting: About > Developer > Profile with Tracy, when the
+//      person has ever changed it (the application reads its own store), and
+//      Wait for Tracy, which starts it and waits, for one launch
+//   4. the build's default: on in a Debug build, off in every other (the
 //      CUBEULATOR_TRACY_AUTOSTART CMake option; docs/profiling.md)
 //
 // so a Debug build profiles without being asked and a Release build never does
-// unless someone sets the variable or passes the flag - no recompile, and a
-// shipped binary that is not asked behaves as one built without Tracy.
+// unless someone turns the switch on, sets the variable or passes the flag - no
+// recompile, and a shipped binary that is not asked behaves as one built
+// without Tracy.
 //
 // The decision is a pure function so it is unit-tested without starting
 // anything; Session is the RAII object main() holds for the process's life.
@@ -29,6 +33,7 @@
 #include <chrono>
 #include <cstdint>
 #include <functional>
+#include <optional>
 #include <span>
 #include <string_view>
 #include <vector>
@@ -36,13 +41,13 @@
 namespace cube::profile {
 
 // Where the decision came from, so the application can say so in its log.
-enum class switch_source : std::uint8_t { build_default, environment, command_line };
+enum class switch_source : std::uint8_t { build_default, setting, environment, command_line };
 
 struct startup_decision {
     bool enabled = false;
     switch_source source = switch_source::build_default;
     // Start, and then hold the application until a profiler has connected
-    // (Session::wait_for_profiler): Tracy records from the moment a profiler
+    // (wait_for_profiler): Tracy records from the moment a profiler
     // connects, so what happens before - the start-up zones - is lost to a
     // profiler that is attached by hand a second after launch.
     bool wait = false;
@@ -60,12 +65,22 @@ inline constexpr std::string_view wait_flag = "--profile-wait";
 // build (CUBEULATOR_TRACY_AUTOSTART=AUTO), or whatever the option forced.
 [[nodiscard]] bool build_default_on() noexcept;
 
+// Whether the client, once started, can be reached from this device alone: true
+// on the desktop. The iPhone and iPad build's can be reached over the local
+// network, because nothing on the device could connect to it (docs/profiling.md).
+[[nodiscard]] bool loopback_only() noexcept;
+
 // `environment` is the variable's value, or nullptr when it is unset;
-// `arguments` is argv[1..]. An empty or unrecognised value is ignored, so a
-// typo falls back to the build's default and does not silently start (or stop)
-// a profiler.
+// `arguments` is argv[1..]; `setting` is the saved setting, or nullopt when
+// nobody has changed it (or the program has none); `setting_waits` is the saved
+// request to wait, which starts the profiler whatever `setting` says. An empty
+// or unrecognised value of the variable is ignored, so a typo falls back to the
+// setting or the build's default and does not silently start (or stop) a
+// profiler.
 [[nodiscard]] startup_decision decide_startup(bool default_on, const char* environment,
-                                              std::span<const std::string_view> arguments) noexcept;
+                                              std::span<const std::string_view> arguments,
+                                              std::optional<bool> setting = std::nullopt,
+                                              bool setting_waits = false) noexcept;
 
 // Polls `ready` every `poll` until it is true or `timeout` has passed; returns
 // whether it was. The waiting in wait_for_profiler, separated so that a test
@@ -81,8 +96,17 @@ struct wait_policy {
 // that this library has no <cstdlib> getenv for MSVC to call unsafe.
 [[nodiscard]] std::vector<std::string_view> arguments_of(int argc, const char* const* argv);
 
+// Whether this process's profiler is running now, whoever started it.
+[[nodiscard]] bool running() noexcept;
+
+// Blocks until a profiler has connected, or `timeout` has passed so that a user
+// is never left with a window that does not open. Returns whether one connected;
+// false at once if the profiler is not running.
+[[nodiscard]] bool wait_for_profiler(std::chrono::milliseconds timeout);
+
 // Holds the profiler for the life of the process: starts it if the decision is
-// to, and flushes and stops it at the end. Declare it first in main() so it is
+// to, and flushes and stops it at the end, whoever started it - the switch on
+// the Developer screen can, later on. Declare it first in main() so it is
 // destroyed after every worker thread has been joined (no thread can then be
 // inside a zone when the client is torn down).
 class Session {
@@ -95,18 +119,10 @@ public:
     Session(Session&&) = delete;
     Session& operator=(Session&&) = delete;
 
-    // The profiler is running (decided to, and this build has one to start).
-    [[nodiscard]] bool running() const noexcept { return running_; }
     [[nodiscard]] const startup_decision& decision() const noexcept { return decision_; }
-
-    // Blocks until a profiler has connected, or `timeout` has passed so that a
-    // user is never left with a window that does not open. Returns whether one
-    // connected; false at once if the profiler is not running.
-    [[nodiscard]] bool wait_for_profiler(std::chrono::milliseconds timeout) const;
 
 private:
     startup_decision decision_;
-    bool running_ = false;
 };
 
 }  // namespace cube::profile

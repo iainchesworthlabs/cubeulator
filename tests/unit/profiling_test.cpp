@@ -9,6 +9,7 @@
 #include <array>
 #include <chrono>
 #include <cstdint>
+#include <optional>
 #include <span>
 #include <string_view>
 
@@ -148,6 +149,55 @@ TEST_CASE("the command line outranks the environment, and the last flag wins",
             startup_decision{.enabled = false, .source = switch_source::build_default});
 }
 
+TEST_CASE("the saved setting outranks the build's default and nothing else",
+          "[profiling][session]") {
+    constexpr std::array<std::string_view, 1> profile{"--profile"};
+    constexpr std::array<std::string_view, 1> no_profile{"--no-profile"};
+
+    REQUIRE(decide_startup(false, nullptr, {}, true) ==
+            startup_decision{.enabled = true, .source = switch_source::setting});
+    REQUIRE(decide_startup(true, nullptr, {}, false) ==
+            startup_decision{.enabled = false, .source = switch_source::setting});
+    // Never changed: the build's default, as before there was a setting.
+    REQUIRE(decide_startup(true, nullptr, {}, std::nullopt) ==
+            startup_decision{.enabled = true, .source = switch_source::build_default});
+
+    REQUIRE(decide_startup(false, "0", {}, true) ==
+            startup_decision{.enabled = false, .source = switch_source::environment});
+    REQUIRE(decide_startup(false, nullptr, no_profile, true) ==
+            startup_decision{.enabled = false, .source = switch_source::command_line});
+    REQUIRE(decide_startup(false, nullptr, profile, false).enabled);
+    // A variable that says nothing readable leaves the setting in charge.
+    REQUIRE(decide_startup(false, "maybe", {}, true) ==
+            startup_decision{.enabled = true, .source = switch_source::setting});
+}
+
+TEST_CASE("the saved request to wait starts the profiler and waits, at the setting's rank",
+          "[profiling][session]") {
+    constexpr startup_decision waits{
+        .enabled = true,
+        .source = switch_source::setting,
+        .wait = true,
+    };
+    // Whatever the saved switch says, or if nobody has touched it.
+    REQUIRE(decide_startup(false, nullptr, {}, std::nullopt, true) == waits);
+    REQUIRE(decide_startup(false, nullptr, {}, false, true) == waits);
+    REQUIRE(decide_startup(true, "maybe", {}, true, true) == waits);
+    REQUIRE_FALSE(decide_startup(false, nullptr, {}, true, false).wait);
+
+    // The environment and the command line are obeyed as they are, wait and all.
+    constexpr std::array<std::string_view, 1> profile{"--profile"};
+    constexpr std::array<std::string_view, 1> no_profile{"--no-profile"};
+    REQUIRE(decide_startup(false, "0", {}, true, true) ==
+            startup_decision{.enabled = false, .source = switch_source::environment});
+    REQUIRE(decide_startup(false, "1", {}, true, true) ==
+            startup_decision{.enabled = true, .source = switch_source::environment});
+    REQUIRE(decide_startup(false, nullptr, profile, true, true) ==
+            startup_decision{.enabled = true, .source = switch_source::command_line});
+    REQUIRE(decide_startup(false, nullptr, no_profile, true, true) ==
+            startup_decision{.enabled = false, .source = switch_source::command_line});
+}
+
 TEST_CASE("wait asks for the application to hold for a profiler", "[profiling][session]") {
     // The environment's "wait" and the --profile-wait flag both start the
     // profiler and ask to wait for a client; nothing else asks to wait.
@@ -201,7 +251,7 @@ TEST_CASE("waiting for a profiler gives up at the timeout and never longer",
 
     // A session whose profiler is not running does not wait at all.
     const cube::profile::Session idle(startup_decision{.enabled = false});
-    REQUIRE_FALSE(idle.wait_for_profiler(milliseconds{5000}));
+    REQUIRE_FALSE(cube::profile::wait_for_profiler(milliseconds{5000}));
 }
 
 TEST_CASE("arguments_of skips the program name", "[profiling][session]") {
@@ -234,7 +284,7 @@ TEST_CASE("a process that never starts the profiler leaves every macro inert",
     const std::uint32_t section = CUBE_SECTION_ENTER("test.inert_section");
     CUBE_SECTION_LEAVE(section);
     cube::profile::Session session(startup_decision{.enabled = false});
-    REQUIRE_FALSE(session.running());
+    REQUIRE_FALSE(cube::profile::running());
 }
 
 namespace {

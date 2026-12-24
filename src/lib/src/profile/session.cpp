@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstdint>
+#include <optional>
 #include <thread>
 
 namespace cube::profile {
@@ -16,6 +17,9 @@ namespace {
 // CMake passes the build's default as a compile definition of this file alone
 // (a generator expression on the configuration), so no #ifdef decides it.
 constexpr bool kBuildDefaultOn = CUBE_PROFILE_DEFAULT_ON != 0;
+// The same way: whether the client was built to listen on the loopback interface
+// alone (cmake/Tracy.cmake).
+constexpr bool kLoopbackOnly = CUBE_PROFILE_LOOPBACK_ONLY != 0;
 
 enum class parsed : std::uint8_t { unrecognised, on, off, wait };
 
@@ -52,9 +56,19 @@ bool build_default_on() noexcept {
     return kBuildDefaultOn;
 }
 
+bool loopback_only() noexcept {
+    return kLoopbackOnly;
+}
+
 startup_decision decide_startup(bool default_on, const char* environment,
-                                std::span<const std::string_view> arguments) noexcept {
+                                std::span<const std::string_view> arguments,
+                                std::optional<bool> setting, bool setting_waits) noexcept {
     startup_decision decision{.enabled = default_on, .source = switch_source::build_default};
+    if (setting_waits) {
+        decision = {.enabled = true, .source = switch_source::setting, .wait = true};
+    } else if (setting.has_value()) {
+        decision = {.enabled = *setting, .source = switch_source::setting};
+    }
 
     if (environment != nullptr) {
         switch (parse_switch(environment)) {
@@ -113,12 +127,15 @@ std::vector<std::string_view> arguments_of(int argc, const char* const* argv) {
 Session::Session(startup_decision decision) noexcept : decision_(decision) {
     if (decision_.enabled && cube::profiling::enabled && !cube::profiling::to_recorder) {
         cube::profiling::start();
-        running_ = cube::profiling::active();
     }
 }
 
-bool Session::wait_for_profiler(std::chrono::milliseconds timeout) const {
-    if (!running_) {
+bool running() noexcept {
+    return !cube::profiling::to_recorder && cube::profiling::active();
+}
+
+bool wait_for_profiler(std::chrono::milliseconds timeout) {
+    if (!running()) {
         return false;
     }
     constexpr std::chrono::milliseconds kPoll{20};
@@ -127,7 +144,7 @@ bool Session::wait_for_profiler(std::chrono::milliseconds timeout) const {
 }
 
 Session::~Session() {
-    if (running_) {
+    if (running()) {
         cube::profiling::stop();
     }
 }

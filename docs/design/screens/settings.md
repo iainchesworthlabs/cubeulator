@@ -20,8 +20,9 @@
 > diagnostics folder) are shown in every build, and ask for their words by id
 > (`settings.dev.*`).
 > What persists today is `language/code`, `appearance/themeMode`,
-> `appearance/motion`, `solving/method`, `rendering/graphicsBackend` and
-> `history/keep`; the cube
+> `appearance/motion`, `solving/method`, `rendering/graphicsBackend`,
+> `history/keep`, and from the [Developer](developer.md) screen
+> `developer/profile` and `developer/profile-wait`; the cube
 > style and auto-rotate are not kept, and the other keys in the persistence
 > table below are the design's.
 
@@ -184,6 +185,8 @@ section under `settings.section.developer`:
   are being kept as well), so that it is never silent. In the app these
   rows are offered wherever the platform has a diagnostics folder, which
   is every desktop build and the browser, not only developer builds.
+The switches for the Tracy profiler are not here. They are on [Developer](developer.md),
+under About.
 
 These strings may stay in English.
 
