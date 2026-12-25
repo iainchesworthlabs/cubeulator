@@ -43,8 +43,7 @@ The other ctest entries that are scripts rather than Catch2 cases: the `i18n_*`
 gates (label `i18n`, [Translation tests](#translation-tests)),
 `perf_tracy_check_selftest` (label `perf`, [Tracy](#tracy-per-zone-local-and-nightly-optional)),
 `release_tools_selftest` (label `release`: the changelog and release tooling,
-see [Cutting a release](releasing.md)), `tool_footers_selftest` (label `ci`: what
-`tool-footers.yml` removes, see [CI](ci.md#policy)), `notices_static_qt_selftest` and
+see [Cutting a release](releasing.md)), `notices_static_qt_selftest` and
 `third_party_notices_complete` (label `licensing`: the second fails when
 something that ships has no notice, see [Licensing](licensing.md)) and
 `vcpkg_root_selection` (no label: which vcpkg checkout a configure picks). The
