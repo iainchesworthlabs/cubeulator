@@ -12,6 +12,27 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-25
+
+Cubeulator 1.0.0, the first release that is not a pre-release. The app is the same as in 1.0.0-rc.4. The list below is what is new since the last beta, 0.2.0-beta.4, and the sections of the four release candidates have the details. The other eight languages are machine-made first drafts that no fluent reader has been through. The Windows files are test-signed with a certificate that only the author's machines trust, and the macOS and Linux packages are not signed by Apple or by a Linux vendor, so SmartScreen and Gatekeeper will ask before they run; the GPG signatures, attestations and SBOMs are how to check them instead.
+
+### Added
+
+- **Learn to solve the cube yourself.** Lessons for the 3x3 and the 2x2 take you to a solve from memory. They check your cube with the camera, explain each move and each part of the cube, and can be read aloud. Learn is in English only. See [Learn to solve it](docs/guide/learn.md).
+- **Leave a solve and continue it later.** The start screen shows an unfinished solve, and asks if your cube still matches before it goes on.
+- **Cubeulator runs on the iPad,** upright or sideways, as well as on the iPhone.
+- **You can use the app from the keyboard, with a screen reader, with larger text, with less motion and without relying on colour.** See [Accessibility](docs/accessibility.md).
+- **A profiler for developers.** It is off until you turn it on from About. See [Profiling](docs/profiling.md).
+
+### Changed
+
+- **The words in the app are simpler,** and every screen but Learn is in the language you chose.
+
+### Fixed
+
+- **The scan copes better with a partly solved cube and with changing light,** and more 2x2 cubes are read from their six sides alone.
+- **The screen stays on while you scan, solve or follow a lesson.**
+
 ## [1.0.0-rc.4] - 2026-12-24
 
 The fourth release candidate for 1.0.0, and the first with everything that is planned for it. An unfinished solve can be continued from the start screen, Learn explains its words, the screen stays on while your hands are on the cube, and every screen is in simpler English. A profiler for developers is in every desktop, iPhone and iPad build, and is off until you turn it on.
