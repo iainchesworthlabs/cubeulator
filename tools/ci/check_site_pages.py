@@ -55,7 +55,7 @@ FIXED = ["index.html", "privacy/index.html", "support/index.html", "features/ind
          "guide/settings/index.html", "guide/how-it-works/index.html", "guide/troubleshooting/index.html",
          "theme.css", "icl-app.json", "assets/icl.css", "assets/cubeulator.css", "assets/guide.css",
          "assets/img/icon.svg", "assets/img/icon-dark.svg", "assets/img/icon-mono.svg"]
-ALLOWED_HOSTS = {"github.com", "www.gnu.org"}
+ALLOWED_HOSTS = {"github.com", "www.gnu.org", "apps.apple.com"}
 # Where the guide's own links may go (a link, never a load). The Material footer names its own host.
 GUIDE_HOSTS = ALLOWED_HOSTS | {"docs.github.com", "cli.github.com", "emscripten.org", "squidfunk.github.io"}
 APP_PREFIX = "app/"  # the web app, added by docs.yml after the build

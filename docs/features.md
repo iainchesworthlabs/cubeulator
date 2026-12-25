@@ -59,7 +59,7 @@ description: "Cubeulator reads a cube with the camera, solves it with 3 methods,
 <ul class="icl-points">
 <li><h3>Windows, macOS and Linux</h3><p>The installers are on GitHub. <a href="../guide/install/">Install the app</a></p></li>
 <li><h3>A browser</h3><p>The same app runs as WebAssembly on a computer or a phone. <a href="../guide/web/">In your browser</a></p></li>
-<li><h3>iPhone and iPad</h3><p>The app is on TestFlight for invited testers. <a href="../guide/iphone/">The iPhone and iPad build</a></p></li>
+<li><h3>iPhone and iPad</h3><p>The app is free in the <a href="https://apps.apple.com/app/id6828325172">App Store</a>. <a href="../guide/iphone/">The iPhone and iPad app</a></p></li>
 </ul>
 
 <h2 id="good-to-know">Before you start</h2>
@@ -68,6 +68,5 @@ description: "Cubeulator reads a cube with the camera, solves it with 3 methods,
 <li><h3>Larger cubes</h3><p>The design of the scan is for a 3&times;3. You can also scan a 2&times;2 to a 5&times;5. Use <em>Examine the colours</em> to correct the errors of the scan, or type the scramble.</p></li>
 <li><h3>When you first open the app</h3><p>Windows and macOS show a warning, because the installers do not have a Microsoft or Apple certificate. <a href="../guide/install/#first-run">The install guide</a> shows where to click. <a href="../guide/verify/">Verify a download</a> shows how to make sure that a file is safe.</p></li>
 <li><h3>Android</h3><p>There is no Android app.</p></li>
-<li><h3>The App Store</h3><p>Cubeulator is not in the App Store. The app for iPhone and iPad will be free there. See the <a href="../faq/#why-gpl">FAQ</a>.</p></li>
 </ul>
 </div></section>

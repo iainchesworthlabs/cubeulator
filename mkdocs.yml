@@ -87,7 +87,7 @@ nav:
       - Start:
           - Install the app: guide/install.md
           - In your browser: guide/web.md
-          - The iPhone and iPad build: guide/iphone.md
+          - The iPhone and iPad app: guide/iphone.md
           - Verify a download: guide/verify.md
       - Use:
           - Scan a cube: guide/scan.md
