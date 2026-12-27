@@ -15,8 +15,8 @@ number of the release, for example `1.0.0`.
 | Debian, Ubuntu | `Cubeulator-<version>-linux-x64.deb` | Debian 13 or newer, or Ubuntu 24.04 or newer. 64-bit x86, X11 or XWayland |
 | Fedora | `Cubeulator-<version>-linux-x64.rpm` | 64-bit x86, X11 or XWayland |
 
-The app for iPhone and iPad goes to TestFlight for testers that the author
-invited. See [the iPhone and iPad build](iphone.md).
+The app for iPhone and iPad is free in the [App Store](https://apps.apple.com/app/id6828325172).
+See [the iPhone and iPad app](iphone.md).
 
 Each release also has a `SHA512SUMS` file and GPG signatures. They are not
 necessary to use the app. [Verify a download](verify.md) shows how to make sure

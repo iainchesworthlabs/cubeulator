@@ -25,7 +25,7 @@ Which items are necessary?
 :   A cube, a camera and stable light on the side that you hold. The webcam of a laptop is sufficient. The app runs on Windows 10 or newer (64-bit), or on a Mac with Apple silicon and macOS 14.4 or newer. It also runs on Debian 13 or newer, Ubuntu 24.04 or newer, or Fedora. In a new version of a browser, no installation is necessary. See [the user guide](guide/index.md#what-you-need).
 
 Can I use it on a phone?
-:   Yes, in the browser of the phone. [Open it](guide/web.md) and use the rear camera. There is an app for iPhone and iPad on TestFlight for invited testers. The app will be free in the App Store, but it is not there at this time. See [the iPhone and iPad build](guide/iphone.md). There is no Android app.
+:   Yes. On an iPhone or an iPad, get the free app in the [App Store](https://apps.apple.com/app/id6828325172). See [the iPhone and iPad app](guide/iphone.md). There is no Android app. On an Android phone, [open Cubeulator in the browser](guide/web.md) and use the rear camera.
 
 Can I enter the colours by hand?
 :   Yes. If the camera reads a sticker incorrectly, press *Examine the colours* after the scan. Then paint the sticker, or type a full side as letters. If you have no scan of the cube, select *Different size of cube*, then *Enter colours by hand*. See [When the camera reads a colour incorrectly](guide/troubleshooting.md#when-the-camera-misreads-a-colour).
@@ -51,4 +51,4 @@ How do I tell you about a problem?
 :   Open an [issue on GitHub](https://github.com/iainchesworthlabs/cubeulator/issues). [Support](support.md) has a list of the information to include.
 
 <span id="why-gpl"></span>Can an app in the App Store use the GPL?
-:   The source is GPL-3.0-or-later. The binaries are GPL-3.0-only, because they include Qt Quick 3D. Qt supplies this part only with GPL-3.0-only or a paid licence. [LICENSE-NOTE.md](https://github.com/iainchesworthlabs/cubeulator/blob/main/LICENSE-NOTE.md) tells you about the questions that this causes with the conditions of Apple. The author examined these questions. The decision was to put version 1.0 for iPhone and iPad in the App Store. The app will be free, and the full source stays public.
+:   The source is GPL-3.0-or-later. The binaries are GPL-3.0-only, because they include Qt Quick 3D. Qt supplies this part only with GPL-3.0-only or a paid licence. [LICENSE-NOTE.md](https://github.com/iainchesworthlabs/cubeulator/blob/main/LICENSE-NOTE.md) tells you about the questions that this causes with the conditions of Apple. The author examined these questions. The decision was to put version 1.0 for iPhone and iPad in the App Store. The app is free, and the full source is public.

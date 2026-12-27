@@ -16,7 +16,7 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 <ul class="cu-platforms" aria-label="Systems for Cubeulator">
 <li><strong>Windows, macOS and Linux</strong><span>Download from GitHub</span></li>
 <li><strong>In a browser</strong><span>No installation</span></li>
-<li><strong>iPhone and iPad</strong><span>TestFlight, for invited testers only</span></li>
+<li><strong>iPhone and iPad</strong><span>Free in the App Store</span></li>
 </ul>
 <p class="icl-hero__meta">No account &middot; No uploads &middot; No internet necessary on a computer &middot; 9 languages</p>
 </div>
@@ -78,10 +78,10 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 <a class="icl-button" href="app/">Open Cubeulator</a>
 </li>
 <li>
-<p class="cu-state">Invited testers</p>
+<p class="cu-state">Free app</p>
 <h3>iPhone and iPad</h3>
-<p>The app is on TestFlight for invited testers. There is no public link. The app will be free in the App Store, but it is not there at this time. Use iOS 18 or newer, or iPadOS 18 or newer. You can also use the browser version on a phone or a tablet.</p>
-<a class="icl-button icl-button--ghost" href="guide/iphone/">About the iPhone and iPad build</a>
+<p>The app is free in the App Store. Use iOS 18 or newer, or iPadOS 18 or newer. The <a href="guide/iphone/">iPhone and iPad page</a> shows how to install it.</p>
+<a class="icl-button" href="https://apps.apple.com/app/id6828325172">Get it in the App Store</a>
 </li>
 </ul>
 <p>There is no Android app. On an Android phone, use the browser version.</p>

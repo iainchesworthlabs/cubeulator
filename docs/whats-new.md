@@ -22,7 +22,7 @@ This is version 1.0. The app is the same as in 1.0.0-rc.4. These are the primary
 - **The words of the app are simpler.**
 - **The scan is better** when a part of the cube is solved, and when the light changes.
 
-The app for iPhone and iPad is on TestFlight for invited testers. It is not in the App Store at this time. Machine
+The app for iPhone and iPad is free in the [App Store](https://apps.apple.com/app/id6828325172). Machine
 translation helped to make the 8 languages other than English, and some words can be unusual.
 
 ## 1.0.0-rc.4 (24 December 2026)

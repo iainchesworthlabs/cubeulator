@@ -178,7 +178,7 @@ to us or to a partner. If the app ever sends a measurement to a server, this ans
 | Sign-in required | No |
 | Government or health apps, news, kids category | No |
 | Export compliance, US/France | None beyond the above |
-| Availability | All countries and regions, mainland China included (the owner's choice, 2026-12-10). Release it manually after approval ("Manually release this version") so the day is chosen |
+| Availability | All countries and regions, mainland China included (the owner's choice, 2026-12-10). Release is automatic after approval (the owner's choice, 2026-12-25) |
 | China: ICP filing number | Leave the field blank (the owner's decision). Apple's own page for the account says whether it is needed for a free app |
 
 ## Screenshots
@@ -234,14 +234,12 @@ read on 2026-12-10.
 4. **App Store Connect**, the app's page, **iOS App**, version 1.0.0: paste the text above, add both sets of screenshots
    and the header and search images, the support, marketing and privacy URLs, set the price to Free, answer the age rating and *App Privacy*, and
    pick the TestFlight build.
-5. **Add the review notes** (above) and choose **Manually release this version**.
+5. **Add the review notes** (above) and choose **Automatically release this version**.
 6. **Submit for Review.** Apple's first answer usually comes within a day or two. If it is a rejection, the
    message names the guideline; the likeliest are 5.1.1 (the camera text and the privacy policy page, which
    exist) and 2.1 (the reviewer could not get past the camera: the review notes give the typed-scramble route).
-7. **After approval**, press **Release This Version**, then change the places that say "TestFlight" and "not in the
-   App Store": [The iPhone build](guide/iphone.md), `docs/features.md`, `docs/press.md`, the README and
-   `docs/whats-new.md`, and add the App Store link. A release is not complete until the site stops saying it is on
-   TestFlight only.
+7. **After approval**, the app goes to the store without another step. Its address is <https://apps.apple.com/app/id6828325172>.
+   The site and the README give that link.
 8. **Keep the build current.** A TestFlight build lasts 90 days but an App Store build does not expire. The
    provisioning profile lasts a year and the distribution certificate has its own expiry
    ([when the signing runs out](ios-signing.md#when-the-signing-runs-out)).
