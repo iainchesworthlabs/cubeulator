@@ -255,10 +255,10 @@ class Render(unittest.TestCase):
         out = self.render(attested=True)
         self.assertNotIn(".ipa", out)
         self.assertNotIn("@IOS@", out)
-        # the repository's own template sends a reader to TestFlight, not to a file
+        # the repository's own template sends a reader to the App Store, not to a file
         template = (Path(__file__).resolve().parent / "install-notes.md").read_text(encoding="utf-8")
         self.assertNotIn("@IOS@", template)
-        self.assertIn("TestFlight", template)
+        self.assertIn("https://apps.apple.com/app/id6828325172", template)
 
     def test_the_web_package_has_its_own_row(self):
         out = self.render(attested=True)
