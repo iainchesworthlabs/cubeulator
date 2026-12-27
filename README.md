@@ -13,8 +13,8 @@ A Rubik's Cube solver that uses a camera and operates on your device. Hold
 each side of a scrambled cube in front of the camera. Cubeulator reads the cube,
 solves it, and shows you the solution one turn at a time on a 3D cube.
 
-> **Status: version 1.0.** Cubeulator runs on Windows, macOS and Linux, and in a browser. An app for
-> iPhone and iPad is on TestFlight for invited testers. We did tests of the scan with recorded sessions
+> **Status: version 1.0.** Cubeulator runs on Windows, macOS and Linux, and in a browser. The app
+> for iPhone and iPad is free in the App Store. We did tests of the scan with recorded sessions
 > and one webcam, but not with many cameras, rooms and cubes. You can correct a sticker by hand on the
 > colours screen.
 > [CHANGELOG.md](CHANGELOG.md) gives the changes in each release and the parts that have no tests.
@@ -40,7 +40,7 @@ webcam is sufficient.
 | Debian, Ubuntu | `Cubeulator-<version>-linux-x64.deb` | `sudo apt install ./Cubeulator-<version>-linux-x64.deb` |
 | Fedora | `Cubeulator-<version>-linux-x64.rpm` | `sudo dnf install ./Cubeulator-<version>-linux-x64.rpm` |
 | A new version of a browser | No installation. [Open it online](https://iainchesworthlabs.com/cubeulator/app/), or host `Cubeulator-<version>-web.zip` on your server | The page must use https (or localhost) for the camera. See [the browser version](https://iainchesworthlabs.com/cubeulator/guide/web/) |
-| iPhone and iPad, iOS or iPadOS 18 and newer | TestFlight, for testers that the author invited. There is no public link | See [the iPhone and iPad build](https://iainchesworthlabs.com/cubeulator/guide/iphone/) |
+| iPhone and iPad, iOS or iPadOS 18 and newer | Free in the [App Store](https://apps.apple.com/app/id6828325172) | See [the iPhone and iPad app](https://iainchesworthlabs.com/cubeulator/guide/iphone/) |
 
 The packages in this release have **no Windows (Authenticode) or Apple
 (Developer ID) certificate**. Thus, Windows (SmartScreen) and macOS (Gatekeeper)
@@ -95,7 +95,7 @@ ctest --preset linux-gcc-debug
 ```
 
 See [Getting started](docs/getting-started.md) for every platform's preset, including
-Windows and macOS, the iOS target (the TestFlight build) and the Android one (it builds,
+Windows and macOS, the iOS target (the App Store build) and the Android one (it builds,
 but its camera is not written yet, so it cannot scan) and WebAssembly.
 
 **Try it without building anything:**
