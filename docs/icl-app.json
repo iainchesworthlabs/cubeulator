@@ -3,7 +3,7 @@
   "name": "Cubeulator",
   "family": "games",
   "summary": "Hold a Rubik's Cube up to the camera. Then follow each turn of the solution on a 3D cube.",
-  "tags": ["Windows", "macOS", "Linux", "Web"],
+  "tags": ["Windows, macOS, Linux", "iPhone", "iPad", "Web"],
   "status": "available",
   "icon": "assets/img/icon.svg",
   "order": 100
