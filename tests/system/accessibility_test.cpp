@@ -345,6 +345,18 @@ void keep_a_finished_solve(App& app, unsigned seed) {
 void each_screen(App& app, const std::function<void(const QString&)>& visit) {
     visit("launch");
 
+    // Help, over Home: the list of topics, and a topic with a picture in it.
+    app.click("launch.help");
+    wait_for_screen(app, "help");
+    visit("help");
+    app.click("help.topic.holding");
+    app.pump(120);
+    visit("help, a topic");
+    app.key(Qt::Key_Escape);
+    app.pump(80);
+    app.key(Qt::Key_Escape);
+    wait_for_screen(app, "launch");
+
     // Settings, and the About and Licences it leads to; Esc goes back, one at a
     // time (it is what the keyboard says "back" with).
     app.click("launch.settings");
@@ -688,13 +700,15 @@ TEST_CASE("the whole journey is made by keyboard alone",
         app.key(Qt::Key_Tab);
         CHECK(app.focus_name() == "launch.solveHistory");
         app.key(Qt::Key_Tab);
+        CHECK(app.focus_name() == "launch.help");
+        app.key(Qt::Key_Tab);
         CHECK(app.focus_name() == "launch.language");
         app.key(Qt::Key_Tab);
         CHECK(app.focus_name() == "launch.settings");
         // And back, with Shift+Tab.
         app.key(Qt::Key_Backtab, Qt::ShiftModifier);
         CHECK(app.focus_name() == "launch.language");
-        for (int i = 0; i < 4; ++i) {
+        for (int i = 0; i < 5; ++i) {
             app.key(Qt::Key_Backtab, Qt::ShiftModifier);
         }
         CHECK(app.focus_name() == "launch.startScan");

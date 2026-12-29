@@ -294,6 +294,11 @@ Rectangle {
                     maxWidth: parent.width
                     onClicked: AppState.openHistory()
                 }
+                AppButton {
+                    objectName: "launch.help"; variant: "ghost"; text: qsTrId("common.help")
+                    maxWidth: parent.width
+                    onClicked: AppState.openHelp()
+                }
             }
             Rectangle { width: parent.width; height: 1; color: Theme.divider }
             Item {
@@ -356,17 +361,17 @@ Rectangle {
                 // face) makes it taller than the pane's middle has room for, and a column
                 // that grows evenly up and down then sets its last row of buttons over the
                 // footer's. It is moved off the middle only as far as keeps it between the
-                // product name and the footer.
+                // product name (and Help, beside it) and the footer.
                 anchors.verticalCenter: parent.verticalCenter
                 readonly property real centred: leftPane.height / 2 - height / 2
                 anchors.verticalCenterOffset:
-                    Math.max(appName.y + appName.height + Theme.space2,
+                    Math.max(wideHelp.y + wideHelp.height,
                              Math.min(centred, footer.y - Theme.space2 - height)) - centred
                 spacing: Theme.space3
                 // What the headline has to itself: the room between the name and
                 // the footer, less everything under it.
                 readonly property real headlineRoom:
-                    footer.y - appName.y - appName.height - 2 * Theme.space2
+                    footer.y - wideHelp.y - wideHelp.height - Theme.space2
                     - gap.height - wideScan.height - wideLearn.height - wideMore.height - 4 * spacing
                     - (wideResume.visible ? wideResume.height + spacing : 0)
                 Text {
@@ -435,6 +440,17 @@ Rectangle {
                         onClicked: AppState.openHistory()
                     }
                 }
+            }
+
+            // At the pane's top corner, across from the name: the rows under the two
+            // choices and the footer have no room left at the largest text.
+            AppButton {
+                id: wideHelp
+                objectName: "launch.help"; variant: "ghost"; text: qsTrId("common.help")
+                anchors.right: parent.right
+                anchors.rightMargin: leftPane.pad
+                anchors.verticalCenter: appName.verticalCenter
+                onClicked: AppState.openHelp()
             }
 
             Row {

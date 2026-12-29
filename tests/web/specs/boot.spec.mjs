@@ -49,7 +49,7 @@ test.describe('the page', () => {
 test.describe('the launch screen', () => {
   test('is the first screen, with its four controls', async ({ app }) => {
     expect(await app.screen()).toBe('launch');
-    for (const name of ['launch.startScan', 'launch.solveHistory', 'launch.language', 'launch.settings']) {
+    for (const name of ['launch.startScan', 'launch.solveHistory', 'launch.help', 'launch.language', 'launch.settings']) {
       expect(await app.find(name), `${name} is on show`).not.toBeNull();
     }
   });

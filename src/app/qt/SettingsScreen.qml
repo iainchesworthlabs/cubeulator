@@ -322,6 +322,12 @@ Rectangle {
         Column {
             width: parent.width
             AppButton {
+                objectName: "settings.help"
+                variant: "ghost"
+                text: qsTrId("common.help")
+                onClicked: AppState.openHelp()
+            }
+            AppButton {
                 objectName: "settings.about"
                 variant: "ghost"
                 text: qsTrId("settings.about")

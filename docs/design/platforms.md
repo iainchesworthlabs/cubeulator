@@ -24,9 +24,8 @@ Checked against `src/app`, `packaging/` and `CHANGELOG.md` for 0.2.0-beta.4.
   (`src/app/desktop/window_geometry.cpp`).
 - The shortcuts for Settings, a new scan (from Home or Complete), full screen
   and quit, and the macOS menu bar (`DesktopShell.qml`). The menu bar has not
-  been run on a Mac. In it, **Enter Colours by Hand** and **Cubeulator Help**
-  are disabled (nothing sets `handEntryAvailable` or `helpAvailable`; hand
-  entry is reached through *Different size of cube*, and there is no Help), and
+  been run on a Mac. In it, **Enter Colours by Hand** is disabled (nothing sets
+  `handEntryAvailable`; hand entry is reached through *Different size of cube*), and
   About is in the Help menu: it relies on Qt moving it to the application menu
   by its wording, which is unchecked.
 - The camera: no desktop shows the permission screen, macOS included

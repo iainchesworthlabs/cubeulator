@@ -430,11 +430,12 @@ Rectangle {
     Item {
         id: header
         width: parent.width
-        height: 44
+        height: Math.max(44, holdLine.implicitHeight + Theme.space1)
 
         // Every move is named for a side as held this way; without it the
         // moves mean nothing.
         Text {
+            id: holdLine
             // The button that leaves the solve is at this edge.
             anchors.left: parent.left; anchors.leftMargin: quit.width + 2 * Theme.space1
             anchors.right: progress.left
@@ -443,13 +444,15 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: root.holdWords
             // One line, or two for a language that needs them: the header is tall enough.
-            wrapMode: Text.WordWrap; maximumLineCount: 2
+            // Where even two do not hold it, the header grows for a third.
+            wrapMode: Text.WordWrap; maximumLineCount: 3
             elide: Text.ElideRight
             font.family: Theme.fontMono; font.pixelSize: Theme.px(12); color: Theme.ink
         }
         Text {
             id: progress
-            anchors.right: parent.right; anchors.rightMargin: Theme.space3
+            // The Help button is at this edge.
+            anchors.right: parent.right; anchors.rightMargin: help.width + 2 * Theme.space1
             anchors.verticalCenter: parent.verticalCenter
             text: (root.wide ? AppState.elapsedLabel() + " · " : "")
                 + SolveController.moveIndex + "/" + SolveController.totalMoves
@@ -471,6 +474,18 @@ Rectangle {
         variant: "ghost"; leadingIcon: "cross"
         accessibleName: qsTrId("solve.menu.leave")
         onClicked: root.leaveSolve()
+    }
+
+    // How to hold the cube, and the other topics of Help.
+    AppButton {
+        id: help
+        objectName: "solve.help"
+        anchors.right: parent.right; anchors.rightMargin: Theme.space1
+        y: (header.height - height) / 2
+        width: 40; height: 40
+        variant: "ghost"; leadingIcon: "help-circle"
+        accessibleName: qsTrId("common.help")
+        onClicked: AppState.openHelp("holding")
     }
 
     // ---- the cube -----------------------------------------------------------
@@ -1330,7 +1345,8 @@ Rectangle {
         // not a sibling); narrow, at the same edge, above the stepping buttons and, on a cube
         // that has one, the way to skip to the 3x3 stage.
         anchors.right: parent.right
-        anchors.rightMargin: Theme.space3 + (root.wide ? progress.width + Theme.space3 : 0)
+        anchors.rightMargin: Theme.space3
+                             + (root.wide ? progress.width + help.width + 2 * Theme.space1 : 0)
         y: root.wide ? (header.height - height) / 2
                      : root.height - buttons.height - skipBox.height - checkBox.height - height - Theme.space1
         height: 30

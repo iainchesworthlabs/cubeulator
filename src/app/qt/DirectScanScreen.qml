@@ -212,6 +212,7 @@ Item {
 
     // Status, top left.
     Rectangle {
+        id: status
         objectName: "scan.status"
         x: Theme.space4; y: Theme.space4
         width: Math.min(root.width - 2 * Theme.space4, 520)
@@ -222,8 +223,11 @@ Item {
 
         Column {
             id: statusColumn
-            x: Theme.space4; y: Theme.space3
-            width: parent.width - 2 * Theme.space4
+            // Clear of the Help button beside it, and anchored, not placed at an x, so
+            // that it changes sides with it.
+            anchors.left: parent.left; anchors.leftMargin: Theme.space4
+            y: Theme.space3
+            width: parent.width - 2 * Theme.space4 - help.width + Theme.space2
             spacing: Theme.space1
 
             Text {
@@ -245,6 +249,19 @@ Item {
                 font.family: Theme.fontHeading; font.pixelSize: Theme.px(15)
             }
         }
+    }
+
+    // Help with the scan, in the corner of the status.
+    AppButton {
+        id: help
+        objectName: "scan.help"
+        anchors.right: status.right; anchors.rightMargin: Theme.space1
+        anchors.top: status.top; anchors.topMargin: Theme.space1
+        width: 44; height: 44
+        overCamera: true
+        variant: "secondary"; leadingIcon: "help-circle"
+        accessibleName: qsTrId("common.help")
+        onClicked: AppState.openHelp("scanning")
     }
 
     // A recording is never silent. This shows only when a developer has

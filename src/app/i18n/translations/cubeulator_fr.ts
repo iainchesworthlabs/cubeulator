@@ -2655,19 +2655,15 @@ Utilisez une lumière vive et uniforme. Si un autocollant brille, inclinez un pe
 Si un côté ne se lit pas, vous pouvez saisir les couleurs à la main.</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>Choisissez une couleur, puis touchez chaque autocollant de cette couleur sur le côté que vous regardez. Choisissez ensuite la couleur suivante.
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>Choisissez une couleur, puis touchez chaque autocollant de cette couleur, ou faites glisser le doigt sur les autocollants. Choisissez ensuite la couleur suivante.
 
-Faites un côté à la fois. Le centre de chaque côté est déjà rempli : il ne change jamais, et il vous dit sur quel côté vous êtes.
-
-Peu importe dans quel sens vous tenez chaque côté. Cubeulator s’en charge.
+Faites un côté à la fois. Les noms autour de chaque côté montrent quels côtés touchent ses bords. Tenez votre cube de façon qu’il corresponde à ces noms.
 
 Quand chaque autocollant est rempli, Cubeulator vérifie que les couleurs forment un vrai cube. Sinon, comparez à nouveau chaque côté avec votre cube.</translation>
     </message>
@@ -2733,10 +2729,10 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 Il ne lit pas encore les cubes sans autocollants, les cubes en plastique blanc ou clair, les cubes avec des images, ni les cubes d’autres couleurs. Vous pouvez quand même en saisir un à la main si ses six couleurs correspondent aux six d’ici.
 
-Il ne fonctionne pas avec les cubes d’autres tailles.</translation>
+Pour un cube 2x2, 4x4 ou 5x5, choisissez « Une autre taille de cube » sur l’écran d’accueil.</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2744,7 +2740,7 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>Les cubeurs écrivent les rotations avec des lettres. Cubeulator peut les afficher à côté de ses propres mots : activez « Afficher la notation du cube » dans les paramètres.
+        <translation>Les cubeurs écrivent les rotations avec des lettres. Cubeulator affiche les lettres de chaque rotation sur l’écran de résolution.
 
 U est le haut, D le bas, L la gauche, R la droite, F l’avant et B l’arrière.
 
@@ -2753,17 +2749,17 @@ Une lettre seule est un quart de tour dans le sens horaire, tel que vous le verr
 C’est pourquoi le bas et l’arrière peuvent sembler aller dans le mauvais sens : en notation, le sens horaire se juge d’en dessous et de derrière. Les mots de Cubeulator sont toujours donnés depuis l’endroit où vous êtes.</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>Sur l’écran de résolution, Espace, Entrée ou Page suivante passe à la rotation suivante. Page précédente revient d’une. P met en pause. Échap quitte en gardant votre place.
+        <translation>Sur l’écran de résolution, la flèche droite, Espace ou Entrée passe à la rotation suivante. La flèche gauche revient d’une rotation. Échap quitte en gardant votre place.
 
-Partout, Tab passe au contrôle suivant, Espace ou Entrée l’active, et Échap revient en arrière.
+Partout, Tab passe au contrôle suivant, et Espace ou Entrée l’active. Sur la plupart des écrans, Échap revient en arrière.
 
-F1 ouvre l’aide.</translation>
+F1 ouvre l’aide. Sur un Mac, appuyez sur Commande et ?.</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

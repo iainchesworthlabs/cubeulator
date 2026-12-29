@@ -142,6 +142,17 @@ void tour_layout(const std::string& layout) {
         app.click("settings.back");
         REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
 
+        // Help, over Home: the topics, and the one with a picture.
+        app.click("launch.help");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "help"; }));
+        tour.shoot("help");
+        app.click("help.topic.holding");
+        app.settle();
+        tour.shoot("help-holding");
+        app.click("help.back");
+        app.click("help.back");
+        REQUIRE(app.wait_for([&]() { return app.screen() == "launch"; }));
+
         // The screen no control on a desktop leads to.
         app.go("permission");
         tour.shoot("permission");
@@ -457,9 +468,9 @@ void tour_layout(const std::string& layout) {
         }
     }
 
-    // Thirty-two pictures a variant, two variants a layout.
+    // Thirty-four pictures a variant, two variants a layout.
     CHECK(variants == 2);
-    CHECK(all.size() == 32 * variants);
+    CHECK(all.size() == 34 * variants);
 }
 
 }  // namespace

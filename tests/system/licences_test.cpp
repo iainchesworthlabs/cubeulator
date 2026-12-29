@@ -17,6 +17,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <QClipboard>
 #include <QGuiApplication>
 #include <QQuickItem>
 #include <QQuickWindow>
@@ -98,6 +99,74 @@ TEST_CASE("About names the app, its version and its publisher, and goes back to 
 
         app.click("about.back");
         REQUIRE(app.wait_for([&]() { return app.screen() == "settings"; }));
+    }
+}
+
+TEST_CASE("About copies the build line, and the text for a fault report", "[system][about]") {
+    const Layout layout = GENERATE(Layout::wide, Layout::narrow);
+    DYNAMIC_SECTION("in the " << cube::systest::to_string(layout) << " layout") {
+        App& app = App::fresh();
+        app.resize(size_for(layout));
+        open_about(app);
+        QClipboard* clipboard = QGuiApplication::clipboard();
+        REQUIRE(clipboard != nullptr);
+        clipboard->clear();
+        const auto label = [&](const char* control, const char* property) {
+            QQuickItem* item = app.find(control);
+            REQUIRE(item != nullptr);
+            return item->property(property).toString();
+        };
+
+        const auto& about = app.runtime().about();
+        const QString line = label("about.build", "text");
+        CHECK(line.contains(about.buildPlatform()));
+        CHECK(line.contains(about.buildRevision()));
+
+        // The button says that it did it, for two seconds, and then is itself again.
+        CHECK(label("about.copyBuild", "text") == qtTrId("about.copyBuild"));
+        app.click("about.copyBuild");
+        CHECK(clipboard->text() == about.buildLine());
+        CHECK(label("about.copyBuild", "text") == qtTrId("about.copied"));
+        CHECK(label("about.copyDetails", "title") == qtTrId("about.copyDetails"));
+
+        app.click("about.copyDetails");
+        CHECK(label("about.copyDetails", "title") == qtTrId("about.copied"));
+        CHECK(label("about.copyBuild", "text") == qtTrId("about.copyBuild"));
+        const QString report = clipboard->text();
+        INFO(report.toStdString());
+        CHECK(report.startsWith(about.buildLine()));
+        CHECK(report.contains(app.graphics_api().left(6)));
+        CHECK(report.contains(QStringLiteral("Camera: found")));
+        CHECK(report.contains(QStringLiteral("Language: en")));
+        CHECK(report.contains(QStringLiteral("Theme: light (light)")));
+        CHECK(report.contains(QStringLiteral("Motion: full (full)")));
+        CHECK(report.contains(QString("Window: %1 x %2")
+                                  .arg(size_for(layout).width())
+                                  .arg(size_for(layout).height())));
+        // Every value is known, and the camera's own name is not in it.
+        CHECK_FALSE(report.contains(QStringLiteral("unknown,")));
+        CHECK_FALSE(report.contains(QStringLiteral(": unknown")));
+        for (const auto& camera : app.runtime().camera().devices()) {
+            const QString name = camera.toMap().value("name").toString();
+            if (!name.isEmpty()) {
+                CHECK_FALSE(report.contains(name));
+            }
+        }
+        REQUIRE(app.wait_for(
+            [&]() { return label("about.copyDetails", "title") == qtTrId("about.copyDetails"); }));
+
+        // The keyboard goes from row to row, over the copy row, and presses it.
+        clipboard->clear();
+        app.find("about.source")->forceActiveFocus(Qt::TabFocusReason);
+        app.key(Qt::Key_Down);
+        app.pump(30);
+        REQUIRE(focused(app) == QStringLiteral("about.copyDetails"));
+        app.key(Qt::Key_Return);
+        CHECK(clipboard->text().startsWith(about.buildLine()));
+        app.key(Qt::Key_Up);
+        app.pump(30);
+        CHECK(focused(app) == QStringLiteral("about.source"));
+        clipboard->clear();
     }
 }
 

@@ -2646,19 +2646,15 @@ If the camera does not read a side, you can enter the colours by hand.</source>
 読み取れない面があれば、色を手動で入力することもできます。</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>色を選び、いま見ている面にあるその色のステッカーをすべてタップします。次に、次の色を選びます。
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>色を選び、その色のステッカーをすべてタップするか、ステッカーの上をドラッグします。次に、次の色を選びます。
 
-1面ずつ進めます。各面の中心はすでに入力されています。中心は変わらず、いまどの面にいるかを示します。
-
-各面の上下の向きは問いません。Cubeulatorが判断します。
+1面ずつ進めます。各面のまわりの名前は、その辺にどの面が接しているかを示します。その名前に合うようにキューブを持ってください。
 
 すべてのステッカーを入力すると、Cubeulatorは、その色が実在するキューブになるかを確認します。ならなければ、各面をもう一度キューブと見比べてください。</translation>
     </message>
@@ -2724,10 +2720,10 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 ステッカーのないキューブ、白や淡い色のプラスチックでできたキューブ、絵柄入りのキューブ、ほかの色のキューブは、まだ読み取れません。それでも、6色をここの6色に対応させられるなら、色を手動で入力できます。
 
-ほかのサイズのキューブには対応していません。</translation>
+2x2、4x4、5x5のキューブは、最初の画面で「別のサイズのキューブ」を選んでください。</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2735,7 +2731,7 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>キューブ愛好家は、回転を文字で書き表します。Cubeulatorは、その文字を自分の言葉の横に表示できます。設定で「回転記号を表示」をオンにしてください。
+        <translation>キューブ愛好家は、回転を文字で書き表します。Cubeulatorは、解法の画面にそれぞれの回転の文字を表示します。
 
 Uは上面、Dは下面、Lは左面、Rは右面、Fは正面、Bは背面です。
 
@@ -2744,17 +2740,17 @@ Uは上面、Dは下面、Lは左面、Rは右面、Fは正面、Bは背面で�
 下面や背面が逆向きに見えることがあるのは、そのためです。記号では、時計回りは下面なら下から、背面なら後ろから見た向きで決まります。Cubeulator自身の言葉は、常に自分の位置から見た向きです。</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>解法の画面では、Space、Enter、Page Downで次の回転に進みます。Page Upで1つ戻ります。Pで一時停止します。Escで画面を離れ、現在位置を保存します。
+        <translation>解法の画面では、右矢印、Space、Enterで次の回転に進みます。左矢印で1つ戻ります。Escで画面を離れ、現在位置を保存します。
 
-どの画面でも、Tabで次のコントロールへ移動し、SpaceまたはEnterで押し、Escで戻ります。
+どの画面でも、Tabで次のコントロールへ移動し、SpaceまたはEnterで押します。ほとんどの画面では、Escで戻ります。
 
-F1でヘルプを開きます。</translation>
+F1でヘルプを開きます。Macでは、Commandと?を押します。</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

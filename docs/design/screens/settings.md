@@ -6,13 +6,12 @@
 > state and **Let the app use the camera** on phones), the solve method, the theme (the
 > device's, light, dark), the language (the device's, then the nine, applied at
 > once and kept), **Keep a history of solves** and **Clear history** (which asks
-> first), and the **About Cubeulator** row on desktop and in the browser (it
+> first), **Help** (`settings.help`, since 1.1.0) and the **About Cubeulator** row on desktop and in the browser (it
 > opens the About screen; there is none on phones), and the **Motion** row
 > (Same as this device, Reduced, Full; `appearance/motion`, "system" by default),
 > and Esc to go back. Every chip, switch and button is a Tab stop with a name and
 > a role, and a choice says whether it is the one that is on. Not built: marks,
-> text size, advancing and pace, explanations, notation, sound, vibration, the
-> Help row, the language and camera sheets (both are rows of choices in the
+> text size, advancing and pace, explanations, notation, sound, vibration, the language and camera sheets (both are rows of choices in the
 > column), and the camera states as notices (the app shows them as plain text,
 > and has no `settings.camera.unsupported`). The developer rows (cube
 > style, auto-rotate and its speed, the graphics backend, frame rate, a **Test

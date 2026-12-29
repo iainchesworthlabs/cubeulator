@@ -56,9 +56,9 @@ Checked against `src/app/qt`, `tests/system/accessibility_test.cpp` and
   the colours screen has the platform's Undo and Redo. The desktop shell has
   Ctrl+, (Settings), Ctrl+N (a new scan, from Home or Complete), F11 or
   Ctrl+Cmd+F (full screen) and Ctrl+Q, and on a Mac Cmd+W and Cmd+M;
-  Ctrl+Shift+D and Ctrl+Shift+S are for developers. F1 (Help) and Shift+Ctrl+N
-  (enter by hand) are bound and disabled, because there is no Help and no Home
-  entry for them to open. `tests/system/accessibility_test.cpp` walks Tab round
+  Ctrl+Shift+D and Ctrl+Shift+S are for developers. F1 or Cmd+? opens Help
+  (`screens/help.md`). Shift+Ctrl+N (enter by hand) is bound and disabled,
+  because there is no Home entry for it to open. `tests/system/accessibility_test.cpp` walks Tab round
   every screen and the whole journey (scan, solve, finish, review, scan again)
   with the keyboard alone, in both layouts.
 - **Focus ring.** Two bands inside the edge of the control, so that no list that

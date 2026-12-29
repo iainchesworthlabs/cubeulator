@@ -2655,19 +2655,15 @@ Sorge für helles, gleichmäßiges Licht. Wenn ein Aufkleber spiegelt, kippe den
 Wenn sich eine Seite nicht lesen lässt, kannst du die Farben von Hand eingeben.</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>Wähle eine Farbe und tippe dann auf jeden Aufkleber dieser Farbe auf der Seite, die du gerade ansiehst. Dann wähle die nächste Farbe.
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>Wähle eine Farbe und tippe dann auf jeden Aufkleber dieser Farbe, oder ziehe über die Aufkleber. Dann wähle die nächste Farbe.
 
-Mache eine Seite nach der anderen. Die Mitte jeder Seite ist schon ausgefüllt: Sie ändert sich nie und sagt dir, auf welcher Seite du bist.
-
-Es ist egal, wie herum du jede Seite hältst. Das findet Cubeulator selbst heraus.
+Mache eine Seite nach der anderen. Die Namen rund um jede Seite zeigen, welche Seiten an ihre Kanten grenzen. Halte deinen Würfel so, dass er zu diesen Namen passt.
 
 Sobald jeder Aufkleber ausgefüllt ist, prüft Cubeulator, ob die Farben einen echten Würfel ergeben. Wenn nicht, vergleiche jede Seite noch einmal mit deinem Würfel.</translation>
     </message>
@@ -2733,10 +2729,10 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 Würfel ohne Aufkleber, Würfel aus weißem oder hellem Kunststoff, Würfel mit Bildern oder Würfel in anderen Farben liest er noch nicht. Du kannst sie trotzdem von Hand eingeben, wenn sich ihre sechs Farben den sechs hier zuordnen lassen.
 
-Mit Würfeln anderer Größen funktioniert er nicht.</translation>
+Für einen 2x2-, 4x4- oder 5x5-Würfel wähle auf dem Startbildschirm „Andere Würfelgröße“.</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2744,7 +2740,7 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>Cuber schreiben Drehungen als Buchstaben. Cubeulator kann sie neben seinen eigenen Wörtern anzeigen: Schalte in den Einstellungen „Würfelnotation anzeigen“ ein.
+        <translation>Cuber schreiben Drehungen als Buchstaben. Cubeulator zeigt die Buchstaben jeder Drehung auf dem Lösungsbildschirm.
 
 U ist die obere Seite, D die untere, L die linke, R die rechte, F die vordere und B die hintere.
 
@@ -2753,17 +2749,17 @@ Ein Buchstabe allein ist eine Vierteldrehung im Uhrzeigersinn, so, wie du sie si
 Deshalb können die untere und die hintere Seite in die falsche Richtung zu gehen scheinen: In der Notation wird im Uhrzeigersinn von unten und von hinten beurteilt. Die eigenen Wörter von Cubeulator gelten immer von dort, wo du bist.</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>Auf dem Lösungsbildschirm gehen Leertaste, Enter oder Bild-ab zur nächsten Drehung. Bild-auf geht eine zurück. P pausiert. Esc verlässt den Bildschirm und behält deinen Stand.
+        <translation>Auf dem Lösungsbildschirm gehen die rechte Pfeiltaste, die Leertaste oder Enter zur nächsten Drehung. Die linke Pfeiltaste geht eine Drehung zurück. Esc verlässt den Bildschirm und behält deinen Stand.
 
-Überall bewegt Tab zum nächsten Bedienelement, Leertaste oder Enter betätigt es, und Esc geht zurück.
+Überall bewegt Tab zum nächsten Bedienelement, und Leertaste oder Enter betätigt es. Auf den meisten Bildschirmen geht Esc zurück.
 
-F1 öffnet die Hilfe.</translation>
+F1 öffnet die Hilfe. Auf einem Mac drücke Befehl und ?.</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

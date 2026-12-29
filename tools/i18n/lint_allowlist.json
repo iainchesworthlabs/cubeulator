@@ -2,9 +2,24 @@
   "$comment": [
     "Literals the translation lint (tools/i18n/lint_strings.py) lets through, by file and literal, each with the lane that owns the file.",
     "A new literal in these files fails the lint like any other; an entry whose literal is gone fails it too, so the list can only get shorter.",
-    "Whoever converts a literal removes its entry. The list is empty: every user-visible literal in the QML goes through qsTrId. docs/i18n-lanes.md says so; `lint_strings.py --report` prints what a lane has to change, which is nothing.",
+    "Whoever converts a literal removes its entry. Every user-visible literal in the QML goes through qsTrId, so what is listed is not shown. docs/i18n-lanes.md says so; `lint_strings.py --report` prints what a lane has to change, which is nothing.",
     "Experience-lane files are converted now where the design has a string for the text (docs/design/strings.json). What remains here from that lane is text that has no id because nothing in the design says it.",
     "An entry with \"shown\": false is not text a person reads (a developer log line, say): it is allowed, and is left out of the report of what a lane has to change."
   ],
-  "entries": []
+  "entries": [
+    {
+      "file": "src/app/qt/controllers/about_info.cpp",
+      "owner": "experience",
+      "why": "The text of a fault report (Copy data for a fault report, in About). It is put on the clipboard, never on a screen, and is in English for whoever reads the report.",
+      "shown": false,
+      "literals": [
+        "Camera: %1, through %2",
+        "Qt: %1, built with %2",
+        "Text size: %1",
+        "Window: %1 x %2, pixel ratio %3",
+        "cubeulator %1 \\u00b7 %2 \\u00b7 built from %3",
+        "not found"
+      ]
+    }
+  ]
 }

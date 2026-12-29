@@ -83,6 +83,10 @@ struct PlatformInfo {
     std::vector<std::string> japanese_faces;
     std::vector<std::string> chinese_faces;
 
+    // What the camera is read through, by its maker's name ("DirectShow"), for the
+    // text of a fault report. Empty where the app has no camera.
+    std::string camera_backend;
+
     DeviceKind device_kind = DeviceKind::family;
 
     // A file the app writes is there the next time it starts. Not in a browser,

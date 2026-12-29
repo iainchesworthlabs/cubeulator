@@ -2655,19 +2655,15 @@ Usa luz brillante y uniforme. Si una pegatina brilla, inclina un poco el cubo ha
 Si un lado no se lee, puedes introducir los colores a mano.</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>Elige un color y luego toca cada pegatina de ese color en el lado que estás mirando. Después elige el siguiente color.
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>Elige un color y luego toca cada pegatina de ese color, o arrastra por encima de las pegatinas. Después elige el siguiente color.
 
-Haz un lado cada vez. El centro de cada lado ya está relleno: nunca cambia, y te dice en qué lado estás.
-
-No importa cómo sujetes cada lado. Cubeulator lo averigua.
+Haz un lado cada vez. Los nombres alrededor de cada lado muestran qué lados tocan sus bordes. Sujeta tu cubo de modo que coincida con esos nombres.
 
 Cuando todas las pegatinas están rellenas, Cubeulator comprueba que los colores formen un cubo real. Si no, vuelve a comparar cada lado con tu cubo.</translation>
     </message>
@@ -2733,10 +2729,10 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 Aún no lee cubos sin pegatinas, cubos de plástico blanco o claro, cubos con imágenes ni cubos de otros colores. Aun así puedes introducir uno a mano si sus seis colores se pueden hacer corresponder con los seis de aquí.
 
-No funciona con cubos de otros tamaños.</translation>
+Para un cubo 2x2, 4x4 o 5x5, elige «Otro tamaño de cubo» en la pantalla de inicio.</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2744,7 +2740,7 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>Los cuberos escriben los giros como letras. Cubeulator puede mostrarlas junto a sus propias palabras: activa «Mostrar la notación del cubo» en Ajustes.
+        <translation>Los cuberos escriben los giros como letras. Cubeulator muestra las letras de cada giro en la pantalla de resolución.
 
 U es arriba, D abajo, L la izquierda, R la derecha, F delante y B detrás.
 
@@ -2753,17 +2749,17 @@ Una letra sola es un cuarto de vuelta en sentido horario, tal como lo verías mi
 Por eso el de abajo y el de detrás pueden parecer ir en el sentido equivocado: en la notación, el sentido horario se juzga desde abajo y desde atrás. Las palabras propias de Cubeulator son siempre desde donde estás tú.</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>En la pantalla de resolución, Espacio, Intro o Av Pág pasan al siguiente giro. Re Pág vuelve uno atrás. P pausa. Esc sale y conserva tu sitio.
+        <translation>En la pantalla de resolución, la flecha derecha, Espacio o Intro pasan al siguiente giro. La flecha izquierda vuelve un giro atrás. Esc sale y conserva tu sitio.
 
-En todas partes, Tab pasa al siguiente control, Espacio o Intro lo pulsa, y Esc vuelve atrás.
+En todas partes, Tab pasa al siguiente control, y Espacio o Intro lo pulsa. En la mayoría de las pantallas, Esc vuelve atrás.
 
-F1 abre la Ayuda.</translation>
+F1 abre la Ayuda. En un Mac, pulsa Comando y ?.</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

@@ -82,6 +82,50 @@ TEST_CASE("The About information names the app and carries the build's version",
     CHECK_FALSE(about.publisher().isEmpty());
 }
 
+TEST_CASE("The build line says what the build is for and what it was made from", "[about]") {
+    const cube::app::AboutInfo about(QStringLiteral("missing.json"));
+    CHECK_FALSE(about.buildPlatform().isEmpty());
+    CHECK(about.buildRevision().left(8).toStdString() ==
+          std::string(cube::git_commit_full.substr(0, 8)));
+    CHECK(about.buildRevision().endsWith(QStringLiteral("+dirty")) == cube::git_dirty);
+    CHECK(about.buildLine() ==
+          QStringLiteral("cubeulator %1 \u00b7 %2 \u00b7 built from %3")
+              .arg(about.version(), about.buildPlatform(), about.buildRevision()));
+}
+
+TEST_CASE("A fault report has what it says and nothing else it was given", "[about]") {
+    const cube::app::AboutInfo about(QStringLiteral("missing.json"));
+    const QString report = about.faultReport({{"graphics", "Vulkan"},
+                                              {"cameraFound", true},
+                                              {"language", "de"},
+                                              {"theme", "system (dark)"},
+                                              {"textSize", "130%"},
+                                              {"motion", "system (reduced)"},
+                                              {"windowWidth", 390},
+                                              {"windowHeight", 844},
+                                              {"pixelRatio", 3},
+                                              {"cameraName", "Somebody's phone"},
+                                              {"cube", "UUFFRR"}});
+    CHECK(report.startsWith(about.buildLine() + QChar(0x0A)));
+    // The version block as `--version` prints it, whole.
+    CHECK(report.contains(QString::fromStdString(cube::version_details())));
+    CHECK(report.contains(QStringLiteral("Graphics: Vulkan")));
+    CHECK(report.contains(QStringLiteral("Camera: found, through ")));
+    CHECK(report.contains(QStringLiteral("Language: de")));
+    CHECK(report.contains(QStringLiteral("Theme: system (dark)")));
+    CHECK(report.contains(QStringLiteral("Text size: 130%")));
+    CHECK(report.contains(QStringLiteral("Motion: system (reduced)")));
+    CHECK(report.contains(QStringLiteral("Window: 390 x 844, pixel ratio 3")));
+    // What the screen did not say it would send does not get in by being passed.
+    CHECK_FALSE(report.contains(QStringLiteral("Somebody")));
+    CHECK_FALSE(report.contains(QStringLiteral("UUFFRR")));
+
+    // What the app could not say is said to be unknown, not left blank.
+    const QString bare = about.faultReport({});
+    CHECK(bare.contains(QStringLiteral("Graphics: unknown")));
+    CHECK(bare.contains(QStringLiteral("Camera: not found")));
+}
+
 TEST_CASE("The components are read from the notices, by name, with their texts", "[about]") {
     const QTemporaryDir dir;
     REQUIRE(dir.isValid());

@@ -3,8 +3,9 @@
 > [!NOTE]
 > **Status in 0.2.0-beta.4:** Not built. There is no first-run screen and no
 > setting that remembers one was shown: the app opens on Home every time. The
-> `firstRun.*` strings are in `strings.json` and nothing in the QML asks for
-> them.
+> steps and the needs of the `firstRun.*` strings are shown by Help, as its topic
+> **How the app operates** (`screens/help.md`); nothing in the QML asks for the
+> rest.
 
 Lane: experience. New.
 

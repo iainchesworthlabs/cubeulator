@@ -233,7 +233,9 @@ See [Install the app](install.md#first-run).
 this information in the issue:
 
 - The version of Cubeulator and your system. The version is in **Settings >
-  About Cubeulator**, or in the application menu on a Mac.
+  About Cubeulator**, or in the application menu on a Mac. In version 1.1.0 and
+  later, press **Copy data for a fault report** in About. Then paste the text into
+  the issue.
 - The camera and the type of light on the cube.
 - A copy of the words on the screen.
 - A description of the cube: its body colour and its sticker style.

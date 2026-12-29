@@ -58,6 +58,10 @@ Item {
     function say(text) {
         if (text === "")
             return;
+        // The screen it belongs to is covered (Help is over it): what is said is
+        // about what is on show.
+        if (root.parent && !root.parent.visible)
+            return;
         const now = Date.now();
         if (text === memory.said && now - memory.at < root.repeatAfter)
             return;
