@@ -62,7 +62,7 @@ if(CUBEULATOR_ENABLE_TRACY)
 endif()
 
 project(Cubeulator
-    VERSION 1.0.0
+    VERSION 1.1.0
     DESCRIPTION "A camera-driven, on-device Rubik's Cube solver"
     HOMEPAGE_URL "https://github.com/iainchesworthlabs/cubeulator"
     LANGUAGES CXX)

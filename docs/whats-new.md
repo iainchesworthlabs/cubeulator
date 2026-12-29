@@ -3,13 +3,23 @@ template: marketing.html
 layout: prose
 title: What's new
 title_tag: "What's new in Cubeulator"
-description: "The changes in each Cubeulator version. The newest is 1.0.0."
+description: "The changes in each Cubeulator version. The newest is 1.1.0."
 ---
 # What's new
 
-The newest version is **1.0.0** of 25 December 2026. Download it from the
+The newest version is **1.1.0** of 30 December 2026. Download it from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
 [changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md) is the full record of all the changes.
+
+## 1.1.0 (30 December 2026)
+
+This version adds Help to the app.
+
+- **Help is in the app.** Short topics tell you how to scan, hold and turn the cube, and what to do if the cube and the picture are different. Open Help from the start screen, from Settings, or with the **?** button on the scan, colours and solve screens. Your scan or solve does not change while Help is open. See [Help](guide/settings.md#help).
+- **You can copy the data for a fault report.** In [About](guide/settings.md#about-and-licences), push **Copy data for a fault report**. The text has no picture, no cube colours and no camera name. The app does not send it.
+- **About shows the build of the app,** with a **Copy** button.
+
+Machine translation helped to make the 8 languages other than English, and some words can be unusual.
 
 ## 1.0.0 (25 December 2026)
 
