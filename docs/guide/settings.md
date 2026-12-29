@@ -25,12 +25,28 @@ first side, because Cubeulator closes the camera when Settings opens.
 | **Cube motion** | Sets if the cube on the start and settings screens turns automatically when you do not touch it. Also sets the speed of the turn. | No |
 | **Motion** | The default is *Same as this device*. *Decreased* stops the automatic turns of the cube and removes most of the animations. Each turn occurs immediately. The layer to turn does not move. The solved screen does not move up and down. *Full* shows all the animations. *Same as this device* uses the motion setting of the device, if the app can read it. The change occurs immediately. See [Accessibility](../accessibility.md). | Yes |
 | **Rendering** | Selects the graphics system that draws the window: Automatic, Direct3D 11 or 12, Vulkan or OpenGL. The list shows only the systems that your computer has. Use Automatic, but select a different system if the cube does not show. If the first system cannot start, Automatic uses a different one. See [how it selects](https://github.com/iainchesworthlabs/cubeulator/blob/develop/docs/graphics-api.md). A change starts when you start Cubeulator again. | Yes |
+| **Help** | Opens [Help](#help). | |
 | **About Cubeulator** | Shows the name, the version, the author, the licence and the address of the source code. It also has a row for the [licences](#about-and-licences). On a Mac, it is in the Help menu. | |
 | **Show frame rate** | Shows a small counter on the 3D cube. It is for persons who measure performance. | No |
 | **Write diagnostics to a file**, **Also keep camera frames**, **Snapshot now** | These are for persons who find faults in a scan. They write the results of the scan to a file on your device. They are off each time the app starts. See [Privacy](../privacy.md#developer-recording-and-diagnostics). | No |
 
 A wide window also has a **Test turn** button below the cube. The button turns
 one of the layers. Use it to see the cube style.
+
+## Help { #help }
+
+Help has short answers to usual problems. It operates without the internet. It is in
+version 1.1.0 and later. To open it, press **Help** on the start screen or in Settings.
+You can also press <kbd>F1</kbd> (<kbd>⌘</kbd>+<kbd>?</kbd> on a Mac) on all screens.
+
+Press a topic to read it. The topics tell you how to scan the cube, how to enter
+colours by hand and how to hold the cube. They also tell you the words for the turns,
+the cubes that you can use, the cube notation and the keyboard. The keyboard topic
+does not show on a phone or a tablet.
+
+The scan, colours and solve screens have a **?** button. The button opens the topic for
+that screen. **Back** or <kbd>Esc</kbd> closes the topic. The scan, the colours and the
+position in the solution stay the same.
 
 ## About and licences
 
@@ -39,6 +55,22 @@ in the Help menu. It shows the name of the app, its version and its author. It
 tells you that the app is free software with the GNU General Public License. It
 gives the address of the source code. When you press the address, it opens in your
 browser.
+
+Below the version is the build line. It shows the type of computer that the build is
+for, and the revision of the source code. This line and the 2 functions below are in
+version 1.1.0 and later. **Copy** copies the version and the build line.
+
+**Copy data for a fault report** copies text that helps us to find a fault. Paste the
+text into your [report](../support.md). It contains this information:
+
+- the version and the build
+- the system, the type of processor and the graphics system
+- whether the app found a camera
+- the language, the theme, the text size and the motion setting
+- the size of the window
+
+It contains no picture, no data about your cube and no name of a camera. The app does
+not send it. Only you can paste it.
 
 **Back** or <kbd>Esc</kbd> goes back to the previous screen. You cannot open About
 during a scan or a solve. This prevents an accidental stop of the scan or solve.
@@ -123,6 +155,7 @@ version includes its fonts. On Linux, install a CJK font such as Noto Sans CJK.
 | | Windows, Linux | macOS | Where |
 | --- | --- | --- | --- |
 | Settings | <kbd>Ctrl</kbd>+<kbd>,</kbd> | <kbd>⌘</kbd>+<kbd>,</kbd> | All screens other than Settings |
+| Help | <kbd>F1</kbd> | <kbd>⌘</kbd>+<kbd>?</kbd> | All screens. On the scan, colours and solve screens it opens the topic for that screen |
 | New scan | <kbd>Ctrl</kbd>+<kbd>N</kbd> | <kbd>⌘</kbd>+<kbd>N</kbd> | The start screen and the solved screen. It does not operate during a scan or a solve, to prevent an accidental stop |
 | Full screen | <kbd>F11</kbd> | <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>F</kbd> | All screens |
 | Quit | <kbd>Ctrl</kbd>+<kbd>Q</kbd> | <kbd>⌘</kbd>+<kbd>Q</kbd> | All screens |
@@ -131,15 +164,15 @@ version includes its fonts. On Linux, install a CJK font such as Noto Sans CJK.
 | Previous move | <kbd>←</kbd> | the same | The solve screen |
 | Play or pause, first turn, solved cube | <kbd>Space</kbd>, <kbd>Home</kbd>, <kbd>End</kbd> | the same | The solution screen. See [The solve screen](solve.md#reviewing-the-solution) |
 | Move between controls, and press one | <kbd>Tab</kbd> to go forward, <kbd>Shift</kbd>+<kbd>Tab</kbd> to go back, <kbd>Enter</kbd> or <kbd>Space</kbd> to press | the same | All screens. A ring shows your position |
-| Back | <kbd>Esc</kbd> | the same | The Settings, history, solution, About, Licences, *Different size of cube* and colours screens. Also a question before the app deletes: <kbd>Esc</kbd> gives the safe answer |
+| Back | <kbd>Esc</kbd> | the same | The Settings, Help, history, solution, About, Licences, *Different size of cube* and colours screens. Also a question before the app deletes: <kbd>Esc</kbd> gives the safe answer |
+| Close the solve and keep your position | <kbd>Esc</kbd> | the same | The solve screen |
 | Cancel the scan, or do not give access | <kbd>Esc</kbd> | the same | **Cancel** on the scan screen. **Not at this time** on the camera permission screen |
 | Paint the stickers of a side | arrow keys, <kbd>Space</kbd>, <kbd>Backspace</kbd>, <kbd>1</kbd> to <kbd>6</kbd>, <kbd>Page&nbsp;Up</kbd> and <kbd>Page&nbsp;Down</kbd> | the same | The colours screen. Tab goes to the stickers as one item. The arrow keys move between them. Space paints and Backspace clears. Keys 1 to 6 select the colour. Page Up and Page Down change the side |
-| Move between the rows of About and Licences, and open one | <kbd>Tab</kbd>, <kbd>↑</kbd> and <kbd>↓</kbd> to move, <kbd>Enter</kbd> or <kbd>Space</kbd> to open | the same | About and Licences |
+| Move between the rows of Help, About and Licences, and open one | <kbd>Tab</kbd>, <kbd>↑</kbd> and <kbd>↓</kbd> to move, <kbd>Enter</kbd> or <kbd>Space</kbd> to open | the same | Help, About and Licences |
 | Diagnostics on or off, snapshot | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | <kbd>⌘</kbd> as an alternative to <kbd>Ctrl</kbd> | All screens. See [Privacy](../privacy.md#developer-recording-and-diagnostics) |
 
 *Esc* goes back on Settings and on the screens in the table. It has no function on
-the start, solve and solved screens. On those screens, use the **Back**,
-**Cancel** and **Complete** buttons. A click or a tap does not move the keyboard
+the start and solved screens. On those screens, use the buttons. A click or a tap does not move the keyboard
 focus. After a click on a button, the keys of the solve screen continue to
 operate.
 
@@ -148,8 +181,7 @@ screen, the arrow keys agree with the buttons. <kbd>←</kbd> goes forward and
 <kbd>→</kbd> goes back.
 
 On a Mac, the same functions are in the menu bar. The menu bar has the menus File,
-View, Window and Help. The Help item is not available, because this release
-has no help screen.
+View, Window and Help.
 
 ## The window
 

@@ -22,8 +22,8 @@
 >   2026-10-13). Without it the older screens have no accessible names or focus
 >   (see "Since 2026-10-14", below). **This needs the owner's decision: rebase the
 >   kit, rebuild it on `develop`, or retire E2a and the E3 gate.**
-> - **E3** screens not built: First run, Privacy and Help, the build line with
->   Copy, and Copy details.
+> - **E3** screens not built: First run and Privacy. (Help, the build line with
+>   Copy, and Copy details are built for 1.1.0.)
 > - **E4b:** the Android camera backend is still a stub; nothing calls the
 >   keep-awake helper; the iPhone's scan has not been seen to work on a phone.
 > - **E5, E6 and F:** no language has been read by a fluent reader and the Noto
@@ -648,7 +648,7 @@ Gate: every line of the checklist in `family.md` section 7 is true of
 Cubeulator, or is recorded as a deliberate difference.
 
 *(2026-11-22: none of V1.1 is built, as far as the tree shows: no "Reviewed by" per
-language, no Help screen to point at Copy details. The tour manifest, the documentation
+language, Help does not point at Copy details. The tour manifest, the documentation
 skin, the dark neutrals and the back-ports were not checked.)*
 
 ## Sessions
