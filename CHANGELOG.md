@@ -12,6 +12,26 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-30
+
+Help is now in the app: short topics for the questions that come up while you scan and solve, which open over the screen you are on and leave it as it was. About can copy the text for a fault report. The other eight languages are machine-made first drafts that no fluent reader has been through. As in 1.0.0, the Windows files are test-signed with a certificate that only the author's machines trust, and the macOS and Linux packages are not signed by Apple or by a Linux vendor, so SmartScreen and Gatekeeper will ask before they run.
+
+### Added
+
+- **Copy data for a fault report, in About.** One press copies what a report needs:
+  the version and the build, the system, the graphics system, whether a camera was
+  found, and the app's settings. It is text only, with no picture, nothing about the
+  cube and no camera's name, and the app does not send it anywhere. About also shows
+  which build it is, with a **Copy** button beside it. See
+  [About](docs/guide/settings.md#about-and-licences).
+- **Help.** Short answers to what goes wrong: how to scan, how to enter colours by
+  hand, how to hold the cube, the words for the turns, what to do when the cube and
+  the picture differ, which cubes work, the notation, and the keys. It opens from
+  the start screen, from Settings, with F1 (Command and ? on a Mac), and from a **?**
+  button on the scan, colours and solve screens, which goes straight to the topic for
+  that screen. The scan, the colours or the solve is as it was when Help closes. See
+  [Help](docs/guide/settings.md#help).
+
 ## [1.0.0] - 2026-12-25
 
 Cubeulator 1.0.0, the first release that is not a pre-release. The app is the same as in 1.0.0-rc.4. The list below is what is new since the last beta, 0.2.0-beta.4, and the sections of the four release candidates have the details. The other eight languages are machine-made first drafts that no fluent reader has been through. The Windows files are test-signed with a certificate that only the author's machines trust, and the macOS and Linux packages are not signed by Apple or by a Linux vendor, so SmartScreen and Gatekeeper will ask before they run; the GPG signatures, attestations and SBOMs are how to check them instead.
