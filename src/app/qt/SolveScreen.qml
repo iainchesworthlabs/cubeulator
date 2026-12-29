@@ -430,7 +430,7 @@ Rectangle {
     Item {
         id: header
         width: parent.width
-        height: Math.max(44, holdLine.implicitHeight + Theme.space1)
+        height: Math.max(44, holdLine.implicitHeight)
 
         // Every move is named for a side as held this way; without it the
         // moves mean nothing.

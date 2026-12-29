@@ -2746,7 +2746,7 @@ On all screens, Tab goes to the next control. Space or Enter presses it. On most
 
 F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>在还原界面，按右箭头、Space 或 Enter 进入下一步。左箭头退回一步。Esc 离开并保留进度。
+        <translation>在还原界面，按右方向键、Space 或 Enter 进入下一步。左方向键退回一步。Esc 离开并保留进度。
 
 在任何地方，Tab 移到下一个控件，Space 或 Enter 按下它。在大多数界面，Esc 返回。
 

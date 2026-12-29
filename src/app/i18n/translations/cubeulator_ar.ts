@@ -2765,7 +2765,7 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 ولا يقرأ بعدُ المكعبات التي بلا ملصقات، أو المصنوعة من بلاستيك أبيض أو فاتح، أو التي عليها صور، أو ذات الألوان الأخرى. ومع ذلك يمكنك إدخال واحد منها يدويًا إن أمكن مطابقة ألوانه الستة مع الألوان الستة هنا.
 
-لمكعب 2x2 أو 4x4 أو 5x5، اختر «مكعب بحجم آخر» في شاشة البداية.</translation>
+لمكعب 2x2 أو 4x4 أو 5x5، اختر "مكعب بحجم آخر" في شاشة البداية.</translation>
     </message>
     <message id="help.notation.body">
         <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.

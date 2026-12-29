@@ -2746,7 +2746,7 @@ On all screens, Tab goes to the next control. Space or Enter presses it. On most
 
 F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>解法の画面では、右矢印、Space、Enterで次の回転に進みます。左矢印で1つ戻ります。Escで画面を離れ、現在位置を保存します。
+        <translation>解法の画面では、右方向キー、Space、Enterで次の回転に進みます。左方向キーで1つ戻ります。Escで画面を離れ、現在位置を保存します。
 
 どの画面でも、Tabで次のコントロールへ移動し、SpaceまたはEnterで押します。ほとんどの画面では、Escで戻ります。
 

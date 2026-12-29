@@ -2729,7 +2729,7 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 ער לײענט נאָך נישט קײן קוביעס אָן קלעפּצעטלעך, קוביעס פֿון װײַסן אָדער העלן פּלאַסטיק, קוביעס מיט בילדער, אָדער קוביעס אין אַנדערע פֿאַרבן. איר קענט אָבער נאָך אַלץ אַרײַנגעבן אַזאַ אײנע מיט דער האַנט, װען מע קען צופּאַסן אירע זעקס פֿאַרבן צו די זעקס דאָ.
 
-פֿאַר אַ 2x2, 4x4 אָדער 5x5 קוביע, קלײַבט אױס „אַן אַנדערע גרײס קוביע“ אױפֿן ערשטן סקרין.</translation>
+פֿאַר אַ 2x2, 4x4 אָדער 5x5 קוביע, קלײַבט אױס ״אַן אַנדערע גרײס קוביע״ אױפֿן ערשטן סקרין.</translation>
     </message>
     <message id="help.notation.body">
         <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.

@@ -2729,7 +2729,7 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 הוא עדיין לא קורא קוביות בלי מדבקות, קוביות מפלסטיק לבן או בהיר, קוביות עם תמונות או קוביות בצבעים אחרים. עדיין אפשר להזין אחת כזו ידנית אם אפשר להתאים את ששת הצבעים שלה לששת הצבעים האלה.
 
-לקובייה של 2x2,‏ 4x4 או 5x5, בחרו ”קובייה בגודל אחר“ במסך הפתיחה.</translation>
+לקובייה של 2x2,‏ 4x4 או 5x5, בחרו ״קובייה בגודל אחר״ במסך הפתיחה.</translation>
     </message>
     <message id="help.notation.body">
         <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
