@@ -1,6 +1,6 @@
 # Releasing to the App Store
 
-How Cubeulator 1.0.0 gets from TestFlight to a free listing on the App Store: what is already in the
+How a version of Cubeulator gets from TestFlight to a free listing on the App Store: what is already in the
 repository, the text and answers to type into App Store Connect, and the steps that only the account holder
 can do. How the build is signed and uploaded is [iPhone build: signing and releasing](ios-signing.md); the
 licence position is in [Licensing](licensing.md) and [`LICENSE-NOTE.md`](https://github.com/iainchesworthlabs/cubeulator/blob/develop/LICENSE-NOTE.md).
@@ -44,7 +44,7 @@ characters, subtitle 30, promotional text 170, description 4000, keywords 100, w
 | **Support URL** | `https://iainchesworthlabs.com/cubeulator/support/` |
 | **Marketing URL** | `https://iainchesworthlabs.com/cubeulator/` |
 | **Privacy policy URL** | `https://iainchesworthlabs.com/cubeulator/privacy/` |
-| **Version** | 1.0.0 |
+| **Version** | 1.1.0 |
 | **Age rating** | 4+: answer *None* to every question (no violence, no mature content, no web access, no user-generated content, no gambling, no purchases) |
 
 ### Description
@@ -112,7 +112,17 @@ the device's request "where Qt can read it"), and the languages line (8 of the 9
 The description does not claim VoiceOver support: the app's accessibility is checked by automated tests and has not
 been tried with VoiceOver (see [Accessibility](accessibility.md)). Add the claim only after trying it on a phone.
 
-### What's New (1.0.0)
+### What's New (1.1.0)
+
+```text
+Help is now in the app.
+
+• Short topics tell you how to scan, hold and turn the cube, and what to do if the cube and the picture are different.
+• Open Help from the start screen, from Settings, or with the ? button on the scan, colours and solve screens. Your scan or solve does not change while Help is open.
+• In About, you can copy the data for a fault report. The app does not send it.
+```
+
+### What's New (1.0.0, the first release)
 
 ```text
 This is the first release on the App Store.
@@ -222,7 +232,7 @@ read on 2026-12-10.
 
 ## Steps for the account holder
 
-1. **Merge the work for 1.0.0** into `develop`, then cut the release the usual way ([Cutting a release](releasing.md)).
+1. **Merge the work for the version** into `develop`, then cut the release the usual way ([Cutting a release](releasing.md)).
    A real release uploads the iPhone build to TestFlight with the next build number.
 2. **Install that build from TestFlight and use it on a phone and on an iPad**: scan a real cube, follow a solve,
    turn the device, open Settings, About, Licences, and check the camera permission text. Apple reviews the iPad
@@ -231,7 +241,7 @@ read on 2026-12-10.
 3. **Look at the email from Apple** about the upload. A line naming `ITMS-91053` (missing API declaration) means
    a category is missing from `packaging/ios/PrivacyInfo.xcprivacy`: add it with the reason Apple names, run the
    release again.
-4. **App Store Connect**, the app's page, **iOS App**, version 1.0.0: paste the text above, add both sets of screenshots
+4. **App Store Connect**, the app's page, **iOS App**, the new version: paste the text above, add both sets of screenshots
    and the header and search images, the support, marketing and privacy URLs, set the price to Free, answer the age rating and *App Privacy*, and
    pick the TestFlight build.
 5. **Add the review notes** (above) and choose **Automatically release this version**.
