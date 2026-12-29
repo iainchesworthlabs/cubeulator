@@ -88,7 +88,10 @@ test.describe('a keyboard', () => {
   // counterpart is tests/system/accessibility_test.cpp. What these hold on the web is
   // that it holds here too, and that it does not trap: the page's own errors are failed
   // by the fixture, as in every spec.
-  const SHELL = ['Main', 'ApplicationWindowContentControl', 'ApplicationWindow'];
+  // The window, and the two scopes in it that the screens and Help are loaded in: each
+  // says it has the focus when a control inside it does.
+  const SHELL = ['Main', 'ApplicationWindowContentControl', 'ApplicationWindow',
+    'app.screens', 'app.help'];
   // The control that has keyboard focus, by name, or null.
   const focusedControl = async (app) => {
     const focused = (await app.state()).items.filter((item) => item.activeFocus && item.name &&
@@ -98,7 +101,7 @@ test.describe('a keyboard', () => {
 
   test('reaches the controls of the launch screen with Tab, in order, and comes round', async ({ app }) => {
     const order = ['launch.startScan', 'launch.learn', 'launch.other', 'launch.solveHistory',
-      'launch.language', 'launch.settings'];
+      'launch.help', 'launch.language', 'launch.settings'];
     for (const name of order) {
       await app.key('Tab');
       await expect.poll(() => focusedControl(app)).toBe(name);
@@ -110,7 +113,7 @@ test.describe('a keyboard', () => {
   });
 
   test('presses the control it is on with Enter, and Escape goes back', async ({ app }) => {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       await app.key('Tab');
     }
     await expect.poll(() => focusedControl(app)).toBe('launch.settings');
