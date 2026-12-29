@@ -94,7 +94,7 @@ USED = [
 # looking for the first blank rows under the last button to keep.
 CROP_HEIGHT = {
     ("settings", "wide"): 1251,
-    ("settings", "narrow"): 1762,
+    ("settings", "narrow"): 1703,
 }
 
 
