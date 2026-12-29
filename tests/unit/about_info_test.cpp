@@ -5,6 +5,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "controllers/about_info.hpp"
+#include "interfaces/system_name.hpp"
 
 #include <cube/version.hpp>
 
@@ -109,6 +110,9 @@ TEST_CASE("A fault report has what it says and nothing else it was given", "[abo
     CHECK(report.startsWith(about.buildLine() + QChar(0x0A)));
     // The version block as `--version` prints it, whole.
     CHECK(report.contains(QString::fromStdString(cube::version_details())));
+    CHECK(
+        report.contains(QStringLiteral("System: %1")
+                            .arg(QString::fromStdString(cube::platform::system_name::current()))));
     CHECK(report.contains(QStringLiteral("Graphics: Vulkan")));
     CHECK(report.contains(QStringLiteral("Camera: found, through ")));
     CHECK(report.contains(QStringLiteral("Language: de")));

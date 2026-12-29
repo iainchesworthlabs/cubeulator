@@ -3,6 +3,7 @@
 #include "controllers/about_info.hpp"
 
 #include "interfaces/platform_info.hpp"
+#include "interfaces/system_name.hpp"
 
 #include <cube/version.hpp>
 
@@ -13,7 +14,6 @@
 #include <QJsonDocument>
 #include <QJsonValue>
 #include <QStringList>
-#include <QSysInfo>
 #include <QtGlobal>
 
 #include <algorithm>
@@ -109,8 +109,8 @@ QString AboutInfo::faultReport(const QVariantMap& app) const {
     const QStringList lines{
         buildLine(),
         QString::fromStdString(cube::version_details()),
-        QStringLiteral("System: %1 (%2)")
-            .arg(QSysInfo::prettyProductName(), QSysInfo::currentCpuArchitecture()),
+        QStringLiteral("System: %1")
+            .arg(QString::fromStdString(cube::platform::system_name::current())),
         QStringLiteral("Qt: %1, built with %2")
             .arg(QString::fromLatin1(qVersion()), QStringLiteral(QT_VERSION_STR)),
         QStringLiteral("Graphics: %1").arg(said("graphics")),

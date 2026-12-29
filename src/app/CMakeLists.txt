@@ -83,6 +83,8 @@ if(CUBEULATOR_BUILD_APP)
     add_library(cube_app_controllers STATIC
         qt/controllers/about_info.hpp
         qt/controllers/about_info.cpp
+        interfaces/system_name.hpp
+        platform/detail/system_name_qt.cpp
         qt/controllers/app_controllers.hpp
         qt/controllers/app_controllers.cpp
         qt/controllers/camera_controller.hpp
