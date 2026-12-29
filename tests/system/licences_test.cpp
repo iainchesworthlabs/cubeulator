@@ -140,9 +140,9 @@ TEST_CASE("About copies the build line, and the text for a fault report", "[syst
         CHECK(report.contains(QStringLiteral("Language: en")));
         CHECK(report.contains(QStringLiteral("Theme: light (light)")));
         CHECK(report.contains(QStringLiteral("Motion: full (full)")));
-        CHECK(report.contains(QString("Window: %1 x %2")
-                                  .arg(size_for(layout).width())
-                                  .arg(size_for(layout).height())));
+        // The window's own size: on a small screen macOS makes it shorter than was asked for.
+        CHECK(report.contains(
+            QString("Window: %1 x %2").arg(app.window().width()).arg(app.window().height())));
         // Every value is known, and the camera's own name is not in it.
         CHECK_FALSE(report.contains(QStringLiteral("unknown,")));
         CHECK_FALSE(report.contains(QStringLiteral(": unknown")));
