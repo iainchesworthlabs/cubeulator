@@ -25,7 +25,8 @@ If the guide does not help, or the app cannot read a cube,
 Include this information:
 
 - the **version** and your **system**, or the browser and its version. To find the version, select *Settings*, then
-  *About Cubeulator*. On a Mac, use the application menu.
+  *About Cubeulator*. On a Mac, use the application menu. In version 1.1.0 and later, press
+  *Copy data for a fault report* in About. Then paste the text into the issue.
 - the **camera**, and the type of **light** around the cube.
 - a copy of the **words** on the screen.
 - a description of the **cube**: its body colour and sticker style.

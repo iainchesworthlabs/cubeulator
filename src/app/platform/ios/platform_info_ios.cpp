@@ -36,6 +36,7 @@ PlatformInfo current() {
         .software_graphics_api = {},
         .japanese_faces = {"Hiragino Sans", "Hiragino Kaku Gothic ProN"},
         .chinese_faces = {"PingFang SC", "Heiti SC"},
+        .camera_backend = "AVFoundation",
         .device_kind = this_device(),
     };
 }

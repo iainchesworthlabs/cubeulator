@@ -15,6 +15,9 @@ Item {
     // The licence identifier, the address, the version: data, not words, so it
     // is set in the mono face and is never translated.
     property string value: ""
+    // A sentence beneath the title that says what the row does: words, so it is
+    // in the text face, and is a screen reader's description of the row.
+    property string note: ""
     // Accessibility: what a screen reader says, where the title and the value
     // read badly together. Defaults to both.
     property string accessibleName: value === "" ? title : title + ", " + value
@@ -37,6 +40,7 @@ Item {
     activeFocusOnTab: true
     Accessible.role: root.link ? Accessible.Link : Accessible.Button
     Accessible.name: root.accessibleName
+    Accessible.description: root.note
     Accessible.focusable: true
     Accessible.onPressAction: root.clicked()
 
@@ -96,6 +100,15 @@ Item {
             color: Theme.inkMuted(0.6)
             // Latin letters and digits: Qt lays them out left to right in a
             // right-to-left screen, and the line sits at the row's start.
+            Accessible.ignored: true
+        }
+        Text {
+            visible: root.note !== ""
+            width: parent.width
+            text: root.note
+            wrapMode: Text.Wrap
+            font.family: Theme.fontHeading; font.pixelSize: Theme.px(12)
+            color: Theme.inkMuted(0.7)
             Accessible.ignored: true
         }
     }

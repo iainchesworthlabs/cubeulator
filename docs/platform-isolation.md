@@ -22,7 +22,7 @@ turns the `platform-isolation` check red.
 src/app/
   interfaces/        what the shell needs from a platform: one header each
     camera.hpp  paths.hpp  platform_info.hpp
-    crash_handler.hpp  desktop_shell.hpp  graphics_probe.hpp
+    crash_handler.hpp  desktop_shell.hpp  graphics_probe.hpp  system_name.hpp
   platform/
     windows/ macos/ linux/ android/ ios/ web/
                      one implementation per interface, plus platform.cmake
@@ -32,7 +32,8 @@ src/app/
                      graphics probe and Tracy Direct3D stub of where there is
                      nothing to ask)
     detail/          helpers every platform links (an OpenCV capture loop, the
-                     photometry lock, the Vulkan probe, ...)
+                     photometry lock, the Vulkan probe, ...), and the system's name,
+                     which Qt gives the same way on each
 tests/platform/<name>/   test cases only that platform can run
 ```
 

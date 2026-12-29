@@ -244,13 +244,13 @@ the platform says the window is the person's to keep
 
 `DesktopShell.qml`, from `accessibility.md` "Everywhere". Back is not here:
 each screen that has a way back handles Esc itself (history, solution, colours,
-entry, About, Licences, and a question asking before it deletes); Alt+Left and
+entry, Help, About, Licences, and a question asking before it deletes); Alt+Left and
 Cmd+[, which `accessibility.md` also lists, are not handled yet.
 
 | | Windows, Linux | macOS | Available |
 |---|---|---|---|
 | Settings | Ctrl+, | Cmd+, | Except on Settings |
-| Help | F1 | Cmd+? | Disabled: there is no Help screen, so nothing sets `helpAvailable` |
+| Help | F1 | Cmd+? | Except in Help. On the scan, colours, hold and solve screens it opens at that screen's topic |
 | New scan | Ctrl+N | Cmd+N | From Home and Complete |
 | Enter by hand | Shift+Ctrl+N | Shift+Cmd+N | Disabled: nothing sets `handEntryAvailable`, although the screens that enter a cube by hand exist (*Another size of cube*, *Check the colours*) |
 | Full screen | F11 | Ctrl+Cmd+F | Always |

@@ -2655,19 +2655,15 @@ If the camera does not read a side, you can enter the colours by hand.</source>
 אם צד לא נקרא, אפשר להזין את הצבעים ידנית.</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>בחרו צבע, ואז הקישו על כל מדבקה בצבע הזה בצד שאתם מסתכלים עליו. אחר כך בחרו את הצבע הבא.
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>בחרו צבע, ואז הקישו על כל מדבקה בצבע הזה, או גררו מעל המדבקות. אחר כך בחרו את הצבע הבא.
 
-עבדו על צד אחד בכל פעם. מרכז כל צד כבר מולא: הוא לעולם לא משתנה, והוא אומר לכם באיזה צד אתם.
-
-לא משנה איך מחזיקים כל צד. Cubeulator מבין זאת בעצמו.
+עבדו על צד אחד בכל פעם. השמות מסביב לכל צד מראים אילו צדדים נוגעים בקצוות שלו. החזיקו את הקובייה כך שתתאים לשמות האלה.
 
 כשכל המדבקות מולאו, Cubeulator בודק שהצבעים יוצרים קובייה אמיתית. אם לא, השוו שוב כל צד לקובייה שלכם.</translation>
     </message>
@@ -2733,10 +2729,10 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 הוא עדיין לא קורא קוביות בלי מדבקות, קוביות מפלסטיק לבן או בהיר, קוביות עם תמונות או קוביות בצבעים אחרים. עדיין אפשר להזין אחת כזו ידנית אם אפשר להתאים את ששת הצבעים שלה לששת הצבעים האלה.
 
-הוא לא עובד עם קוביות בגדלים אחרים.</translation>
+לקובייה של 2x2,‏ 4x4 או 5x5, בחרו ״קובייה בגודל אחר״ במסך הפתיחה.</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2744,7 +2740,7 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>חובבי הקובייה כותבים סיבובים כאותיות. Cubeulator יכול להציג אותן לצד המילים שלו: הפעילו את ההגדרה הצגת סימון קוביות.
+        <translation>חובבי הקובייה כותבים סיבובים כאותיות. Cubeulator מציג את האותיות של כל סיבוב במסך הפתרון.
 
 האות U היא העליון, D התחתון, L השמאלי, R הימני, F הקדמי ו-B האחורי.
 
@@ -2753,17 +2749,17 @@ Thus the letters and the words can give different directions for the bottom and 
 לכן התחתון והאחורי יכולים להיראות כאילו הולכים לכיוון הלא נכון: בסימון, עם כיוון השעון נקבע מלמטה ומאחור. המילים של Cubeulator הן תמיד מהמקום שבו אתם נמצאים.</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>במסך הפתרון, Space, Enter או Page Down עוברים לסיבוב הבא. Page Up חוזר אחורה אחד. P משהה. Esc יוצא ושומר את המקום שלכם.
+        <translation>במסך הפתרון, החץ ימינה, Space או Enter עוברים לסיבוב הבא. החץ שמאלה חוזר סיבוב אחד אחורה. Esc יוצא ושומר את המקום שלכם.
 
-בכל מקום, Tab עובר לפקד הבא, Space או Enter לוחצים עליו, ו-Esc חוזר אחורה.
+בכל מקום, Tab עובר לפקד הבא, ו-Space או Enter לוחצים עליו. ברוב המסכים, Esc חוזר אחורה.
 
-F1 פותח את העזרה.</translation>
+F1 פותח את העזרה. ב-Mac, הקישו על Command ועל ?.</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

@@ -9,7 +9,9 @@
 > **Cancel** and **Start again**, **Examine the colours** once six sides are in (it
 > opens the colours screen), **Change camera** where the platform offers it (the
 > browser and an iPhone, with more than one camera), **Try again** when the
-> camera would not start, and a banner while a developer is recording the scan
+> camera would not start, a **?** button in the status panel that opens Help at its topic about scanning
+> (`scan.help`, since 1.1.0; it stands in for the one in More), and a banner while a
+> developer is recording the scan
 > (`scan.dev.recording`). Every word on it asks for its string by id, and the
 > reason the camera did not start is said in the app's language
 > (`scan.camera.error.notFound`, `scan.camera.error.startFailed`; the design's

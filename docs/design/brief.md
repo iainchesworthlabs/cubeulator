@@ -12,7 +12,7 @@
 > size of cube* and the colours screen, at 2×2 to 5×5 as well as 3×3); keeps a
 > history, carries an unfinished solve on from it and reviews a solution; and
 > has About and Licences screens (on desktop and in the browser). It has no
-> Help, Privacy or first-run screen, no hold step before a first turn (there is
+> Privacy or first-run screen (Help is built for 1.1.0), no hold step before a first turn (there is
 > one when a solve is carried on), no stage check, timer or pause
 > menu, no marks on cube colours, no sound or haptics, and no text-size or
 > motion settings; its cube style and graphics backend are still Settings rows

@@ -230,12 +230,12 @@ Rectangle {
 
     Shortcut {
         sequences: [StandardKey.Undo]
-        enabled: ColourEntry.canUndo && !letters.activeFocus
+        enabled: ColourEntry.canUndo && !letters.activeFocus && !AppState.helpOpen
         onActivated: ColourEntry.undo()
     }
     Shortcut {
         sequences: [StandardKey.Redo]
-        enabled: ColourEntry.canRedo && !letters.activeFocus
+        enabled: ColourEntry.canRedo && !letters.activeFocus && !AppState.helpOpen
         onActivated: ColourEntry.redo()
     }
 
@@ -284,7 +284,7 @@ Rectangle {
             id: titleText
             objectName: "colours.title"
             anchors.left: back.right; anchors.leftMargin: Theme.space2
-            anchors.right: parent.right; anchors.rightMargin: Theme.space3
+            anchors.right: help.left; anchors.rightMargin: Theme.space2
             anchors.verticalCenter: parent.verticalCenter
             text: root.fromScan ? qsTrId("review.title.check") : qsTrId("review.title.enter")
             wrapMode: Text.Wrap
@@ -292,6 +292,16 @@ Rectangle {
             color: Theme.ink
             Accessible.role: Accessible.Heading
             Accessible.name: text
+        }
+        AppButton {
+            id: help
+            objectName: "colours.help"
+            anchors.right: parent.right; anchors.rightMargin: Theme.space2
+            anchors.verticalCenter: parent.verticalCenter
+            width: 44; height: 44
+            variant: "ghost"; leadingIcon: "help-circle"
+            accessibleName: qsTrId("common.help")
+            onClicked: AppState.openHelp("entering")
         }
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 2; color: Theme.divider }
     }

@@ -55,6 +55,8 @@ QtObject {
 
     // Starts/stops the live capture to match the screen shown.
     onScreenChanged: {
+        // Going anywhere closes Help, which is over the screen it was opened from.
+        helpOpen = false;
         // Looking over a scan ends with leaving the colours screen, however it is left.
         if (screen !== "colours") {
             coloursFromScan = false;
@@ -120,7 +122,7 @@ QtObject {
         onTriggered: state.showSolutionWhenReady()
     }
     function showSolutionWhenReady() {
-        if (scanComplete && !completeBeat.running && !SolveController.isSolving && screen === "scan") {
+        if (scanComplete && !completeBeat.running && !SolveController.isSolving && screen === "scan" && !helpOpen) {
             scanComplete = false;
             screen = "solve";
         }
@@ -146,7 +148,7 @@ QtObject {
 
     property var clockTimer: Timer {
         interval: 1000; repeat: true
-        running: state.screen === "scan" || state.screen === "solve"
+        running: (state.screen === "scan" || state.screen === "solve") && !state.helpOpen
         onTriggered: state.elapsedSeconds += 1
     }
 
@@ -174,6 +176,7 @@ QtObject {
     function requestPermission() { screen = "permission"; }
 
     function openSettings() {
+        helpOpen = false;
         previousScreen = screen;
         screen = "settings";
     }
@@ -208,6 +211,7 @@ QtObject {
     function openAbout() {
         if (!canOpenAbout)
             return;
+        helpOpen = false;
         if (screen !== "about" && screen !== "licences" && screen !== "developer")
             aboutFrom = screen;
         screen = "about";
@@ -223,6 +227,40 @@ QtObject {
 
     function closeLicences() {
         screen = "about";
+    }
+
+    // Help (docs/design/screens/help.md). It is laid over the screen it is opened
+    // from and does not replace it (Main.qml), so that a scan, a solve or the
+    // colours typed so far are there, as they were, when it is closed.
+    // `helpTopic` is the topic it opens at, and "" is the list of topics. Back
+    // from a topic opened that way closes Help; from the list, it is the list.
+    property bool helpOpen: false
+    property string helpTopic: ""
+
+    function openHelp(topic) {
+        helpTopic = topic === undefined ? "" : topic;
+        helpOpen = true;
+    }
+
+    // F1 and the menu: the topic about the screen on show, where there is one.
+    function openHelpHere() {
+        switch (screen) {
+        case "scan": openHelp("scanning"); break;
+        case "colours": openHelp("entering"); break;
+        case "hold":
+        case "solve": openHelp("holding"); break;
+        default: openHelp(); break;
+        }
+    }
+
+    function closeHelp() {
+        helpOpen = false;
+    }
+
+    // A scan that finished while Help was up waits for it.
+    onHelpOpenChanged: {
+        if (!helpOpen)
+            showSolutionWhenReady();
     }
 
     // Developer, the other level under About (docs/design/screens/developer.md).

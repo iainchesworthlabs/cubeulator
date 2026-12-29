@@ -25,7 +25,10 @@ ApplicationWindow {
 
     Loader {
         id: screens
+        objectName: "app.screens"
         anchors.fill: parent
+        // Help is over it. It is kept, and not drawn, pressed or read out.
+        visible: !AppState.helpOpen
         // Right-to-left languages mirror the layout - what is first goes last,
         // the back button and the chevrons change sides. The cube, the camera
         // picture and anything that describes the object in the hand opt out
@@ -54,6 +57,25 @@ ApplicationWindow {
             case "lesson": return lessonScreen;
             default: return launchScreen;
             }
+        }
+    }
+
+    // Help, over the screen it was opened from (AppState.helpOpen).
+    Loader {
+        objectName: "app.help"
+        anchors.fill: parent
+        LayoutMirroring.enabled: LanguageManager.rtl
+        LayoutMirroring.childrenInherit: true
+        active: AppState.helpOpen
+        sourceComponent: HelpScreen {}
+    }
+    Connections {
+        target: AppState
+        function onHelpOpenChanged() {
+            // The keys are the screen's again.
+            const screen = screens.item as Item;
+            if (!AppState.helpOpen && screen)
+                screen.forceActiveFocus();
         }
     }
 

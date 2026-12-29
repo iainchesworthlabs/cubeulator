@@ -2655,21 +2655,17 @@ Dõ nõt mõvé ît ûntîl thàt sîdé shõws în thé rõw àt thé bõttõm.
 Îf thé càmérà dõés nõt réàd à sîdé, yõû càn éntér thé cõlõûrs by hànd. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>[Séléct à cõlõûr. Thén tàp éàch stîckér õf thàt cõlõûr õn thé sîdé thàt yõû lõõk àt. Thén séléct thé néxt cõlõûr.
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>[Séléct à cõlõûr. Thén tàp éàch stîckér õf thàt cõlõûr, õr dràg àcrõss thé stîckérs. Thén séléct thé néxt cõlõûr.
 
-Dõ õné sîdé àt à tîmé. Thé céntré õf éàch sîdé hàs îts cõlõûr frõm thé stàrt. Ît dõés nõt chàngé, ànd ît shõws yõû whîch sîdé yõû àré õn.
+Dõ õné sîdé àt à tîmé. Thé nàmés àrõûnd éàch sîdé shõw whîch sîdés tõûch îts édgés. Hõld yõûr cûbé sõ thàt ît àgréés wîth thésé nàmés.
 
-Yõû càn hõld éàch sîdé în àll dîréctîõns. Cubeulator fînds thé cõrréct dîréctîõn.
-
-Whén àll thé stîckérs hàvé à cõlõûr, Cubeulator màkés sûré thàt thé cõlõûrs màké à cõrréct cûbé. Îf théy dõ nõt, cõmpàré éàch sîdé wîth yõûr cûbé àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~]</translation>
+Whén àll thé stîckérs hàvé à cõlõûr, Cubeulator màkés sûré thàt thé cõlõûrs màké à cõrréct cûbé. Îf théy dõ nõt, cõmpàré éàch sîdé wîth yõûr cûbé àgàîn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="help.holding.body">
         <source>Hold the cube in the same position for the full solve. The yellow centre must be on top. The green centre must be at the front.
@@ -2736,7 +2732,7 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 Fõr à 2x2, 4x4 õr 5x5, séléct Dîfférént sîzé õf cûbé õn thé stàrt scréén. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2744,26 +2740,26 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>[Cûbé sõlvérs wrîté tûrns às léttérs. Cubeulator càn shõw thé léttérs wîth îts wõrds. Tõ séé thém, tûrn õn Shõw cûbé nõtàtîõn în Séttîngs.
+        <translation>[Cûbé sõlvérs wrîté tûrns às léttérs. Cubeulator shõws thé léttérs õf éàch tûrn õn thé sõlvé scréén.
 
 Û îs thé tõp, D thé bõttõm, L thé léft, R thé rîght, F thé frõnt ànd B thé bàck.
 
 Õné léttér îs à qûàrtér tûrn clõckwîsé whén yõû lõõk dîréctly àt thàt sîdé. Àn àpõstrõphé àftér thé léttér îs àn àntîclõckwîsé tûrn. À 2 îs à hàlf tûrn.
 
-Thûs thé léttérs ànd thé wõrds càn gîvé dîfférént dîréctîõns fõr thé bõttõm ànd thé bàck. Nõtàtîõn lõõks àt thé bõttõm frõm bélõw ànd àt thé bàck frõm béhînd. Thé wõrds õf Cubeulator àlwàys gîvé thé dîréctîõn frõm yõûr põsîtîõn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
+Thûs thé léttérs ànd thé wõrds càn gîvé dîfférént dîréctîõns fõr thé bõttõm ànd thé bàck. Nõtàtîõn lõõks àt thé bõttõm frõm bélõw ànd àt thé bàck frõm béhînd. Thé wõrds õf Cubeulator àlwàys gîvé thé dîréctîõn frõm yõûr põsîtîõn. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~]</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>[Õn thé sõlvé scréén, Spàcé, Éntér õr Pàgé Dõwn gõés tõ thé néxt tûrn. Pàgé Ûp gõés bàck õné tûrn. P pàûsés. Ésc clõsés thé sõlvé ànd kééps yõûr põsîtîõn.
+        <translation>[Õn thé sõlvé scréén, thé rîght àrrõw, Spàcé õr Éntér gõés tõ thé néxt tûrn. Thé léft àrrõw gõés bàck õné tûrn. Ésc clõsés thé sõlvé ànd kééps yõûr põsîtîõn.
 
-Õn àll scrééns, Tàb gõés tõ thé néxt cõntrõl. Spàcé õr Éntér préssés ît. Ésc gõés bàck.
+Õn àll scrééns, Tàb gõés tõ thé néxt cõntrõl. Spàcé õr Éntér préssés ît. Õn mõst scrééns, Ésc gõés bàck.
 
-F1 õpéns Hélp. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~]</translation>
+F1 õpéns Hélp. Õn à Màc, préss Cõmmànd ànd ?. ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~~ ~~~~]</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

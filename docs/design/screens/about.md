@@ -6,9 +6,10 @@
 > Cubeulator** row in Settings and from the macOS menu bar (in the Help menu,
 > not yet run on a Mac), not over a scan or a solve. It has the name, the
 > version (selectable), the three paragraphs, the no-warranty line, the **Licences** and **Source
-> code** rows and the small print, and Esc goes back. Not built: the icon, the
-> **Privacy** row (there is no Privacy screen), the build line with **Copy**,
-> and **Copy details**. It is reached from Settings on every platform, a phone
+> code** rows and the small print, and Esc goes back. Since 1.1.0 it has the build line with
+> **Copy**, and **Copy details** (its row reads *Copy data for a fault report*).
+> Not built: the icon and the **Privacy** row (there is no Privacy screen). It is
+> reached from Settings on every platform, a phone
 > included (the iPhone has no menu bar); it was missing from Settings on phones
 > in 0.2.0-beta.4 and earlier.
 
@@ -51,7 +52,7 @@ from medium up. A top bar: back and the title.
 | Source code | list row; its value is the address, shown in full so that it can be read and typed. Role: link | `about.source` | `about.source` |
 | Developer | list row, only after the version has been pressed five times (and always in a build that profiles by default). A screen reader is told that it has appeared | `developer.title` | `about.developer`, `about.announcement` |
 | Small print | `small`, `inkSecondary` | `about.trademark` | `about.trademark` |
-| Build line | `numeral`, `inkSecondary`. Platform and the first eight characters of the source revision, from the build (`version_details()`); `+dirty` is appended in developer builds only | `about.build` | `about.build` |
+| Build line | `numeral`, `inkSecondary`. Platform and the first eight characters of the source revision, from the build (`AboutInfo.buildPlatform` and `buildRevision`); `+dirty` is appended in developer builds only | `about.build` | `about.build` |
 | Copy | ghost button beside the build line. Copies the version and the build line as one line, `cubeulator 1.0.0 · windows-x64 · built from a1b2c3d4`. Its label becomes `about.copied` for two seconds | `about.copyBuild`, `about.copied` | `about.copyBuild` |
 | Copy details | list row with a note beneath it. Copies the block below. Its note is shown under the row; the row's label becomes `about.copied` for two seconds | `about.copyDetails`, `about.copyDetails.note`, `about.copied` | `about.copyDetails` |
 

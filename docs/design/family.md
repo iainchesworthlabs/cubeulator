@@ -334,7 +334,7 @@ today, and the proposal. Lane and timing are in section 6.
 - **Cubeulator.** Nothing is planned. The repository is public, the app
   runs on five platforms, and on a phone the camera backend does not work
   yet; a person filing "it doesn't scan" has nothing to paste.
-- **Decided (D6): in V1.0.** **Copy details** in About (Help can point to it
+- **Decided (D6): in V1.0; built for 1.1.0.** **Copy details** in About (Help can point to it
   later): text only. Version line; operating system
   and version; Qt runtime; graphics backend; whether a camera was found and
   which backend; app language, theme, text size, motion; window size and

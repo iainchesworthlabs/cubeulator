@@ -2,13 +2,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "controllers/about_info.hpp"
 
+#include "interfaces/platform_info.hpp"
+#include "interfaces/system_name.hpp"
+
 #include <cube/version.hpp>
 
+#include <QClipboard>
 #include <QFile>
+#include <QGuiApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonValue>
 #include <QStringList>
+#include <QtGlobal>
 
 #include <algorithm>
 
@@ -73,6 +79,58 @@ QString AboutInfo::displayVersion() const {
     // Isolated left to right (U+2066 ... U+2069): in a right-to-left line the
     // parts of "0.1.0-beta.1" would otherwise change places round the hyphen.
     return QString(QChar(0x2066)) + version() + QString(QChar(0x2069));
+}
+
+QString AboutInfo::buildPlatform() const {
+    return QStringLiteral(CUBEULATOR_BUILD_PLATFORM);
+}
+
+QString AboutInfo::buildRevision() const {
+    constexpr qsizetype kShown = 8;
+    const QString revision = QString::fromUtf8(cube::git_commit_full.data(),
+                                               static_cast<qsizetype>(cube::git_commit_full.size()))
+                                 .left(kShown);
+    return cube::git_dirty ? revision + QStringLiteral("+dirty") : revision;
+}
+
+QString AboutInfo::buildLine() const {
+    return QStringLiteral("cubeulator %1 \u00b7 %2 \u00b7 built from %3")
+        .arg(version(), buildPlatform(), buildRevision());
+}
+
+QString AboutInfo::faultReport(const QVariantMap& app) const {
+    const auto said = [&app](const char* key) {
+        const QString value = app.value(QString::fromLatin1(key)).toString();
+        return value.isEmpty() ? QStringLiteral("unknown") : value;
+    };
+    const QString camera_backend =
+        QString::fromStdString(cube::platform::platform_info::current().camera_backend);
+    const bool camera_found = app.value(QStringLiteral("cameraFound")).toBool();
+    const QStringList lines{
+        buildLine(),
+        QString::fromStdString(cube::version_details()),
+        QStringLiteral("System: %1")
+            .arg(QString::fromStdString(cube::platform::system_name::current())),
+        QStringLiteral("Qt: %1, built with %2")
+            .arg(QString::fromLatin1(qVersion()), QStringLiteral(QT_VERSION_STR)),
+        QStringLiteral("Graphics: %1").arg(said("graphics")),
+        QStringLiteral("Camera: %1, through %2")
+            .arg(camera_found ? QStringLiteral("found") : QStringLiteral("not found"),
+                 camera_backend.isEmpty() ? QStringLiteral("nothing") : camera_backend),
+        QStringLiteral("Language: %1").arg(said("language")),
+        QStringLiteral("Theme: %1").arg(said("theme")),
+        QStringLiteral("Text size: %1").arg(said("textSize")),
+        QStringLiteral("Motion: %1").arg(said("motion")),
+        QStringLiteral("Window: %1 x %2, pixel ratio %3")
+            .arg(said("windowWidth"), said("windowHeight"), said("pixelRatio")),
+    };
+    return lines.join(QChar(0x0A));
+}
+
+void AboutInfo::copy(const QString& text) const {
+    if (QClipboard* clipboard = QGuiApplication::clipboard(); clipboard != nullptr) {
+        clipboard->setText(text);
+    }
 }
 
 QString AboutInfo::publisher() const {

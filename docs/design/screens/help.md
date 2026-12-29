@@ -1,11 +1,17 @@
 # Help
 
 > [!NOTE]
-> **Status in 0.2.0-beta.4:** Not built. The desktop shell has a Help action
-> bound to F1 and to the macOS Help menu, and it is disabled until a Help screen
-> exists. None of the Help buttons the other specs name (Home, Settings, the
-> scan screen's More sheet, the solve menu) is in the app, and the `help.*`
-> strings are in `strings.json` and nothing in the QML asks for them.
+> **Status in 1.1.0:** Built, as `HelpScreen.qml`. It is laid over the screen it
+> was opened from and does not replace it (`AppState.helpOpen`, `Main.qml`): a scan
+> goes on under it, and a scan that finishes there waits for Help to close before
+> the solve is shown; the clock of a scan or a solve stands still. It is entered
+> from **Help** on Home and in Settings, F1 and the macOS Help menu (on a screen with
+> a topic of its own, straight to that topic), and a **?** button on the scan, the
+> colours and the solve screens. Different from the design below: **How the app
+> operates** is a topic made of the first-run screen's steps, because that screen is
+> not built; the rows are the 64-high list rows of About; the keyboard topic is
+> listed on computers only, whether or not a phone or a tablet has a keyboard; and
+> the scan's hint and the pause menu, which would open Help, are not built.
 
 Lane: experience. New (E3a). In the first release by the maintainer's decision.
 
@@ -18,9 +24,9 @@ and straight to one topic from the places that need it:
 
 | from | opens |
 |---|---|
-| Scan: the More sheet, and the hint | `help.scanning` |
-| Review: the Help button | `help.entering` |
-| Solve: the menu, **How to hold the cube** | `help.holding` |
+| Scan: the **?** button, and later the More sheet and the hint | `help.scanning` |
+| Review: the **?** button | `help.entering` |
+| Solve: the **?** button, and later the menu, **How to hold the cube** | `help.holding` |
 
 Back from a topic opened that way returns to the scan, the review or the
 solve as it was, not to the list of topics.
@@ -59,7 +65,7 @@ The list, in this order: How it works; How to scan the cube; Entering colours
 by hand; How to hold the cube; Words for the turns; If the cube does not
 match; Cubes that you can use; Cube notation; Keyboard.
 
-- **How it works**: to `first-run.revisit`.
+- **How it works**: to its topic, and to `first-run.revisit` once that screen is built.
 - **Keyboard** is listed only where there is a keyboard: on desktop, and
   on a phone or tablet with one attached.
 - Each other row: to its topic.
@@ -73,10 +79,9 @@ there if a side will not read.
 
 ### `help.entering`
 
-`help.entering.body`: choose a colour, tap its stickers; one side at a
-time; the centre is fixed; any way up; what happens when the colours do
-not make a cube. The "any way up" paragraph stands only if the scan lane
-confirms it (`review.md`).
+`help.entering.body`: choose a colour, tap or drag over its stickers; one side
+at a time; the names round a side say which way up it is held; what happens
+when the colours do not make a cube.
 
 ### `help.holding`
 
@@ -96,9 +101,9 @@ solve screen's sheet, ending with scanning again.
 
 ### `help.cubes`
 
-`help.cubes.body`: which cubes are read, which are not yet, and that the
+`help.cubes.body`: which cubes are read, which are not yet, that the
 ones that are not can still be entered by hand if their six colours can
-be matched. It says "not yet" only of things the recovery plan names as
+be matched, and where the other sizes are. It says "not yet" only of things the recovery plan names as
 future work.
 
 ### `help.notation`
@@ -110,4 +115,4 @@ bottom and the back. The letters are not translated.
 ### `help.keys`
 
 `help.keys.body`: the keys for the solve screen, then the keys that work
-everywhere. Key names stay as printed on keyboards. Desktop only.
+everywhere, then the one that opens Help. Key names stay as printed on keyboards. Desktop only.

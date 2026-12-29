@@ -5,13 +5,13 @@
 > `LaunchScreen.qml`: the eyebrow, the 3D cube (made a moment after the buttons
 > are drawn), the two choices, **Scan a cube** and **Learn to solve it**
 > (teaching mode, added since, for 1.0), then **Different size of cube** and
-> **History** (the list of solves), a language button and **Settings** (both open
+> **History** (the list of solves), **Help** (since 1.1.0), a language button and **Settings** (both open
 > Settings), and, on the wide layout only, the headline. Not built: the lede
 > (the two choices say what they do), Enter colours by hand
-> (hand entry is reached through *Different size of cube*), Help, the camera
+> (hand entry is reached through *Different size of cube*), the camera
 > notices and **Look again**, the short layout and the size classes (one layout
 > change, at 720 wide). Its `objectName`s are `launch.*` (`launch.startScan`,
-> `launch.other`, `launch.solveHistory`, `launch.language`, `launch.settings`),
+> `launch.other`, `launch.solveHistory`, `launch.help`, `launch.language`, `launch.settings`),
 > not the `home.*` below, and unlike the spec it has a language button and a
 > History button that is secondary, not ghost.
 >
