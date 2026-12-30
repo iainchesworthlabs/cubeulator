@@ -2,11 +2,12 @@
 
 > [!NOTE]
 > **Status in 0.2.0-beta.4:** This is the journey the design describes, not the
-> one the app has. The app has the twelve screens of `Main.qml`: launch, entry
+> one the app has. The app has the screens of `Main.qml`: launch, entry
 > (*Different size of cube*), colours, permission (phones only), scan, solve,
 > complete, solution, history, settings, about and licences, joined by
-> `AppState.qml`. First run, privacy and help do not exist, so every arrow into
-> them below is unbuilt, as are the back stack, `home.resume`, the hold step
+> `AppState.qml`. First run and privacy do not exist, so every arrow into
+> them below is unbuilt (Help is built for 1.1.0, over the screen it is opened
+> from: `screens/help.md`), as are the back stack, `home.resume`, the hold step
 > (`solve.hold`) and the interruption handling (nothing reacts to the app going
 > to the background, and a solve is kept only in History). Hand entry has no
 > button of its own on Home: it is reached through *Different size of cube*, then

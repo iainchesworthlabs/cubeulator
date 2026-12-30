@@ -8,10 +8,11 @@ import Cubeulator
 //
 // One scrolling column at every size, at most 640 wide, centred from medium up,
 // under a top bar of back and the title. Back is Esc: to where About was opened
-// from. Built here: the lock-up's name and version, the three paragraphs, the
-// Licences and Source code rows, the Developer row that pressing the version
-// five times shows, and the small print. Not built, because what
-// they lead to is not: Privacy, the build line with Copy, and Copy details.
+// from. Built here: the lock-up's name, version and build line with its Copy
+// button, the three paragraphs, the Licences and Source code rows, the row that
+// copies the text of a fault report, the Developer row that pressing the version
+// five times shows, and the small print. Not built, because what it leads to is
+// not: Privacy.
 Rectangle {
     id: root
     color: Theme.paper
@@ -31,8 +32,43 @@ Rectangle {
             root.announcement = qsTrId("developer.title");
     }
 
+    // The control whose text was copied, for two seconds.
+    property Item copied: null
+    function copy(control, text) {
+        AboutInfo.copy(text);
+        root.copied = control;
+        copiedFor.restart();
+        root.announcement = "";  // so that the same news twice is two changes
+        root.announcement = qsTrId("about.copied");
+    }
+    Timer {
+        id: copiedFor
+        interval: 2000
+        onTriggered: root.copied = null
+    }
+
+    // The text of a fault report. What goes into it is chosen here and in
+    // AboutInfo.faultReport, and the note under the row says what it is: no
+    // picture, nothing about the cube, and no camera's name.
+    function faultReport() {
+        const win = root.Window.window;
+        return AboutInfo.faultReport({
+            graphics: SettingsState.graphicsApiNames[GraphicsInfo.api] || "",
+            cameraFound: CameraController.devices.length > 0,
+            language: LanguageManager.currentLanguage,
+            theme: SettingsState.themeMode + (Theme.effectiveDark ? " (dark)" : " (light)"),
+            textSize: Math.round(Theme.textScale * 100) + "%",
+            motion: SettingsState.motion + (Theme.reducedMotion ? " (reduced)" : " (full)"),
+            windowWidth: win ? win.width : 0,
+            windowHeight: win ? win.height : 0,
+            pixelRatio: Screen.devicePixelRatio
+        });
+    }
+
     Announcer {
         objectName: "about.announcement"
+        // Said again if it is the same twice: each is news.
+        repeatAfter: 0
         message: root.announcement
     }
 
@@ -140,6 +176,37 @@ Rectangle {
                         // Beside the selecting, not in place of it.
                         TapHandler { onTapped: root.pressVersion() }
                     }
+                    // What it was built for and from, and a button that copies
+                    // both lines: selecting text by touch is awkward on a phone.
+                    Flow {
+                        width: parent.width
+                        spacing: Theme.space2
+                        TextEdit {
+                            objectName: "about.build"
+                            // Beside the button where there is room, over it where not.
+                            width: Math.min(implicitWidth, parent.width)
+                            height: Math.max(implicitHeight, copyBuild.height)
+                            verticalAlignment: TextEdit.AlignVCenter
+                            readOnly: true
+                            selectByMouse: true
+                            activeFocusOnTab: true
+                            text: qsTrId("about.build").arg(AboutInfo.buildPlatform).arg(AboutInfo.buildRevision)
+                            wrapMode: TextEdit.Wrap
+                            font.family: Theme.fontMono; font.pixelSize: Theme.px(12)
+                            color: Theme.inkMuted(0.7)
+                            selectionColor: Theme.accent
+                            Accessible.role: Accessible.StaticText
+                            Accessible.name: text
+                        }
+                        AppButton {
+                            id: copyBuild
+                            objectName: "about.copyBuild"
+                            variant: "ghost"
+                            maxWidth: parent.width
+                            text: root.copied === copyBuild ? qsTrId("about.copied") : qsTrId("about.copyBuild")
+                            onClicked: root.copy(copyBuild, AboutInfo.buildLine())
+                        }
+                    }
                 }
 
                 Text {
@@ -200,8 +267,8 @@ Rectangle {
                         onMoved: (delta) => {
                             if (delta < 0)
                                 licencesRow.forceActiveFocus(Qt.BacktabFocusReason);
-                            else if (developerRow.visible)
-                                developerRow.forceActiveFocus(Qt.TabFocusReason);
+                            else
+                                detailsRow.forceActiveFocus(Qt.TabFocusReason);
                         }
                         title: qsTrId("about.source")
                         value: AboutInfo.sourceUrl
@@ -211,11 +278,27 @@ Rectangle {
                         onClicked: Qt.openUrlExternally(AboutInfo.sourceUrl)
                     }
                     ListRow {
+                        id: detailsRow
+                        objectName: "about.copyDetails"
+                        handlesMoves: true
+                        onMoved: (delta) => {
+                            if (delta < 0)
+                                sourceRow.forceActiveFocus(Qt.BacktabFocusReason);
+                            else if (developerRow.visible)
+                                developerRow.forceActiveFocus(Qt.TabFocusReason);
+                        }
+                        title: root.copied === detailsRow ? qsTrId("about.copied") : qsTrId("about.copyDetails")
+                        note: qsTrId("about.copyDetails.note")
+                        inset: Theme.space6
+                        chevron: false
+                        onClicked: root.copy(detailsRow, root.faultReport())
+                    }
+                    ListRow {
                         id: developerRow
                         objectName: "about.developer"
                         visible: AppState.developerListed
                         handlesMoves: true
-                        onMoved: (delta) => { if (delta < 0) sourceRow.forceActiveFocus(Qt.BacktabFocusReason); }
+                        onMoved: (delta) => { if (delta < 0) detailsRow.forceActiveFocus(Qt.BacktabFocusReason); }
                         title: qsTrId("developer.title")
                         inset: Theme.space6
                         onClicked: AppState.openDeveloper()

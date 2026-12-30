@@ -290,13 +290,20 @@ void App::reset(Start start, Scene3D scene) {
 // ---- the application -------------------------------------------------------
 
 QString App::screen() const {
+    // Help is laid over the screen it was opened from, which AppState still names.
+    if (app_state_->property("helpOpen").toBool()) {
+        return QStringLiteral("help");
+    }
     return app_state_->property("screen").toString();
 }
 
 QQuickItem* App::screen_item() const {
+    const QString loader = app_state_->property("helpOpen").toBool()
+                               ? QStringLiteral("app.help")
+                               : QStringLiteral("app.screens");
     QQuickItem* found = nullptr;
-    walk(window_->contentItem(), [&found](QQuickItem* item) {
-        if (found == nullptr && class_is(item, "QQuickLoader")) {
+    walk(window_->contentItem(), [&found, &loader](QQuickItem* item) {
+        if (found == nullptr && item->objectName() == loader) {
             found = qvariant_cast<QQuickItem*>(item->property("item"));
         }
     });
@@ -314,7 +321,12 @@ Layout App::layout() const {
 }
 
 void App::go(const QString& name) {
-    app_state_->setProperty("screen", name);
+    if (name == "help") {
+        QMetaObject::invokeMethod(app_state_, "openHelp", Q_ARG(QVariant, QVariant(QString())));
+    } else {
+        app_state_->setProperty("helpOpen", false);
+        app_state_->setProperty("screen", name);
+    }
     pump(60);
 }
 

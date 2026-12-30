@@ -111,7 +111,8 @@ public:
     // under test has a stand-in for it, which opens no port.
     [[nodiscard]] int profiler_starts() const noexcept { return profiler_starts_; }
 
-    // AppState.screen: launch | permission | scan | solve | settings | complete.
+    // AppState.screen: launch | permission | scan | solve | settings | complete...,
+    // or "help" while Help is over it.
     [[nodiscard]] QString screen() const;
     // The screen's own root item, as the Loader in Main.qml holds it.
     [[nodiscard]] QQuickItem* screen_item() const;

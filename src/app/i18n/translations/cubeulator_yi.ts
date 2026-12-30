@@ -2655,19 +2655,15 @@ If the camera does not read a side, you can enter the colours by hand.</source>
 אױב אַ זײַט לײענט זיך נישט, קענט איר אַרײַנגעבן די פֿאַרבן מיט דער האַנט.</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>קלײַבט אױס אַ פֿאַרב, און דריקט דעמאָלט אױף יעדן קלעפּצעטל פֿון יענער פֿאַרב אױף דער זײַט װאָס איר קוקט אױף. דעמאָלט קלײַבט אױס די נעקסטע פֿאַרב.
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>קלײַבט אױס אַ פֿאַרב, און דריקט דעמאָלט אױף יעדן קלעפּצעטל פֿון יענער פֿאַרב, אָדער שלעפּט איבער די קלעפּצעטלעך. דעמאָלט קלײַבט אױס די נעקסטע פֿאַרב.
 
-אַרבעט מיט אײן זײַט אין אַ מאָל. דער צענטער פֿון יעדער זײַט איז שױן אָנגעפֿילט: ער ענדערט זיך קײנמאָל, און ער זאָגט אײַך אױף װעלכער זײַט איר זענט.
-
-עס מאַכט נישט אױס װי אַזױ איר האַלט יעדע זײַט. Cubeulator באַשטימט עס אַלײן.
+אַרבעט מיט אײן זײַט אין אַ מאָל. די נעמען אַרום יעדער זײַט װײַזן װעלכע זײַטן רירן אָן אירע ברעגן. האַלט אײַער קוביע אַזױ אַז זי שטימט מיט די נעמען.
 
 װען יעדער קלעפּצעטל איז אָנגעפֿילט, קאָנטראָלירט Cubeulator צי די פֿאַרבן מאַכן אַן עכטע קוביע. אױב נישט, פֿאַרגלײַכט יעדע זײַט נאָך אַ מאָל מיט אײַער קוביע.</translation>
     </message>
@@ -2733,10 +2729,10 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 ער לײענט נאָך נישט קײן קוביעס אָן קלעפּצעטלעך, קוביעס פֿון װײַסן אָדער העלן פּלאַסטיק, קוביעס מיט בילדער, אָדער קוביעס אין אַנדערע פֿאַרבן. איר קענט אָבער נאָך אַלץ אַרײַנגעבן אַזאַ אײנע מיט דער האַנט, װען מע קען צופּאַסן אירע זעקס פֿאַרבן צו די זעקס דאָ.
 
-ער אַרבעט נישט מיט אַנדערע גרײסן קוביעס.</translation>
+פֿאַר אַ 2x2, 4x4 אָדער 5x5 קוביע, קלײַבט אױס ״אַן אַנדערע גרײס קוביע״ אױפֿן ערשטן סקרין.</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2744,7 +2740,7 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>קוביע־ליבהאָבער שרײַבן דרײען װי אותיות. Cubeulator קען זײ װײַזן לעבן זײַנע אײגענע װערטער: שטעלט אָן די אײַנשטעלונג װײַזן די נאָטאַציע פֿון דער קוביע.
+        <translation>קוביע־ליבהאָבער שרײַבן דרײען װי אותיות. Cubeulator װײַזט די אותיות פֿון יעדן דרײ אױפֿן סקרין פֿון דער לײזונג.
 
 U איז אױבן, D אונטן, L לינקס, R רעכטס, F פֿאָרנט און B הינטן.
 
@@ -2753,17 +2749,17 @@ U איז אױבן, D אונטן, L לינקס, R רעכטס, F פֿאָרנט א
 דעריבער קענען אונטן און הינטן אױסזען װי זײ גײען אין דער פֿאַלשער ריכטונג: אין נאָטאַציע װערט מיטן זײגער געמאָסטן פֿון אונטן און פֿון הינטן. די אײגענע װערטער פֿון Cubeulator זענען תּמיד פֿון װוּ איר זענט.</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>אױפֿן סקרין פֿון דער לײזונג גײט Space, Enter אָדער Page Down צום װײַטערדיקן דרײ. Page Up גײט אַ דרײ צוריק. P שטעלט אָפּ. Esc גײט אַרױס און היט אײַער אָרט.
+        <translation>אױפֿן סקרין פֿון דער לײזונג גײט דער רעכטער פֿײַל, Space אָדער Enter צום װײַטערדיקן דרײ. דער לינקער פֿײַל גײט אַ דרײ צוריק. Esc גײט אַרױס און היט אײַער אָרט.
 
-אומעטום גײט Tab צום װײַטערדיקן קאָנטראָל, Space אָדער Enter דריקט אים, און Esc גײט צוריק.
+אומעטום גײט Tab צום װײַטערדיקן קאָנטראָל, און Space אָדער Enter דריקט אים. אױף די מערסטע סקרינען גײט Esc צוריק.
 
-F1 עפֿנט די הילף.</translation>
+F1 עפֿנט די הילף. אױף אַ Mac, דריקט Command און ?.</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

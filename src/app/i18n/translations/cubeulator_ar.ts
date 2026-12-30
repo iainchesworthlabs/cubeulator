@@ -2691,19 +2691,15 @@ If the camera does not read a side, you can enter the colours by hand.</source>
 إذا تعذّرت قراءة جانب، يمكنك إدخال ألوانه يدويًا.</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>اختر لونًا، ثم انقر على كل ملصق من ذلك اللون في الجانب الذي تنظر إليه. ثم اختر اللون التالي.
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>اختر لونًا، ثم انقر على كل ملصق من ذلك اللون، أو اسحب فوق الملصقات. ثم اختر اللون التالي.
 
-اعمل على جانب واحد في كل مرة. مركز كل جانب مملوء بالفعل: لا يتغير أبدًا، وهو يخبرك بأي جانب أنت.
-
-لا يهم كيف تمسك كل جانب. يتولى Cubeulator معرفة ذلك.
+اعمل على جانب واحد في كل مرة. تبيّن الأسماء حول كل جانب أي الجوانب تلامس حوافه. أمسك مكعبك بحيث يتوافق مع هذه الأسماء.
 
 عندما يُملأ كل ملصق، يتحقق Cubeulator من أن الألوان تكوّن مكعبًا حقيقيًا. وإن لم تكن كذلك، فقارن كل جانب بمكعبك مرة أخرى.</translation>
     </message>
@@ -2769,10 +2765,10 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 ولا يقرأ بعدُ المكعبات التي بلا ملصقات، أو المصنوعة من بلاستيك أبيض أو فاتح، أو التي عليها صور، أو ذات الألوان الأخرى. ومع ذلك يمكنك إدخال واحد منها يدويًا إن أمكن مطابقة ألوانه الستة مع الألوان الستة هنا.
 
-ولا يعمل مع المكعبات ذات الأحجام الأخرى.</translation>
+لمكعب 2x2 أو 4x4 أو 5x5، اختر "مكعب بحجم آخر" في شاشة البداية.</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2780,7 +2776,7 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>يكتب هواة المكعبات الدورات على شكل حروف. يستطيع Cubeulator عرضها بجانب كلماته: فعّل خيار إظهار رموز المكعب في الإعدادات.
+        <translation>يكتب هواة المكعبات الدورات على شكل حروف. ويعرض Cubeulator حروف كل دورة في شاشة الحل.
 
 الحرف U هو العلوي، وD السفلي، وL الأيسر، وR الأيمن، وF الأمامي، وB الخلفي.
 
@@ -2789,17 +2785,17 @@ Thus the letters and the words can give different directions for the bottom and 
 لهذا قد يبدو أن السفلي والخلفي يسيران في الاتجاه الخاطئ: ففي الرموز يُحكم على اتجاه عقارب الساعة من الأسفل ومن الخلف. أما كلمات Cubeulator فهي دائمًا من حيث أنت.</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>في شاشة الحل، يؤدي Space أو Enter أو Page Down إلى الانتقال إلى الدورة التالية. ويرجع Page Up دورة واحدة. ويوقف P مؤقتًا. ويغادر Esc مع حفظ مكانك.
+        <translation>في شاشة الحل، ينقل السهم الأيمن أو Space أو Enter إلى الدورة التالية. ويرجع السهم الأيسر دورة واحدة. ويغادر Esc مع حفظ مكانك.
 
-في كل مكان، ينقل Tab إلى العنصر التالي، ويضغطه Space أو Enter، ويرجع Esc خطوة إلى الوراء.
+في كل مكان، ينقل Tab إلى العنصر التالي، ويضغطه Space أو Enter. وفي معظم الشاشات، يرجع Esc خطوة إلى الوراء.
 
-ويفتح F1 المساعدة.</translation>
+ويفتح F1 المساعدة. وعلى Mac، اضغط Command و?.</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

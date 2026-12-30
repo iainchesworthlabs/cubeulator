@@ -2646,19 +2646,15 @@ If the camera does not read a side, you can enter the colours by hand.</source>
 如果某个面始终读取不了，你可以手动输入颜色。</translation>
     </message>
     <message id="help.entering.body">
-        <source>Select a colour. Then tap each sticker of that colour on the side that you look at. Then select the next colour.
+        <source>Select a colour. Then tap each sticker of that colour, or drag across the stickers. Then select the next colour.
 
-Do one side at a time. The centre of each side has its colour from the start. It does not change, and it shows you which side you are on.
-
-You can hold each side in all directions. Cubeulator finds the correct direction.
+Do one side at a time. The names around each side show which sides touch its edges. Hold your cube so that it agrees with these names.
 
 When all the stickers have a colour, Cubeulator makes sure that the colours make a correct cube. If they do not, compare each side with your cube again.</source>
-        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The third paragraph is true only if the scan lane accepts a side in any rotation; see screens/review.md.</extracomment>
-        <translation>先选一种颜色，再点按你正在看的这个面上所有该颜色的贴纸。然后选下一种颜色。
+        <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. The names around a side are the ones the colours screen writes round its grid (side.*).</extracomment>
+        <translation>先选一种颜色，再点按所有该颜色的贴纸，或在这些贴纸上拖动。然后选下一种颜色。
 
-一次只做一个面。每个面的中心已经填好：它不会改变，并且告诉你现在是哪一个面。
-
-每个面朝哪边都没有关系，Cubeulator 会自己判断。
+一次只做一个面。每个面四周的名称表示哪些面与它的边相邻。请按这些名称拿好你的魔方。
 
 所有贴纸都填好后，Cubeulator 会检查这些颜色能否组成一个真实的魔方。如果不能，请把每个面再次与你的魔方对照。</translation>
     </message>
@@ -2724,10 +2720,10 @@ For a 2x2, 4x4 or 5x5, select Different size of cube on the start screen.</sourc
 
 它暂时还不能读取没有贴纸的魔方、白色或浅色塑料的魔方、带图案的魔方，以及其他颜色的魔方。如果这些魔方的六种颜色能与这里的六种颜色对应上，你仍然可以手动输入。
 
-它不支持其他尺寸的魔方。</translation>
+如果是 2x2、4x4 或 5x5 魔方，请在主屏幕上选择“其他尺寸的魔方”。</translation>
     </message>
     <message id="help.notation.body">
-        <source>Cube solvers write turns as letters. Cubeulator can show the letters with its words. To see them, turn on Show cube notation in Settings.
+        <source>Cube solvers write turns as letters. Cubeulator shows the letters of each turn on the solve screen.
 
 U is the top, D the bottom, L the left, R the right, F the front and B the back.
 
@@ -2735,7 +2731,7 @@ One letter is a quarter turn clockwise when you look directly at that side. An a
 
 Thus the letters and the words can give different directions for the bottom and the back. Notation looks at the bottom from below and at the back from behind. The words of Cubeulator always give the direction from your position.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Do not translate the letters U, D, L, R, F, B.</extracomment>
-        <translation>魔方玩家用字母来记录转动。Cubeulator 可以把这些字母显示在它自己的文字旁边：在设置中打开“显示魔方记号”。
+        <translation>魔方玩家用字母来记录转动。Cubeulator 在还原界面上显示每一步转动的字母。
 
 U 是顶面，D 是底面，L 是左面，R 是右面，F 是前面，B 是后面。
 
@@ -2744,17 +2740,17 @@ U 是顶面，D 是底面，L 是左面，R 是右面，F 是前面，B 是后�
 这就是为什么底面和后面有时看起来转错了方向：在记号中，顺时针是从下方、从后方看的方向。Cubeulator 自己的文字，始终是从你所在的位置看的。</translation>
     </message>
     <message id="help.keys.body">
-        <source>On the solve screen, Space, Enter or Page Down goes to the next turn. Page Up goes back one turn. P pauses. Esc closes the solve and keeps your position.
+        <source>On the solve screen, the right arrow, Space or Enter goes to the next turn. The left arrow goes back one turn. Esc closes the solve and keeps your position.
 
-On all screens, Tab goes to the next control. Space or Enter presses it. Esc goes back.
+On all screens, Tab goes to the next control. Space or Enter presses it. On most screens, Esc goes back.
 
-F1 opens Help.</source>
+F1 opens Help. On a Mac, press Command and ?.</source>
         <extracomment>Body of a Help topic. Paragraphs are separated by a blank line. Keep the short sentences. Computers only. Key names stay in English unless the keyboards sold in your country print them differently.</extracomment>
-        <translation>在还原界面，按 Space、Enter 或 Page Down 进入下一步。Page Up 退回一步。P 暂停。Esc 离开并保留进度。
+        <translation>在还原界面，按右方向键、Space 或 Enter 进入下一步。左方向键退回一步。Esc 离开并保留进度。
 
-在任何地方，Tab 移到下一个控件，Space 或 Enter 按下它，Esc 返回。
+在任何地方，Tab 移到下一个控件，Space 或 Enter 按下它。在大多数界面，Esc 返回。
 
-F1 打开帮助。</translation>
+F1 打开帮助。在 Mac 上，按 Command 和 ?。</translation>
     </message>
     <message id="menu.file">
         <source>File</source>

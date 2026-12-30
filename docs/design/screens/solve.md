@@ -12,7 +12,8 @@
 > the colours screen, `solve.checkColours`), **Is it different? Scan again**, a way to
 > leave (a cross at the leading edge of the bar, `solve.leave`, named
 > `solve.menu.leave`; Esc and Android's Back do the same: to Home, asking
-> nothing), and a camera view that steps the solution on by itself, says which
+> nothing), a **?** button at the other edge that opens Help at how to hold the cube
+> (`solve.help`, since 1.1.0; it stands in for the pause menu's), and a camera view that steps the solution on by itself, says which
 > turn was made wrong, and says when the cube and the picture part (the camera
 > follows a bigger cube's turns too, but cannot see a layer behind the side in
 > view, and then waits for **Next turn**). The hold step is built for a solve that

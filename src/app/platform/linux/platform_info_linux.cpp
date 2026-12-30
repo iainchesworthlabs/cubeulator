@@ -22,6 +22,7 @@ PlatformInfo current() {
                 "Source Han Sans SC",
                 "WenQuanYi Micro Hei",
             },
+        .camera_backend = "Video4Linux2",
         // A computer at home is usually shared.
         .device_kind = DeviceKind::family,
     };

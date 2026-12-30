@@ -83,6 +83,8 @@ if(CUBEULATOR_BUILD_APP)
     add_library(cube_app_controllers STATIC
         qt/controllers/about_info.hpp
         qt/controllers/about_info.cpp
+        interfaces/system_name.hpp
+        platform/detail/system_name_qt.cpp
         qt/controllers/app_controllers.hpp
         qt/controllers/app_controllers.cpp
         qt/controllers/camera_controller.hpp
@@ -131,6 +133,18 @@ if(CUBEULATOR_BUILD_APP)
     include("${PROJECT_SOURCE_DIR}/cmake/AppIdentity.cmake")
     target_compile_definitions(cube_app_controllers PRIVATE
         "CUBEULATOR_PUBLISHER_NAME=\"${CUBEULATOR_PUBLISHER}\"")
+
+    # The platform and architecture on About's build line, as a package file
+    # names them: windows-x64. A browser has a platform and no architecture.
+    cube_describe_build_target(_cube_build_target)
+    set(_cube_build_platform "${CUBEULATOR_PLATFORM}")
+    if(_cube_build_target MATCHES " x86_64 ")
+        string(APPEND _cube_build_platform "-x64")
+    elseif(_cube_build_target MATCHES " (arm64|x86) ")
+        string(APPEND _cube_build_platform "-${CMAKE_MATCH_1}")
+    endif()
+    target_compile_definitions(cube_app_controllers PRIVATE
+        "CUBEULATOR_BUILD_PLATFORM=\"${_cube_build_platform}\"")
 
     target_link_libraries(cube_app_controllers
         PUBLIC
@@ -197,6 +211,7 @@ if(CUBEULATOR_BUILD_APP)
             qt/HistoryScreen.qml
             qt/AboutScreen.qml
             qt/LicencesScreen.qml
+            qt/HelpScreen.qml
             qt/DeveloperScreen.qml
             qt/ListRow.qml
             qt/Toggle.qml

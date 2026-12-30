@@ -6,7 +6,7 @@
 
 **Linux.** `sudo apt install ./@DEB@` (Debian, Ubuntu) or `sudo dnf install ./@RPM@` (Fedora). The Linux packages need X11 or XWayland.
 
-**iPhone.** The iPhone app is not a download. It goes to the maintainer's testers through TestFlight, Apple's own beta service, so there is no file to install and no device to register. To try it, ask the maintainer to add your Apple ID to the test group, then install it from the TestFlight app. [The iPhone build](https://iainchesworthlabs.com/cubeulator/guide/iphone/) has the steps.
+**iPhone and iPad.** Install [Cubeulator from the App Store](https://apps.apple.com/app/id6828325172). It is free, and there is no file to download here. A new version can reach the App Store later than this page, because Apple reviews it first. [The iPhone and iPad app](https://iainchesworthlabs.com/cubeulator/guide/iphone/) has the steps.
 
 **Web.** Nothing to install: Cubeulator runs in a current Chrome, Edge, Firefox or Safari, at [the project's site](https://iainchesworthlabs.com/cubeulator/app/). `@WEB@` is the same app as static files to host yourself: unzip it behind any https server (`HOSTING.txt` inside says what the host has to do), or `python3 -m http.server` in the directory to try it on `localhost`. See [In your browser](https://iainchesworthlabs.com/cubeulator/guide/web/).
 

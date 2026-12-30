@@ -911,6 +911,16 @@ void holds_the_layout_in(const char* language) {
     // About, and the notices under it: the list, a notice open (at the longest
     // name), and the notices missing.
     holds_the_layout_of(language, {"AboutScreen", "LicencesScreen", "DeveloperScreen"});
+    // Help: the list of topics, and each topic open.
+    holds_the_layout_of(language, {"HelpScreen"});
+    for (const char* topic : {"howItWorks", "scanning", "entering", "holding", "turns", "lost",
+                              "cubes", "notation", "keys"}) {
+        holds_the_layout_of(language, {"HelpScreen"}, [topic](Screen& screen) {
+            INFO("topic " << topic);
+            REQUIRE(QMetaObject::invokeMethod(screen.item(), "open",
+                                              Q_ARG(QVariant, QVariant(QString(topic)))));
+        });
+    }
     holds_the_layout_of(language, {"LicencesScreen"}, reading_the_longest_name);
     {
         const NoticesMissing missing;
@@ -1797,6 +1807,17 @@ TEST_CASE("About names the app, its version and its publisher; Licences lists wh
         CHECK(shown.contains(t::controllers().about.sourceUrl()));
     }
     {
+        // What it was built for and from, and the row for a fault report, with
+        // what goes into it said underneath.
+        const Screen about("AboutScreen", 900, 640);
+        CHECK(about.item_named(QStringLiteral("about.build"))->property("text").toString() ==
+              qtTrId("about.build")
+                  .arg(t::controllers().about.buildPlatform())
+                  .arg(t::controllers().about.buildRevision()));
+        CHECK(about.texts().contains(qtTrId("about.copyDetails")));
+        CHECK(about.texts().contains(qtTrId("about.copyDetails.note")));
+    }
+    {
         const Screen licences("LicencesScreen", 900, 640);
         const QStringList shown = licences.texts();
         CHECK(shown.contains(qtTrId("licences.title")));
@@ -1903,6 +1924,11 @@ TEST_CASE("a picture of a screen in a language", "[.shots]") {
     // The Licences screen with a notice open (CUBE_I18N_SHOT_OPEN=<row>).
     if (const int row = qEnvironmentVariable("CUBE_I18N_SHOT_OPEN").toInt(); row > 0) {
         REQUIRE(QMetaObject::invokeMethod(screen.item(), "open", Q_ARG(QVariant, QVariant(row))));
+        screen.settle();
+    }
+    // Help at a topic (CUBE_I18N_SHOT_TOPIC=holding).
+    if (const QString topic = qEnvironmentVariable("CUBE_I18N_SHOT_TOPIC"); !topic.isEmpty()) {
+        REQUIRE(QMetaObject::invokeMethod(screen.item(), "open", Q_ARG(QVariant, QVariant(topic))));
         screen.settle();
     }
     QQuickWindow window;

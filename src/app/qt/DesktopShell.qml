@@ -19,11 +19,10 @@ import Cubeulator
 // to the navigation stack E2a is building.
 //
 // Every action calls the navigation functions AppState has today. E2a
-// repoints them. Where there is nothing to call yet - the Help screen (E3a),
-// entering colours by hand (R3) - the action is disabled rather than absent,
-// as macOS expects of menus and as "no button that does nothing" requires;
-// set `helpAvailable` / `handEntryAvailable` when the screen exists and
-// handle the matching signal.
+// repoints them. Where there is nothing to call yet - entering colours by hand
+// (R3) - the action is disabled rather than absent, as macOS expects of menus
+// and as "no button that does nothing" requires; set `handEntryAvailable` when
+// the screen exists and handle the matching signal.
 Item {
     id: shell
 
@@ -38,9 +37,7 @@ Item {
     // mid-scan or mid-solve, where it would throw the person's place away.
     readonly property bool onHome: AppState.screen === "launch" || AppState.screen === "complete"
 
-    property bool helpAvailable: false
     property bool handEntryAvailable: false
-    signal helpRequested()
     signal handEntryRequested()
 
     function showAbout() {
@@ -82,8 +79,8 @@ Item {
         text: qsTrId("menu.helpItem")
         // F1 on Windows and Linux, Cmd+? on macOS.
         shortcut: StandardKey.HelpContents
-        enabled: shell.helpAvailable
-        onTriggered: shell.helpRequested()
+        enabled: !AppState.helpOpen
+        onTriggered: AppState.openHelpHere()
     }
 
     Action {

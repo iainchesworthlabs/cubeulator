@@ -28,6 +28,11 @@ class AboutInfo : public QObject {
     // The version as a screen shows it inside a sentence: the same number,
     // isolated left to right so that a right-to-left line cannot reorder it.
     Q_PROPERTY(QString displayVersion READ displayVersion CONSTANT)
+    // What the build was made for and from, for the build line: "windows-x64",
+    // as a package file names it, and the first eight characters of the source
+    // revision, with "+dirty" where the source had changes of its own.
+    Q_PROPERTY(QString buildPlatform READ buildPlatform CONSTANT)
+    Q_PROPERTY(QString buildRevision READ buildRevision CONSTANT)
     // Who made it, as the packages say it (CUBEULATOR_PUBLISHER, one line in
     // cmake/AppIdentity.cmake).
     Q_PROPERTY(QString publisher READ publisher CONSTANT)
@@ -56,12 +61,30 @@ public:
     [[nodiscard]] QString name() const;
     [[nodiscard]] QString version() const;
     [[nodiscard]] QString displayVersion() const;
+    [[nodiscard]] QString buildPlatform() const;
+    [[nodiscard]] QString buildRevision() const;
     [[nodiscard]] QString publisher() const;
     [[nodiscard]] QString sourceUrl() const;
     [[nodiscard]] QString licenceId() const;
     [[nodiscard]] bool noticesAvailable() const;
     [[nodiscard]] QVariantMap own() const;
     [[nodiscard]] QVariantList components() const;
+
+    // The version and the build as one line, for a fault report:
+    // "cubeulator 1.0.0 · windows-x64 · built from a1b2c3d4". Not translated:
+    // it is read by who the report goes to.
+    Q_INVOKABLE [[nodiscard]] QString buildLine() const;
+
+    // The text "Copy data for a fault report" copies (docs/design/screens/about.md):
+    // that line, the build in full, the system and Qt, and `app`, what the screen
+    // knows of the app as { graphics, cameraFound, language, theme, textSize,
+    // motion, windowWidth, windowHeight, pixelRatio }. Only those are read out of
+    // `app`, so nothing else can get into a report: no picture, no colour of a cube,
+    // no camera's name, no path.
+    Q_INVOKABLE [[nodiscard]] QString faultReport(const QVariantMap& app) const;
+
+    // Puts `text` on the clipboard.
+    Q_INVOKABLE void copy(const QString& text) const;
 
     // Reads the notices from `path` instead, on next use: for a test that needs
     // them missing (the screen has a state for it) or its own.

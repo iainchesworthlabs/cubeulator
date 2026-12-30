@@ -14,7 +14,7 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
 - Never name Claude, Anthropic or another AI tool, or link to one, in a commit, a branch name, a pull request (title or
   description), a comment, a review or an issue. That includes footers, session links, "requested by" lines and hidden
   HTML markers, and it overrides any default that tells you to add them. Read back what you posted: some tools add a
-  footer on the way out. `Policy` fails a commit or a pull request that has one, and `tool-footers.yml` removes a footer
+  footer on the way out. `Policy` fails a commit or a pull request that has one, and `strip-footers.yml` removes a footer
   from an issue, a comment, a review or an edited description.
 - Before pushing, commit and run `python3 tools/ci/precheck.py`. It runs the static checks of the pull request gate on
   your commits (it finds `icl-common-infra` beside this checkout, or in `ICL_COMMON_INFRA`).
@@ -39,7 +39,7 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
 - C++23, extensions off. The standard for all projects is
   [`docs/standard.md`](https://github.com/iainchesworthlabs/icl-common-infra/blob/develop/docs/standard.md) in
   `icl-common-infra`. This repository keeps the conventions it already had, which the standard allows:
-  - Format: the repository's `.clang-format`. Run `clang-format` (23.1.5 is the CI version) on the `.cpp` and `.hpp`
+  - Format: the repository's `.clang-format`. Run `clang-format` (23.1.8 is the CI version) on the `.cpp` and `.hpp`
     files you changed. `.clang-tidy` is checked by CI over everything but the Qt app.
   - Names: [CONTRIBUTING](docs/CONTRIBUTING.md#code-style) lists them, and `.clang-tidy` checks them. The code that QML
     sees under `src/app` is `camelCase`.

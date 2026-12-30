@@ -36,3 +36,9 @@ TEST_CASE("A computer is a family's device, and its files are there next time", 
     CHECK(info.device_kind == cube::platform::platform_info::DeviceKind::family);
     CHECK(info.files_survive_restart);
 }
+
+// A fault report names it (AboutInfo::faultReport); every computer has a camera
+// to read.
+TEST_CASE("A computer says what its camera is read through", "[platform]") {
+    CHECK_FALSE(cube::platform::platform_info::current().camera_backend.empty());
+}

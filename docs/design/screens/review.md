@@ -5,7 +5,8 @@
 > section "Entering the colours of a cube of any size", below) is built for
 > sizes 2 to 5 and is the screen this page's 3x3 sketch became: one side at a
 > time, paint rather than pick, the count and the cube check beside Solve, Undo
-> and Redo (also the platform's shortcuts), Esc to go back. It also puts right a
+> and Redo (also the platform's shortcuts), Esc to go back, and a **?** button that opens Help at its topic about entering
+> colours (`colours.help`, since 1.1.0). It also puts right a
 > cube the camera misread (the section "Putting a misread scan right"), reached
 > from the scan screen once six sides are in, and from the solve screen for a
 > cube read as valid. The screen before it, for a cube that is not a 3x3
@@ -13,7 +14,7 @@
 > no button on Home: it is reached from *Different size of cube*, by *Enter the
 > colours*. Not built: the sketch's `review.working` and `review.solve-failed`
 > states (Solve goes straight to the solve screen), Ctrl+Enter to solve, its
-> unfolded overview, the Help button, and the `objectName`s of the
+> unfolded overview, and the `objectName`s of the
 > sketch's table (the screens' are `colours.*` and `entry.*`). Its keyboard map is
 > built but for that: the grid of a side is one Tab stop, in which the arrow keys
 > move a cursor over the stickers, Space and Enter paint, Backspace and Delete
