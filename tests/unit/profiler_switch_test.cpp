@@ -81,10 +81,15 @@ struct Connection {
 Connection connection_to(quint16 port) {
     constexpr int kWaitMs = 2000;
     QTcpSocket socket;
+    // A socket can be given the very port it asks for as its own, and is then
+    // connected to itself: nobody has answered. Its own port is chosen first, so
+    // that such a socket is put away and does not keep the port from Tracy.
+    const bool has_port = socket.bind(QHostAddress(QHostAddress::LocalHost), 0);
+    if (has_port && socket.localPort() == port) {
+        return {.made = false, .what = std::format("connection to port {}: to itself", port)};
+    }
     socket.connectToHost(QHostAddress(QHostAddress::LocalHost), port);
     const bool connected = socket.waitForConnected(kWaitMs);
-    // A socket can be given the very port it asks for as its own, and is then
-    // connected to itself: nobody has answered.
     const bool to_itself = connected && socket.localPort() == port;
     return {
         .made = connected && !to_itself,
@@ -319,17 +324,15 @@ TEST_CASE("nothing listens until the switch is turned on, and then the profiler 
         CHECK(cube::profile::running());
         CHECK(profiler.address().endsWith(QStringLiteral(":%1").arg(port)));
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds{20};
-        // One connection is not proof: on a busy machine something else can have
-        // the port for a moment. So both are asked for together. A look that
-        // takes the port from Tracy does no harm, because it tries again.
+        // Who has the port is asked only after something has answered on it:
+        // that look takes the port for a moment, and Tracy's client tries a port
+        // named by TRACY_PORT once. If the look has it then, nothing ever listens.
         Connection connection = connection_to(port);
-        std::string holder = holder_of(port);
-        while ((!connection.made || holder == "nobody") &&
-               std::chrono::steady_clock::now() < deadline) {
+        while (!connection.made && std::chrono::steady_clock::now() < deadline) {
             std::this_thread::sleep_for(std::chrono::milliseconds{50});
             connection = connection_to(port);
-            holder = holder_of(port);
         }
+        const std::string holder = holder_of(port);
         INFO(connection.what);
         CHECK(connection.made);
         CHECK(holder != "nobody");
