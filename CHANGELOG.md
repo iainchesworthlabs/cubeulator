@@ -12,6 +12,18 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.0-beta.1] - 2027-01-01
+
+The first beta of 1.2, made to try the Tracy 0.15.1 profiler on an iPhone and an iPad. Nothing else in the app has changed since 1.1.0, so there is no reason to move to it unless you profile the app.
+
+### Changed
+
+- **Profiling needs the Tracy 0.15.1 profiler.** The Tracy client in the app is
+  now 0.15.1. A profiler of version 0.14 cannot connect to it, so use the 0.15.1
+  release to [profile the app](docs/profiling.md).
+
+> **Pre-release.** A beta. The 0.15.1 profiler has been connected to the Windows and Linux builds, and not yet to an iPhone, an iPad or a Mac. The Windows files are test-signed with a certificate that only the author's machines trust, and the macOS and Linux packages are not signed by Apple or by a Linux vendor, so SmartScreen and Gatekeeper will ask before they run; the GPG signatures, attestations and SBOMs are how to check them instead.
+
 ## [1.1.0] - 2026-12-30
 
 Help is now in the app: short topics for the questions that come up while you scan and solve, which open over the screen you are on and leave it as it was. About can copy the text for a fault report. The other eight languages are machine-made first drafts that no fluent reader has been through. As in 1.0.0, the Windows files are test-signed with a certificate that only the author's machines trust, and the macOS and Linux packages are not signed by Apple or by a Linux vendor, so SmartScreen and Gatekeeper will ask before they run.
