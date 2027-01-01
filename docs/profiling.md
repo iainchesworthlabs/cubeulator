@@ -62,7 +62,7 @@ The application logs one line when the profiler starts, naming what switched
 it on and the port to connect to:
 
 ```
-Tracy profiler started (--profile): connect a Tracy 0.14 profiler to 127.0.0.1:8086
+Tracy profiler started (--profile): connect a Tracy 0.15 profiler to 127.0.0.1:8086
 ```
 
 ### Capturing the start-up
@@ -79,7 +79,7 @@ Cubeulator.exe --profile-wait
 ```
 
 ```
-Tracy profiler started (--profile): connect a Tracy 0.14 profiler to 127.0.0.1:8086
+Tracy profiler started (--profile): connect a Tracy 0.15 profiler to 127.0.0.1:8086
 Waiting up to 30 s for a profiler to connect (--profile-wait, CUBEULATOR_PROFILE=wait)
 A profiler connected
 ```
@@ -215,10 +215,13 @@ interchange: plain CSV, readable by anything. `tracy-import-chrome` converts a
 Chrome-trace JSON the other way, and `tracy-update` upgrades an old capture to
 the current format.
 
-Interactively, run the `tracy-profiler` GUI **0.14.x** (a release from
+Interactively, run the `tracy-profiler` GUI **0.15.1** (a release from
 <https://github.com/wolfpld/tracy/releases>, or built from that tag), press
 **Connect** and enter `127.0.0.1` (and the port, if `TRACY_PORT` is set), or
 pick the application from the discovery list. The GUI is not part of the build.
+The profiler and the application must use the same Tracy network protocol, or the
+connection is refused: a build with Tracy 0.14.1 (Cubeulator 1.1.0 and older)
+needs the 0.14.1 profiler.
 Reading it, in the order a question usually goes:
 
 - **Frame view** (the bars at the top): the `UI` frame set is the presentation
@@ -373,7 +376,7 @@ for the platform), and the trace gets the GPU zone of whichever it is:
 | **Vulkan** | yes | Tracy's Vulkan context (`tracy_gpu_vulkan.cpp`) on the instance, device and queue Qt renders with; timestamps are written into the command buffer Qt gives out for the pass - a secondary buffer, which is why the zone is the pass and not the frame - and the previous frames' are read and reset at `beforeRendering`, outside any pass. Verified on an NVIDIA RTX 4090 |
 | **Direct3D 11** (Windows' Qt default) | yes | Tracy's D3D11 context (`windows/tracy_gpu_d3d11_windows.cpp`) on the device and immediate context. Qt's D3D11 backend records commands and replays them when the pass ends, so the timestamps are issued between `QQuickWindow::beginExternalCommands()` and `endExternalCommands()`, which replay what has been recorded first and put them in order |
 | **OpenGL** (Windows, Linux) | yes | Tracy's OpenGL context (`src/lib/src/profile/tracy_gpu.cpp`) over the entry points resolved from the window's `QOpenGLContext`, with the same external-commands bracket |
-| **Direct3D 12** | no (CPU zones only) | Tracy 0.14 has a D3D12 backend, but a D3D12 timestamp is a command written into the *command list*, and Qt's `QSGRendererInterface` returns null for the D3D12 command list (checked on Qt 6.12). The list is reachable only through QRhi's private API; that is not worth a dependency on `Qt6::GuiPrivate` for a backend nobody ships on |
+| **Direct3D 12** | no (CPU zones only) | Tracy has a D3D12 backend, but a D3D12 timestamp is a command written into the *command list*, and Qt's `QSGRendererInterface` returns null for the D3D12 command list (checked on Qt 6.12). The list is reachable only through QRhi's private API; that is not worth a dependency on `Qt6::GuiPrivate` for a backend nobody ships on |
 | **Metal** (macOS, iOS) | no | Tracy's Metal zones are sampled by the render pass *descriptor* (`MTLCounterSampleBuffer` attachments), which Qt creates internally and does not hand out. Nothing here has been built on a Mac |
 | software rendering, **WebAssembly** | no | nothing to time on (see [In the browser](#in-the-browser) for the browser) |
 
@@ -615,7 +618,7 @@ OpenCV's DLLs) and appears in the generated
 [third-party notices](licensing.md#6-how-the-notices-are-produced) with its
 licence text - nothing is added by hand; the notices are derived from the
 application's link line, so a version change shows up in them by itself
-(`tracy 0.14.1#3`: the port version is part of the string). `capstone`, `ppqsort`
+(`tracy 0.15.1#1`: the port version is part of the string). `capstone`, `ppqsort`
 and `zstd`, which the port depends on for its command-line tools, are not
 dragged in: the tools are a separate `profiling-tools` feature that a shipped
 build does not select. `vulkan-headers` is header-only and links nothing.
