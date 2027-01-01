@@ -70,7 +70,7 @@
       "dependencies": [
         {
           "name": "tracy",
-          "version>=": "0.14.1",
+          "version>=": "0.15.1",
           "default-features": false,
           "features": [
             "manual-lifetime",
@@ -92,7 +92,7 @@
       "dependencies": [
         {
           "name": "tracy",
-          "version>=": "0.14.1",
+          "version>=": "0.15.1",
           "host": true,
           "default-features": false,
           "features": [

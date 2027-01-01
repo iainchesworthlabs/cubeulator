@@ -49,7 +49,7 @@ const char* profilingSwitchName(cube::profile::switch_source source) {
 }
 
 void announceProfiler(const char* by) {
-    qInfo("Tracy profiler started (%s): connect a Tracy 0.14 profiler to %s", by,
+    qInfo("Tracy profiler started (%s): connect a Tracy 0.15 profiler to %s", by,
           qPrintable(cube::app::ProfilerSwitch::listeningAddresses().join(QStringLiteral(", "))));
 }
 

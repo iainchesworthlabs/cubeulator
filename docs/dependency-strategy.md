@@ -68,8 +68,10 @@ machine that will run them; a shipped build does not select it, which is why
 the registry's files over `vcpkg-overlay-ports/tracy/` and put the header
 comment, the two feature lines in `vcpkg.json`, the two in `portfile.cmake` and the
 patch back (`git diff --no-index <vcpkg checkout>/ports/tracy vcpkg-overlay-ports/tracy`
-shows exactly those). The overlay's `port-version` is above the registry's,
-so that the notices (`tracy 0.14.1#3`) show it is not the registry's build.
+shows exactly those). The overlay can also be ahead of the baseline, as it is at
+0.15.1: the port downloads Tracy itself, and needs only ports that the baseline has.
+The overlay's `port-version` is above the registry's,
+so that the notices (`tracy 0.15.1#1`) show it is not the registry's build.
 
 ## bgfx: removed
 
