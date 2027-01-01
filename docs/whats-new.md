@@ -3,13 +3,21 @@ template: marketing.html
 layout: prose
 title: What's new
 title_tag: "What's new in Cubeulator"
-description: "The changes in each Cubeulator version. The newest is 1.1.0."
+description: "The changes in each Cubeulator version. The newest is 1.2.0-beta.1, a beta for 1.2."
 ---
 # What's new
 
-The newest version is **1.1.0** of 30 December 2026. Download it from the
+The newest version is **1.2.0-beta.1** of 1 January 2027. It is a beta for 1.2. Download it from the
 [Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
 [changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md) is the full record of all the changes.
+
+## 1.2.0-beta.1 (1 January 2027)
+
+This is the first beta for 1.2. It is for developers. If you do not use the profiler, use 1.1.0.
+
+- **The profiler is Tracy 0.15.1.** To connect to the app, use version 0.15.1 of the Tracy profiler. Version 0.14 cannot connect.
+
+The profiler in this version is not tested on an iPhone, an iPad or a Mac.
 
 ## 1.1.0 (30 December 2026)
 
