@@ -257,7 +257,8 @@ fails the company's checker (`check-palette.mjs`, Node 20 or later: shape, and W
 - a link to a file or an anchor that is not in the built site, or to `/cubeulator/` instead of a relative link (a link into `app/` is
   not followed: the web app is added after the build);
 - a built site that lacks `privacy/`, `support/`, `guide/` or one of the other pages;
-- a "What's new" page that does not name the newest release of `CHANGELOG.md` in bold (a release changes `docs/whats-new.md` as well);
+- a home page, "What's new" page or press page that does not name the newest full release of `CHANGELOG.md`, or that does not
+  name a newer pre-release after it ("What's new" has them in bold; a release changes the three pages);
 - a key fingerprint on `guide/verify/` that is not the one of `docs/SECURITY.md`.
 
 Both run in the **Site** job of `ci.yml`, which `CI Status` waits for. Their unit tests are `tools/tests/test_check_site.py`, which the
@@ -269,7 +270,7 @@ frame (`python tools/docs/update_guide_screenshots.py`), so nobody is in them. T
 update the alt text and the `width` and `height` in the markup (a unit test compares them with the files).
 
 A change to a page needs no changelog fragment: the pages are under `docs/` and `tools/`. A change to the app does, and a release changes
-`docs/whats-new.md`.
+`docs/whats-new.md`, `docs/index.md` and `docs/press.md`.
 
 ### Publishing the site
 

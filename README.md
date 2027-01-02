@@ -29,8 +29,8 @@ The pages, with a [user guide](https://iainchesworthlabs.com/cubeulator/guide/) 
 ## Install
 
 Download the package for your system from the
-[Releases page](https://github.com/iainchesworthlabs/cubeulator/releases).
-The newest release is the first on the list. A camera is necessary, and a
+[Releases page](https://github.com/iainchesworthlabs/cubeulator/releases/latest).
+The page shows the newest release that is not a beta. A camera is necessary, and a
 webcam is sufficient.
 
 | Platform | Package | The first start |

@@ -240,8 +240,9 @@ python tools/release/render_release_notes.py --version 0.1.0-beta.1 \
    pair (`project(VERSION)` and `CUBEULATOR_VERSION_PRERELEASE`) and the manifest's. It says what the section still needs
    (the summary, the bold lead-ins, the caveat for a pre-release); write those. `--check` changes nothing and only says
    what is wrong. Change `docs/whats-new.md` in the same pull request: the new version in bold at the top, and a short
-   section that says in plain words what changed and what is not yet proven; the `Site` check fails until the page names
-   the newest release of `CHANGELOG.md`. A final release drops the pre-release wording of the README, the FAQ and the
+   section that says in plain words what changed and what is not yet proven. Change the version in `docs/index.md` and
+   `docs/press.md` too. On the three pages the newest full release comes first. A pre-release is named after it and does
+   not replace it, and a full release takes the place of both. The `Site` check holds the pages to `CHANGELOG.md`. A final release drops the pre-release wording of the README, the FAQ and the
    guide's "What this release is" box. Open a PR into `develop` labelled `no-changelog`. The branch must be called `release/<major>.<minor>`: the shared Policy check this repository pins (icl-common-infra v0.1.18) lets only a `release/` branch edit `CHANGELOG.md`, and refuses `release/1.0.0-rc.1`, since the name is `release/x.y` and nothing more. Later versions of the shared check (v0.1.28 on) let the `no-changelog` label cover it, and the standard then calls the branch `chore/release-<version>`; the branch moves with the repin. The PR goes
    through the merge queue like any other.
 
@@ -284,8 +285,8 @@ python tools/release/render_release_notes.py --version 0.1.0-beta.1 \
 8. **The site moves by itself.** After the release exists, the job `Move the site branch` moves the branch `site` to the tag
    (a release candidate and a beta too), and `docs.yml` builds the pages and the web app of that release and deploys them
    ([The site](#the-site)). Check the run of `Docs` that the push to `site` started, and that
-   <https://iainchesworthlabs.com/cubeulator/> names the new release. `docs/whats-new.md` has to name it already (the Site job fails
-   until it does), so it is in the tag.
+   <https://iainchesworthlabs.com/cubeulator/> names the new release. The pages have to name it already (the Site job fails
+   until they do), so it is in the tag.
 9. **Look at the front page.** The README's badges show the latest runs of their workflows on the default branch. The
    OpenSSF Scorecard badge reads "invalid repo path" until Scorecard has published a result, which it does only from a
    run on the default branch; `scorecard.yml` still triggers on a push to `main` (and on Mondays), so it now runs when

@@ -240,10 +240,34 @@ class PagesCheck(unittest.TestCase):
 
     def test_the_news_page_must_name_the_newest_release(self) -> None:
         (self.root / "CHANGELOG.md").write_text("## [Unreleased]\n\n## [1.2.3] - 2026-01-02\n\n## [1.2.2] - 2026-01-01\n", encoding="utf-8")
-        self.assertEqual(pages_check.newest_release(self.root), "1.2.3")
-        self.assertTrue(any("1.2.3" in p for p in pages_check.check_site(self.site, self.root)))
-        (self.site / "whats-new" / "index.html").write_text(page("<p>The latest is <strong>1.2.3</strong>.</p>"), encoding="utf-8")
+        self.assertEqual(pages_check.newest_releases(self.root), ["1.2.3"])
+        self.assertEqual(sum("1.2.3" in p for p in pages_check.check_site(self.site, self.root)), 3)
+        self.name_versions("<strong>1.2.3</strong>")
         self.assertEqual(pages_check.check_site(self.site, self.root), [])
+
+    def name_versions(self, text: str) -> None:
+        """Write the text on each page that says which version is newest."""
+        for name in ("index.html", "whats-new/index.html", "press/index.html"):
+            (self.site / name).write_text(page(f"<p>The newest version is {text}.</p>"), encoding="utf-8")
+
+    def test_a_newer_pre_release_comes_after_the_full_release(self) -> None:
+        log = "## [1.3.0-beta.1] - 2026-01-03\n\n## [1.2.3] - 2026-01-02\n\n## [1.2.3-rc.1] - 2026-01-01\n"
+        (self.root / "CHANGELOG.md").write_text(log, encoding="utf-8")
+        self.assertEqual(pages_check.newest_releases(self.root), ["1.2.3", "1.3.0-beta.1"])
+        full, beta = "<strong>1.2.3</strong>", "<strong>1.3.0-beta.1</strong>"
+        self.name_versions(f"{full}. The beta is {beta}")
+        self.assertEqual(pages_check.check_site(self.site, self.root), [])
+        for text in (f"{beta}. The full release is {full}", beta, full, f"<strong>1.2.3-rc.1</strong>. The beta is {beta}"):
+            self.name_versions(text)
+            self.assertEqual(len(pages_check.check_site(self.site, self.root)), 3, text)
+
+    def test_the_newest_releases_without_a_newer_pre_release_or_a_full_release(self) -> None:
+        log = self.root / "CHANGELOG.md"
+        self.assertEqual(pages_check.newest_releases(self.root), [])
+        log.write_text("## [1.2.3] - 2026-01-02\n\n## [1.3.0-beta.1] - 2026-01-01\n", encoding="utf-8")
+        self.assertEqual(pages_check.newest_releases(self.root), ["1.2.3"])
+        log.write_text("## [0.1.0-beta.2] - 2026-01-02\n\n## [0.1.0-beta.1] - 2026-01-01\n", encoding="utf-8")
+        self.assertEqual(pages_check.newest_releases(self.root), ["0.1.0-beta.2"])
 
     def test_the_verify_page_must_carry_the_fingerprint_of_the_security_policy(self) -> None:
         (self.root / "docs").mkdir()

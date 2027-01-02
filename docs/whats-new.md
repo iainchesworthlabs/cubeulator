@@ -3,12 +3,15 @@ template: marketing.html
 layout: prose
 title: What's new
 title_tag: "What's new in Cubeulator"
-description: "The changes in each Cubeulator version. The newest is 1.2.0-beta.1, a beta for 1.2."
+description: "The changes in each Cubeulator version. The newest is 1.1.0. There is also a beta for 1.2, 1.2.0-beta.1."
 ---
 # What's new
 
-The newest version is **1.2.0-beta.1** of 1 January 2027. It is a beta for 1.2. Download it from the
-[Releases page](https://github.com/iainchesworthlabs/cubeulator/releases). The
+The newest version is **1.1.0** of 30 December 2026. Download it from the
+[Releases page](https://github.com/iainchesworthlabs/cubeulator/releases/latest). The version in the App Store can be older.
+
+There is also a beta for 1.2, **1.2.0-beta.1** of 1 January 2027. It is for developers. All the versions are in the
+[list of releases](https://github.com/iainchesworthlabs/cubeulator/releases). The
 [changelog](https://github.com/iainchesworthlabs/cubeulator/blob/main/CHANGELOG.md) is the full record of all the changes.
 
 ## 1.2.0-beta.1 (1 January 2027)
