@@ -110,6 +110,10 @@ bound to `127.0.0.1`: a profiling session on a user's machine is not visible
 to the network, and connecting from another machine is an SSH tunnel
 (`ssh -L 8086:127.0.0.1:8086 host`) to the loopback port.
 
+Every client, the one for iOS too, is built with `TRACY_NO_CODE_TRANSFER`. Without it, a connected
+profiler can read any file that the program can open and that is older than the program. The
+profiler cannot show the machine code of a function.
+
 ### What a shipped build costs
 
 Tracy would normally start its worker thread and open its listening socket in
