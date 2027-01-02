@@ -30,7 +30,8 @@ least 10 characters, not a file name). Whether the alt text is true of the pictu
 picture before writing its alt.
 
 And the addresses that a store listing, the app or a release will print exist: /, privacy/, support/, guide/ (they never move
-once printed) and the other pages of the site; the page "What's new" names the newest release of CHANGELOG.md; and the key
+once printed) and the other pages of the site; the home page, "What's new" and the press page name the
+newest full release of CHANGELOG.md, and after it the newest pre-release if that is newer; and the key
 fingerprint of guide/verify/ is the one of docs/SECURITY.md.
 """
 
@@ -201,23 +202,48 @@ def check_images(site: Path, path: Path, page: Page) -> list[str]:
     return problems
 
 
-def newest_release(root: Path) -> str | None:
-    """The version of the newest dated release in CHANGELOG.md, or None when there is none."""
+def newest_releases(root: Path) -> list[str]:
+    """The versions a page that says what is newest must name, in order, from the dated releases in CHANGELOG.md.
+
+    The newest full release is first. A pre-release follows it only when it is newer. Before the first full release there
+    is only the pre-release, and with no release at all the list is empty.
+    """
     changelog = root / "CHANGELOG.md"
     if not changelog.is_file():
-        return None
-    match = re.search(r"^## \[(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)\] - \d{4}-\d{2}-\d{2}", changelog.read_text(encoding="utf-8"), re.M)
-    return match.group(1) if match else None
+        return []
+    dated = re.findall(r"^## \[(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)\] - \d{4}-\d{2}-\d{2}", changelog.read_text(encoding="utf-8"), re.M)
+    full = next((version for version in dated if "-" not in version), None)
+    return list(dict.fromkeys(version for version in (full, *dated[:1]) if version))
+
+
+def check_newest(site: Path, root: Path) -> list[str]:
+    """The pages that say which version is newest name the newest full release, and a newer pre-release only after it."""
+    problems: list[str] = []
+    versions = newest_releases(root)
+    for name, source, bold in (("index.html", "docs/index.md", False), ("whats-new/index.html", "docs/whats-new.md", True),
+                               ("press/index.html", "docs/press.md", False)):
+        if not (site / name).is_file():
+            continue  # check_site reports a page that is missing
+        text = (site / name).read_text(encoding="utf-8")
+        places = []
+        for version in versions:
+            # 1.2.0 is not named by 1.2.0-beta.1, 11.2.0 or 1.2.0.1.
+            pattern = rf"<strong>{re.escape(version)}</strong>" if bold else rf"(?<![\w.-]){re.escape(version)}(?![\w-]|\.\w)"
+            match = re.search(pattern, text)
+            if match:
+                places.append(match.start())
+            else:
+                problems.append(f"{name}: does not name {version}{' in bold' if bold else ''}, which CHANGELOG.md has as a newest release: "
+                                f"a release changes {source} as well")
+        if len(places) == 2 and places[0] > places[1]:
+            problems.append(f"{name}: names the pre-release {versions[1]} before the full release {versions[0]}; "
+                            f"put the full release first in {source}")
+    return problems
 
 
 def check_facts(site: Path, root: Path) -> list[str]:
-    """Facts that two files must agree on: the release the news page names, and the signing key's fingerprint."""
-    problems: list[str] = []
-    version = newest_release(root)
-    news = site / "whats-new" / "index.html"
-    if version and news.is_file() and f"<strong>{version}</strong>" not in news.read_text(encoding="utf-8"):
-        problems.append(f"whats-new/: does not name the newest release of CHANGELOG.md, {version}, in bold at the top: "
-                        "a release changes docs/whats-new.md as well")
+    """Facts that two files must agree on: the releases the pages name as newest, and the signing key's fingerprint."""
+    problems = check_newest(site, root)
     security = root / "docs" / "SECURITY.md"
     verify = site / "guide" / "verify" / "index.html"
     if security.is_file() and verify.is_file():

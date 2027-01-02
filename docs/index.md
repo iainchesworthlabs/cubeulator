@@ -69,7 +69,7 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 <p class="cu-state">Free download</p>
 <h3>Windows, macOS and Linux</h3>
 <p>An installer for each system is on GitHub. Use Windows 10 or newer (64-bit), macOS 14.4 or newer on Apple silicon, or Debian, Ubuntu or Fedora. The installers do not have a Microsoft or Apple certificate. Thus, Windows and macOS show a warning when you first open the app. The <a href="guide/install/">install guide</a> shows where to click. You can also <a href="guide/verify/">verify</a> each file.</p>
-<a class="icl-button" href="https://github.com/iainchesworthlabs/cubeulator/releases">Packages on GitHub</a>
+<a class="icl-button" href="https://github.com/iainchesworthlabs/cubeulator/releases/latest">Packages on GitHub</a>
 </li>
 <li>
 <p class="cu-state">No installation</p>
@@ -85,5 +85,5 @@ description: "Show each side of a scrambled Rubik's Cube to the camera. Cubeulat
 </li>
 </ul>
 <p>There is no Android app. On an Android phone, use the browser version.</p>
-<p>The newest version is 1.2.0-beta.1, of 1 January 2027. It is a beta for 1.2. <a href="whats-new/">What's new</a> &middot; <a href="features/#good-to-know">Read this before you start</a></p>
+<p>The newest version is 1.1.0, of 30 December 2026. The version in the App Store can be older. There is also a beta for developers, 1.2.0-beta.1, of 1 January 2027. <a href="whats-new/">What's new</a> &middot; <a href="features/#good-to-know">Read this before you start</a></p>
 </div></section>

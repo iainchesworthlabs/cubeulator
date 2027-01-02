@@ -22,7 +22,7 @@ the cube without the app.
 | Lessons | Learn has lessons for the 3×3 and the 2×2, one step at a time. It is only in English |
 | Methods | Beginner, approximately 100 turns. Intermediate, approximately 50 turns. Advanced, approximately 20 turns |
 | Runs on | Windows 10 and newer. macOS 14.4 and newer on Apple silicon. Linux: Debian, Ubuntu and Fedora. A web browser. iPhone and iPad, with iOS or iPadOS 18 and newer: a free app in the [App Store](https://apps.apple.com/app/id6828325172) |
-| Version | 1.2.0-beta.1 of 1 January 2027. It is a beta for 1.2 |
+| Version | 1.1.0 of 30 December 2026. There is also a beta for developers, 1.2.0-beta.1 of 1 January 2027 |
 | Price | Free |
 | Licence | GNU General Public License. The source is version 3 or newer. The binaries are version 3 |
 | Privacy | The device reads the camera picture and does not save it. No account, no telemetry, no update check |

@@ -72,5 +72,5 @@ will also find it a short list of what the checks expect; [CONTRIBUTING](docs/CO
 | A language | `docs/i18n.md` and `docs/i18n-lanes.md` |
 | The wording or layout of a screen | `docs/design/screens/<screen>.md`, and the guide page under `docs/guide/` when a person would follow it |
 | A page of the company site (`docs/index.md` and the other pages, `docs/guide/`, the theme or palette under `tools/docs/` and `docs/theme.css`) | Run `python3 tools/ci/check_site_pages.py` and `python3 tools/ci/check_site_kit.py`; the Site job runs them. A new developer page goes in `exclude_docs` of `mkdocs.yml`. [CI](docs/ci.md#the-cubeulator-pages) has the rest |
-| A release | `docs/whats-new.md` names the new release and says what it changed in plain words (the Site job fails until it does) |
+| A release | `docs/whats-new.md` names the new release and says what it changed in plain words. `docs/index.md` and `docs/press.md` name it too. The newest full release comes first and a newer pre-release after it (the Site job fails until they do) |
 | Who may report a vulnerability, or the signing key | `SECURITY.md` and `docs/SECURITY.md` |
